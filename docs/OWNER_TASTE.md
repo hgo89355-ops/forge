@@ -61,3 +61,26 @@ them by default so the owner doesn't have to repeat them. Newest notes win if an
 - Then: a daily scheduled Claude task that checks the posting schedule (docs/CALENDAR.md), takes the finished Short/long video
   from the upload folder, uploads it to YouTube as Unlisted, lets processing/checks finish, then publishes — no owner steps.
   Only after the owner says the style is locked. Until then every video still needs the owner's ✓.
+
+## Owner notes on the long lock video v3 (2026-11-28, evening) — apply to every video
+- **Scale must be real.** People next to furniture and buildings at true sizes (1 m ≈ 250 units for a 430-unit character):
+  table/bench ≈ 0.75 m (waist height), chair seat ≈ 0.45 m, bed ≈ 0.5 m, door ≈ 2.1 m, one storey ≈ 3 m, houses 2–3 storeys.
+  Never a person shorter than a desk, never a house barely taller than a person.
+- **Hands/arms look natural:** no permanently arched or "spaghetti" arms. Keep arms mostly straight-ish with small bends,
+  normal length; put the character close to what he grabs instead of stretching the arm. Hands rest at the sides when idle.
+- **Walk direction must match facing** (no moonwalking / running backwards).
+- **Cinematic story staging** (heist example): hide behind a bush → guard passes and leaves → slip in → hide behind a wall
+  waiting for the next guard → walk through the door into the room (show the doorway). Story first, not a slideshow.
+- **Make it obvious who is who** (the King wears his crown, even asleep).
+- **Characters can talk** (short in-character lines: "Oh, this is too easy." / "I command you to fix it!") — not only narration.
+- **Pauses matter.** Each phrase gets its own beat: "200 guineas… a small fortune… to anyone who could pick it." /
+  "The lesson? … Complicated isn't the same as safe." Never run two thoughts together. Record short phrases separately and
+  place real silence between them. Lists ("Five pins. Ten heights each.") get a beat between items.
+- **No music bed** like the code-made pizzicato (owner: "absolutely awful"). SFX only unless a real music choice is approved.
+- **Expressions everywhere:** the guide reacts (stressed, nervous, surprised…), background people react too; never a blank,
+  monotone sitting pose. No random appearance changes (e.g. a beard suddenly appearing) unless clearly explained on screen.
+- **Story logic must hold:** if two inventions sound alike (Bramah's sliders vs Yale's pins), say plainly what made the winner
+  different (cheap and simple vs complicated and expensive).
+- Avoid weak lines: "one key, almost any door", "like they owned the place"; don't say or show "The Payoff".
+- Narrator voice: ViewMax built-in "Liam" (owner 2026-11-28, replaces the owner's cloned voice).
+- Always watch the finished render (watch-video skill: frames + transcript) before sending it.
