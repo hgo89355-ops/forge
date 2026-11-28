@@ -53,3 +53,5 @@ them by default so the owner doesn't have to repeat them. Newest notes win if an
 - Report in plain words; ask only for real decisions.
 - Channel branding is channel-wide (owner 2026-11-28): host + machine cutaway cards on a blueprint background (channel/make_brand.cjs), not one video's scene.
 - Descriptions: don't mention "AI voice" or "animated in code" (owner 2026-11-28: irrelevant). Keep them about the topic.
+- **Ideas must be validated first** (owner 2026-11-28): base every concept on research of successful similar videos
+  (outliers, their transcripts, hooks, pacing, titles/thumbnails) and say what it's based on. Fast-paced, strong hook.

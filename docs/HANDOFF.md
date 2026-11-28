@@ -22,3 +22,14 @@ Read in this order: CLAUDE.md → PROGRESS.md → docs/OWNER_TASTE.md (owner's s
   commercial use → either add a "Voice: ElevenLabs" line or switch narration to free Kokoro (am_fenrir).
 - vidIQ credits refill 2026-11-30 → check long-form lock outliers + score titles then.
 - Owner's computer isn't attached: deliver files with SendUserFile; "yt videos/" in the repo is his upload folder.
+
+## UPDATE (owner, 2026-11-28, last message) — overrides the "You're the King" idea above
+- **Every idea must be validated by research on successful similar videos before proposing it.** On 2026-11-30
+  (vidIQ refill): find the top long-form outliers for history-of-locks / crown-jewels heist / how-locks-work, pull 2–3
+  transcripts (vidiq_video_transcript; or ViewMax analyze_video on the URLs), note their hook, pacing, open loops,
+  title + thumbnail patterns, then write script v3 to match (never copy).
+- **Owner's story (chronological):** fast, engaging hook — a thief walks into the Tower's jewel room, takes the crown
+  jewels and runs (Colonel Blood, 1671) → this kept happening everywhere, nobody felt safe (needs a source on 18th/19th-c.
+  British burglary) → a man came along and invented a better lock (Joseph Bramah 1784, shop-window challenge, unpicked ~60
+  years; then Chubb's detector lock after the 1817 Portsmouth burglary) → 1851 Hobbs opens both → Yale's pin lock wins,
+  your door → explain with a simple model (the 3D rig) → payoff. Fast-paced, not documentary, ≈ 4 min.
