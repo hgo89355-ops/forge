@@ -17,3 +17,15 @@
 | 13 | Linus Yale Sr. pin tumbler (1840s); son's flat key (1861) | TRUE | Wikipedia *Pin tumbler lock* |
 | 14 | 5 pins × 10 heights ≈ 80,000 keys; master pins create a second shear point | TRUE | lock-short/SOURCES.md #5; Wikipedia *Pin tumbler lock* |
 | ✗ | Convict on a prison hulk promised a pardon to pick Chubb's lock | NOT USED — only one unverified source | — |
+
+## Script v3 fact-check (2026-11-28)
+| Claim in v3 | Verdict | Source |
+|---|---|---|
+| Bramah patented a water closet (flushing toilet) in 1778; he was a cabinet-maker | TRUE (patent no. 1177, "cabinet maker" of Carnaby Market) | Wikipedia *Joseph Bramah*; Grace's Guide *Joseph Bramah*; National Archives "toilet design" |
+| Bramah's lock patent 1784; idea = key pushes sliders to exact depths | TRUE (patent no. 1430, 21 Aug 1784) | Wikipedia *Bramah lock*; Grace's Guide |
+| Lock in his shop window with a 200-guinea reward sign | TRUE — sources differ on the start year (1784 vs 1790); we tag the scene "1790" and say "about 60 years" | Britannica *Joseph Bramah*; IMechE archive; Linda Hall Library |
+| Chubb's lock after thieves raided a navy dockyard with false keys; it jams and shows tampering | TRUE (Portsmouth 1817 → detector lock 1818) | Wikipedia *Chubb detector lock*; Chubb Archive |
+| 1851 Great Exhibition: Hobbs opened Chubb's in 25 minutes; Bramah's took 16 days (~51 hours) | TRUE (one source says ~30 days; most say 16 days / 51 h) | Wikipedia *Alfred Charles Hobbs*, *Bramah lock*; Mental Floss; Linda Hall Library |
+| 18th-century England: widespread anxiety about burglary/housebreaking | TRUE (historians: persistent anxiety, peaks 1720s, ~1750, 1790s) | Old Bailey Online "Crimes tried"; London Lives |
+| Tower of London = a royal palace; Blood (1671) caught at the gate; pardoned and given land | TRUE | Historic Royal Palaces; National Archives; World History Encyclopedia |
+| DRAMATIZED (cartoon only, not claimed in the voice): the jewels in the King's bedroom, the King asleep, two thieves, the King "furious". In reality the jewels were in the Jewel House and Blood had accomplices; the voice says "a crew of thieves" and "right up to the crown jewels". | — | — |
