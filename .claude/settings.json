@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Edit",
+      "Write",
+      "WebSearch",
+      "WebFetch",
+      "mcp__viewmax",
+      "mcp__vidIQ_for_Claude",
+      "mcp__claude-code-remote__read_documentation",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__claude-code-remote__list_sessions",
+      "mcp__claude-code-remote__list_events"
+    ]
+  }
+}
