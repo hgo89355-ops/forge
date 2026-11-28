@@ -32,3 +32,11 @@ of numbers) and fact-checked; the IQ Short must use real, dated, sourced scores 
 7. **Schedule:** 3 Shorts/week teasing next week's long; long every 1–2 weeks; publish weekday 2–5 pm New York time.
 8. **Learn:** 48 h + 7 days after each upload, run channel/POST_LAUNCH_ANALYSIS_PROMPT.md (or vidIQ analytics), log
    what worked in LESSONS.md, and push the next plan toward the winners.
+
+## What a teaser Short looks like
+A complete 25–45 s Short on its own (hook in 1 s, loops), made from ONE striking moment of the coming long video —
+same characters, sets and look, so it costs little extra to build. It never says "watch the full video"; instead
+the long video is attached as the Short's Related video (link shown under it) once it's out.
+Example "The Lock Nobody Could Pick for 60 Years": 1790 shop window, sign "200 guineas to whoever picks it" → our thief
+tries… seasons change, his beard grows, still nothing → 1851: a stranger in a top hat walks up… and it clicks open →
+deadpan stare. The long video explains the rest.

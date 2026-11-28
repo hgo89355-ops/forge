@@ -1,6 +1,7 @@
 Continue exactly where my last chat stopped. Before doing anything, read these files fully, in this order:
 1. CLAUDE.md, PROGRESS.md, docs/HANDOFF.md (all of it: UPDATE, UPDATE 2, HOW TO BUILD, voice cloning)
 2. My preferences: docs/OWNER_TASTE.md and docs/CHARACTER.md — follow them in every decision
+   + the plan: docs/CONTENT_PLAN.md (6-week plan, teaser rules, and THE FORMULA for new topics)
 3. The proven-formula data we collected: videos/lock-long/RESEARCH.md (retention playbook), docs/CALENDAR.md (topic
    checks + outlier titles/views), videos/lock-short/deliver/VIEW_PREDICTION.md and VIEW_PREDICTION_v19.md (what the
    million-view videos have), videos/lock-short/RESEARCH.md, docs/GROWTH_PLAN.md, docs/LESSONS.md
