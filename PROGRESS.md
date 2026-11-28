@@ -5,7 +5,9 @@
   30 s, open loops kept open and all closed by the end, interrupts every 60–90 s, chapter cliffhangers, title +
   thumbnail as one unit), script v1 with 4 open loops (videos/lock-long/SCRIPT.md, ~650 words ≈ 4½–5 min), sources
   (SOURCES.md — "2,700 years", not 4,000), thumbnail drafts A "2,700 YEARS" / B "WRONG KEY?" (thumbs/). Owner folder:
-  "yt videos/" holds the newest file of each video. Next: owner ✓ on script/title/thumbnail → build chapter 1.
+  "yt videos/" holds the newest file of each video. Build started: 16:9 frames work (Door2D W/H), new lib/components/ancient2d.js (palace + wooden pin lock); scratch
+  Kokoro narration per chapter in videos/lock-long/audio/ (3:02 total → ~3½–4 min video). Style stills sent:
+  videos/lock-long/stills/. Title pick: "The 2,700-Year-Old Trick That Keeps Burglars Out of Your House". Next: ch1 animation.
   Owner posts the lock Short himself tomorrow or later.
 - **Channel setup done by the extension (2026-11-28)**: banner + profile picture live, description, 15 keywords, not
   made for kids, upload defaults (Unlisted, Science & Technology, English, comments held for review), comment filter.

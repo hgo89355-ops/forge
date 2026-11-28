@@ -133,3 +133,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   Upload defaults — set them per video. "Block links" is now "Hold comments with hashtags and URLs for review".
 - Fact-check shapes titles: "4,000-year-old lock" is a popular but weak claim (firm date ≈ 700 BC) → "2,700-year-old".
 - The owner's computer isn't attached to this session: deliver files via SendUserFile and keep "yt videos/" in the repo as the owner's upload folder.
+- Kokoro am_fenrir reads ~215 wpm: a 650-word script is ~3 min of narration. Time scripts with a scratch voice early.

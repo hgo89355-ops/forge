@@ -1,9 +1,8 @@
 # Long video #1 — script v1 (2026-11-28)
 
-**Title (pick one; A is my choice):**
-- **A. The 2,700-Year-Old Secret Inside Your Door Lock**
-- B. How One Key Opens Every Door in a Building
-- C. Why a Burglar's Key Can't Open Your Door
+**Title (my pick, pairs with thumbnail B "WRONG KEY?"): The 2,700-Year-Old Trick That Keeps Burglars Out of Your House**
+Test variants: "One Key Opens 300 Doors. Yours Opens One. Here's Why." · "What's Really Stopping a Burglar From Opening Your Door?" · "Your Front Door Is Hiding a 2,700-Year-Old Secret"
+Timing check (Kokoro scratch voice, 2026-11-28): narration 3:02 → ≈ 3:30–4:00 with visual beats. Don't pad.
 **Thumbnail (pairs with A):** night porch, our guy in max effort yanking a key on the right; the door on the left is
 see-through (X-ray glow) showing the pin stacks, one pin circled in yellow; big text "2,700 YEARS" in caption style.
 Variant 2 (pairs with B): a key ring with ONE key glowing, rows of doors behind, text "1 KEY = 300 DOORS".
