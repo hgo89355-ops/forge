@@ -2,22 +2,23 @@
 (function () {
   const T = window.LL_LINES, WORDS = window.LL_WORDS, H = window.History2D;
   const { f, clamp01, win, lerp, io, o3, sp } = H.util;
-  const END = T.p6[1] + 2.6;
+  const END = T.p6f[1] + 2.4;
   const S = (id, k = 0) => T[id][k];
   // [scene, start, end, year tag]
   const SHOTS = [
-    ['gate', 0, S('h3') - 0.25, '1671'],
-    ['hall', S('h3') - 0.25, S('h5') - 0.8, '1671'],
-    ['chamber', S('h5') - 0.8, S('h8', 1) + 0.45, '1671'],
-    ['morning', S('h8', 1) + 0.45, S('m2', 1) + 0.45, '1671'],
-    ['country', S('m2', 1) + 0.45, S('n2'), '1700s'],
+    ['gate', 0, S('h4', 1) + 0.15, '1671'],
+    ['hall', S('h4', 1) + 0.15, S('h5', 1), '1671'],
+    ['chamber', S('h5', 1), S('h11', 1) + 0.4, '1671'],
+    ['morning', S('h11', 1) + 0.4, S('m2', 1) + 0.3, '1671'],
+    ['country', S('m2', 1) + 0.3, S('n2'), '1700s'],
     ['warded', S('n2'), S('n6'), '1700s'],
     ['scared', S('n6'), S('b1') - 0.1, null],
     ['workshop', S('b1') - 0.1, S('b5'), '1778'],
     ['bramahModel', S('b5'), S('s1'), '1784'],
     ['shop', S('s1'), S('w1'), '1790'],
     ['dockyard', S('w1'), S('w2'), '1818'],
-    ['hall1851', S('w2'), S('y1'), '1851'],
+    ['hall1851', S('w2'), S('y0'), '1851'],
+    ['pricey', S('y0'), S('y1'), null],
     ['rewind', S('y1'), S('y2'), null],
     ['ancient', S('y2'), S('y3'), '700 BC'],
     ['yale', S('y3'), S('y4'), '1860s'],
@@ -27,7 +28,7 @@
     ['epilogue', S('p6'), END, '1671'],
   ];
   // YouTube chapters (also shown on screen): [start, title]
-  const CHAPTERS = [[0, 'The Heist'], [S('m2', 1) + 0.45, 'Nobody Was Safe'], [S('b1') - 0.1, 'The Toilet Guy'], [S('s1'), 'The 60-Year Challenge'], [S('w1'), 'The Lock War'], [S('y1'), 'The 2,700-Year-Old Trick'], [S('y5') - 0.1, 'Inside Your Lock'], [S('p1'), 'The Payoff']];
+  const CHAPTERS = [[0, 'The Heist'], [S('m2', 1) + 0.3, 'Nobody Was Safe'], [S('b1') - 0.1, 'The Toilet Guy'], [S('s1'), 'The 60-Year Challenge'], [S('w1'), 'The Lock War'], [S('y0'), 'The 2,700-Year-Old Trick'], [S('y5') - 0.1, 'Inside Your Lock'], [S('p1'), 'Your Front Door']];
   window.FILM = { SHOTS, END, T, CHAPTERS };
   // ---------- captions: chunks of ≤ 4 words (break after punctuation), words pop in as spoken
   const chunks = []; {
@@ -69,7 +70,7 @@
     if (sh[3]) { const first = SHOTS.find((s) => s[3] === sh[3]); o += H.tag(sh[3], win(t, first[1] + 0.15, first[1] + 0.5), 1920); }
     // chapter title under the tag for the first ~3 s of each chapter
     const ch = CHAPTERS.filter((c) => t >= c[0]).pop();
-    if (ch) { const a = win(t, ch[0] + 0.3, ch[0] + 0.6) * (1 - win(t, ch[0] + 3.4, ch[0] + 3.8)); if (a > 0.01) o += `<text x="${f(78 - 30 * (1 - o3(a)))}" y="${sh[0] === 'inside3d' ? 186 : 196}" font-family="Inter" font-weight="900" font-size="44" fill="#FFFFFF" stroke="#121317" stroke-width="10" paint-order="stroke" opacity="${f(a)}">${ch[1]}</text>`; }
+    if (ch && sh[0] !== 'inside3d') { const a = win(t, ch[0] + 0.3, ch[0] + 0.6) * (1 - win(t, ch[0] + 3.4, ch[0] + 3.8)); if (a > 0.01) o += `<text x="${f(78 - 30 * (1 - o3(a)))}" y="${sh[0] === 'inside3d' ? 186 : 196}" font-family="Inter" font-weight="900" font-size="44" fill="#FFFFFF" stroke="#121317" stroke-width="10" paint-order="stroke" opacity="${f(a)}">${ch[1]}</text>`; }
     o += captions(t);
     // quick flash-to-black at the start of each shot (hard cuts) — 2 frames of fade only where marked
     svg.innerHTML = o;
