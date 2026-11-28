@@ -33,3 +33,9 @@ Read in this order: CLAUDE.md → PROGRESS.md → docs/OWNER_TASTE.md (owner's s
   British burglary) → a man came along and invented a better lock (Joseph Bramah 1784, shop-window challenge, unpicked ~60
   years; then Chubb's detector lock after the 1817 Portsmouth burglary) → 1851 Hobbs opens both → Yale's pin lock wins,
   your door → explain with a simple model (the 3D rig) → payoff. Fast-paced, not documentary, ≈ 4 min.
+
+## UPDATE 2 (owner's final direction) — BUILD videos/lock-long/SCRIPT_v3.md
+Owner said: make the video now, in this scene order. Check the 2–3 facts flagged in it, record the voice (Liam or
+Kokoro — owner still to decide; default Kokoro if no answer), build the new 2D scenes (palace night + guards, king +
+chamber, buddy character, country montage, Bramah's workshop + shop window, 1851 hall), reuse ancient2d/door2d/3D rig,
+16:9, captions, then render and send. Owner's earlier rule still applies: send one still of new scenes before long renders.

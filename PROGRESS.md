@@ -1,6 +1,7 @@
 # Progress
 
 ## Now
+- **Long lock video: owner's final scene order saved as videos/lock-long/SCRIPT_v3.md — build it next (see HANDOFF UPDATE 2).**
 - **New chat? Read docs/HANDOFF.md.** Script v2 was confusing (timeline + too documentary) → next: script v3
   "You're the King" (see HANDOFF). Not rendering until owner ✓.
 - **Long lock video script v2 (owner idea, 2026-11-28)**: time-travelling thief; opens on Colonel Blood's 1671 Crown
