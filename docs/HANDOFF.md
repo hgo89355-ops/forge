@@ -78,3 +78,7 @@ chamber, buddy character, country montage, Bramah's workshop + shop window, 1851
   for us; check pricing first. Free local option to test: an open-source cloning model (e.g. Chatterbox / OpenVoice /
   F5-TTS — check licence allows commercial use; they need torch, which was hard to install here — try PyPI CPU wheels).
 - Owner must provide a 30–60 s clean voice recording (quiet room, phone is fine) — via chat upload or Google Drive.
+- Online options found (2026-11-28, unverified pricing): Fish Audio free ≈ 7 min/month (8,000 credits) and may allow a
+  custom voice; PlayHT free plan had instant cloning from a short sample; CapCut has free voice cloning (owner uses it in
+  the app). ViewMax (owner already has credits) has a clone_voice tool callable from here — check its credit cost first.
+  Free plans usually let the company train on your voice and may not allow commercial use — read terms before uploading.
