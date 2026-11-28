@@ -91,7 +91,14 @@
   "id": "n2",
   "sec": "country",
   "say": "Because locks back then were a joke.",
-  "gap": 0.15,
+  "gap": 0.2,
+  "speed": 1.1
+ },
+ {
+  "id": "n2b",
+  "sec": "country",
+  "say": "And the man who finally fixed them? You'd never guess his day job.",
+  "gap": 0.3,
   "speed": 1.1
  },
  {
@@ -190,7 +197,7 @@
  {
   "id": "s3",
   "sec": "window",
-  "say": "Thieves tried. Locksmiths tried. Our guy tried, for years.",
+  "say": "Thieves tried. Locksmiths tried. Otto tried, for years.",
   "gap": 1.6,
   "speed": 1.1
  },
@@ -306,7 +313,7 @@
  {
   "id": "p1",
   "sec": "payoff",
-  "say": "So, back to our two thieves. Tonight, they're at your front door.",
+  "say": "So, back to Otto and Gus. Tonight, they're at your front door.",
   "gap": 0.3,
   "speed": 1.1
  },

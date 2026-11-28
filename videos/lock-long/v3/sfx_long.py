@@ -151,6 +151,10 @@ for k in range(6): add(step(), T['p6'][0] + 0.2 + k * 0.14, 0.5)
 add(stamp(), at('p6', 'caught') - 0.2, 0.8); add(stamp(), at('p6', 'king') + 0.2, 0.7); add(pop(), at('p6', 'even'), 0.5)
 add(ting(1200), at('p6', 'nobody'), 0.4)
 
+# name tags + the mystery 'fixer' portrait
+add(pop(), T['h2'][0] + 0.6, 0.5); add(pop(), T['h2'][0] + 0.7, 0.5)
+add(pop(), T['n2b'][0] + 0.1, 0.6); add(ting(900), at('n2b', 'guess'), 0.35)
+
 # ---------- music bed: quiet plucked pizzicato (sneaky minor groove), D minor, 100 bpm, ducked under the voice later
 def pluck(f, d=0.5):
     n = int(SR / f); buf = rng.uniform(-1, 1, n); outp = np.zeros(int(SR * d))

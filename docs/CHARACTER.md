@@ -2,7 +2,7 @@
 
 Look: in story scenes, lib/components/guide2d.js (flat 2D, bendy rubber-hose limbs — owner 2026-11-26); the 3D build
 hero3d.js `{ build: 'rick' }` only when he must stand inside a 3D machine shot. Same design: curly-top hair, blue
-headphones with yellow rings, blue gear tee, white arms, thick black legs, white sneakers. Name: _owner to decide_ (working name in scripts: "the guide").
+headphones with yellow rings, blue gear tee, white arms, thick black legs, white sneakers. Name: **Otto** (owner trial 2026-11-28, may change). His buddy (red-brown beanie, green tee, stubble) = **Gus**.
 
 ## Who he is
 - **Overconfident tinkerer.** He's sure he can figure anything out in 2 seconds — and is usually wrong first.
