@@ -1,6 +1,7 @@
 # Progress
 
 ## Now
+- Content plan written: docs/CONTENT_PLAN.md (6 weeks incl. owner's AI topics: "How AI works" Short + long, "What if 4 AIs took an IQ test" Short) + the formula to refill it.
 - **Long lock video: owner's final scene order saved as videos/lock-long/SCRIPT_v3.md — build it next (see HANDOFF UPDATE 2).**
 - **New chat? Read docs/HANDOFF.md.** Script v2 was confusing (timeline + too documentary) → next: script v3
   "You're the King" (see HANDOFF). Not rendering until owner ✓.

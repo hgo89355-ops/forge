@@ -52,6 +52,7 @@ Open the detail files below **only when the task needs them**.
 |---|---|
 | **docs/OWNER_TASTE.md** | **The owner's standing preferences (look, camera, acting, hooks) — read before animating anything** |
 | docs/CHANNEL_BIBLE.md | Full style, character, voice, music, captions and chapter rules |
+| **docs/CONTENT_PLAN.md** | **Rolling 6-week plan + THE FORMULA to refill it every Sunday** |
 | docs/CALENDAR.md | Posting plan, topic-check evidence, what's been posted |
 | docs/LESSONS.md | What worked / what failed (tools, renders, network, timings) |
 | PROGRESS.md | What's in progress right now and the next step |
