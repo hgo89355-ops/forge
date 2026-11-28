@@ -1,6 +1,8 @@
 # Progress
 
 ## Now
+- **New chat? Read docs/HANDOFF.md.** Script v2 was confusing (timeline + too documentary) → next: script v3
+  "You're the King" (see HANDOFF). Not rendering until owner ✓.
 - **Long lock video script v2 (owner idea, 2026-11-28)**: time-travelling thief; opens on Colonel Blood's 1671 Crown
   Jewels heist → warded locks/skeleton keys → the 1778–1851 lock war (Barron, Bramah's 60-year challenge, Chubb's
   detector lock, Hobbs at the Great Exhibition) → the 2,700-year-old pin idea revived by Yale → 3D inside your lock →
