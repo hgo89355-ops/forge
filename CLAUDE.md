@@ -65,7 +65,7 @@ Open the detail files below **only when the task needs them**.
 - Month plan and posting log: docs/CALENDAR.md (Part C) — keep it updated every run.
 
 ## Every run
-1. Read this file. Open PROGRESS.md. Open other files only if the task needs them.
+1. Read this file. Open PROGRESS.md and **docs/HANDOFF.md** (current state + how to build). Open other files only if the task needs them.
 2. Do the task. Keep outputs in videos/<slug>/ or lib/.
 3. **End every run** by adding 1–3 lines each to docs/CALENDAR.md (if the plan changed or something
    was posted), docs/LESSONS.md (what worked/failed), and PROGRESS.md (current state + next step).

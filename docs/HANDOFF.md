@@ -39,3 +39,34 @@ Owner said: make the video now, in this scene order. Check the 2–3 facts flagg
 Kokoro — owner still to decide; default Kokoro if no answer), build the new 2D scenes (palace night + guards, king +
 chamber, buddy character, country montage, Bramah's workshop + shop window, 1851 hall), reuse ancient2d/door2d/3D rig,
 16:9, captions, then render and send. Owner's earlier rule still applies: send one still of new scenes before long renders.
+
+## HOW TO BUILD (technical, so a new chat can continue without this conversation)
+- **Branch:** claude/channel-brain. Commit + push after each step (CLAUDE.md "Every run").
+- **Owner style rules:** docs/OWNER_TASTE.md (low/close camera, night moody lighting, mature faces, real effort,
+  sneaking low, fast-paced, ideas validated by research, no "AI voice"/"animated in code" in descriptions,
+  explanations sped up ~1.12×, one still frame for ✓ before long renders, splice-render only changed parts).
+  Personality: docs/CHARACTER.md. Tool gotchas: docs/LESSONS.md (read it).
+- **2D character:** lib/components/guide2d.js → `Guide2D.draw(pose)` (rubber-hose limbs; pose fields documented at the
+  top; `reach()`/`handPos()` for grabbing; expressions incl. suspicious, worried, surprised, determined, annoyed,
+  effort, maxEffort, deadpan, confident). Make the **buddy** as the same rig with different hair/colours (add an option).
+- **2D sets:** lib/components/door2d.js (night porch, oblique projection P3, night lighting mask, `render(name, t,
+  {S, A, DUR, W, H, cam})` — W/H allow 16:9), lib/components/ancient2d.js (palace door + wooden pin lock).
+  New sets go in lib/components/ as pure functions → SVG strings in the same style (thick #121317 outlines, night
+  palette, warm practical lights).
+- **3D pin model:** videos/lock-short/assets/film7.js + assets/components/lock-cutaway.js (Three.js r158, physically
+  correct pins; renders inside HyperFrames). Reuse for the "how it works" section (16:9 camera).
+- **Short pipeline (reference):** videos/lock-short/ — build_v7.py (transcript + voice → captions/film compositions),
+  sfx_v13.py (code-made SFX; Door2D.events → D2EV json), HyperFrames render:
+  `node /root/.claude/plugins/cache/hyperframes/hyperframes/0.9.65/skills/hyperframes/scripts/plugin-cli.mjs render --start S --end E -o out.mp4`
+  (one root composition per project; render only changed spans; splice with `python3 lib/render/splice.py base.mp4
+  out.mp4 FRAME:seg.mp4`; mix audio with ffmpeg amix; speed a span with setpts/atempo). Long video: make a new
+  HyperFrames project in videos/lock-long/ (1920×1080) following the same pattern.
+- **Voice:** owner still to choose: ElevenLabs "Liam" (voice_id TX3LPaxmHKxFdv7VOQHJ, eleven_v4; free tier needs an
+  "ElevenLabs" credit + no commercial licence) or free Kokoro (`kokoro-onnx`, files in /home/user/vending-short/audio/,
+  voice am_fenrir; venv /home/user/tts-venv). Word timings: videos/lock-short/transcribe.py (faster-whisper).
+  Trim pauses: lib/audio/trim_pauses.py.
+- **Research tools:** vidIQ (credits refill 2026-11-30; outliers, transcripts, title scoring), ViewMax analyze_video
+  (watches any public YouTube URL, low credits, ~10–15 min), WebSearch. YouTube itself is blocked from this container.
+- **Delivering to the owner:** SendUserFile; keep the newest files in "yt videos/" (one subfolder per video).
+- **Channel kit:** channel/ (banner, avatar, make_brand.cjs, CHANNEL_SETUP_PROMPT.md with Prompt A setup + Prompt B
+  upload, POST_LAUNCH_ANALYSIS_PROMPT.md for results 48 h / 7 days after posting).
