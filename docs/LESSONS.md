@@ -131,3 +131,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - YouTube banners: TV shows the full 2560×1440, laptops a full-width strip (y 508–931), phones only the centre (x 507–2053). Fill the laptop strip's sides with decor so it never looks empty.
 - YouTube Studio (Nov 2026): embedding, subscriptions-feed, remixing, auto-dubbing and altered-content are no longer in
   Upload defaults — set them per video. "Block links" is now "Hold comments with hashtags and URLs for review".
+- Fact-check shapes titles: "4,000-year-old lock" is a popular but weak claim (firm date ≈ 700 BC) → "2,700-year-old".
+- The owner's computer isn't attached to this session: deliver files via SendUserFile and keep "yt videos/" in the repo as the owner's upload folder.

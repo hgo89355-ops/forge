@@ -62,3 +62,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-11-28: proposed first long video "How Locks Really Work" (≈ Dec 8) so the lock Short has a Related video; confirm
   with vidIQ long-form outliers on 2026-11-30, else airplane first. Channel setup prompt ready (channel/).
 - 2026-11-28: long video #1 planned as ~5½-min lock video (videos/lock-long/PLAN.md), ≈ Dec 8, pending owner ✓ + vidIQ check.
+- 2026-11-28: lock Short posting moved to owner's choice (tomorrow or later). Long lock video script v1 written; build starts after owner ✓.

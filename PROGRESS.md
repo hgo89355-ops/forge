@@ -1,6 +1,12 @@
 # Progress
 
 ## Now
+- **Long video #1 (locks) started 2026-11-28**: research (videos/lock-long/RESEARCH.md: hook in ~8 s, 10/10/10 first
+  30 s, open loops kept open and all closed by the end, interrupts every 60–90 s, chapter cliffhangers, title +
+  thumbnail as one unit), script v1 with 4 open loops (videos/lock-long/SCRIPT.md, ~650 words ≈ 4½–5 min), sources
+  (SOURCES.md — "2,700 years", not 4,000), thumbnail drafts A "2,700 YEARS" / B "WRONG KEY?" (thumbs/). Owner folder:
+  "yt videos/" holds the newest file of each video. Next: owner ✓ on script/title/thumbnail → build chapter 1.
+  Owner posts the lock Short himself tomorrow or later.
 - **Channel setup done by the extension (2026-11-28)**: banner + profile picture live, description, 15 keywords, not
   made for kids, upload defaults (Unlisted, Science & Technology, English, comments held for review), comment filter.
   Owner removed "AI voice / animated in code" from channel + default video descriptions (owner decision).
