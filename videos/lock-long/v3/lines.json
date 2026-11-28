@@ -46,7 +46,14 @@
   "id": "h7",
   "sec": "heist",
   "say": "And they run.",
-  "gap": 1.2,
+  "gap": 0.35,
+  "speed": 1.0
+ },
+ {
+  "id": "h8",
+  "sec": "heist",
+  "say": "But what happened to the real thief is the weirdest part of this whole story.",
+  "gap": 0.6,
   "speed": 1.0
  },
  {

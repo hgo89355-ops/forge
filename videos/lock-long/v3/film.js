@@ -8,8 +8,8 @@
   const SHOTS = [
     ['gate', 0, S('h3') - 0.25, '1671'],
     ['hall', S('h3') - 0.25, S('h5') - 0.8, '1671'],
-    ['chamber', S('h5') - 0.8, S('h7', 1) + 0.7, '1671'],
-    ['morning', S('h7', 1) + 0.7, S('m2', 1) + 0.45, '1671'],
+    ['chamber', S('h5') - 0.8, S('h8', 1) + 0.45, '1671'],
+    ['morning', S('h8', 1) + 0.45, S('m2', 1) + 0.45, '1671'],
     ['country', S('m2', 1) + 0.45, S('n2'), '1700s'],
     ['warded', S('n2'), S('n6'), '1700s'],
     ['scared', S('n6'), S('b1') - 0.1, null],
@@ -26,7 +26,9 @@
     ['payoff', S('p1'), S('p6'), 'TONIGHT'],
     ['epilogue', S('p6'), END, '1671'],
   ];
-  window.FILM = { SHOTS, END, T };
+  // YouTube chapters (also shown on screen): [start, title]
+  const CHAPTERS = [[0, 'The Heist'], [S('m2', 1) + 0.45, 'Nobody Was Safe'], [S('b1') - 0.1, 'The Toilet Guy'], [S('s1'), 'The 60-Year Challenge'], [S('w1'), 'The Lock War'], [S('y1'), 'The 2,700-Year-Old Trick'], [S('y5') - 0.1, 'Inside Your Lock'], [S('p1'), 'The Payoff']];
+  window.FILM = { SHOTS, END, T, CHAPTERS };
   // ---------- captions: chunks of ≤ 4 words (break after punctuation), words pop in as spoken
   const chunks = []; {
     let cur = [];
@@ -65,6 +67,9 @@
     }
     // year tag: springs in at the first shot of each year
     if (sh[3]) { const first = SHOTS.find((s) => s[3] === sh[3]); o += H.tag(sh[3], win(t, first[1] + 0.15, first[1] + 0.5), 1920); }
+    // chapter title under the tag for the first ~3 s of each chapter
+    const ch = CHAPTERS.filter((c) => t >= c[0]).pop();
+    if (ch) { const a = win(t, ch[0] + 0.3, ch[0] + 0.6) * (1 - win(t, ch[0] + 3.4, ch[0] + 3.8)); if (a > 0.01) o += `<text x="${f(78 - 30 * (1 - o3(a)))}" y="${sh[0] === 'inside3d' ? 186 : 196}" font-family="Inter" font-weight="900" font-size="44" fill="#FFFFFF" stroke="#121317" stroke-width="10" paint-order="stroke" opacity="${f(a)}">${ch[1]}</text>`; }
     o += captions(t);
     // quick flash-to-black at the start of each shot (hard cuts) — 2 frames of fade only where marked
     svg.innerHTML = o;

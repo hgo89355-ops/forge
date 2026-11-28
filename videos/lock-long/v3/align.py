@@ -2,7 +2,7 @@
 Output words.js: window.LL_WORDS = [{t, s, e, line, y}] and window.LL_LINES = {id: [start, end]}."""
 import json, re
 L = json.load(open('lines.json')); T = json.load(open('audio/lines_timing.json')); W = json.load(open('audio/words_whisper.json'))
-YEL = set('1671 palace crown jewels gold run king furious rob joke wards skeleton fixed bramah toilet 1778 lock depth nothing window sign 200 guineas years 60 open chubb 1851 hobbs both 25 16 safe 2,700 assyria pins yale cylinder door springs right height shear line turns wrong stuck thousands thieves forgot blood pardoned land why'.split())
+YEL = set('1671 palace crown jewels gold run king furious rob joke wards skeleton fixed bramah toilet 1778 lock depth nothing window sign 200 guineas years 60 open chubb 1851 hobbs both 25 16 safe 2,700 assyria pins yale cylinder door springs right height shear line turns wrong stuck thousands thieves forgot blood pardoned land why weirdest'.split())
 out = []
 for l in L:
     a, b = T[l['id']]
