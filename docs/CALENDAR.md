@@ -63,3 +63,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
   with vidIQ long-form outliers on 2026-11-30, else airplane first. Channel setup prompt ready (channel/).
 - 2026-11-28: long video #1 planned as ~5½-min lock video (videos/lock-long/PLAN.md), ≈ Dec 8, pending owner ✓ + vidIQ check.
 - 2026-11-28: lock Short posting moved to owner's choice (tomorrow or later). Long lock video script v1 written; build starts after owner ✓.
+- 2026-11-28: long lock video → script v2 (heist + lock-war history, owner's castle idea). Waiting for owner ✓ before building.

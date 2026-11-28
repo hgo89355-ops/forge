@@ -1,6 +1,10 @@
 # Progress
 
 ## Now
+- **Long lock video script v2 (owner idea, 2026-11-28)**: time-travelling thief; opens on Colonel Blood's 1671 Crown
+  Jewels heist → warded locks/skeleton keys → the 1778–1851 lock war (Barron, Bramah's 60-year challenge, Chubb's
+  detector lock, Hobbs at the Great Exhibition) → the 2,700-year-old pin idea revived by Yale → 3D inside your lock →
+  twist (door unlocked) → final payoff (the King pardoned Blood). ≈ 4:30. Not rendering until owner ✓.
 - **Long video #1 (locks) started 2026-11-28**: research (videos/lock-long/RESEARCH.md: hook in ~8 s, 10/10/10 first
   30 s, open loops kept open and all closed by the end, interrupts every 60–90 s, chapter cliffhangers, title +
   thumbnail as one unit), script v1 with 4 open loops (videos/lock-long/SCRIPT.md, ~650 words ≈ 4½–5 min), sources

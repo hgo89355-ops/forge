@@ -1,18 +1,19 @@
-# Sources & fact-check — long lock video (script v1, 2026-11-28)
+# Sources & fact-check — long lock video (script v2, 2026-11-28)
 
-| # | Claim in the script | Verdict | Source |
+| # | Claim | Verdict | Source |
 |---|---|---|---|
-| 1 | Oldest known pin lock, Assyrian palace, "about 2,700 years ago" | TRUE (careful wording) | Britannica *Lock* — oldest known lock found in the palace of Khorsabad near Nineveh. https://www.britannica.com/technology/lock-security · Wikipedia *Pin tumbler lock* (Khorsabad, Sargon II, c. 721–705 BC) https://en.wikipedia.org/wiki/Pin_tumbler_lock · D.T. Potts (1990) argues "4,000 years" is a misreading → we never say 4,000. |
-| 2 | Wooden bolt, pins drop into holes, wooden key with pegs lifts them ("like a toothbrush") | TRUE | Britannica (key "something like a toothbrush"); Brown University "13 Things" https://webhelper.brown.edu/joukowsky/courses/13things/7641.html |
-| 3 | Romans wore small keys as rings | TRUE | V&A ring keys https://collections.vam.ac.uk/item/O122113/ring-unknown · Atlas Obscura https://www.atlasobscura.com/articles/fashion-mystery-roman-puzzle-locks-rings-jewelry-money |
-| 4 | Linus Yale (Sr.) pin tumbler in the 1840s; son patented small flat key 1861 | TRUE (we avoid an exact Sr. year: sources say 1843/1848) | Wikipedia *Pin tumbler lock*; Linus Yale Jr. US 31,278 (1861) |
-| 5 | Pins, springs, shear line; right key aligns every gap | TRUE | Wikipedia *Pin tumbler lock* (see lock-short/SOURCES.md #1–3) |
-| 6 | Wrong key misses by less than a millimetre | TRUE | lock-short/SOURCES.md #4 (one depth step 0.38–0.58 mm) |
-| 7 | "About eighty thousand possible keys" (5 pins, 10 heights) | TRUE | lock-short/SOURCES.md #5: 100,000 theoretical, 79,666 after MACS |
-| 8 | Master keying: extra master pin/wafer → two shear points; layered systems | TRUE | Wikipedia *Pin tumbler lock* (master keying) https://wikipedia.com/wiki/Yale_lock ; Wikipedia *Lock and key* |
-| 9 | "Three hundred doors" / hotels, schools, offices | ILLUSTRATIVE — keep as "hundreds of doors" unless sourced | to check |
-| 10 | Manufacturing tolerances let locks be opened without the key; master keying adds weakness | TRUE (concept) | Wikipedia *Pin tumbler lock* (lock picking section; master keying "reduces security") — to quote before build |
-| 11 | High-security: pins that must also rotate to an angle; side bars; smart locks | TRUE (generic) | Wikipedia *Pin tumbler lock* (security pins / sidebars) — to quote before build |
-| 12 | Hook line "three in the morning" | STORY (not a fact claim) | — |
-
-Before animating: re-open each link, paste exact quotes, and change #9 to "hundreds" if no source.
+| 1 | 1671, Thomas Blood tried to steal the Crown Jewels from the Tower of London (9 May 1671), disguised as a parson, befriended keeper Talbot Edwards | TRUE | National Archives https://www.nationalarchives.gov.uk/education/resources/significant-events/attempt-to-steal-the-crown-jewels/ · World History Encyclopedia https://www.worldhistory.org/article/1953/ · Wikipedia https://en.wikipedia.org/wiki/Thomas_Blood |
+| 2 | Crown flattened with a mallet, hidden under his coat; caught while escaping | TRUE | History.com https://www.history.com/this-day-in-history/captain-blood-steals-crown-jewels · Wikipedia *Thomas Blood* |
+| 3 | The King pardoned him and gave him Irish land worth ~£500 a year; motive unknown | TRUE (historians debate why) | World History Encyclopedia; BBC History Magazine Q&A https://www.pressreader.com/uk/bbc-history-magazine/20230216/283300346755485 |
+| 4 | "The keeper simply opened the door for him" | SIMPLIFIED — he gained entry as a trusted visitor; check exact wording before VO lock | National Archives |
+| 5 | Warded locks; skeleton key filed to clear the wards | TRUE | Wikipedia *Warded lock* https://en.wikipedia.org/wiki/Warded_lock · Britannica *Lock* |
+| 6 | 1778 Robert Barron, double-acting tumbler lock (levers lifted to an exact height) | TRUE | Britannica *Barron lock* https://www.britannica.com/technology/Barron-lock · Wikipedia https://en.wikipedia.org/wiki/Robert_Barron_(locksmith) |
+| 7 | Bramah lock (patent 1784), challenge in shop window from 1790, 200 guineas; unpicked ~60 years until 1851 | TRUE | Wikipedia *Bramah lock* https://en.wikipedia.org/wiki/Bramah_lock · Linda Hall Library https://www.lindahall.org/about/news/scientist-of-the-day/joseph-bramah/ |
+| 8 | Hobbs opened it after ~51 hours over 16 days; Bramah paid 200 guineas (disputed method) | TRUE (sources say 44–51 h; we say "fifty-one hours over sixteen days" → change to "more than forty hours over sixteen days" to be safe) | Wikipedia *Alfred Charles Hobbs* https://en.wikipedia.org/wiki/Alfred_Charles_Hobbs · amusingplanet |
+| 9 | Portsmouth Dockyard burglary with false keys (1817) → government prize → Chubb detector lock 1818 (jams and shows tampering) | TRUE | Wikipedia *Chubb detector lock* https://en.wikipedia.org/wiki/Chubb_detector_lock · Chubb Archive https://chubbarchive.co.uk/page5 |
+| 10 | Hobbs picked the Chubb lock at the Great Exhibition 1851 | TRUE | Wikipedia *Chubb detector lock*; *Alfred Charles Hobbs* |
+| 11 | "A war that lasted two hundred years" (1671 → 1851/1861) | FRAMING (≈ 190 years) | — |
+| 12 | Ancient pin lock ~2,700 years ago (Khorsabad, Assyria) | TRUE | lock-short/SOURCES.md #6 (never "4,000") |
+| 13 | Linus Yale Sr. pin tumbler (1840s); son's flat key (1861) | TRUE | Wikipedia *Pin tumbler lock* |
+| 14 | 5 pins × 10 heights ≈ 80,000 keys; master pins create a second shear point | TRUE | lock-short/SOURCES.md #5; Wikipedia *Pin tumbler lock* |
+| ✗ | Convict on a prison hulk promised a pardon to pick Chubb's lock | NOT USED — only one unverified source | — |

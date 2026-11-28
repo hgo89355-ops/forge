@@ -1,103 +1,116 @@
-# Long video #1 — script v1 (2026-11-28)
+# Long video #1 — script v2 (2026-11-28) · owner's idea: start with a castle heist → the king wants better locks
 
-**Title (my pick, pairs with thumbnail B "WRONG KEY?"): The 2,700-Year-Old Trick That Keeps Burglars Out of Your House**
-Test variants: "One Key Opens 300 Doors. Yours Opens One. Here's Why." · "What's Really Stopping a Burglar From Opening Your Door?" · "Your Front Door Is Hiding a 2,700-Year-Old Secret"
-Timing check (Kokoro scratch voice, 2026-11-28): narration 3:02 → ≈ 3:30–4:00 with visual beats. Don't pad.
-**Thumbnail (pairs with A):** night porch, our guy in max effort yanking a key on the right; the door on the left is
-see-through (X-ray glow) showing the pin stacks, one pin circled in yellow; big text "2,700 YEARS" in caption style.
-Variant 2 (pairs with B): a key ring with ONE key glowing, rows of doors behind, text "1 KEY = 300 DOORS".
-Variant 3: extreme close-up X-ray pins + his eye peeking, text "0.4 mm".
+**Title:** The 2,700-Year-Old Trick That Keeps Burglars Out of Your House
+(test: "The Heist That Started a 200-Year War Over Locks" · "Why a Burglar's Key Can't Open Your Door")
+**Thumbnail:** our guy in a parson's disguise sneaking out of a castle with a squashed crown under his arm; a glowing
+see-through lock beside him; text "STOLEN".
+**Length:** ≈ 4:30 (≈ 720 spoken words). **[OL#]** = open loop opened, **[✓#]** = closed.
 
-Length target **≈ 5:30** (≈ 790 spoken words at Liam's pace). Voice at 1.0×, the explanation parts may be sped up
-1.05–1.12× in the edit like the Short. Chapters in the description. **[OL#]** = open loop opened, **[✓#]** = closed.
+**The idea:** our guy is a *time-travelling thief*. In every era he tries to beat the newest lock, and the lock gets
+better each time, until it reaches the lock on your front door (the Short) — which stops him. All history is true.
 
 ---
 
-### 0:00 — Cold open (night porch, the burglar from the Short)
-*Visual: he sneaks out of the bush, jams the key in, fights it with his whole body. Freeze on his face.*
+## ACT 1 — The heist (0:00–1:05)
 
-> A burglar is standing at your front door at three in the morning. He has a key. It's the wrong one, and no matter
-> how hard he pulls, this door will not open. **[OL1: why?]**
-> The reason is a trick invented about two thousand seven hundred years ago — and it's still inside your door right
-> now. **[OL2: what ancient trick?]**
-> But here's the part nobody tells you: somewhere out there is one key that opens your lock, *and* three hundred
-> others. **[OL3: the master key]** And by the end of this video, you'll see why the weakest part of this door was
-> never the lock. **[OL4: the final twist]**
+**0:00 · Tower of London, night, 1671.** *Our guy in a priest's collar walks up to a castle door. A guard opens it
+with a smile. Inside: a glittering crown. He flattens it with a mallet, stuffs it under his coat, runs.*
+> In 1671, a man walked out of the Tower of London with the King's crown under his coat.
+> He didn't pick a single lock. He didn't need to. **[OL1: how did he get in?]**
+> And what the King did to him afterwards still has historians arguing today. **[OL2: what did the King do?]**
 
-*Visual: title tag "Hidden Engineering" slams in for 1 s, camera dives into the keyhole.*
+**0:15 · Hook promise.** *Fast montage: wooden pins, a skeleton key, a shop window with a lock and a pile of gold
+coins, a man in a top hat picking a lock under a glass case, the modern pin lock.*
+> That heist is part of a war between thieves and locksmiths that lasted two hundred years. There was a lock nobody
+> could open for sixty years **[OL3: who finally opened it?]** — and the winning idea had actually been invented
+> 2,500 years earlier, then forgotten. **[OL4: what ancient idea?]** It's sitting in your front door right now.
 
-### 0:30 — Chapter 1: The palace lock (≈ 50 s)
-*Visual: dive "through time" into an ancient palace doorway at night (Khorsabad, Assyria), torches. A huge wooden
-bolt with holes; wooden pins drop into them from above. A giant wooden key, like a toothbrush, slides in under them.*
+**0:35 · How he really got in.** *The "priest" chatting with the old keeper, bringing gifts over weeks; the keeper
+opens the door for him.*
+> The thief was Colonel Thomas Blood. For weeks he visited the jewel-keeper dressed as a priest, became his friend…
+> and one morning the keeper simply opened the door for him. **[✓1]**
+> They caught him at the gate. But the bigger problem was this: even when the doors *were* locked, the locks of the
+> time were almost a joke.
 
-> About 2,700 years ago, in an Assyrian king's palace, doors were locked with a big wooden bolt. Above the bolt sat
-> loose wooden pins. Slide the bolt shut, and the pins drop into holes in it — now it can't move.
-> The key was a wooden stick with pegs on it. Push it in, lift, and every peg pushes a pin up out of the bolt. All
-> pins out? The bolt slides open. **[✓2]**
-> Wrong pegs, and at least one pin stays down… and the bolt stays shut.
-> Sound familiar? Hold on to that idea — because it's exactly what's stopping our burglar. But first, someone had to
-> fix one big problem: the key was the size of your arm. **[OL5: how did it shrink?]**
+## ACT 2 — Why old locks were a joke (1:05–1:45)
 
-### 1:20 — Chapter 2: The key that fits in your pocket (≈ 40 s)
-*Visual: Roman ring key on a finger; then a 19th-century workshop, Linus Yale's flat key appears, shrinking from
-giant wooden key → metal key → modern key in a hand.*
+**1:05 · Warded lock.** *Cutaway of a big iron lock: metal rings (wards) inside; a fancy key with notches that slide
+past them. Then our guy holds up a key with almost everything filed away — it slips past every ward.*
+> Most locks were "warded": metal obstacles inside, and a key cut to slip around them.
+> But a thief could file a key down to a bare skeleton — and that skinny key slipped past the obstacles in almost
+> any lock. That's where the name "skeleton key" comes from.
+> Locks needed something smarter. And in 1778, it started.
 
-> The Romans made keys so small they wore them as rings. But the real leap came in America in the 1800s. Linus Yale
-> took the ancient pin idea and turned it on its side — a spinning metal plug, pins that come from above, and in
-> 1861 his son patented a small, flat key with a jagged edge. **[✓5]**
-> That's the key in your pocket today. And that jagged edge is doing something incredibly precise.
+## ACT 3 — The lock war (1:45–3:00)
 
-### 2:00 — Chapter 3: Inside your lock, slowed down (≈ 55 s, the 3D cutaway)
-*Visual: the 3D pin tumbler rig from the Short, slower, labels on.*
+**1:45 · Tumblers (1778).** *Robert Barron's lock: two levers that must be lifted to exactly the right height.*
+> An Englishman, Robert Barron, made the key lift little levers to exactly the right height — too high or too low,
+> and the bolt won't move.
 
-> Inside are five tiny stacks of pins, pushed down by springs. The bottom pins are cut to different lengths. The top
-> pins all sit across a line between the part that turns and the part that doesn't — the shear line.
-> Push in the right key, and each bump lifts its stack to exactly the right height. Every gap lands on that line at
-> the same time… click. It turns.
-> The wrong key misses by less than a millimetre — and one pin is all it takes. **[✓1]**
-> With five pins and ten heights each, there are about eighty thousand possible keys for one lock.
-> Which makes the next part even stranger. Because a hotel can have one key that opens every single room. How?
-> **[OL3 re-teased]**
+**2:00 · The challenge lock.** *A London shop window, 1790: a lock on a velvet stand, a sign: 200 guineas to anyone
+who can pick it. Years flying past on the sign; people trying and failing; our guy in a top hat sweating.*
+> Then Joseph Bramah built a lock so complex he put it in his shop window with a sign: two hundred guineas — years of
+> wages — to anyone who could pick it.
+> Nobody could. Not for sixty years.
 
-### 2:55 — Chapter 4: One key, three hundred doors (≈ 55 s)
-*Visual: our guy in a hotel corridor at night, a janitor-style master key glowing on a ring; zoom into one lock:
-an extra thin pin (master wafer) appears in each stack.*
+**2:20 · The detector lock.** *Portsmouth naval dockyard at night, a thief with fake keys; then the Chubb lock: when
+a pick pushes one lever too far, a detector catches the bolt.*
+> Meanwhile, burglars robbed a naval dockyard in Portsmouth using fake keys, and the government offered a prize for
+> a lock no one could pick. Jeremiah Chubb's lock went one step further: if someone tried to pick it, it jammed —
+> and told the owner someone had tried.
 
-> The trick is a tiny extra piece: a master pin, sitting in the middle of the stack.
-> Now each stack has not one gap but two. Your room key lines up the first gap. The master key lines up the second.
-> Two different keys, both perfect. **[✓3]**
-> Hotels, schools and offices are built like this — layers of keys, each one opening a bigger group of doors.
-> But every extra gap is one more way for a pin to line up. So the convenience comes with a cost… and that's where
-> the cracks begin. **[OL6: what cost?]**
+**2:40 · 1851: The Great Exhibition.** *Crystal Palace, crowds; an American, Alfred Hobbs, opens the Chubb lock in
+front of a crowd, then sits at Bramah's lock day after day, a clock spinning.*
+> Then, in 1851, an American locksmith named Alfred Hobbs came to London. He opened Chubb's lock in front of a crowd.
+> Then he sat down at Bramah's window lock… and after more than forty hours, spread over sixteen days, it opened. **[✓3]**
+> Britain was shocked. But the real winner wasn't in London at all.
 
-### 3:50 — Chapter 5: Why no lock is perfect (≈ 50 s)
-*Visual: macro 3D, the pins wobbling slightly in their holes; the holes are drilled a hair off from a perfect line.*
+## ACT 4 — The ancient idea comes back (3:00–4:00)
 
-> No machine is made perfectly. The holes for the pins are never in a perfectly straight line, and every part has
-> tiny gaps — fractions of a millimetre.
-> Those tiny gaps are why locksmiths can open a lock without its key: the pins don't all behave the same way.
-> Master-keyed locks have even more gaps to work with. **[✓6]**
-> So lock makers fight back.
+**3:00 · Back 2,700 years.** *Dive "through time" to the Assyrian palace door (ancient2d): wooden bolt, wooden pins
+dropping into its holes, the giant wooden key lifting them.*
+> About 2,700 years ago, palace doors in Assyria were locked with wooden pins that dropped into a bolt. Only a key
+> with pegs in exactly the right places could lift them all.
 
-### 4:40 — Chapter 6: Better locks — and the real weak point (≈ 50 s)
-*Visual: a high-security lock: pins that must also twist to the right angle, a side bar; then a smart lock on a door,
-glowing keypad.*
+**3:15 · Yale.** *American workshop; Linus Yale turns the wooden idea into a small metal cylinder; his son's flat,
+jagged key appears.*
+> In America, Linus Yale took that ancient pin idea and shrank it into a little metal cylinder. His son gave it a
+> small, flat key with a jagged edge. **[✓4]** The same lock is in your front door today.
 
-> High-security locks add a second test: pins that must rise to the right height *and* twist to the right angle, or
-> a side bar that only drops in when everything is perfect. Smart locks skip the key completely.
-> But remember our burglar? He's been pulling on that key for five minutes. Here's the twist.
-*Visual: back on the porch. He gives up, slumps against the door — it swings open. It was never locked.*
-> The weakest part of a door was never the lock. **[✓4]** It's whether you actually locked it.
-*Deadpan stare at camera. Hard cut to end screen.*
+**3:30 · Inside your lock (3D, from the Short, slowed).**
+> Five stacks of pins, pushed down by springs. The right key lifts every gap to the same line… click, it turns. The
+> wrong key misses by less than a millimetre — and with five pins and ten heights each, there are about eighty
+> thousand possible keys.
+> One hidden extra: in hotels and offices, a tiny extra pin in each stack creates a second gap — so a master key can
+> open every door in the building.
 
-### 5:30 — End screen (10–15 s)
-> Next time: why escalator steps secretly flip upside down. *(the escalator Short + subscribe)*
+## ACT 5 — The twist (4:00–4:30)
+
+**4:00 · Modern porch, night.** *Our guy (now in a hoodie) fights the modern lock exactly like in the Short — full-body
+pull — gives up, slumps against the door… it swings open. It was never locked.*
+> Two hundred years of locksmith wars… and the door wasn't even locked.
+> Colonel Blood knew it in 1671: the weakest part of any lock is the person who's supposed to lock it.
+**4:15 · Close OL2.** *Cut back to 1671: the King meets Blood.*
+> Oh — and Blood? The King didn't punish him. He pardoned him… and gave him land worth five hundred pounds a year.
+> Nobody knows why. **[✓2]** *Deadpan stare at camera. End screen.*
 
 ---
 
-### Notes for the build
-- Every claim is in SOURCES.md before animating (dates, "about eighty thousand", master pins).
-- No how-to: chapter 5 explains *why* locks can be opened (tolerances), never *how* to do it.
-- Pattern interrupts: a burglar cut-in in every chapter (≈ every 60–90 s).
-- Re-uses: night-porch 2D set, Guide2D, the 3D pin rig. New: palace set, Roman ring key, Yale workshop, hotel
-  corridor, master-wafer stack, high-security/smart lock.
+## Why this is more interesting than "how a lock works"
+Every section is a **story with a villain and a stake**, the lock explanation sits inside the story, and every era has a
+"how did he beat it?" question. Hidden facts that surprise people:
+1. The crown jewels were stolen by a man dressed as a priest — and the King rewarded him.
+2. "Skeleton key" literally means a key filed down to its bones.
+3. A lock sat in a shop window with a cash prize for over 60 years.
+4. A lock that "tells on" the burglar (1818).
+5. The lock in your door is a 2,700-year-old idea in a metal case.
+6. One extra pin lets one key open a whole hotel.
+
+## Open loops (in order of opening → closing)
+OL1 how did he get in (0:00 → 0:35) · OL2 what did the King do (0:00 → 4:15, the final payoff) · OL3 who opened the
+unpickable lock (0:15 → 2:40) · OL4 what ancient idea (0:15 → 3:15) · plus the twist (4:00).
+
+## Build notes (not rendering yet)
+New 2D sets: Tower of London jewel house (night, torches), a warded-lock cutaway, Bramah's shop window, Portsmouth
+dock, Crystal Palace; costumes for our guy (priest collar, top hat, hoodie); a King character. Re-used: Ancient2D palace,
+the night porch, the 3D pin rig.
