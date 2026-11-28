@@ -67,3 +67,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 
 - 2026-11-28: Long lock video v3 built (owner's Hamza voice, ~2:40, 16:9). Waiting for owner ✓ on the still, then render + send. Not scheduled for upload yet.
 - 2026-11-28: Long lock video v3 rendered (2:46) and sent to owner; not uploaded. Chapters ready in yt videos/2 - lock long/chapters.txt.
+- 2026-11-28: Long lock video v4 rendered (3:54, Liam voice, no music), reviewed and sent to owner; not uploaded. Chapters updated in yt videos/2 - lock long/chapters.txt.

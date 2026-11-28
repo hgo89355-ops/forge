@@ -151,3 +151,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   unless you rotate around the feet with the head pointing −x; caption-safe zone = keep labels above y≈780.
 - Full 1080p30 render of the 2:46 long video: 4,978 frames in 397 s (4 browser pages, ~80 ms/frame). Single-pass loudnorm landed at -16 LUFS (fine for YouTube).
 - Open-loop audit: a payoff with no setup (Blood's fate) doesn't hold viewers — tease it right after the hook. A question answered 1 s later isn't a loop; open it ~15–20 s before the answer.
+- watch-video skill: its built-in transcribe step crashes in this container (PyAV version); frames still come out. Transcribe instead with
+  /home/user/tts-venv/bin/python + soundfile → WhisperModel('small.en').transcribe(array). Tile frames into 5×3 contact sheets to review 60 frames in 4 looks.
+- Splice re-render: delete the affected frame JPEGs (frame = seconds × 30) and re-run render.cjs over that range — it skips existing frames. Make the delete range cover the whole render range, or ffmpeg stops at the first gap.
+- Diagram check: draw the "line" at the exact y the parts end at (compute it from the shape code), and keep labels out of the lower-third caption zone.

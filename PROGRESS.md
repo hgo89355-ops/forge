@@ -116,3 +116,9 @@
 - Escalator Short with the stickman (component, script, sources ready), then the Sunday long video.
 - Bonus 6–10 s silent "right key vs wrong key" loop.
 - Renders take ~40 min for a 27 s Short with the 3D guide: run with a 90-minute background limit.
+
+## 2026-11-28 — long lock video v4 done
+- v4 rendered (3:54), watched with the watch-video skill (frames + transcript), one fix (Bramah-vs-Yale "line up" diagram), sent to owner.
+- File: "yt videos/2 - lock long/The 2,700-Year-Old Trick That Keeps Burglars Out of Your House.mp4" (+ chapters.txt). v3 moved to old drafts.
+- .claude/settings.json (permissions allow-list) written on disk; commit/push was blocked by the safety check — owner to decide.
+- Next: owner review of v4 → upload long video first, then a 45–60 s 9:16 teaser Short (heist + front-door payoff) with the long video as its Related video.
