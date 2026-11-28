@@ -1,5 +1,8 @@
-# yt videos — the latest version of every video, ready to upload
+# yt videos — the upload folder (newest version of every video, ready to upload)
 
-One folder per video. Always holds only the newest version (older ones stay in videos/<slug>/renders/).
-1 - lock short: "Why a Burglar's Key Can't Open Your Door.mp4" (v21) — ready, upload with Prompt B.
-2 - lock long video: script v1 + thumbnail drafts; the video itself is being built (≈ Dec 8).
+One folder per video, holding only the newest version (older ones stay in videos/<slug>/renders/ or "old drafts/").
+The future autopilot task reads **UPLOAD_QUEUE.md** to see what's ready and what was already uploaded.
+
+- 1 - lock short: "Why a Burglar's Key Can't Open Your Door.mp4" (v21) — ready.
+- 2 - lock long: "The 2,700-Year-Old Trick That Keeps Burglars Out of Your House.mp4" (v5, 3:18) — ready, with
+  chapters.txt and 3 thumbnails (A main, B/C for Test & Compare; see THUMBNAILS.md).
