@@ -82,3 +82,7 @@ chamber, buddy character, country montage, Bramah's workshop + shop window, 1851
   custom voice; PlayHT free plan had instant cloning from a short sample; CapCut has free voice cloning (owner uses it in
   the app). ViewMax (owner already has credits) has a clone_voice tool callable from here — check its credit cost first.
   Free plans usually let the company train on your voice and may not allow commercial use — read terms before uploading.
+
+- **DECIDED (owner): voice = ViewMax.** Clone the owner's voice (clone_voice, 1 credit) from the recording he attaches in
+  chat, then generate all narration with ViewMax generate_voiceover (his voiceId). No upload widget in this client — he
+  attaches the file in chat; convert .m4a → MP3 with ffmpeg first.

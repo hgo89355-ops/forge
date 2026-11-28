@@ -16,8 +16,10 @@ B. SCRIPT: rewrite SCRIPT_v3.md into the final script with that data: my scene o
    the inventor and the silly way he got the idea → his rough idea → what happened next → Yale's lock → simple model
    of how it works → payoff). Fast-paced, strong hook in the first 8 seconds, open loops, comedy, about 4 minutes,
    every fact checked in SOURCES.md. Give me the best title + thumbnail idea. Show me the script and wait for my ✓.
-C. VOICE: if I attach a voice recording, clone my voice with ViewMax (clone_voice, 1 credit — check cost first),
-   make a short test clip for my ✓, then use my voice. Otherwise ask me ElevenLabs vs Kokoro.
+C. VOICE = VIEWMAX (my decision): take my attached voice recording, convert it to MP3, upload it
+   (prepare_generation_input_upload, kind referenceAudio), clone it with clone_voice (1 credit, name "My voice"),
+   then make ALL narration with ViewMax generate_voiceover using that voiceId. Check credit costs first and tell me.
+   Make a short test clip of the first lines for my ✓ before the full voiceover.
 D. BUILD: new 16:9 scenes in our 2D style + our 3D lock model, captions and sound. Send me ONE still frame first and
    wait for my ✓, then render (only changed parts when fixing), and send me the video. Put the newest files in "yt videos/".
 E. End every step by updating PROGRESS.md / LESSONS.md / CALENDAR.md and committing to claude/channel-brain.
