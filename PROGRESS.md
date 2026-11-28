@@ -2,6 +2,13 @@
 
 ## Now
 - Content plan written: docs/CONTENT_PLAN.md (6 weeks incl. owner's AI topics: "How AI works" Short + long, "What if 4 AIs took an IQ test" Short) + the formula to refill it.
+- **Long lock video v3 BUILT, waiting for owner ✓ on the still before the full render (2026-11-28).** Narration = owner's own
+  "Hamza" voice via ViewMax (47 lines, hook 1.0×, rest 1.1×) → 2:39 (video 2:39 + tail). Project: videos/lock-long/v3/
+  (lines.json = script, assemble.py = voice, tools/linewords.py + align.py = captions, film.html/film.js = the film,
+  lib/components/history2d.js + history2d_b.js = all new 2D scenes, lock3d_long.js = 16:9 3D section, sfx_long.py = SFX +
+  music bed, tools/render.cjs = frames, make_video.sh = mix + encode). Still sent: videos/lock-long/stills/v3_heist_still.png.
+  **Next: on ✓ run** `node tools/render.cjs frames 0 159.3 4` then `./make_video.sh frames renders/lock-long-v3.mp4` (~7 min), send it,
+  copy to "yt videos/2 - lock long/". Push is blocked (session has read-only repo access) — owner must re-run with push access.
 - **Long lock video: owner's final scene order saved as videos/lock-long/SCRIPT_v3.md — build it next (see HANDOFF UPDATE 2).**
 - **New chat? Read docs/HANDOFF.md.** Script v2 was confusing (timeline + too documentary) → next: script v3
   "You're the King" (see HANDOFF). Not rendering until owner ✓.

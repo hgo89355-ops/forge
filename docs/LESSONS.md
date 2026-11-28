@@ -136,3 +136,16 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - Kokoro am_fenrir reads ~215 wpm: a 650-word script is ~3 min of narration. Time scripts with a scratch voice early.
 - Story scripts must be strictly chronological with one cause → effect chain; mixing unrelated true stories (Blood 1671,
   Bramah 1784, Portsmouth 1817) confused the owner. Second person ("You're the King") keeps history from feeling like a documentary.
+
+## 2026-11-28 (long lock video v3)
+- Owner's own voice: ViewMax generate_voiceover_batch with saved voice "Hamza" (id 6O0AA47PrvDtOsWCvT2J), ≤12 lines per call,
+  1 credit per line. Files live on media.everygen.ai — that host had to be added to the environment's allowed hosts.
+  Save each returned clip id to disk immediately (a worker restart lost two un-run batches once).
+- Word timings: whisper on the whole track drifts across line boundaries; transcribing each line's own span (tools/linewords.py)
+  gives exact per-line words. Number words ("sixteen seventy-one") are spoken text; captions use a separate 'show' text ("1671").
+- No HyperFrames plugin in a fresh container: a plain film.html with window.renderAt(t) + Playwright screenshots (4 pages in
+  one browser, JPEG q92) renders 1080p 2D at ~70 ms/frame overall; the Three.js section at a similar speed with swiftshader.
+- Guide2D now takes pose.outfit (tee, coat, robe, gown, apron, hair: curly/short/long/wig/bald, hat: beanie/crown/tophat/
+  bonnet/nightcap/tricorn, beard 0..1, mustache, flush) → one rig for every character (buddy, guards, King, inventors).
+- Review sheets (tools/still.cjs t1 t2 …) caught most problems before rendering: a rotated sleeping figure lies outside the bed
+  unless you rotate around the feet with the head pointing −x; caption-safe zone = keep labels above y≈780.
