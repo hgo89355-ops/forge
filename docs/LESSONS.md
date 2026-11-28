@@ -163,3 +163,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - Thumbnails in code: tools/thumb.cjs renders a scene (no captions) through History2D/History2DB.scene, crops with the SVG
   viewBox, adds an overlay layer (text, glow, X-ray). Check them at phone size (≈250 px wide).
 - vidIQ had 0 credits on 2026-11-28 (refill Nov 30): plan paid vidIQ checks for after the refill.
+- Emotional single lines (ViewMax Liam): stability 0, style 100, speaker boost; record 3 takes in one batch and pick by
+  numbers (loudness jump on the key word, pitch swing, no gap > 0.05 s between words). "..." in the text makes him pause
+  (owner disliked "Sixteen... DAYS") — write "Sixteen DAYS!!" instead.

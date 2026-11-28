@@ -131,3 +131,6 @@
   ends 0.8 s after the last line.
 - Thumbnails A (main) / B / C in "yt videos/2 - lock long/" + THUMBNAILS.md (why). vidIQ scoring after the Nov 30 refill.
 - Next: owner review of v5 → upload long (A thumbnail, B/C in Test & Compare) → teaser Short.
+- v5 final (2026-11-28, late): emotional "Sixteen DAYS!!" (take 6 of 6), Colonel Blood carries the crown in his hands.
+  Owner: video approved → saved in "yt videos/2 - lock long/" next to the lock Short; post later once monetization
+  features are eligible.

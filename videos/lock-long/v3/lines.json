@@ -523,12 +523,12 @@
  {
   "id": "w3d",
   "show": "Sixteen DAYS!",
-  "say": "Sixteen... DAYS!",
+  "say": "Sixteen DAYS!!",
   "gap": 0.45,
   "voice": "liam",
   "speed": 1.05,
   "tempo": 1.0,
-  "clip": "w3d2"
+  "clip": "w3d6"
  },
  {
   "id": "w3e",
