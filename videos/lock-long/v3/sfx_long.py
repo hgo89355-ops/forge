@@ -5,7 +5,7 @@ import json, re, numpy as np, soundfile as sf
 SR = 48000
 T = json.load(open('audio/lines_timing.json'))
 W = json.loads(re.search(r'window\.LL_WORDS=(\[.*?\]);', open('words.js').read(), re.S).group(1))
-END = T['p6f'][1] + 2.4
+END = T['p6f'][1] + 0.8
 out = np.zeros(int(SR * (END + 1))); bed = np.zeros_like(out); rng = np.random.default_rng(7)
 def at(line, word):
     ws = [w for w in W if w['line'] == line]
@@ -75,12 +75,13 @@ add(ting(2600), T['h8'][0] + 0.4, 0.8)                                          
 add(metal_tick(2200, 0.2), T['h8'][0] + 0.95, 0.5)                                      # crown on his head
 for k in range(int((T['h10'][0] - 0.4 - T['h9'][0]) / 0.14)): add(metal_tick(3800 + rng.uniform(-600, 600), 0.1), T['h9'][0] + k * 0.14, 0.4)
 add(buzz(0.35, 70), T['h10'][0] - 0.4, 0.4)                                             # the King snorts
-for k in range(6): add(step(), T['h10'][0] + 0.05 + k * 0.12, 0.5)
-add(whoosh(0.4), T['h10'][0], 0.6); add(knock(), T['h10'][0] + 1.05, 0.8)
+for k in range(3): add(step(), T['h10'][0] + 0.05 + k * 0.12, 0.5)
+add(whoosh(0.4), T['h10'][0], 0.6); add(knock(), T['h10'][0] + 0.7, 0.6)
 for k in range(3): add(snore(1.2), T['h11'][0] + k * 1.8, 0.6)
 add(stamp(), T['h11'][0] + 0.25, 0.5)                                                   # wanted poster
 # morning
-add(ting(1500), T['m1b'][0] + 0.1, 0.6); add(thud(60, 0.5, 1.2), T['k1'][0] - 0.3, 0.8); add(thud(70, 0.4, 1.0), T['k2'][0] - 0.1, 0.6)
+add(ting(1500), T['m1b'][0] + 0.1, 0.6)
+for k in range(4): add(thud(60, 0.4, 1.2), T['m1c'][0] - 0.25 + 0.35 * k, 0.8)   # the King stomps, furious
 for k in range(6): add(step(), T['m2'][0] + 0.1 + k * 0.13, 0.4)
 
 # ---------- nobody was safe
@@ -123,7 +124,8 @@ add(clack(), at('w1b', 'jams'), 0.8); add(pop(), T['w1c'][0] + 0.45, 0.6); add(b
 add(crowd(T['w4'][0] - T['w2'][0] + 0.5), T['w2'][0], 1.0)
 for k in range(int((T['w3b'][0] + 0.7 - T['w3'][0]) / 0.09)): add(metal_tick(4200, 0.03), T['w3'][0] + k * 0.09, 0.3)
 add(click_big(), T['w3b'][0] + 0.35, 0.8)
-for k in range(16): add(wood(0.08), T['w3d'][0] - 0.1 + k * 0.06, 0.4)
+for k in range(10): add(wood(0.08), T['w3d'][0] - 0.1 + k * 0.06, 0.4)
+add(thud(55, 0.6, 1.4), at('w3d', 'days'), 1.0)   # 16 DAYS! slam
 add(click_big(), T['w3e'][0] + 0.1, 1.0); add(crowd(1.6, 3.0), T['w3e'][0] + 0.2, 1.0)
 add(stamp(), at('y0', 'expensive'), 0.5)
 
@@ -149,7 +151,7 @@ for i in range(30): add(metal_tick(3500 + 40 * i, 0.05), at('y9c', 'tens') + 0.0
 tp = T['p1'][0]
 for k in range(10): add(tiptoe(), tp + 0.15 + k * 0.38, 0.5)
 add(metal_tick(800, 0.4), T['p2'][0] + 0.35, 1.0); add(clack(), T['p2'][0] + 0.37, 0.6)
-for k in range(int((T['o2'][0] - 0.1 - T['p2c'][0]) / 0.12)): add(wood(0.1), T['p2c'][0] + 0.15 + k * 0.12, 0.6)
+for k in range(int((T['p3'][0] - 0.45 - T['p2c'][0]) / 0.12)): add(wood(0.1), T['p2c'][0] + 0.15 + k * 0.12, 0.6)
 add(thud(90, 0.4, 1.0), T['p3'][0] + 1.0, 0.7)
 add(wood(0.9), T['p4'][0] + 0.15, 0.9); add(thud(70, 0.5, 1.2), T['p4'][0] + 0.55, 1.0)
 for k in range(6): add(step(), T['p6'][0] + 0.2 + k * 0.14, 0.5)

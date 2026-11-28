@@ -72,7 +72,8 @@ them by default so the owner doesn't have to repeat them. Newest notes win if an
 - **Cinematic story staging** (heist example): hide behind a bush → guard passes and leaves → slip in → hide behind a wall
   waiting for the next guard → walk through the door into the room (show the doorway). Story first, not a slideshow.
 - **Make it obvious who is who** (the King wears his crown, even asleep).
-- **Characters can talk** (short in-character lines: "Oh, this is too easy." / "I command you to fix it!") — not only narration.
+- ~~Characters can talk~~ → REPLACED 2026-11-28 night: **narration tells the story** (Zack D. Films style). Characters act it out
+  with faces and bodies; they don't speak lines. (See "Rules from the v4 review" below.)
 - **Pauses matter.** Each phrase gets its own beat: "200 guineas… a small fortune… to anyone who could pick it." /
   "The lesson? … Complicated isn't the same as safe." Never run two thoughts together. Record short phrases separately and
   place real silence between them. Lists ("Five pins. Ten heights each.") get a beat between items.
@@ -84,3 +85,43 @@ them by default so the owner doesn't have to repeat them. Newest notes win if an
 - Avoid weak lines: "one key, almost any door", "like they owned the place"; don't say or show "The Payoff".
 - Narrator voice: ViewMax built-in "Liam" (owner 2026-11-28, replaces the owner's cloned voice).
 - Always watch the finished render (watch-video skill: frames + transcript) before sending it.
+
+## Rules from the v4 review (2026-11-28, night) — the owner's standing rules, apply to every video
+The owner is a perfectionist and doesn't want to audit every video line by line: check every point below BEFORE sending.
+
+**Pacing (the target)**
+- Narration speed ≈ 165–175 words per minute (Liam voice at about 1.1× its normal speed). Never sluggish.
+- Silence between phrases inside one thought: 0.15–0.3 s. Between thoughts: 0.3–0.45 s. A dramatic beat
+  (before a reveal or a punchline): 0.5–0.7 s, at most one every ~20 s. Never a gap over 0.8 s.
+- A question and its answer stay tight ("So who finally fixed it?" → answer within 0.4 s).
+- Lists and repeats ("Thieves tried. Locksmiths tried. Otto tried.") are quick: 0.2 s between items.
+- Character actions are short: a run-out is 2–3 strides, not a long jog across the screen.
+- Length: every second must earn its place. For a ~600-word script that's ≈ 3:15, not ~4 min. If a new version comes out
+  longer than the last one, cut pauses before adding anything.
+- The video ends ≤ 1 s after the last line (a closing sound is fine). No trailing silence.
+
+**Story and voice**
+- Narration explains everything (like Zack D. Films). Characters do NOT say lines. No "I command you to…"-style
+  dialogue (nobody talks like that). Show emotion instead: a furious King (red face, shaking fists, stomping) and terrified
+  servants say more than a line.
+- No "The lesson?" teacher-style lines. Make the point inside the story in plain words.
+- Emphasis on big numbers and surprises: say them with feeling ("Sixteen… DAYS.") and back them on screen (zoom, shake,
+  big text).
+- Comedy endings get a small sound cue (a light chuckle or "heh"), not silence.
+
+**Faces and acting**
+- Blank faces only at a minimum. Every character on screen shows a feeling that fits the moment: sneaky/smug during a heist,
+  scared, shocked, annoyed, jealous. Eyes and eyebrows carry it.
+- Eyes are open and alert during action (no closed/sleepy eyes on someone sneaking).
+- Otto stealing = smug (raised brow, half-smile), not deadpan.
+- Falls and pratfalls get a reaction face (shock during the fall, embarrassed/annoyed after), never a blank one.
+
+**Props and physics**
+- Held objects sit IN the hand (fingers wrapped around, arm carrying it), never glued to the body or floating near it.
+  A stolen crown is carried in the hands, not worn.
+- People stand on something: ground, floor, a ladder, a window sill they're climbing through. Nobody floats in front of a
+  building.
+
+**Process**
+- Before sending: watch the render (watch-video skill), then go through this list point by point, and fix what fails.
+- The app's speed buttons can't be changed by us. Make the video itself the right speed instead.

@@ -122,3 +122,12 @@
 - File: "yt videos/2 - lock long/The 2,700-Year-Old Trick That Keeps Burglars Out of Your House.mp4" (+ chapters.txt). v3 moved to old drafts.
 - .claude/settings.json (permissions allow-list) written on disk; commit/push was blocked by the safety check — owner to decide.
 - Next: owner review of v4 → upload long video first, then a 45–60 s 9:16 teaser Short (heist + front-door payoff) with the long video as its Related video.
+
+## 2026-11-28 (night) — long lock video v5 + thumbnails
+- Owner's v4 review → all points turned into standing rules in docs/OWNER_TASTE.md ("Rules from the v4 review").
+- v5: narration only (character lines cut), "The lesson?" replaced, King shown furious (no speech), voice ×1.06–1.1 and
+  tighter pauses (3:54 → 3:18), blink bug fixed (eyes were stuck closed), sneaky/smug/furious/embarrassed faces, crown held
+  in the hands, 2–3-stride getaway, ladder for the window thief, "16 DAYS!" slam, light "Heh." after the punchline,
+  ends 0.8 s after the last line.
+- Thumbnails A (main) / B / C in "yt videos/2 - lock long/" + THUMBNAILS.md (why). vidIQ scoring after the Nov 30 refill.
+- Next: owner review of v5 → upload long (A thumbnail, B/C in Test & Compare) → teaser Short.

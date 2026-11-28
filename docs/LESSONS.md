@@ -155,3 +155,11 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   /home/user/tts-venv/bin/python + soundfile → WhisperModel('small.en').transcribe(array). Tile frames into 5×3 contact sheets to review 60 frames in 4 looks.
 - Splice re-render: delete the affected frame JPEGs (frame = seconds × 30) and re-run render.cjs over that range — it skips existing frames. Make the delete range cover the whole render range, or ffmpeg stops at the first gap.
 - Diagram check: draw the "line" at the exact y the parts end at (compute it from the shape code), and keep labels out of the lower-third caption zone.
+- BUG (fixed 2026-11-28): blinkAt(t, period, seed) with a NEGATIVE seed (we passed x positions like -760) made the eyes
+  closed permanently — JS % keeps the sign. Now wraps negatives. Symptom: "why are their eyes closed during the heist?"
+- Faster voice without new credits: ffmpeg atempo on the existing clips (×1.06–1.1) + gaps ×0.6 took the long video
+  from 3:54 to 3:18 with no quality loss. assemble.py reads `tempo` and `clip` per line from lines.json.
+- Props held in hands: draw body → prop → hands again (Guide2D.drawHands) so the fingers wrap over the prop.
+- Thumbnails in code: tools/thumb.cjs renders a scene (no captions) through History2D/History2DB.scene, crops with the SVG
+  viewBox, adds an overlay layer (text, glow, X-ray). Check them at phone size (≈250 px wide).
+- vidIQ had 0 credits on 2026-11-28 (refill Nov 30): plan paid vidIQ checks for after the refill.
