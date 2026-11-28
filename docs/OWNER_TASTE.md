@@ -55,3 +55,9 @@ them by default so the owner doesn't have to repeat them. Newest notes win if an
 - Descriptions: don't mention "AI voice" or "animated in code" (owner 2026-11-28: irrelevant). Keep them about the topic.
 - **Ideas must be validated first** (owner 2026-11-28): base every concept on research of successful similar videos
   (outliers, their transcripts, hooks, pacing, titles/thumbnails) and say what it's based on. Fast-paced, strong hook.
+
+## Long-term goal: autopilot (owner, 2026-11-28 — LATER, not yet)
+- Keep adding every critique to this file until Claude knows the owner's taste well enough to make videos on its own.
+- Then: a daily scheduled Claude task that checks the posting schedule (docs/CALENDAR.md), takes the finished Short/long video
+  from the upload folder, uploads it to YouTube as Unlisted, lets processing/checks finish, then publishes — no owner steps.
+  Only after the owner says the style is locked. Until then every video still needs the owner's ✓.
