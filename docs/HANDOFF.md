@@ -70,3 +70,11 @@ chamber, buddy character, country montage, Bramah's workshop + shop window, 1851
 - **Delivering to the owner:** SendUserFile; keep the newest files in "yt videos/" (one subfolder per video).
 - **Channel kit:** channel/ (banner, avatar, make_brand.cjs, CHANNEL_SETUP_PROMPT.md with Prompt A setup + Prompt B
   upload, POST_LAUNCH_ANALYSIS_PROMPT.md for results 48 h / 7 days after posting).
+
+## Owner wants to clone HIS OWN voice for free (asked 2026-11-28)
+- Current voice: ElevenLabs premade "Liam – Energetic, Social Media Creator" (TX3LPaxmHKxFdv7VOQHJ), model eleven_v4, free tier.
+- ElevenLabs voice cloning needs a paid plan → not allowed (rule 1). Fish Audio: never paste keys in chat — use the
+  request_credential tool (secure form, proxy injects the key; host api.fish.audio) and only if its API use is free
+  for us; check pricing first. Free local option to test: an open-source cloning model (e.g. Chatterbox / OpenVoice /
+  F5-TTS — check licence allows commercial use; they need torch, which was hard to install here — try PyPI CPU wheels).
+- Owner must provide a 30–60 s clean voice recording (quiet room, phone is fine) — via chat upload or Google Drive.
