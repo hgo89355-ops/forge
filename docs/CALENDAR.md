@@ -66,3 +66,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-11-28: long lock video → script v2 (heist + lock-war history, owner's castle idea). Waiting for owner ✓ before building.
 
 - 2026-11-28: Long lock video v3 built (owner's Hamza voice, ~2:40, 16:9). Waiting for owner ✓ on the still, then render + send. Not scheduled for upload yet.
+- 2026-11-28: Long lock video v3 rendered (2:46) and sent to owner; not uploaded. Chapters ready in yt videos/2 - lock long/chapters.txt.

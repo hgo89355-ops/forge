@@ -9,6 +9,13 @@
   music bed, tools/render.cjs = frames, make_video.sh = mix + encode). Still sent: videos/lock-long/stills/v3_heist_still.png.
   **Next: on ✓ run** `node tools/render.cjs frames 0 159.3 4` then `./make_video.sh frames renders/lock-long-v3.mp4` (~7 min), send it,
   copy to "yt videos/2 - lock long/". Push is blocked (session has read-only repo access) — owner must re-run with push access.
+- **Long lock video v3 RENDERED & sent (2026-11-28)**: "yt videos/2 - lock long/The 2,700-Year-Old Trick That Keeps Burglars Out of
+  Your House.mp4" (2:46, 1080p30, owner's Hamza voice via ViewMax, chapters in chapters.txt). Names on trial: Otto (our guy) + Gus
+  (buddy). Open loops: real thief's fate (0:13 → end), "who fixed it / day job" teaser (0:31 → 0:50), "anyone ever open it?",
+  your-door payoff. Waiting for owner ✓ / notes. Re-render: videos/lock-long/v3 → node tools/render.cjs <dir> 0 <END> 4 &&
+  ./make_video.sh <dir> renders/lock-long-v3.mp4 (~7 min). Changing a line = re-record it in ViewMax (Hamza voice id in
+  docs/LESSONS.md), drop it in audio/hamza/<id>.wav, then assemble.py → tools/linewords.py → align.py → sfx_long.py → render.
+  Push still blocked (read-only repo access in this session).
 - **Long lock video: owner's final scene order saved as videos/lock-long/SCRIPT_v3.md — build it next (see HANDOFF UPDATE 2).**
 - **New chat? Read docs/HANDOFF.md.** Script v2 was confusing (timeline + too documentary) → next: script v3
   "You're the King" (see HANDOFF). Not rendering until owner ✓.

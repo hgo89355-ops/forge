@@ -149,3 +149,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   bonnet/nightcap/tricorn, beard 0..1, mustache, flush) → one rig for every character (buddy, guards, King, inventors).
 - Review sheets (tools/still.cjs t1 t2 …) caught most problems before rendering: a rotated sleeping figure lies outside the bed
   unless you rotate around the feet with the head pointing −x; caption-safe zone = keep labels above y≈780.
+- Full 1080p30 render of the 2:46 long video: 4,978 frames in 397 s (4 browser pages, ~80 ms/frame). Single-pass loudnorm landed at -16 LUFS (fine for YouTube).
+- Open-loop audit: a payoff with no setup (Blood's fate) doesn't hold viewers — tease it right after the hook. A question answered 1 s later isn't a loop; open it ~15–20 s before the answer.
