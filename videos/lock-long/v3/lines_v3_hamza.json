@@ -1,0 +1,356 @@
+[
+ {
+  "id": "h1",
+  "sec": "heist",
+  "say": "Sixteen seventy-one.",
+  "show": "1671.",
+  "gap": 0.25,
+  "speed": 1.0
+ },
+ {
+  "id": "h2",
+  "sec": "heist",
+  "say": "A crew of thieves sneaks into the King's own palace in London.",
+  "gap": 0.35,
+  "speed": 1.0
+ },
+ {
+  "id": "h3",
+  "sec": "heist",
+  "say": "Past the guards.",
+  "gap": 0.1,
+  "speed": 1.0
+ },
+ {
+  "id": "h4",
+  "sec": "heist",
+  "say": "Past the torches.",
+  "gap": 0.35,
+  "speed": 1.0
+ },
+ {
+  "id": "h5",
+  "sec": "heist",
+  "say": "Right up to the crown jewels.",
+  "gap": 0.7,
+  "speed": 1.0
+ },
+ {
+  "id": "h6",
+  "sec": "heist",
+  "say": "They grab the crown. They grab the gold.",
+  "gap": 0.25,
+  "speed": 1.0
+ },
+ {
+  "id": "h7",
+  "sec": "heist",
+  "say": "And they run.",
+  "gap": 0.35,
+  "speed": 1.0
+ },
+ {
+  "id": "h8",
+  "sec": "heist",
+  "say": "But what happened to the real thief is the weirdest part of this whole story.",
+  "gap": 0.6,
+  "speed": 1.0
+ },
+ {
+  "id": "m1",
+  "sec": "morning",
+  "say": "Next morning, the King finds out.",
+  "gap": 0.35,
+  "speed": 1.1
+ },
+ {
+  "id": "k1",
+  "sec": "morning",
+  "say": "How is my palace THIS easy to rob?!",
+  "show": "How is my palace THIS easy to rob?!",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "gap": 0.55,
+  "speed": 1.0
+ },
+ {
+  "id": "m2",
+  "sec": "morning",
+  "say": "And here's the thing. It wasn't just the palace.",
+  "gap": 0.45,
+  "speed": 1.1
+ },
+ {
+  "id": "n1",
+  "sec": "country",
+  "say": "All over the country, thieves were walking into houses, shops and warehouses like they owned the place.",
+  "gap": 0.2,
+  "speed": 1.1
+ },
+ {
+  "id": "n2",
+  "sec": "country",
+  "say": "Because locks back then were a joke.",
+  "gap": 0.2,
+  "speed": 1.1
+ },
+ {
+  "id": "n2b",
+  "sec": "country",
+  "say": "And the man who finally fixed them? You'd never guess his day job.",
+  "gap": 0.3,
+  "speed": 1.1
+ },
+ {
+  "id": "n3",
+  "sec": "country",
+  "say": "Inside was a little maze of metal walls, called wards. The right key slips around them.",
+  "gap": 0.12,
+  "speed": 1.1
+ },
+ {
+  "id": "n4",
+  "sec": "country",
+  "say": "But a thief could just file a key down to the bone. A skeleton key.",
+  "gap": 0.12,
+  "speed": 1.1
+ },
+ {
+  "id": "n5",
+  "sec": "country",
+  "say": "It skips every wall. One key, almost any door.",
+  "gap": 0.25,
+  "speed": 1.1
+ },
+ {
+  "id": "n6",
+  "sec": "country",
+  "say": "People were scared. And for over a hundred years, locks barely got better.",
+  "gap": 0.12,
+  "speed": 1.1
+ },
+ {
+  "id": "n7",
+  "sec": "country",
+  "say": "So who finally fixed it?",
+  "gap": 0.5,
+  "speed": 1.1
+ },
+ {
+  "id": "b1",
+  "sec": "bramah",
+  "say": "A cabinet-maker named Joseph Bramah.",
+  "gap": 0.12,
+  "speed": 1.1
+ },
+ {
+  "id": "b2",
+  "sec": "bramah",
+  "say": "And his big claim to fame? He'd just invented a better toilet.",
+  "gap": 0.5,
+  "speed": 1.1
+ },
+ {
+  "id": "b3",
+  "sec": "bramah",
+  "say": "Seriously. In seventeen seventy-eight, he patented a new flushing toilet.",
+  "show": "Seriously. In 1778, he patented a new flushing toilet.",
+  "gap": 0.15,
+  "speed": 1.1
+ },
+ {
+  "id": "b4",
+  "sec": "bramah",
+  "say": "Then the toilet guy decided to fix the lock.",
+  "gap": 0.3,
+  "speed": 1.1
+ },
+ {
+  "id": "b5",
+  "sec": "bramah",
+  "say": "His idea: a key that pushes lots of tiny sliders down to exactly the right depth, all at the same time.",
+  "gap": 0.12,
+  "speed": 1.1
+ },
+ {
+  "id": "b6",
+  "sec": "bramah",
+  "say": "Push one too far, or not far enough, and nothing turns.",
+  "gap": 0.45,
+  "speed": 1.1
+ },
+ {
+  "id": "s1",
+  "sec": "window",
+  "say": "He was so sure of it, he put the lock in his shop window, with a sign.",
+  "gap": 0.12,
+  "speed": 1.1
+ },
+ {
+  "id": "s2",
+  "sec": "window",
+  "say": "Two hundred guineas, a small fortune, to anyone who could pick it.",
+  "show": "200 guineas, a small fortune, to anyone who could pick it.",
+  "gap": 0.25,
+  "speed": 1.1
+ },
+ {
+  "id": "s3",
+  "sec": "window",
+  "say": "Thieves tried. Locksmiths tried. Otto tried, for years.",
+  "gap": 1.6,
+  "speed": 1.1
+ },
+ {
+  "id": "s4",
+  "sec": "window",
+  "say": "Nobody won. Not for sixty years.",
+  "show": "Nobody won. Not for 60 years.",
+  "gap": 0.3,
+  "speed": 1.1
+ },
+ {
+  "id": "s5",
+  "sec": "window",
+  "say": "So did anyone ever open it?",
+  "gap": 0.5,
+  "speed": 1.1
+ },
+ {
+  "id": "w1",
+  "sec": "war",
+  "say": "Other inventors joined the lock war. After thieves raided a navy dockyard with fake keys, Jeremiah Chubb built a lock that jams, and shows the owner someone tried to pick it.",
+  "gap": 0.25,
+  "speed": 1.1
+ },
+ {
+  "id": "w2",
+  "sec": "war",
+  "say": "Then in eighteen fifty-one, at the Great Exhibition in London, an American locksmith named Alfred Hobbs opened them both.",
+  "show": "Then in 1851, at the Great Exhibition in London, an American locksmith named Alfred Hobbs opened them both.",
+  "gap": 0.15,
+  "speed": 1.1
+ },
+ {
+  "id": "w3",
+  "sec": "war",
+  "say": "Chubb's lock, in twenty-five minutes. Bramah's took him sixteen days. But it opened.",
+  "show": "Chubb's lock, in 25 minutes. Bramah's took him 16 days. But it opened.",
+  "gap": 0.45,
+  "speed": 1.1
+ },
+ {
+  "id": "w4",
+  "sec": "war",
+  "say": "The lesson? Complicated isn't the same as safe.",
+  "gap": 0.6,
+  "speed": 1.1
+ },
+ {
+  "id": "y1",
+  "sec": "yale",
+  "say": "The lock that actually won came from a much older idea.",
+  "gap": 0.12,
+  "speed": 1.1
+ },
+ {
+  "id": "y2",
+  "sec": "yale",
+  "say": "About twenty-seven hundred years ago, palace doors in Assyria were locked with wooden pins that dropped into a sliding bolt.",
+  "show": "About 2,700 years ago, palace doors in Assyria were locked with wooden pins that dropped into a sliding bolt.",
+  "gap": 0.3,
+  "speed": 1.1
+ },
+ {
+  "id": "y3",
+  "sec": "yale",
+  "say": "In America, Linus Yale and his son took that ancient idea, and shrank it into a small metal cylinder.",
+  "gap": 0.25,
+  "speed": 1.1
+ },
+ {
+  "id": "y4",
+  "sec": "yale",
+  "say": "That's the lock on your front door. Here's what's inside.",
+  "gap": 0.9,
+  "speed": 1.1
+ },
+ {
+  "id": "y5",
+  "sec": "inside",
+  "say": "Pins, stacked in pairs, pushed down by springs, blocking the cylinder from turning.",
+  "gap": 0.25,
+  "speed": 1.1
+ },
+ {
+  "id": "y6",
+  "sec": "inside",
+  "say": "The right key lifts every pin to exactly the right height, so all the gaps line up with the edge of the cylinder. The shear line.",
+  "gap": 0.2,
+  "speed": 1.1
+ },
+ {
+  "id": "y7",
+  "sec": "inside",
+  "say": "Click. It turns.",
+  "gap": 0.55,
+  "speed": 1.1
+ },
+ {
+  "id": "y8",
+  "sec": "inside",
+  "say": "The wrong key? Just one pin a tiny bit off, and it's stuck.",
+  "gap": 0.3,
+  "speed": 1.1
+ },
+ {
+  "id": "y9",
+  "sec": "inside",
+  "say": "Five pins, ten heights each. That's tens of thousands of different keys.",
+  "gap": 0.6,
+  "speed": 1.1
+ },
+ {
+  "id": "p1",
+  "sec": "payoff",
+  "say": "So, back to Otto and Gus. Tonight, they're at your front door.",
+  "gap": 0.3,
+  "speed": 1.1
+ },
+ {
+  "id": "p2",
+  "sec": "payoff",
+  "say": "Skeleton key? Useless. Pure muscle? Nothing.",
+  "gap": 0.5,
+  "speed": 1.1
+ },
+ {
+  "id": "p3",
+  "sec": "payoff",
+  "say": "They give up, and slump against the door,",
+  "gap": 0.1,
+  "speed": 1.1
+ },
+ {
+  "id": "p4",
+  "sec": "payoff",
+  "say": "and it swings open.",
+  "gap": 0.8,
+  "speed": 1.1
+ },
+ {
+  "id": "p5",
+  "sec": "payoff",
+  "say": "You forgot to lock it.",
+  "gap": 1.4,
+  "speed": 1.1
+ },
+ {
+  "id": "p6",
+  "sec": "payoff",
+  "say": "Oh, and the real thief from sixteen seventy-one, Colonel Blood? He was caught at the gate. And the King pardoned him. Even gave him land. Nobody knows why.",
+  "show": "Oh, and the real thief from 1671, Colonel Blood? He was caught at the gate. And the King pardoned him. Even gave him land. Nobody knows why.",
+  "gap": 2.2,
+  "speed": 1.1
+ }
+]

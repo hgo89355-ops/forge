@@ -1,356 +1,830 @@
 [
  {
   "id": "h1",
-  "sec": "heist",
+  "show": "Sixteen seventy-one.",
   "say": "Sixteen seventy-one.",
-  "show": "1671.",
-  "gap": 0.25,
+  "gap": 0.5,
+  "voice": "liam",
   "speed": 1.0
  },
  {
   "id": "h2",
-  "sec": "heist",
-  "say": "A crew of thieves sneaks into the King's own palace in London.",
-  "gap": 0.35,
+  "show": "Two thieves are sneaking into the King's palace in London.",
+  "say": "Two thieves are sneaking into the King's palace in London.",
+  "gap": 0.4,
+  "voice": "liam",
   "speed": 1.0
  },
  {
   "id": "h3",
-  "sec": "heist",
-  "say": "Past the guards.",
-  "gap": 0.1,
+  "show": "They wait for the guards to pass...",
+  "say": "They wait for the guards to pass...",
+  "gap": 0.4,
+  "voice": "liam",
   "speed": 1.0
  },
  {
   "id": "h4",
-  "sec": "heist",
-  "say": "Past the torches.",
-  "gap": 0.35,
+  "show": "slip through the gate...",
+  "say": "slip through the gate...",
+  "gap": 0.4,
+  "voice": "liam",
   "speed": 1.0
  },
  {
   "id": "h5",
-  "sec": "heist",
-  "say": "Right up to the crown jewels.",
-  "gap": 0.7,
+  "show": "and creep all the way to the King's bedroom.",
+  "say": "and creep all the way to the King's bedroom.",
+  "gap": 0.5,
+  "voice": "liam",
   "speed": 1.0
  },
  {
   "id": "h6",
-  "sec": "heist",
-  "say": "They grab the crown. They grab the gold.",
-  "gap": 0.25,
+  "show": "The King is fast asleep.",
+  "say": "The King is fast asleep.",
+  "gap": 0.4,
+  "voice": "liam",
   "speed": 1.0
  },
  {
   "id": "h7",
-  "sec": "heist",
-  "say": "And they run.",
-  "gap": 0.35,
+  "show": "And he's still wearing his crown.",
+  "say": "And he's still wearing his crown.",
+  "gap": 0.6,
+  "voice": "liam",
   "speed": 1.0
  },
  {
+  "id": "o1",
+  "show": "Oh, this is too easy.",
+  "say": "Oh, this is too easy.",
+  "gap": 0.4,
+  "voice": "alex",
+  "speed": 1.0,
+  "speaker": "OTTO"
+ },
+ {
   "id": "h8",
-  "sec": "heist",
-  "say": "But what happened to the real thief is the weirdest part of this whole story.",
-  "gap": 0.6,
+  "show": "They grab the crown.",
+  "say": "They grab the crown.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.0
+ },
+ {
+  "id": "h9",
+  "show": "They grab the gold.",
+  "say": "They grab the gold.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.0
+ },
+ {
+  "id": "h10",
+  "show": "And they run.",
+  "say": "And they run.",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.0
+ },
+ {
+  "id": "h11",
+  "show": "A real thief tried to steal the crown jewels in 1671. And what happened to him is the weirdest part of this whole story.",
+  "say": "A real thief tried to steal the crown jewels in sixteen seventy-one. And what happened to him is the weirdest part of this whole story.",
+  "gap": 0.7,
+  "voice": "liam",
   "speed": 1.0
  },
  {
   "id": "m1",
-  "sec": "morning",
-  "say": "Next morning, the King finds out.",
-  "gap": 0.35,
-  "speed": 1.1
+  "show": "Next morning, the King wakes up...",
+  "say": "Next morning, the King wakes up...",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "m1b",
+  "show": "and his crown is gone.",
+  "say": "and his crown is gone.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "k1",
-  "sec": "morning",
-  "say": "How is my palace THIS easy to rob?!",
   "show": "How is my palace THIS easy to rob?!",
-  "voice": "bm_george",
-  "lang": "en-gb",
-  "gap": 0.55,
-  "speed": 1.0
+  "say": "How is my palace THIS easy to rob?!",
+  "gap": 0.3,
+  "voice": "brian",
+  "speed": 1.05,
+  "speaker": "KING"
+ },
+ {
+  "id": "k2",
+  "show": "I command you to fix it!",
+  "say": "I command you to fix it!",
+  "gap": 0.6,
+  "voice": "brian",
+  "speed": 1.05,
+  "speaker": "KING"
  },
  {
   "id": "m2",
-  "sec": "morning",
-  "say": "And here's the thing. It wasn't just the palace.",
-  "gap": 0.45,
-  "speed": 1.1
+  "show": "But it wasn't just the palace.",
+  "say": "But it wasn't just the palace.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n1",
-  "sec": "country",
-  "say": "All over the country, thieves were walking into houses, shops and warehouses like they owned the place.",
-  "gap": 0.2,
-  "speed": 1.1
+  "show": "All over the country, thieves were breaking into houses, shops and warehouses.",
+  "say": "All over the country, thieves were breaking into houses, shops and warehouses.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n2",
-  "sec": "country",
+  "show": "Because locks back then were a joke.",
   "say": "Because locks back then were a joke.",
-  "gap": 0.2,
-  "speed": 1.1
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n2b",
-  "sec": "country",
-  "say": "And the man who finally fixed them? You'd never guess his day job.",
+  "show": "And the man who finally fixed them?",
+  "say": "And the man who finally fixed them?",
   "gap": 0.3,
-  "speed": 1.1
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "n2c",
+  "show": "You'd never guess his day job.",
+  "say": "You'd never guess his day job.",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n3",
-  "sec": "country",
-  "say": "Inside was a little maze of metal walls, called wards. The right key slips around them.",
-  "gap": 0.12,
-  "speed": 1.1
+  "show": "Inside an old lock was a little maze of metal walls, called wards.",
+  "say": "Inside an old lock was a little maze of metal walls, called wards.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "n3b",
+  "show": "The right key has gaps in just the right places, so it slips around them.",
+  "say": "The right key has gaps in just the right places, so it slips around them.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n4",
-  "sec": "country",
-  "say": "But a thief could just file a key down to the bone. A skeleton key.",
-  "gap": 0.12,
-  "speed": 1.1
+  "show": "But thieves figured out a trick.",
+  "say": "But thieves figured out a trick.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "n4b",
+  "show": "File a key down until it's just a skeleton.",
+  "say": "File a key down until it's just a skeleton.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "n4c",
+  "show": "A skeleton key.",
+  "say": "A skeleton key.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n5",
-  "sec": "country",
-  "say": "It skips every wall. One key, almost any door.",
-  "gap": 0.25,
-  "speed": 1.1
+  "show": "Now it slips past every wall.",
+  "say": "Now it slips past every wall.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "n5b",
+  "show": "And almost every door on the street opens.",
+  "say": "And almost every door on the street opens.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n6",
-  "sec": "country",
-  "say": "People were scared. And for over a hundred years, locks barely got better.",
-  "gap": 0.12,
-  "speed": 1.1
+  "show": "People were scared.",
+  "say": "People were scared.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "n6b",
+  "show": "And for over a hundred years, locks barely got better.",
+  "say": "And for over a hundred years, locks barely got better.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "n7",
-  "sec": "country",
+  "show": "So who finally fixed it?",
   "say": "So who finally fixed it?",
-  "gap": 0.5,
-  "speed": 1.1
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "b1",
-  "sec": "bramah",
+  "show": "A cabinet-maker named Joseph Bramah.",
   "say": "A cabinet-maker named Joseph Bramah.",
-  "gap": 0.12,
-  "speed": 1.1
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "b2",
-  "sec": "bramah",
-  "say": "And his big claim to fame? He'd just invented a better toilet.",
-  "gap": 0.5,
-  "speed": 1.1
+  "show": "His big claim to fame?",
+  "say": "His big claim to fame?",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "b2b",
+  "show": "He'd just invented a better toilet.",
+  "say": "He'd just invented a better toilet.",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "b3",
-  "sec": "bramah",
-  "say": "Seriously. In seventeen seventy-eight, he patented a new flushing toilet.",
-  "show": "Seriously. In 1778, he patented a new flushing toilet.",
-  "gap": 0.15,
-  "speed": 1.1
+  "show": "Seriously.",
+  "say": "Seriously.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "b3b",
+  "show": "In 1778, he patented a new flushing toilet.",
+  "say": "In seventeen seventy-eight, he patented a new flushing toilet.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "b4",
-  "sec": "bramah",
+  "show": "Then the toilet guy decided to fix the lock.",
   "say": "Then the toilet guy decided to fix the lock.",
-  "gap": 0.3,
-  "speed": 1.1
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "b5",
-  "sec": "bramah",
-  "say": "His idea: a key that pushes lots of tiny sliders down to exactly the right depth, all at the same time.",
-  "gap": 0.12,
-  "speed": 1.1
+  "show": "His idea: a key that pushes lots of tiny sliders down,",
+  "say": "His idea: a key that pushes lots of tiny sliders down,",
+  "gap": 0.2,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "b5b",
+  "show": "each one to exactly the right depth.",
+  "say": "each one to exactly the right depth.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "b6",
-  "sec": "bramah",
-  "say": "Push one too far, or not far enough, and nothing turns.",
-  "gap": 0.45,
-  "speed": 1.1
+  "show": "Push one too far, or not far enough...",
+  "say": "Push one too far, or not far enough...",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "b6b",
+  "show": "and nothing turns.",
+  "say": "and nothing turns.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "s1",
-  "sec": "window",
+  "show": "He was so sure of it, he put the lock in his shop window, with a sign.",
   "say": "He was so sure of it, he put the lock in his shop window, with a sign.",
-  "gap": 0.12,
-  "speed": 1.1
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "s2",
-  "sec": "window",
-  "say": "Two hundred guineas, a small fortune, to anyone who could pick it.",
-  "show": "200 guineas, a small fortune, to anyone who could pick it.",
-  "gap": 0.25,
-  "speed": 1.1
+  "show": "200 guineas...",
+  "say": "Two hundred guineas...",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "s2b",
+  "show": "a small fortune...",
+  "say": "a small fortune...",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "s2c",
+  "show": "to anyone who could pick it.",
+  "say": "to anyone who could pick it.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "s3",
-  "sec": "window",
-  "say": "Thieves tried. Locksmiths tried. Otto tried, for years.",
-  "gap": 1.6,
-  "speed": 1.1
+  "show": "Thieves tried.",
+  "say": "Thieves tried.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "s3b",
+  "show": "Locksmiths tried.",
+  "say": "Locksmiths tried.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "s3c",
+  "show": "Otto tried.",
+  "say": "Otto tried.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "s3d",
+  "show": "For years.",
+  "say": "For years.",
+  "gap": 0.8,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "s4",
-  "sec": "window",
-  "say": "Nobody won. Not for sixty years.",
-  "show": "Nobody won. Not for 60 years.",
-  "gap": 0.3,
-  "speed": 1.1
+  "show": "Nobody won.",
+  "say": "Nobody won.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "s4b",
+  "show": "Not for 60 years.",
+  "say": "Not for sixty years.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "s5",
-  "sec": "window",
-  "say": "So did anyone ever open it?",
-  "gap": 0.5,
-  "speed": 1.1
+  "show": "So... did anyone ever open it?",
+  "say": "So... did anyone ever open it?",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "w1",
-  "sec": "war",
-  "say": "Other inventors joined the lock war. After thieves raided a navy dockyard with fake keys, Jeremiah Chubb built a lock that jams, and shows the owner someone tried to pick it.",
-  "gap": 0.25,
-  "speed": 1.1
+  "show": "Other inventors joined in.",
+  "say": "Other inventors joined in.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w1b",
+  "show": "After thieves raided a navy dockyard with fake keys, Jeremiah Chubb built a lock that jams...",
+  "say": "After thieves raided a navy dockyard with fake keys, Jeremiah Chubb built a lock that jams...",
+  "gap": 0.2,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w1c",
+  "show": "and shows the owner that someone tried to pick it.",
+  "say": "and shows the owner that someone tried to pick it.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "w2",
-  "sec": "war",
-  "say": "Then in eighteen fifty-one, at the Great Exhibition in London, an American locksmith named Alfred Hobbs opened them both.",
-  "show": "Then in 1851, at the Great Exhibition in London, an American locksmith named Alfred Hobbs opened them both.",
-  "gap": 0.15,
-  "speed": 1.1
+  "show": "Then, in 1851, at the Great Exhibition in London...",
+  "say": "Then, in eighteen fifty-one, at the Great Exhibition in London...",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w2b",
+  "show": "an American locksmith named Alfred Hobbs opened them both.",
+  "say": "an American locksmith named Alfred Hobbs opened them both.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "w3",
-  "sec": "war",
-  "say": "Chubb's lock, in twenty-five minutes. Bramah's took him sixteen days. But it opened.",
-  "show": "Chubb's lock, in 25 minutes. Bramah's took him 16 days. But it opened.",
-  "gap": 0.45,
-  "speed": 1.1
+  "show": "Chubb's lock?",
+  "say": "Chubb's lock?",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w3b",
+  "show": "25 minutes.",
+  "say": "Twenty-five minutes.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w3c",
+  "show": "Bramah's lock?",
+  "say": "Bramah's lock?",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w3d",
+  "show": "16 days.",
+  "say": "Sixteen days.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w3e",
+  "show": "But it opened.",
+  "say": "But it opened.",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "w4",
-  "sec": "war",
-  "say": "The lesson? Complicated isn't the same as safe.",
-  "gap": 0.6,
-  "speed": 1.1
+  "show": "The lesson?",
+  "say": "The lesson?",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "w4b",
+  "show": "Complicated isn't the same as safe.",
+  "say": "Complicated isn't the same as safe.",
+  "gap": 0.8,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y0",
+  "show": "And Bramah's lock was complicated, and expensive.",
+  "say": "And Bramah's lock was complicated, and expensive.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y1",
-  "sec": "yale",
-  "say": "The lock that actually won came from a much older idea.",
-  "gap": 0.12,
-  "speed": 1.1
+  "show": "The lock that ended up on almost every door came from a much older idea.",
+  "say": "The lock that ended up on almost every door came from a much older idea.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y2",
-  "sec": "yale",
-  "say": "About twenty-seven hundred years ago, palace doors in Assyria were locked with wooden pins that dropped into a sliding bolt.",
   "show": "About 2,700 years ago, palace doors in Assyria were locked with wooden pins that dropped into a sliding bolt.",
-  "gap": 0.3,
-  "speed": 1.1
+  "say": "About twenty-seven hundred years ago, palace doors in Assyria were locked with wooden pins that dropped into a sliding bolt.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y3",
-  "sec": "yale",
-  "say": "In America, Linus Yale and his son took that ancient idea, and shrank it into a small metal cylinder.",
-  "gap": 0.25,
-  "speed": 1.1
+  "show": "In America, Linus Yale and his son took that ancient idea,",
+  "say": "In America, Linus Yale and his son took that ancient idea,",
+  "gap": 0.2,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y3b",
+  "show": "and shrank it into a small, cheap metal cylinder.",
+  "say": "and shrank it into a small, cheap metal cylinder.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y3c",
+  "show": "Same trick as Bramah: every part has to line up exactly.",
+  "say": "Same trick as Bramah: every part has to line up exactly.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y3d",
+  "show": "But cheap enough for every door.",
+  "say": "But cheap enough for every door.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y4",
-  "sec": "yale",
-  "say": "That's the lock on your front door. Here's what's inside.",
-  "gap": 0.9,
-  "speed": 1.1
+  "show": "That's the lock on your front door.",
+  "say": "That's the lock on your front door.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y4b",
+  "show": "Here's what's inside.",
+  "say": "Here's what's inside.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y5",
-  "sec": "inside",
-  "say": "Pins, stacked in pairs, pushed down by springs, blocking the cylinder from turning.",
-  "gap": 0.25,
-  "speed": 1.1
+  "show": "Pins, stacked in pairs.",
+  "say": "Pins, stacked in pairs.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y5b",
+  "show": "Springs push them down,",
+  "say": "Springs push them down,",
+  "gap": 0.2,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y5c",
+  "show": "so the cylinder can't turn.",
+  "say": "so the cylinder can't turn.",
+  "gap": 0.6,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y6",
-  "sec": "inside",
-  "say": "The right key lifts every pin to exactly the right height, so all the gaps line up with the edge of the cylinder. The shear line.",
-  "gap": 0.2,
-  "speed": 1.1
+  "show": "The right key lifts every pin to exactly the right height.",
+  "say": "The right key lifts every pin to exactly the right height.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y6b",
+  "show": "All the gaps line up with the edge of the cylinder.",
+  "say": "All the gaps line up with the edge of the cylinder.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y6c",
+  "show": "The shear line.",
+  "say": "The shear line.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y7",
-  "sec": "inside",
-  "say": "Click. It turns.",
-  "gap": 0.55,
-  "speed": 1.1
+  "show": "Click.",
+  "say": "Click.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y7b",
+  "show": "It turns.",
+  "say": "It turns.",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y8",
-  "sec": "inside",
-  "say": "The wrong key? Just one pin a tiny bit off, and it's stuck.",
-  "gap": 0.3,
-  "speed": 1.1
+  "show": "Now, the wrong key.",
+  "say": "Now, the wrong key.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y8b",
+  "show": "Just one pin sits a tiny bit too high...",
+  "say": "Just one pin sits a tiny bit too high...",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y8c",
+  "show": "Stuck.",
+  "say": "Stuck.",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "y9",
-  "sec": "inside",
-  "say": "Five pins, ten heights each. That's tens of thousands of different keys.",
-  "gap": 0.6,
-  "speed": 1.1
+  "show": "Five pins.",
+  "say": "Five pins.",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y9b",
+  "show": "Ten heights each.",
+  "say": "Ten heights each.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "y9c",
+  "show": "That's tens of thousands of different keys.",
+  "say": "That's tens of thousands of different keys.",
+  "gap": 0.7,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "p1",
-  "sec": "payoff",
-  "say": "So, back to Otto and Gus. Tonight, they're at your front door.",
-  "gap": 0.3,
-  "speed": 1.1
+  "show": "So, back to Otto and Gus.",
+  "say": "So, back to Otto and Gus.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p1b",
+  "show": "Tonight, they're at your front door.",
+  "say": "Tonight, they're at your front door.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "p2",
-  "sec": "payoff",
-  "say": "Skeleton key? Useless. Pure muscle? Nothing.",
+  "show": "Skeleton key?",
+  "say": "Skeleton key?",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p2b",
+  "show": "Useless.",
+  "say": "Useless.",
   "gap": 0.5,
-  "speed": 1.1
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p2c",
+  "show": "Pure muscle?",
+  "say": "Pure muscle?",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p2d",
+  "show": "Nothing.",
+  "say": "Nothing.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "o2",
+  "show": "Ugh. This lock is way too good.",
+  "say": "Ugh. This lock is way too good.",
+  "gap": 0.5,
+  "voice": "alex",
+  "speed": 1.05,
+  "speaker": "OTTO"
  },
  {
   "id": "p3",
-  "sec": "payoff",
-  "say": "They give up, and slump against the door,",
-  "gap": 0.1,
-  "speed": 1.1
+  "show": "They give up, and slump against the door...",
+  "say": "They give up, and slump against the door...",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "p4",
-  "sec": "payoff",
+  "show": "and it swings open.",
   "say": "and it swings open.",
-  "gap": 0.8,
-  "speed": 1.1
+  "gap": 0.9,
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "p5",
-  "sec": "payoff",
+  "show": "You forgot to lock it.",
   "say": "You forgot to lock it.",
   "gap": 1.4,
-  "speed": 1.1
+  "voice": "liam",
+  "speed": 1.05
  },
  {
   "id": "p6",
-  "sec": "payoff",
-  "say": "Oh, and the real thief from sixteen seventy-one, Colonel Blood? He was caught at the gate. And the King pardoned him. Even gave him land. Nobody knows why.",
-  "show": "Oh, and the real thief from 1671, Colonel Blood? He was caught at the gate. And the King pardoned him. Even gave him land. Nobody knows why.",
-  "gap": 2.2,
-  "speed": 1.1
+  "show": "Oh, and the real thief from 1671?",
+  "say": "Oh, and the real thief from sixteen seventy-one?",
+  "gap": 0.3,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p6b",
+  "show": "Colonel Blood.",
+  "say": "Colonel Blood.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p6c",
+  "show": "He was caught at the gate.",
+  "say": "He was caught at the gate.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p6d",
+  "show": "And the King pardoned him.",
+  "say": "And the King pardoned him.",
+  "gap": 0.4,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p6e",
+  "show": "He even gave him land.",
+  "say": "He even gave him land.",
+  "gap": 0.5,
+  "voice": "liam",
+  "speed": 1.05
+ },
+ {
+  "id": "p6f",
+  "show": "Nobody knows why.",
+  "say": "Nobody knows why.",
+  "gap": 2.0,
+  "voice": "liam",
+  "speed": 1.05
  }
 ]
