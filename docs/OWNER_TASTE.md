@@ -32,7 +32,8 @@ them by default so the owner doesn't have to repeat them. Newest notes win if an
 - **Struggles are real and physical**: key in → it won't turn → eyes widen → he fights it with his WHOLE BODY
   (both hands, leaning back, legs braced, shaking with effort) — real effort, not slapstick (no star eyes, no foot
   kick gags). Clenched teeth only at the peak of a max-effort pull (owner asked for more emotion there).
-- **Expressions**: small, mature eyes; narrowed lids for effort; small mouths. Avoid star eyes, bug eyes, huge grins.
+- **Expressions**: small, mature eyes; narrowed lids for effort; small mouths. Avoid star eyes and huge grins; bug eyes
+  only for a real shock moment (newer rule: strong emotion beats a blank face).
 - Wins are cool and understated (smirk + small fist pump), not jumping around.
 
 ## Story & pacing
@@ -74,7 +75,7 @@ them by default so the owner doesn't have to repeat them. Newest notes win if an
 - **Make it obvious who is who** (the King wears his crown, even asleep).
 - ~~Characters can talk~~ → REPLACED 2026-11-28 night: **narration tells the story** (Zack D. Films style). Characters act it out
   with faces and bodies; they don't speak lines. (See "Rules from the v4 review" below.)
-- **Pauses matter.** Each phrase gets its own beat: "200 guineas… a small fortune… to anyone who could pick it." /
+- **Pauses matter** (lengths now set by "Pacing" below: short beats, never > 0.8 s). Each phrase gets its own beat: "200 guineas… a small fortune… to anyone who could pick it." /
   "The lesson? … Complicated isn't the same as safe." Never run two thoughts together. Record short phrases separately and
   place real silence between them. Lists ("Five pins. Ten heights each.") get a beat between items.
 - **No music bed** like the code-made pizzicato (owner: "absolutely awful"). SFX only unless a real music choice is approved.
@@ -105,8 +106,8 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   dialogue (nobody talks like that). Show emotion instead: a furious King (red face, shaking fists, stomping) and terrified
   servants say more than a line.
 - No "The lesson?" teacher-style lines. Make the point inside the story in plain words.
-- Emphasis on big numbers and surprises: say them with feeling ("Sixteen… DAYS.") and back them on screen (zoom, shake,
-  big text).
+- Emphasis on big numbers and surprises: say them with feeling, in ONE breath ("Sixteen DAYS!!", no stop between the
+  words; never put "…" in a voice line) and back them on screen (zoom, shake, big text). Record 3 takes, keep the most emotional.
 - Comedy endings get a small sound cue (a light chuckle or "heh"), not silence.
 
 **Faces and acting**
