@@ -184,7 +184,7 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 
 ## Fresh eyes + one voice (owner 2026-11-29)
 - **Every video gets a fresh-eyes review before the owner sees it**: `tools/review_package.sh VIDEO review/<name>` (timed
-  transcript + a frame every 1.5 s) → push → open a NEW chat (create_session, sparse checkout of `review/` only) that knows
+  transcript + a frame every 0.75 s; 1.5 s missed a 1.5 s key beat) → push → open a NEW chat (create_session, sparse checkout of `review/` only) that knows
   nothing and reports what's confusing, missing or lacking context (brief: review/README.md). Fix, then review again with a
   new chat. (First run caught: heist not tied to locks, unexplained "Otto tried", "16 days" of what, dead Bramah "in the
   crowd" = mislabeled locks.)

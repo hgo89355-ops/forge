@@ -2,7 +2,7 @@
 
 You are a viewer who has NEVER seen this channel or these stories. Each folder is one short vertical video
 (a YouTube Short, ~50 s): `transcript.txt` is everything the narrator says (with times), and `sheet_*.jpg` show a frame
-every 1.5 s (time in green, top-left; the white/yellow words at the bottom are the on-screen captions).
+every 0.75 s (time in green, top-left; the white/yellow words at the bottom are the on-screen captions).
 
 Watch each one in order (read the transcript along with the sheets) and report, as a first-time viewer:
 1. In one sentence: what is this video about, and what would the "full video" it advertises be about?

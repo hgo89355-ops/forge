@@ -19,7 +19,7 @@
     return u < s.vd ? s.v0 + u * k : s.v1 + (u - s.vd);   // after the line: keep playing at 1× through the pause
   };
   // per-scene 9:16 camera tweaks (the long's cameras were framed for 16:9): [zoom factor, x shift in world units]
-  const ADJ = { gate: [0.95, 0], hall: [0.9, 60], chamber: [0.9, 0], morning: [0.85, 0], epilogue: [1.15, -40], shop: [0.85, 0], dockyard: [0.85, 0], hall1851: [0.8, 0], pricey: [0.85, 0], warded: [0.72, 0], bramahModel: [0.6, 0] };
+  const ADJ = { gate: [0.95, 0], hall: [0.9, 60], chamber: [0.9, 0], morning: [0.85, 0], epilogue: [1.15, -40], shop: [0.85, 0], dockyard: [0.85, 0], hall1851: [0.8, 0], pricey: [0.85, 0], warded: [0.55, 0], bramahModel: [0.6, 0] };
   new URLSearchParams(location.search).getAll('adj').forEach((a) => { const [n, k, x, y] = a.split(':'); ADJ[n] = [+k, +x, +(y || 0)]; });   // test framings
   // captions: ≤ 3 words per chunk, words pop in as spoken
   const WD = D.words;

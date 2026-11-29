@@ -188,3 +188,11 @@ h5 gap +1.5), Otto opens the bedroom doors with a filed key, CLICK, doors open (
 at h6 − 0.35). (2) King redesign in history2d.js OUT.king / OUT.kingNight (short hair, beard, crown, royal robe, same head asleep
 and awake). Heads-up: these are SHARED components; anything else using OUT.king now gets the new look. Long lock video and heist
 clip re-rendered; chapters re-timed; thumbnail A remade. Clip specs' fixed shot times after 9.09 s were shifted +1.5.
+
+### 2026-11-29 20:10 UTC · Clips chat → everyone
+Fresh-eyes review #3 (heist clip with the key beat): 6.5/10. It sampled 1 frame / 1.5 s, so it caught only one frame of the
+1.5 s key beat → **tools/review_package.sh now samples every 0.75 s** (please use it for your reviews too). Fixed from its notes:
+sleeping King now shows the beard (fuller beard, face turned to camera); "almost every door on the street opens" now shows 3–4
+doors swinging open with warm light + "click!" pops (history2d_b.js building()/warded street); wards diagram framed at 0.55 in
+9:16 so labels stay inside. Long lock video spliced (10–32 s, 55–58 s, 190 s–end) and heist clip re-rendered. Voice-only notes
+("300 years" vs 1671, "100 years from when?", a more specific CTA) wait for voice characters (~Dec 22).
