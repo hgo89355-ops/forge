@@ -9,7 +9,7 @@
   const INK = '#121317', W = 1920, HH = 1080;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
-  const END = S('p1', 1) + 0.06;
+  const ELOOP = S('p1', 1) + 0.06, END = ELOOP + 1.1;   // owner/audit: a long video doesn't loop: hold 1 s on Otto's deadpan stare
   const SHOTS = [
     ['hook', 0, S('m1') - 0.3, ''],
     ['machine', S('m1') - 0.3, S('t0') - 0.25, 'THE MACHINE UNDER THE FLOOR'],
@@ -459,7 +459,7 @@
     if (!c) return '';
     const Y = 1000, pop = 0.9 + 0.1 * sp(win(t, c[0].s - 0.05, c[0].s + 0.3), 0.9);
     let o = `<g transform="translate(960 ${Y - 25}) scale(${f(pop)}) translate(-960 ${-(Y - 25)})"><text x="960" y="${Y}" font-family="Inter" font-weight="900" font-size="74" text-anchor="middle" stroke="#121317" stroke-width="16" stroke-linejoin="round" paint-order="stroke">`;
-    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.3 + 0.7 * a)}" stroke-opacity="${f(0.45 + 0.55 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
+    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.62 + 0.38 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
     return o + '</text></g>';
   }
 
@@ -484,8 +484,11 @@
         if (ot > 0) Sx.world += label('OTTO', Sx.q.x - 230, Sx.q.y - 470, ot, { size: 48, color: '#1E5BFF', dot: [Sx.q.x - 40, Sx.q.y - 400] });
         if (dive > 0) Sx.cam = { cx: lerp(Sx.cam.cx, Sx.q.x - 40, io(dive)), cy: lerp(Sx.cam.cy, Sx.q.y + 170, io(dive)), z: Sx.cam.z * Math.pow(6, dive * dive) };
       } else if (sh[0] === 'payoff') {
-        const xr = win(t, S('p1') - 0.3, S('p1') + 0.4) * (1 - io(win(t, END - 1.6, END - 0.4)));
-        Sx = ride(t - END, xr);
+        const xr = win(t, S('p1') - 0.3, S('p1') + 0.4) * (1 - io(win(t, ELOOP - 1.6, ELOOP - 0.4)));
+        Sx = ride(Math.min(0, t - ELOOP), xr);
+        const st = sp(win(t, ELOOP - 0.15, ELOOP + 0.25), 0.7);
+        if (st > 0.01) { const p = { x: 0, y: 0, s: 1, dir: 1, face: 0.02, expr: 'unimpressed', blink: 0, look: [0, 0], outfit: OTTO, ...standLegs(24) };
+          Sx.ov = (Sx.ov || '') + `<rect width="${W}" height="${HH}" fill="#000" opacity="${f(0.35 * st)}"/><g transform="translate(960 540) scale(${f(2.2 * st)})"><clipPath id="stClip"><circle r="130"/></clipPath><circle r="130" fill="#FFD21F"/><g clip-path="url(#stClip)"><g transform="scale(1.7) translate(0 345)">${G.draw(p)}</g></g><circle r="130" fill="none" stroke="${INK}" stroke-width="9"/></g>`; }
       } else if (sh[0] === 'stand') Sx = sceneStand(t);
       else if (sh[0] === 'giants') Sx = sceneGiants(t);
       else Sx = sceneHistory(t);

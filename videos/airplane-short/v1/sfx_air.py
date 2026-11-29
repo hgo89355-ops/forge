@@ -32,17 +32,17 @@ def air(d, k=1.0): t = t_(d); n = rng.standard_normal(len(t)); n = lp(n, 3) - lp
 def sip(): t = t_(0.35); return lp(rng.standard_normal(len(t)), 8) * np.sin(np.pi * t / 0.35) ** 2 * 0.25
 def boom(): return thud(55, 0.6) * 1.0
 # --- the drop (t = 0)
-add(cabin_hum(T3 + 0.1), 0.0); add(cabin_hum(END - T3E + 0.1), T3E)
+# owner 2026-11-29: no ambient beds (cabin hum, air hiss): only real events
 add(rumble(2.7), 0.0, 1.0); add(thud(60, 0.5), 0.02, 1.1); add(thud(75, 0.4), 0.9, 0.7); add(thud(65, 0.4), 1.6, 0.5)
 add(chime(), 0.3, 1.0); add(rattle(1.2), 0.1, 1.0); add(slosh(), 0.15, 0.8); add(slosh(), 1.45, 0.6)
 add(boom(), at('a3b', '400'), 0.9)
 add(whoosh(0.55), T3 - 0.45, 1.0)                                                  # into the window
 # --- 3D
-add(air(T3E - at('a5', 'racing') + 0.2, 1.0), at('a5', 'racing') - 0.1)
+
 for w_ in [('a4b', 'tilted'), ('a4b', 'curved'), ('a5b', 'downward'), ('a6b', 'lift'), ('a7', 'pressure'), ('a9', 'built')]: add(pop(), at(*w_), 0.5)
 add(whoosh(0.4), at('a6', 'pushes'), 0.6)
-add(rumble(T['a8c'][1] - T['a8'][0] + 0.6) * 0.5, T['a8'][0], 0.7); add(thud(70, 0.4), at('a8c', 'drop'), 0.8)
+add(thud(70, 0.4), at('a8c', 'drop'), 0.8)
 add(whoosh(0.4), T3E - 0.3, 0.8)                                                   # back to the cabin
-add(sip(), T['a10'][0] + 0.55, 1.0)
+add(sip(), T['a10'][0] + 0.55, 1.0); add(rattle(0.5) * 0.5, T['a10b'][0], 0.6)   # the tremble on "Until,"
 out = out[:int(SR * END)]
 sf.write('audio/sfx.wav', (out / max(1e-6, np.abs(out).max()) * 0.8).astype(np.float32), SR); print('sfx', round(END, 2), 's')

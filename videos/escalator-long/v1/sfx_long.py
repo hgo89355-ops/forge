@@ -5,7 +5,7 @@ import json, re, numpy as np, soundfile as sf
 SR = 48000
 T = json.load(open('audio/lines_timing.json'))
 W = json.loads(re.search(r'window\.LL_WORDS=(\[.*?\]);', open('words.js').read(), re.S).group(1))
-END = T['p1'][1] + 0.06
+END = T['p1'][1] + 0.06 + 1.1   # held deadpan stare at the end
 out = np.zeros(int(SR * (END + 1))); bed = np.zeros_like(out); rng = np.random.default_rng(7)
 def at(line, word):
     ws = [w for w in W if w['line'] == line]
@@ -81,16 +81,19 @@ def footsteps(d, rate=2.2, k=1.0):
     return o * k
 def wind(d): t = t_(d); n = lp(rng.standard_normal(len(t)), 60) * 6; return n * (0.6 + 0.4*np.sin(2*np.pi*0.3*t)) * np.minimum(1, t/0.5) * np.minimum(1, (d-t)/0.5) * 0.12
 # ---------- mall (hook + payoff): hum + step clacks, the seam at END/0 is seamless (both run through it)
+# owner 2026-11-29: ambient beds are distracting: no hum / crowd / wind / footsteps / step-clack loops; only short hits
+_q = lambda d, *a, **k: np.zeros(int(SR * max(0.01, d)))
+hum = crowd = wind = footsteps = _q
 add(hum(SH['machine'] + 0.3, 60, 1.0), 0.0); add(hum(END - SH['payoff'] + 0.5, 60, 1.0), SH['payoff'])
-for k in range(int(SH['machine'] / 0.8)): add(clack() * 0.3, 0.3 + k * 0.8, 0.45)
-for k in range(int((END - SH['payoff']) / 0.8)): add(clack() * 0.3, SH['payoff'] + 0.2 + k * 0.8, 0.45)
+# (cut: ambient clack loop) for k in range(int(SH['machine'] / 0.8)): add(clack() * 0.3, 0.3 + k * 0.8, 0.45)
+# (cut: ambient clack loop) for k in range(int((END - SH['payoff']) / 0.8)): add(clack() * 0.3, SH['payoff'] + 0.2 + k * 0.8, 0.45)
 add(whoosh(0.5), at('h1', 'upside') - 0.35, 0.8); add(ting(1800), at('h1', 'upside'), 0.5)
 for w_ in ['where', 'why']: add(pop(), at('h2', w_), 0.5)
 add(whoosh(0.7), T['h3'][0] + 0.2, 1.0)
 add(whoosh(0.5), SH['payoff'] - 0.2, 0.8); add(ting(1800), T['p1'][0] + 0.3, 0.4)
 # ---------- 3D chapters: machine hum under everything, chain clacks, pops on labels
 add(hum(SH['stand'] - SH['machine'], 48, 1.4), SH['machine'])
-for k in range(int((SH['stand'] - SH['machine']) / 0.45)): add(clack() * 0.35, SH['machine'] + 0.2 + k * 0.45, 0.35)
+# (cut: ambient clack loop) for k in range(int((SH['stand'] - SH['machine']) / 0.45)): add(clack() * 0.35, SH['machine'] + 0.2 + k * 0.45, 0.35)
 for w_ in [('m1', 'truss'), ('m2', 'motor'), ('m3', 'gear'), ('m3', 'chain'), ('m5', 'upside'), ('m6', 'gear'), ('m7', 'half'), ('t2', 'wheels'), ('t3', 'track'), ('t4', 'flat'), ('t6', 'together'), ('t6', 'floor'), ('t6', 'comb'), ('g2', 'grooves'), ('g3', 'comb'), ('g5', 'brushes'), ('g6', 'yellow'), ('g7', 'handrail'), ('g8', 'slips')]:
     add(pop(), at(*w_), 0.45)
 add(rewind(T['m6'][1] - T['m5'][0]), T['m5'][0], 0.5)                     # the fast lap

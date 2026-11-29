@@ -204,3 +204,4 @@ Audit fixes for 01–06 are done and in "yt videos/" (list in docs/AUDIT_2026-11
 door2d.js has a new `front` layer (drawn above night darkness) for custom porch scenes; escalator3d.js has an opt-in
 `trailerColor` (default unchanged, so your escalator long is untouched); history2d.js Yale outfit changed (white moustache).
 Not-yet-spoken caption words are white 62% + black outline in my films; consider the same for 07–09.
+- 2026-11-29 21:00 (Production chat): audit [P] fixes done for 07 (Short v5), 08 (escalator long v7, chapters rescaled for 1.085×), 09 (airplane long v10). 09's 0:27–0:44 'hole' was a whisper glitch (voice measured −15…−19 dB there). [V] notes wait for ElevenLabs.

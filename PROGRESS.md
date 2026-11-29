@@ -3,6 +3,12 @@
 ## Now
 - 2026-11-29 night (Clips chat): channel audit done (docs/AUDIT_2026-11-29.md: 01 6, 02 6, 03 6.5, 04 7.5, 05 6, 06 7, 07 6, 08 5, 09 7)
   and picture fixes applied to 01–06 (all in yt videos/). 07–09 notes with the Production chat. [V] fixes wait for voice (~Dec 22).
+- **2026-11-29 night: audit fixes for 7/8/9 (docs/AUDIT_2026-11-29.md)** — 09 airplane long v10 (2:16): candle + book instead of
+  a laptop-looking lamp, name cards at the inventors' table, tower-jumper list builds up, newspaper waits for the splash, bigger
+  pressure labels, "STEERED, NOT JUST LIFTED ✓" at Kitty Hawk, wingspan comparison held ~2.5 s, 1 s deadpan stare at the end.
+  08 escalator long v7 (2:01): ends on a held 1 s deadpan stare (no cut to black), ambient hum/crowd/clack beds cut, readable
+  captions, 1.085×, chapters rescaled. 07 airplane Short v5: on "Until," the cabin trembles + Otto's smirk cracks (loop now
+  pays off), lift arrow drops and springs on "jumps up and down", hum/air beds cut, readable captions. [VOICE] notes wait.
 - **2026-11-29 night: Airplane LONG v9 (2:15)** — owner: "Sooo… why did the air let go?" (new 7-char Liam clip, stretched to
   ~0.8 s, line g8s), 1903 Flyer now faces the way it flies with Orville lying prone on the lower wing, last second cut, speed
   1.085× (not 1.1×). ElevenLabs ≈ 21 chars left until ~Dec 22. In "yt videos/9" (v8 → old drafts). Next: owner ✓.

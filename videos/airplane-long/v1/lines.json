@@ -240,7 +240,7 @@
  {
   "id": "w8",
   "say": "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
-  "gap": 0.3,
+  "gap": 1.5,
   "voice": "liam",
   "tempo": 1.1
  },

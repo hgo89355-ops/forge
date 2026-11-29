@@ -61,7 +61,7 @@
   function seatBack() { return Pth('M-150,-470 C-150,-505 -66,-505 -66,-470 L-46,-150 L-170,-150Z', '#2B3F73', 6) + R(-146, -478, 86, 62, '#EDEDED', 5, 18) + R(-180, -135, 270, 46, '#2B3F73', 6, 14) + R(-150, -89, 30, 89, '#555A66', 5, 0); }
   function armrest() { return R(-40, -222, 150, 24, '#22335E', 6, 12) + R(60, -222, 22, 70, '#22335E', 6, 6); }
   // the shake: strong for the drop, gone by "smooth again"
-  const shakeAmp = (tr) => (tr < 0 ? 0 : win(tr, 0, 0.08) * (1 - io(win(tr, 1.7, 2.6))));
+  const shakeAmp = (tr) => (tr < 0 ? 0.35 * win(tr, S('a10b') - END, -0.05) * (1 - win(tr, -0.05, 0)) : win(tr, 0, 0.08) * (1 - io(win(tr, 1.7, 2.6))));
   function cabin(tr, phase) {   // tr = time from the drop (≥ 0 at the start; < 0 in the ending → frame END = frame 0)
     const amp = shakeAmp(tr);
     let expr = 'smug', face = 0.45, look = [0.3, 0], headTilt = 0;
@@ -69,7 +69,7 @@
       if (tr < 2.6) { expr = 'panic'; look = [0.1, -0.5]; }
       else if (tr < S('a3') - 0.1) { expr = 'shocked'; look = [0.6, 0]; }
       else { expr = 'suspicious'; face = 0.75; look = [0.9, -0.4]; headTilt = -0.06; }
-    } else if (tr > -0.25) { expr = 'smug'; }
+    } else if (tr > S('a10b') - END) { expr = 'worried'; look = [0.2, -0.5]; face = 0.5; }
     const ox = 20 + 6 * amp * noise(tr * 9, 3), oy = -2 + 10 * amp * noise(tr * 11, 5);
     const p = { x: ox, y: oy, s: 1, dir: 1, face, expr, look, headTilt, blink: tr >= 0 && tr < 2.6 ? 0 : blinkAt(tr + 50, 2.7), outfit: OTTO,
       sit: 0.45, ...(window.LEGS || { legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 } }), lean: -0.05 - 0.08 * amp, bob: 8 * amp * noise(tr * 13, 9) };
@@ -214,7 +214,8 @@
     const dA = sp(win(t, wordT('a5b', 'throws') - 0.1, wordT('a5b', 'throws') + 0.4), 0.8) * (1 - win(t, tP - 0.3, tP));
     down.forEach((a, i) => { a.visible = dA > 0.02; a.scale.setScalar(Math.max(0.01, dA * (1 - 0.15 * i))); });
     const lA = sp(win(t, wordT('a6', 'pushes') + 0.2, wordT('a6', 'up') + 0.3), 0.7);
-    const len = Math.max(1, (420 + 60 * win(t, tP, tP + 1.5)) * lA * (1 + turb * 0.45 * Math.sin(t * 9.5) - 0.7 * dip));
+    const jU = bump(t, wordT('a8b', 'up') - 0.1, wordT('a8b', 'up') + 0.35), jD = bump(t, wordT('a8b', 'down') - 0.1, wordT('a8b', 'down') + 0.4);
+    const len = Math.max(1, (420 + 60 * win(t, tP, tP + 1.5)) * lA * (1 + turb * 0.3 * Math.sin(t * 9.5) - 0.7 * dip + 0.55 * jU - 0.65 * jD));
     arrow.visible = lA > 0.02; shaft.scale.y = len; shaft.position.y = len / 2; head.position.y = len + 40;
     // pressure: top glows blue, bottom warm
     const pA = win(t, wordT('a7', 'pressure') - 0.2, wordT('a7', 'pressure') + 0.4) * (1 - win(t, tTurb - 0.3, tTurb));
@@ -266,7 +267,7 @@
     const chars = c.reduce((n, w) => n + w.t.length + 1, -1), fs = Math.min(88, Math.floor(980 / (0.6 * chars)));
     const Y = 1240, pop = 0.9 + 0.1 * sp(win(t, c[0].s - 0.05, c[0].s + 0.3), 0.9);
     let o = `<g transform="translate(540 ${Y - 30}) scale(${f(pop)}) translate(-540 ${-(Y - 30)})"><text x="540" y="${Y}" font-family="Inter" font-weight="900" font-size="${fs}" text-anchor="middle" stroke="#121317" stroke-width="18" stroke-linejoin="round" paint-order="stroke">`;
-    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.3 + 0.7 * a)}" stroke-opacity="${f(0.45 + 0.55 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
+    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.62 + 0.38 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
     return o + '</text></g>';
   }
 

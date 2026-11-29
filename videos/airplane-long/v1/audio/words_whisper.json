@@ -1753,992 +1753,992 @@
 },
 {
 "text": "Here's",
-"start": 96.892,
-"end": 97.092,
+"start": 98.092,
+"end": 98.292,
 "line": "f1"
 },
 {
 "text": "what",
-"start": 97.092,
-"end": 97.172,
+"start": 98.292,
+"end": 98.372,
 "line": "f1"
 },
 {
 "text": "they",
-"start": 97.172,
-"end": 97.292,
+"start": 98.372,
+"end": 98.492,
 "line": "f1"
 },
 {
 "text": "figured",
-"start": 97.292,
-"end": 97.472,
+"start": 98.492,
+"end": 98.672,
 "line": "f1"
 },
 {
 "text": "out.",
-"start": 97.472,
-"end": 97.692,
+"start": 98.672,
+"end": 98.892,
 "line": "f1"
 },
 {
 "text": "A",
-"start": 98.1,
-"end": 98.22,
+"start": 99.3,
+"end": 99.42,
 "line": "f2"
 },
 {
 "text": "wing",
-"start": 98.22,
-"end": 98.4,
+"start": 99.42,
+"end": 99.6,
 "line": "f2"
 },
 {
 "text": "meets",
-"start": 98.4,
-"end": 98.64,
+"start": 99.6,
+"end": 99.84,
 "line": "f2"
 },
 {
 "text": "the",
-"start": 98.64,
-"end": 98.8,
+"start": 99.84,
+"end": 100.0,
 "line": "f2"
 },
 {
 "text": "air",
-"start": 98.8,
-"end": 98.98,
+"start": 100.0,
+"end": 100.18,
 "line": "f2"
 },
 {
 "text": "at",
-"start": 98.98,
-"end": 99.1,
+"start": 100.18,
+"end": 100.3,
 "line": "f2"
 },
 {
 "text": "a",
-"start": 99.1,
-"end": 99.2,
+"start": 100.3,
+"end": 100.4,
 "line": "f2"
 },
 {
 "text": "slight",
-"start": 99.2,
-"end": 99.4,
-"line": "f2"
-},
-{
-"text": "upward",
-"start": 99.4,
-"end": 99.7,
-"line": "f2"
-},
-{
-"text": "angle",
-"start": 99.7,
-"end": 100.02,
-"line": "f2"
-},
-{
-"text": "and",
-"start": 100.02,
-"end": 100.22,
-"line": "f2"
-},
-{
-"text": "it's",
-"start": 100.22,
-"end": 100.36,
-"line": "f2"
-},
-{
-"text": "curved.",
-"start": 100.36,
+"start": 100.4,
 "end": 100.6,
 "line": "f2"
 },
 {
+"text": "upward",
+"start": 100.6,
+"end": 100.9,
+"line": "f2"
+},
+{
+"text": "angle",
+"start": 100.9,
+"end": 101.22,
+"line": "f2"
+},
+{
+"text": "and",
+"start": 101.22,
+"end": 101.42,
+"line": "f2"
+},
+{
+"text": "it's",
+"start": 101.42,
+"end": 101.56,
+"line": "f2"
+},
+{
+"text": "curved.",
+"start": 101.56,
+"end": 101.8,
+"line": "f2"
+},
+{
 "text": "As",
-"start": 101.051,
-"end": 101.231,
+"start": 102.251,
+"end": 102.431,
 "line": "f3"
 },
 {
 "text": "it",
-"start": 101.231,
-"end": 101.331,
+"start": 102.431,
+"end": 102.531,
 "line": "f3"
 },
 {
 "text": "races",
-"start": 101.331,
-"end": 101.611,
+"start": 102.531,
+"end": 102.811,
 "line": "f3"
 },
 {
 "text": "forward,",
-"start": 101.611,
-"end": 101.971,
+"start": 102.811,
+"end": 103.171,
 "line": "f3"
 },
 {
 "text": "it",
-"start": 102.391,
-"end": 102.511,
+"start": 103.591,
+"end": 103.711,
 "line": "f3"
 },
 {
 "text": "turns",
-"start": 102.511,
-"end": 102.691,
+"start": 103.711,
+"end": 103.891,
 "line": "f3"
 },
 {
 "text": "a",
-"start": 102.691,
-"end": 102.891,
+"start": 103.891,
+"end": 104.091,
 "line": "f3"
 },
 {
 "text": "huge",
-"start": 102.891,
-"end": 103.091,
+"start": 104.091,
+"end": 104.291,
 "line": "f3"
 },
 {
 "text": "stream",
-"start": 103.091,
-"end": 103.371,
+"start": 104.291,
+"end": 104.571,
 "line": "f3"
 },
 {
 "text": "of",
-"start": 103.371,
-"end": 103.511,
+"start": 104.571,
+"end": 104.711,
 "line": "f3"
 },
 {
 "text": "air",
-"start": 103.511,
-"end": 103.671,
+"start": 104.711,
+"end": 104.871,
 "line": "f3"
 },
 {
 "text": "downward.",
-"start": 103.671,
-"end": 103.951,
+"start": 104.871,
+"end": 105.151,
 "line": "f3"
 },
 {
 "text": "push",
-"start": 104.468,
-"end": 104.668,
+"start": 105.668,
+"end": 105.868,
 "line": "f4"
 },
 {
 "text": "air",
-"start": 104.668,
-"end": 104.868,
+"start": 105.868,
+"end": 106.068,
 "line": "f4"
 },
 {
 "text": "down,",
-"start": 104.868,
-"end": 105.188,
+"start": 106.068,
+"end": 106.388,
 "line": "f4"
 },
 {
 "text": "and",
-"start": 105.568,
-"end": 105.648,
+"start": 106.768,
+"end": 106.848,
 "line": "f4"
 },
 {
 "text": "the",
-"start": 105.648,
-"end": 105.728,
+"start": 106.848,
+"end": 106.928,
 "line": "f4"
 },
 {
 "text": "air",
-"start": 105.728,
-"end": 105.928,
+"start": 106.928,
+"end": 107.128,
 "line": "f4"
 },
 {
 "text": "pushes",
-"start": 105.928,
-"end": 106.288,
+"start": 107.128,
+"end": 107.488,
 "line": "f4"
 },
 {
 "text": "the",
-"start": 106.288,
-"end": 106.468,
+"start": 107.488,
+"end": 107.668,
 "line": "f4"
 },
 {
 "text": "wing",
-"start": 106.468,
-"end": 106.588,
+"start": 107.668,
+"end": 107.788,
 "line": "f4"
 },
 {
 "text": "up.",
-"start": 106.588,
-"end": 106.788,
+"start": 107.788,
+"end": 107.988,
 "line": "f4"
 },
 {
 "text": "Same",
-"start": 107.16,
-"end": 107.4,
+"start": 108.36,
+"end": 108.6,
 "line": "f5"
 },
 {
 "text": "as",
-"start": 107.4,
-"end": 107.52,
+"start": 108.6,
+"end": 108.72,
 "line": "f5"
 },
 {
 "text": "your",
-"start": 107.52,
-"end": 107.64,
+"start": 108.72,
+"end": 108.84,
 "line": "f5"
 },
 {
 "text": "hand",
-"start": 107.64,
-"end": 107.9,
+"start": 108.84,
+"end": 109.1,
 "line": "f5"
 },
 {
 "text": "out",
-"start": 107.9,
-"end": 108.06,
+"start": 109.1,
+"end": 109.26,
 "line": "f5"
 },
 {
 "text": "of",
-"start": 108.06,
-"end": 108.16,
+"start": 109.26,
+"end": 109.36,
 "line": "f5"
 },
 {
 "text": "a",
-"start": 108.16,
-"end": 108.22,
+"start": 109.36,
+"end": 109.42,
 "line": "f5"
 },
 {
 "text": "car",
-"start": 108.22,
-"end": 108.36,
+"start": 109.42,
+"end": 109.56,
 "line": "f5"
 },
 {
 "text": "window.",
-"start": 108.36,
-"end": 108.62,
+"start": 109.56,
+"end": 109.82,
 "line": "f5"
 },
 {
 "text": "The",
-"start": 109.209,
-"end": 109.349,
+"start": 110.409,
+"end": 110.549,
 "line": "f6"
 },
 {
 "text": "air",
-"start": 109.349,
-"end": 109.569,
+"start": 110.549,
+"end": 110.769,
 "line": "f6"
 },
 {
 "text": "over",
-"start": 109.569,
-"end": 109.809,
+"start": 110.769,
+"end": 111.009,
 "line": "f6"
 },
 {
 "text": "the",
-"start": 109.809,
-"end": 109.949,
+"start": 111.009,
+"end": 111.149,
 "line": "f6"
 },
 {
 "text": "top",
-"start": 109.949,
-"end": 110.149,
+"start": 111.149,
+"end": 111.349,
 "line": "f6"
 },
 {
 "text": "follows",
-"start": 110.149,
-"end": 110.509,
+"start": 111.349,
+"end": 111.709,
 "line": "f6"
 },
 {
 "text": "the",
-"start": 110.509,
-"end": 110.729,
+"start": 111.709,
+"end": 111.929,
 "line": "f6"
 },
 {
 "text": "curve,",
-"start": 110.729,
-"end": 111.049,
-"line": "f6"
-},
-{
-"text": "and",
-"start": 111.409,
-"end": 111.529,
-"line": "f6"
-},
-{
-"text": "the",
-"start": 111.529,
-"end": 111.649,
-"line": "f6"
-},
-{
-"text": "pressure",
-"start": 111.649,
-"end": 111.909,
-"line": "f6"
-},
-{
-"text": "up",
-"start": 111.909,
-"end": 112.069,
-"line": "f6"
-},
-{
-"text": "there",
-"start": 112.069,
+"start": 111.929,
 "end": 112.249,
 "line": "f6"
 },
 {
+"text": "and",
+"start": 112.609,
+"end": 112.729,
+"line": "f6"
+},
+{
+"text": "the",
+"start": 112.729,
+"end": 112.849,
+"line": "f6"
+},
+{
+"text": "pressure",
+"start": 112.849,
+"end": 113.109,
+"line": "f6"
+},
+{
+"text": "up",
+"start": 113.109,
+"end": 113.269,
+"line": "f6"
+},
+{
+"text": "there",
+"start": 113.269,
+"end": 113.449,
+"line": "f6"
+},
+{
 "text": "drops.",
-"start": 112.249,
-"end": 112.509,
+"start": 113.449,
+"end": 113.709,
 "line": "f6"
 },
 {
 "text": "Tilt",
-"start": 113.129,
-"end": 113.349,
+"start": 114.329,
+"end": 114.549,
 "line": "f7"
 },
 {
 "text": "the",
-"start": 113.349,
-"end": 113.449,
+"start": 114.549,
+"end": 114.649,
 "line": "f7"
 },
 {
 "text": "wing",
-"start": 113.449,
-"end": 113.569,
+"start": 114.649,
+"end": 114.769,
 "line": "f7"
 },
 {
 "text": "up",
-"start": 113.569,
-"end": 113.729,
+"start": 114.769,
+"end": 114.929,
 "line": "f7"
 },
 {
 "text": "more",
-"start": 113.729,
-"end": 114.029,
+"start": 114.929,
+"end": 115.229,
 "line": "f7"
 },
 {
 "text": "and",
-"start": 114.029,
-"end": 114.449,
+"start": 115.229,
+"end": 115.649,
 "line": "f7"
 },
 {
 "text": "you",
-"start": 114.449,
-"end": 114.569,
+"start": 115.649,
+"end": 115.769,
 "line": "f7"
 },
 {
 "text": "get",
-"start": 114.569,
-"end": 114.709,
+"start": 115.769,
+"end": 115.909,
 "line": "f7"
 },
 {
 "text": "more",
-"start": 114.709,
-"end": 114.969,
+"start": 115.909,
+"end": 116.169,
 "line": "f7"
 },
 {
 "text": "lift.",
-"start": 114.969,
-"end": 115.189,
+"start": 116.169,
+"end": 116.389,
 "line": "f7"
 },
 {
 "text": "But",
-"start": 115.684,
-"end": 115.824,
-"line": "f8"
-},
-{
-"text": "tilt",
-"start": 115.824,
-"end": 116.004,
-"line": "f8"
-},
-{
-"text": "it",
-"start": 116.004,
-"end": 116.144,
-"line": "f8"
-},
-{
-"text": "too",
-"start": 116.144,
-"end": 116.284,
-"line": "f8"
-},
-{
-"text": "far,",
-"start": 116.284,
-"end": 116.604,
-"line": "f8"
-},
-{
-"text": "and",
 "start": 116.884,
 "end": 117.024,
 "line": "f8"
 },
 {
-"text": "the",
+"text": "tilt",
 "start": 117.024,
-"end": 117.124,
+"end": 117.204,
 "line": "f8"
 },
 {
-"text": "air",
-"start": 117.124,
-"end": 117.284,
+"text": "it",
+"start": 117.204,
+"end": 117.344,
 "line": "f8"
 },
 {
-"text": "can't",
-"start": 117.284,
-"end": 117.624,
+"text": "too",
+"start": 117.344,
+"end": 117.484,
 "line": "f8"
 },
 {
-"text": "follow",
-"start": 117.624,
+"text": "far,",
+"start": 117.484,
 "end": 117.804,
 "line": "f8"
 },
 {
+"text": "and",
+"start": 118.084,
+"end": 118.224,
+"line": "f8"
+},
+{
 "text": "the",
-"start": 117.804,
-"end": 117.944,
+"start": 118.224,
+"end": 118.324,
+"line": "f8"
+},
+{
+"text": "air",
+"start": 118.324,
+"end": 118.484,
+"line": "f8"
+},
+{
+"text": "can't",
+"start": 118.484,
+"end": 118.824,
+"line": "f8"
+},
+{
+"text": "follow",
+"start": 118.824,
+"end": 119.004,
+"line": "f8"
+},
+{
+"text": "the",
+"start": 119.004,
+"end": 119.144,
 "line": "f8"
 },
 {
 "text": "top",
-"start": 117.944,
-"end": 118.164,
+"start": 119.144,
+"end": 119.364,
 "line": "f8"
 },
 {
 "text": "anymore.",
-"start": 118.164,
-"end": 118.444,
+"start": 119.364,
+"end": 119.644,
 "line": "f8"
 },
 {
 "text": "It",
-"start": 118.883,
-"end": 119.023,
+"start": 120.083,
+"end": 120.223,
 "line": "f9"
 },
 {
 "text": "peels",
-"start": 119.023,
-"end": 119.303,
+"start": 120.223,
+"end": 120.503,
 "line": "f9"
 },
 {
 "text": "away",
-"start": 119.303,
-"end": 119.583,
+"start": 120.503,
+"end": 120.783,
 "line": "f9"
 },
 {
 "text": "and",
-"start": 119.583,
-"end": 119.983,
+"start": 120.783,
+"end": 121.183,
 "line": "f9"
 },
 {
 "text": "the",
-"start": 119.983,
-"end": 120.083,
+"start": 121.183,
+"end": 121.283,
 "line": "f9"
 },
 {
 "text": "lift",
-"start": 120.083,
-"end": 120.303,
+"start": 121.283,
+"end": 121.503,
 "line": "f9"
 },
 {
 "text": "collapses.",
-"start": 120.303,
-"end": 120.723,
+"start": 121.503,
+"end": 121.923,
 "line": "f9"
 },
 {
 "text": "That's",
-"start": 121.382,
-"end": 121.622,
+"start": 122.582,
+"end": 122.822,
 "line": "f10"
 },
 {
 "text": "called",
-"start": 121.622,
-"end": 121.742,
+"start": 122.822,
+"end": 122.942,
 "line": "f10"
 },
 {
 "text": "a",
-"start": 121.742,
-"end": 121.882,
+"start": 122.942,
+"end": 123.082,
 "line": "f10"
 },
 {
 "text": "stall.",
-"start": 121.882,
-"end": 122.162,
+"start": 123.082,
+"end": 123.362,
 "line": "f10"
 },
 {
 "text": "It's",
-"start": 122.942,
-"end": 123.142,
-"line": "f10"
-},
-{
-"text": "exactly",
-"start": 123.142,
-"end": 123.422,
-"line": "f10"
-},
-{
-"text": "what",
-"start": 123.422,
-"end": 123.662,
-"line": "f10"
-},
-{
-"text": "happened",
-"start": 123.662,
-"end": 123.882,
-"line": "f10"
-},
-{
-"text": "to",
-"start": 123.882,
-"end": 124.062,
-"line": "f10"
-},
-{
-"text": "Lilian",
-"start": 124.062,
+"start": 124.142,
 "end": 124.342,
 "line": "f10"
 },
 {
-"text": "Thall.",
+"text": "exactly",
 "start": 124.342,
-"end": 124.562,
+"end": 124.622,
+"line": "f10"
+},
+{
+"text": "what",
+"start": 124.622,
+"end": 124.862,
+"line": "f10"
+},
+{
+"text": "happened",
+"start": 124.862,
+"end": 125.082,
+"line": "f10"
+},
+{
+"text": "to",
+"start": 125.082,
+"end": 125.262,
+"line": "f10"
+},
+{
+"text": "Lilian",
+"start": 125.262,
+"end": 125.542,
+"line": "f10"
+},
+{
+"text": "Thall.",
+"start": 125.542,
+"end": 125.762,
 "line": "f10"
 },
 {
 "text": "Today,",
-"start": 125.286,
-"end": 125.626,
+"start": 126.486,
+"end": 126.826,
 "line": "j1"
 },
 {
 "text": "a",
-"start": 126.026,
-"end": 126.206,
+"start": 127.226,
+"end": 127.406,
 "line": "j1"
 },
 {
 "text": "400",
-"start": 126.206,
-"end": 126.626,
+"start": 127.406,
+"end": 127.826,
 "line": "j1"
 },
 {
 "text": "-ton",
-"start": 126.626,
-"end": 126.906,
+"start": 127.826,
+"end": 128.106,
 "line": "j1"
 },
 {
 "text": "jumbo",
-"start": 126.906,
-"end": 127.346,
+"start": 128.106,
+"end": 128.546,
 "line": "j1"
 },
 {
 "text": "jet",
-"start": 127.346,
-"end": 127.606,
+"start": 128.546,
+"end": 128.806,
 "line": "j1"
 },
 {
 "text": "flies",
-"start": 127.606,
-"end": 128.066,
+"start": 128.806,
+"end": 129.266,
 "line": "j1"
 },
 {
 "text": "on",
-"start": 128.066,
-"end": 128.286,
+"start": 129.266,
+"end": 129.486,
 "line": "j1"
 },
 {
 "text": "that",
-"start": 128.286,
-"end": 128.446,
+"start": 129.486,
+"end": 129.646,
 "line": "j1"
 },
 {
 "text": "same",
-"start": 128.446,
-"end": 128.706,
+"start": 129.646,
+"end": 129.906,
 "line": "j1"
 },
 {
 "text": "idea.",
-"start": 128.706,
-"end": 129.066,
+"start": 129.906,
+"end": 130.266,
 "line": "j1"
 },
 {
 "text": "Pilots",
-"start": 129.539,
-"end": 129.899,
-"line": "j2"
-},
-{
-"text": "train",
-"start": 129.899,
-"end": 130.099,
-"line": "j2"
-},
-{
-"text": "for",
-"start": 130.099,
-"end": 130.299,
-"line": "j2"
-},
-{
-"text": "hours",
-"start": 130.299,
-"end": 130.619,
-"line": "j2"
-},
-{
-"text": "to",
-"start": 130.619,
-"end": 130.859,
-"line": "j2"
-},
-{
-"text": "avoid",
-"start": 130.859,
+"start": 130.739,
 "end": 131.099,
 "line": "j2"
 },
 {
-"text": "one",
+"text": "train",
 "start": 131.099,
-"end": 131.379,
+"end": 131.299,
+"line": "j2"
+},
+{
+"text": "for",
+"start": 131.299,
+"end": 131.499,
+"line": "j2"
+},
+{
+"text": "hours",
+"start": 131.499,
+"end": 131.819,
+"line": "j2"
+},
+{
+"text": "to",
+"start": 131.819,
+"end": 132.059,
+"line": "j2"
+},
+{
+"text": "avoid",
+"start": 132.059,
+"end": 132.299,
+"line": "j2"
+},
+{
+"text": "one",
+"start": 132.299,
+"end": 132.579,
 "line": "j2"
 },
 {
 "text": "thing.",
-"start": 131.379,
-"end": 131.699,
+"start": 132.579,
+"end": 132.899,
 "line": "j2"
 },
 {
 "text": "A",
-"start": 132.219,
-"end": 132.319,
+"start": 133.419,
+"end": 133.519,
 "line": "j2"
 },
 {
 "text": "stall.",
-"start": 132.319,
-"end": 132.539,
+"start": 133.519,
+"end": 133.739,
 "line": "j2"
 },
 {
 "text": "12",
-"start": 133.227,
-"end": 133.507,
+"start": 134.427,
+"end": 134.707,
 "line": "j3"
 },
 {
 "text": "seconds",
-"start": 133.507,
-"end": 133.887,
+"start": 134.707,
+"end": 135.087,
 "line": "j3"
 },
 {
 "text": "in",
-"start": 133.887,
-"end": 134.247,
+"start": 135.087,
+"end": 135.447,
 "line": "j3"
 },
 {
 "text": "1903.",
-"start": 134.247,
-"end": 134.887,
+"start": 135.447,
+"end": 136.087,
 "line": "j3"
 },
 {
 "text": "Sixty",
-"start": 135.468,
-"end": 135.828,
+"start": 136.668,
+"end": 137.028,
 "line": "j4"
 },
 {
 "text": "-six",
-"start": 135.828,
-"end": 136.108,
+"start": 137.028,
+"end": 137.308,
 "line": "j4"
 },
 {
 "text": "years",
-"start": 136.108,
-"end": 136.268,
+"start": 137.308,
+"end": 137.468,
 "line": "j4"
 },
 {
 "text": "later,",
-"start": 136.268,
-"end": 136.648,
-"line": "j4"
-},
-{
-"text": "people",
-"start": 136.968,
-"end": 137.148,
-"line": "j4"
-},
-{
-"text": "walked",
-"start": 137.148,
-"end": 137.428,
-"line": "j4"
-},
-{
-"text": "on",
-"start": 137.428,
-"end": 137.608,
-"line": "j4"
-},
-{
-"text": "the",
-"start": 137.608,
-"end": 137.688,
-"line": "j4"
-},
-{
-"text": "moon.",
-"start": 137.688,
+"start": 137.468,
 "end": 137.848,
 "line": "j4"
 },
 {
+"text": "people",
+"start": 138.168,
+"end": 138.348,
+"line": "j4"
+},
+{
+"text": "walked",
+"start": 138.348,
+"end": 138.628,
+"line": "j4"
+},
+{
+"text": "on",
+"start": 138.628,
+"end": 138.808,
+"line": "j4"
+},
+{
+"text": "the",
+"start": 138.808,
+"end": 138.888,
+"line": "j4"
+},
+{
+"text": "moon.",
+"start": 138.888,
+"end": 139.048,
+"line": "j4"
+},
+{
 "text": "As",
-"start": 138.619,
-"end": 138.779,
+"start": 139.819,
+"end": 139.979,
 "line": "j5"
 },
 {
 "text": "for",
-"start": 138.779,
-"end": 138.959,
+"start": 139.979,
+"end": 140.159,
 "line": "j5"
 },
 {
 "text": "Otto,",
-"start": 138.959,
-"end": 139.279,
-"line": "j5"
-},
-{
-"text": "he",
-"start": 140.039,
-"end": 140.179,
-"line": "j5"
-},
-{
-"text": "finally",
-"start": 140.179,
+"start": 140.159,
 "end": 140.479,
 "line": "j5"
 },
 {
+"text": "he",
+"start": 141.239,
+"end": 141.379,
+"line": "j5"
+},
+{
+"text": "finally",
+"start": 141.379,
+"end": 141.679,
+"line": "j5"
+},
+{
 "text": "booked",
-"start": 140.479,
-"end": 140.699,
+"start": 141.679,
+"end": 141.899,
 "line": "j5"
 },
 {
 "text": "a",
-"start": 140.699,
-"end": 140.839,
+"start": 141.899,
+"end": 142.039,
 "line": "j5"
 },
 {
 "text": "flight",
-"start": 140.839,
-"end": 141.019,
+"start": 142.039,
+"end": 142.219,
 "line": "j5"
 },
 {
 "text": "to",
-"start": 141.019,
-"end": 141.159,
+"start": 142.219,
+"end": 142.359,
 "line": "j5"
 },
 {
 "text": "the",
-"start": 141.159,
-"end": 141.259,
+"start": 142.359,
+"end": 142.459,
 "line": "j5"
 },
 {
 "text": "pyramids.",
-"start": 141.259,
-"end": 141.559,
+"start": 142.459,
+"end": 142.759,
 "line": "j5"
 },
 {
 "text": "Now",
-"start": 142.1,
-"end": 142.32,
+"start": 143.3,
+"end": 143.52,
 "line": "j6"
 },
 {
 "text": "that",
-"start": 142.32,
-"end": 142.48,
+"start": 143.52,
+"end": 143.68,
 "line": "j6"
 },
 {
 "text": "he",
-"start": 142.48,
-"end": 142.56,
+"start": 143.68,
+"end": 143.76,
 "line": "j6"
 },
 {
 "text": "knows",
-"start": 142.56,
-"end": 142.7,
+"start": 143.76,
+"end": 143.9,
 "line": "j6"
 },
 {
 "text": "what",
-"start": 142.7,
-"end": 142.9,
+"start": 143.9,
+"end": 144.1,
 "line": "j6"
 },
 {
 "text": "a",
-"start": 142.9,
-"end": 143.0,
+"start": 144.1,
+"end": 144.2,
 "line": "j6"
 },
 {
 "text": "stall",
-"start": 143.0,
-"end": 143.18,
+"start": 144.2,
+"end": 144.38,
 "line": "j6"
 },
 {
 "text": "is,",
-"start": 143.18,
-"end": 143.46,
+"start": 144.38,
+"end": 144.66,
 "line": "j6"
 },
 {
 "text": "he",
-"start": 143.84,
-"end": 143.98,
-"line": "j6"
-},
-{
-"text": "spends",
-"start": 143.98,
-"end": 144.14,
-"line": "j6"
-},
-{
-"text": "the",
-"start": 144.14,
-"end": 144.34,
-"line": "j6"
-},
-{
-"text": "whole",
-"start": 144.34,
-"end": 144.54,
-"line": "j6"
-},
-{
-"text": "trip",
-"start": 144.54,
-"end": 144.78,
-"line": "j6"
-},
-{
-"text": "gripping",
-"start": 144.78,
-"end": 145.0,
-"line": "j6"
-},
-{
-"text": "the",
-"start": 145.0,
+"start": 145.04,
 "end": 145.18,
 "line": "j6"
 },
 {
-"text": "armrest.",
+"text": "spends",
 "start": 145.18,
+"end": 145.34,
+"line": "j6"
+},
+{
+"text": "the",
+"start": 145.34,
 "end": 145.54,
+"line": "j6"
+},
+{
+"text": "whole",
+"start": 145.54,
+"end": 145.74,
+"line": "j6"
+},
+{
+"text": "trip",
+"start": 145.74,
+"end": 145.98,
+"line": "j6"
+},
+{
+"text": "gripping",
+"start": 145.98,
+"end": 146.2,
+"line": "j6"
+},
+{
+"text": "the",
+"start": 146.2,
+"end": 146.38,
+"line": "j6"
+},
+{
+"text": "armrest.",
+"start": 146.38,
+"end": 146.74,
 "line": "j6"
 }
 ]

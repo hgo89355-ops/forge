@@ -243,3 +243,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   option, update those lookups.
 - Fixing a finished HyperFrames-era video without its toolchain: ffmpeg trim/concat + a drawtext caption in Inter Black over a
   blurred strip (lock Short v22).
+- 2026-11-29: a looping long video felt "broken" to reviewers: for longs, freeze the last frame (ride(min(0, t − loopEnd))) and
+  hold 1 s on a big deadpan-stare bubble. When speeding a long 1.085×, divide every chapter time by 1.085.

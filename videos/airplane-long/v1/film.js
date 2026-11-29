@@ -61,7 +61,8 @@
     w += R(-900, -1150, 420, 560, '#1A2244', 8, 10) + Circ(-640, -1000, 40, '#E8ECF5', 0); for (let i = 0; i < 9; i++) w += Circ(-860 + (i * 47) % 360, -1110 + (i * 71) % 480, 4, '#E8ECF5', 0);
     w += R(-900, -1150, 420, 560, 'none', 10, 10) + `<path d="M-690,-1150 L-690,-590 M-900,-870 L-480,-870" stroke="${INK}" stroke-width="10"/>`;
     w += R(-20, -180, 300, 24, '#7A5A3C', 6) + R(0, -156, 20, 156, '#5A4030', 5) + R(240, -156, 20, 156, '#5A4030', 5);   // desk: 1.2 m wide, 0.72 m high
-    w += Pth('M200,-180 L220,-260 L270,-260 L255,-180Z', '#E0A030', 4) + `<ellipse cx="240" cy="-150" rx="140" ry="50" fill="#FFE2A0" opacity="0.18"/>`;   // lamp
+    w += R(215, -196, 50, 16, '#8A6A4A', 4, 6) + R(230, -262, 20, 66, '#F4EEDF', 4, 4) + `<path d="M240,-262 Q228,-282 240,-306 Q252,-282 240,-262Z" fill="#FFC23A" stroke="${INK}" stroke-width="4"/><ellipse cx="240" cy="-250" rx="170" ry="110" fill="#FFE2A0" opacity="0.16"/>`;   // candle
+    w += Pth('M20,-180 L80,-200 L130,-186 L130,-180Z', '#EDE6D6', 4) + Pth('M130,-180 L130,-186 L180,-200 L240,-180Z', '#E2D9C6', 4);   // open book
     const pc = 0.6 + 0.4 * sp(win(t, wordT('p1', 'pyramids') - 0.2, wordT('p1', 'pyramids') + 0.4), 0.8);
     w += `<g transform="translate(150 -520) scale(${f(pc * 1.1)})">` + postcard(0, 0, 1, -3) + '</g>' + Circ(150, -590, 7, '#B0262B', 3);
     const p = { x: -80, y: 0, s: 1, dir: 1, face: 0.55, expr: 'curious', look: [0.7, -0.6], outfit: OTTO, blink: blinkAt(t, 2.7), sit: 0.45, legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 } };
@@ -114,7 +115,7 @@
       const hl = G.handPos(pj, 'L'), hr = G.handPos(pj, 'R');
       w += `<g transform="rotate(${f(40 * u)} ${f(x)} ${f(y - 200)})">` + featherWing(x - 20, y - 330, hl[0], hl[1], -1, 0) + featherWing(x + 20, y - 330, hr[0], hr[1], 1, 0) + G.draw(pj) + '</g>';
       if (u > 0.85) w += dust(300, 0, win(u, 0.85, 1), 2);
-      const ov = big('TOWER JUMPERS · 1,000 YEARS', 960, 230, show(t, S('p3') - 0.1, tM - 0.15), '#FFFFFF', 80) + big(J[k][0] + ' · ' + J[k][1], 960, 340, 1, '#FFD21F', 70);
+      const ov = big('TOWER JUMPERS · 1,000 YEARS', 960, 230, show(t, S('p3') - 0.1, tM - 0.15), '#FFFFFF', 80) + J.slice(0, k + 1).map((j, i) => big(j[0] + ' · ' + j[1], 960, 330 + i * 80, 1, i === k ? '#FFD21F' : '#FFFFFF', 60)).join('');
       return { world: w, cam: { cx: -100, cy: -700, z: 0.55 }, lights: [[0, -1500, 2500, 0.9, '#FFF2D0']], bg: '#9DB4D8', dark: 0.06, tint: '#140E08', ov };
     }
     // Malmesbury Abbey, ~1010 AD
@@ -190,10 +191,13 @@
     if (t < tL - 0.15) {   // "Otto wasn't the only one trying." Otto at a table of inventors, each with a plan
       let w = R(-2000, -1600, 4000, 1600, '#6E4A36', 0) + R(-2000, 0, 4000, 600, '#4A3428', 0);
       for (let x = -2000; x < 2000; x += 320) w += R(x, -1600, 14, 1600, '#5E3E2C', 0);
-      const seats = [[-560, INV[0]], [-280, INV[1]], [280, INV[2]], [560, INV[3]]];
+      const LEO = { tee: '#B0262B', teeD: '#8A1C20', gear: false, phones: false, hair: 'long', hairCol: '#8A7A6A', beard: 0.9, beardCol: '#8A7A6A' };
+      const seats = [[-560, LEO, 'LEONARDO'], [-280, INV[1], 'MONTGOLFIER'], [280, LIL, 'LILIENTHAL'], [560, LANG, 'LANGLEY']];
       seats.forEach(([x, out], i) => { const p = { x, y: 0, s: 1, dir: x < 0 ? 1 : -1, face: x < 0 ? 0.4 : -0.4, expr: 'curious', outfit: out, blink: blinkAt(t, 2.3 + i * 0.3, i), ...standLegs(24) }; w += G.draw(p); });
       w += G.draw({ x: 0, y: 0, s: 1, dir: 1, face: 0.3, expr: 'determined', outfit: OTTO, blink: blinkAt(t, 2.6), ...standLegs(24) });
       w += R(-700, -180, 1400, 26, '#8A6A4A', 6) + R(-680, -154, 24, 154, '#5A4030', 5) + R(656, -154, 24, 154, '#5A4030', 5);   // table (0.72 m) IN FRONT of them
+      seats.forEach(([x, , nm]) => { w += R(x - 120, -240, 240, 60, '#FFFFFF', 5, 8) + Txt(x, -198, nm, nm.length > 9 ? 30 : 36, INK, 'text-anchor="middle" font-weight="900"'); });   // name cards
+      w += R(-90, -240, 180, 60, '#FFD21F', 5, 8) + Txt(0, -198, 'OTTO', 36, INK, 'text-anchor="middle" font-weight="900"');
       return { world: w, cam: { cx: 0, cy: -300, z: lerp(0.95, 1.05, win(t, S('t1'), tL)) }, lights: [[0, -1300, 1600, 0.9, '#FFE2A0']], bg: '#6E4A36', dark: 0.3, tint: '#140E08', ov: '' };
     }
     if (t < tB + 0.1) {   // plan 1: Leonardo da Vinci's flapping machine (drawn ~1490): a man flaps... and runs out of strength
@@ -296,7 +300,7 @@
     else if (t < tA2) ae = { x: -420, y: -660, ang: -10 };
     else if (t < tI2) ae = flight(tA2, tI2);
     if (ae) w += aerodrome(ae.x, Math.min(ae.y, -40), ae.ang);
-    const sp1 = win(t, tI1 - 0.05, tI1 + 1.0), sp2 = win(t, tI2 - 0.05, tI2 + 0.9);
+    const sp1 = win(t, tI1 - 0.05, tI1 + 0.8), sp2 = win(t, tI2 - 0.05, tI2 + 0.9);
     { const sa = t < tN ? sp1 : sp2; if (sa > 0 && sa < 1) { const H = 1100 * Math.sin(Math.PI * Math.min(1, sa * 1.3)), Wd = 260 + 260 * sa; w += Pth(`M${f(560 - Wd)},10 C${f(560 - Wd * 0.6)},${f(-H * 0.5)} ${f(560 - 140)},${f(-H)} 560,${f(-H * 0.9)} C${f(560 + 140)},${f(-H)} ${f(560 + Wd * 0.6)},${f(-H * 0.5)} ${f(560 + Wd)},10Z`, '#EAF6FF', 8) + Pth(`M${f(560 - Wd * 0.5)},10 C${f(560 - 80)},${f(-H * 0.6)} ${f(560 + 80)},${f(-H * 0.6)} ${f(560 + Wd * 0.5)},10Z`, '#BFE4FF', 0) + `<ellipse cx="560" cy="10" rx="${f(300 + 500 * sa)}" ry="${f(40 + 50 * sa)}" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="${f(1 - sa)}"/>`; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k - 4.5) * 0.25, r = 700 * sa; w += `<circle cx="${f(560 + Math.cos(a) * r * 0.8)}" cy="${f(-Math.abs(Math.sin(a)) * r * (1.4 - sa))}" r="${f(34 * (1 - sa) + 8)}" fill="#FFFFFF" opacity="${f(0.9 * (1 - sa))}"/>`; } } }
     // Langley on deck (proud → mortified) + Otto on the bank, deadpan
     const pl = { x: -760, y: -120, s: 1, dir: 1, face: 0.5, expr: (t > tI1 && t < tN) || t > tI2 ? 'embarrassed' : 'proud', outfit: LANG, blink: blinkAt(t, 2.4), ...standLegs(22) };
@@ -308,7 +312,7 @@
     let ov = '';
     const ma = show(t, wordT('l1', 'fifty') - 0.1, tL1); if (ma > 0) ov += `<g transform="translate(960 300) rotate(-8) scale(${f(0.6 + 0.4 * sp(ma, 0.8))})" opacity="${f(ma)}">` + R(-330, -90, 660, 180, 'none', 14, 20) + `<rect x="-330" y="-90" width="660" height="180" rx="20" fill="none" stroke="#1E9E57" stroke-width="16"/>` + Txt(0, 45, '$50,000', 140, '#1E9E57', 'text-anchor="middle"') + '</g>';
     ov += label('SAMUEL LANGLEY', 330, 760, show(t, wordT('l1', 'samuel') - 0.1, tL1), { size: 44 });
-    const na = show(t, tN - 0.05, tL2); if (na > 0) ov += `<g transform="translate(960 520) rotate(-3) scale(${f(0.6 + 0.4 * sp(na, 0.8))})" opacity="${f(na)}">` + R(-560, -300, 1120, 600, '#EDE6D6', 10, 4) + Txt(0, -190, 'THE NEW YORK TIMES · 1903', 46, INK, 'text-anchor="middle"') + `<path d="M-500,-150 L500,-150" stroke="${INK}" stroke-width="6"/>` + Txt(0, -50, 'FLYING MACHINES', 90, INK, 'text-anchor="middle"') + Txt(0, 50, 'WHICH DO NOT FLY', 90, INK, 'text-anchor="middle"') + Txt(0, 170, '"…one million to ten million years"', 50, '#B0262B', 'text-anchor="middle"') + '</g>';
+    const na = show(t, Math.max(tN - 0.05, tI1 + 0.75), tL2); if (na > 0) ov += `<g transform="translate(960 520) rotate(-3) scale(${f(0.6 + 0.4 * sp(na, 0.8))})" opacity="${f(na)}">` + R(-560, -300, 1120, 600, '#EDE6D6', 10, 4) + Txt(0, -190, 'THE NEW YORK TIMES · 1903', 46, INK, 'text-anchor="middle"') + `<path d="M-500,-150 L500,-150" stroke="${INK}" stroke-width="6"/>` + Txt(0, -50, 'FLYING MACHINES', 90, INK, 'text-anchor="middle"') + Txt(0, 50, 'WHICH DO NOT FLY', 90, INK, 'text-anchor="middle"') + Txt(0, 170, '"…one million to ten million years"', 50, '#B0262B', 'text-anchor="middle"') + '</g>';
     ov += big('TRY #2', 960, 230, show(t, tL2, tD2 + 0.6), '#FFFFFF', 90);
     ov += ottoBubble(t, [[tI1 + 0.2, 'shocked'], [tI2 + 0.2, 'unimpressed']], 'rbL');
     return { world: w, cam, lights: [[0, -2500, 5000, 0.9, '#FFF2D0']], bg: '#B9CCE6', dark: 0.05, tint: '#140E08', ov };
@@ -348,7 +352,7 @@
       for (let k = 0; k < 8; k++) { const sx = fx - 300 - ((t * 500 + k * 90) % 700); w += `<ellipse cx="${f(sx)}" cy="${f(-20 - (k % 3) * 18)}" rx="40" ry="10" fill="#E9D9AE" opacity="${f(0.6 * lift)}"/>`; }   /* sand blowing back */
       lights = [[0, -2000, 5000, 0.9, '#FFF2D0']]; bg = '#C9D9EA';
       ov = big('9 DAYS AFTER LANGLEY', 960, 230, show(t, tFly, wordT('w8', 'december')), '#FFD21F', 100) + big('DEC 17, 1903 · KITTY HAWK', 960, 230, show(t, wordT('w8', 'december'), wordT('w8', 'twelve')), '#FFFFFF', 80);
-      ov += big('12 SECONDS', 960, 240, show(t, wordT('w8', 'twelve'), tJ), '#FFD21F', 110);
+      ov += big('12 SECONDS', 960, 240, show(t, wordT('w8', 'twelve'), tJ), '#FFD21F', 110) + big('STEERED, NOT JUST LIFTED ✓', 960, 360, show(t, wordT('w8', 'twelve') + 0.3, tJ), '#1E9E57', 64);
       return { world: w, cam, lights, bg, dark: 0.05, tint: '#140E08', ov };
     }
     if (t > tJ - 0.1) {   // shorter than the wings of a jumbo jet: 120 ft flight vs 747 wingspan (≈ 211 ft)
@@ -447,7 +451,7 @@
     o += lab('AIR PUSHED DOWN', [700, wing.streamY(700, 110), wing.Z], 1250, 860, show(t, tDown - 0.1, tLift + 1.2), '#1E5BFF');
     if (lift > 0.02 && stall < 0.6) { const b = pr([-60, 30, wing.Z]); o += big('LIFT', Math.min(1700, b[0] + 230), Math.max(300, b[1] - 300), win(t, wordT('f4', 'up') - 0.1, wordT('f4', 'up') + 0.2), '#FFD21F', 110); }
     const pa = show(t, wordT('f6', 'pressure') - 0.1, tMore + 0.4, 0.3);
-    o += lab('LOW PRESSURE', wing.pt.top(28), 1300, 200, pa, '#1E6BFF') + lab('HIGH PRESSURE', wing.pt.bottom(40), 1300, 880, pa, '#E06A10');
+    o += label('LOW PRESSURE', 1300, 200, pa, { size: 64, color: '#1E6BFF', dot: pr(wing.pt.top(28)) }) + label('HIGH PRESSURE', 1300, 860, pa, { size: 64, color: '#E06A10', dot: pr(wing.pt.bottom(40)) });
     o += big('MORE TILT = MORE LIFT', 960, 840, show(t, tMore + 0.3, tFar - 0.1), '#FFFFFF', 80);
     o += big('TOO FAR', 960, 840, show(t, tFar + 0.8, tPeel), '#E0393E', 110) + big('STALL', 700, 840, show(t, tStall - 0.1, S('j1') - 0.2), '#E0393E', 170);
     // car-window hand (2D inset): a tilted hand gets pushed up by the air
@@ -521,6 +525,7 @@
     const nervous = t > tK + 0.4;
     const p = { x: -15, y: 0, s: 1, dir: 1, face: nervous ? 0.75 : 0.45, expr: nervous ? 'worried' : 'joy', look: nervous ? [0.9, -0.3] : [0.2, -0.1], outfit: OTTO, blink: blinkAt(t, 2.6), sit: 0.45, legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 }, bob: nervous ? 3 * Math.sin(t * 30) : 0 };
     p.armL = G.reach(p, 'L', [110, -192]); p.handL = 'grip';
+    if (t > S('j6', 1) - 0.05) { p.face = 0.05; p.look = [0, 0]; p.expr = 'unimpressed'; p.blink = 0; }   // deadpan stare at the camera to end
     if (!nervous) { p.armR = G.reach(p, 'R', [150, -320]); p.handR = 'grip'; }
     w += G.draw(p) + (nervous ? '' : postcard(160, -350, 0.5, -8)) + R(-40, -196, 180, 30, '#22335E', 7, 14) + R(108, -196, 24, 80, '#22335E', 6, 6) + G.drawHands(p);
     const cam = { cx: 200, cy: -300, z: lerp(1.25, 1.42, win(t, S('j5'), END)) };
