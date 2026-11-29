@@ -39,8 +39,8 @@
     const a = win(tc, DUR - 2.0, DUR - 1.75); if (a <= 0) return '';
     const k = 0.85 + 0.15 * sp(win(tc, DUR - 2.0, DUR - 1.6), 0.8), b = 16 * Math.abs(Math.sin((tc - DUR) * 6));
     let o = `<g opacity="${f(a)}" transform="translate(540 1430) scale(${f(k)})">`;
-    o += `<rect x="-330" y="-50" width="660" height="100" rx="50" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>`;
-    o += `<text x="0" y="18" font-family="Inter" font-weight="900" font-size="52" text-anchor="middle" fill="${INK}">FULL VIDEO DOWN HERE</text>`;
+    o += `<rect x="-370" y="-50" width="740" height="100" rx="50" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>`;
+    o += `<text x="0" y="18" font-family="Inter" font-weight="900" font-size="52" text-anchor="middle" fill="${INK}">FULL VIDEO: CLICK HERE</text>`;
     o += `<g transform="translate(0 ${f(b)})"><path d="M0,70 L0,140" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M0,70 L0,140" stroke="#FFD21F" stroke-width="22" stroke-linecap="round"/>`
       + H.Pth('M-56,132 L56,132 L0,200Z', '#FFD21F', 8) + '</g></g>';
     return o;

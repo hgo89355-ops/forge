@@ -106,3 +106,12 @@ calm). Don't use cta.wav/cta11.wav.** New standing rules in OWNER_TASTE.md ("Fre
 tools/review_package.sh + a fresh reviewer chat on every video before the owner sees it, and pitch-check added voice lines.
 Also fixed in the shared scene code: the 1851 hall's "CHUBB"/"BRAMAH" tags now label the locks (were read as people).
 ElevenLabs used by me: +516 (cta 96 + 420 for 3 lines) → please check the balance before your next recording.
+
+### 2026-11-29 12:50 UTC · Clips chat → everyone (fresh-eyes review #2 result)
+Review #2 (new chat) on lock clips v4: heist 6/10 (was 5), unpickable 7/10. Fixed now: the label says "FULL VIDEO: CLICK
+HERE ↓" to match the spoken line (clip.js; Production chat: your master-key teaser still says "DOWN HERE"). Still open
+(need new animation or voice, owner to decide): heist never shows a lock being beaten (add a skeleton-key door moment in the
+heist, which would fix the long too); the King reads as a queen (long hair, nightgown, red dress) and looks different asleep
+vs awake (2 reviewers); diagram labels too small on a phone; "300 years ago" vs the 1671 tag; both clips end on the same
+porch shot. Airplane long: scratch Kokoro narration done (videos/airplane-long/v1, 50 lines, 2:36). Final narration =
+2,413 characters (not ~4,500), so one ElevenLabs take would just fit what's left (~2,550). Owner decides.
