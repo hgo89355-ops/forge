@@ -24,23 +24,23 @@
   const CHAPTERS = SHOTS.filter((s) => s[3]).map((s) => [s[1], s[3]]);
 
   // ---------------- 2D: the mall escalator (side view; same set as the Short) ----------------
-  const TAN = Math.tan(Math.PI / 6), RISE = 1000, RUN = RISE / TAN, SD = 100, SPEED = 125 * Math.cos(Math.PI / 6);
+  const TAN = Math.tan(Math.PI / 6), RISE = 2000, RUN = RISE / TAN, SD = 100, SPEED = 125 * Math.cos(Math.PI / 6);
   const lineY = (x) => (x <= 0 ? 0 : x >= RUN ? -RISE : -x * TAN);
   const OTTO = { gear: true };
   const SHOP1 = { tee: '#B0262B', teeD: '#8A1E22', gear: false, phones: false, hair: 'long', hairCol: '#5A3E2B' };
   const SHOP2 = { tee: '#2E8B57', teeD: '#226B43', gear: false, phones: false, hair: 'short', hairCol: '#2B2E36' };
   const SHOP3 = { tee: '#7A3A6A', teeD: '#5A2A4E', gear: false, phones: false, hair: 'short', hairCol: '#8A5A30', hat: 'beanie', hatCol: '#E0A030' };
   function mallBack() {
-    let o = R(-3000, -3200, 9000, 3200, '#3A3346', 0);
-    for (let i = -4; i < 12; i++) { const x = i * 520; o += R(x - 90, -2880, 180, 26, '#FFE9B0', 0) + `<ellipse cx="${x}" cy="-2840" rx="200" ry="60" fill="#FFE9B0" opacity="0.12"/>`; }
+    let o = R(-3000, -3400, 9000, 3400, '#3A3346', 0);
+    for (let i = -4; i < 14; i++) { const x = i * 520; o += R(x - 90, -2880, 180, 26, '#FFE9B0', 0) + `<ellipse cx="${x}" cy="-2840" rx="200" ry="60" fill="#FFE9B0" opacity="0.12"/>`; }
     const shops = [['COFFEE', '#C86B2A'], ['SHOES', '#1E5BFF'], ['BOOKS', '#1E9E57'], ['TOYS', '#B0262B'], ['PHONES', '#7A3A6A'], ['BAKERY', '#E0A030']];
-    for (let i = -2; i < 9; i++) for (const [fy, h] of [[0, 900], [-1000, 900]]) {
+    for (let i = -2; i < 9; i++) for (const [fy, h] of [[0, 900], [-1000, 900], [-2000, 900]]) {
       const x = i * 620 - 200, [n, c] = shops[((i + 9) * (fy ? 2 : 1)) % shops.length];
       o += R(x, fy - h, 560, h, '#4A4258', 6) + R(x + 40, fy - h + 220, 480, h - 260, '#F6D9A0', 6) + R(x + 30, fy - h + 80, 500, 110, c, 6, 10) + Txt(x + 280, fy - h + 158, n, 62, '#FFFFFF');
       o += `<path d="M${x + 280},${fy - h + 220} L${x + 280},${fy - 40}" stroke="#4A4258" stroke-width="10"/>`;
     }
-    o += R(-3000, -1000, 9000, 70, '#5A5068', 0) + R(-3000, -1260, 9000, 260, '#DFF0FF', 0, 0, 'opacity="0.18"') + `<path d="M-3000,-1260 L6000,-1260" stroke="#C7CDD4" stroke-width="14"/>`;
-    for (let x = -3000; x < 6000; x += 300) o += `<path d="M${x},-1260 L${x},-1000" stroke="#9AA3AD" stroke-width="6"/>`;
+    for (const fy of [-1000, -2000]) { o += R(-3000, fy, 9000, 70, '#5A5068', 0) + R(-3000, fy - 260, 9000, 260, '#DFF0FF', 0, 0, 'opacity="0.18"') + `<path d="M-3000,${fy - 260} L6000,${fy - 260}" stroke="#C7CDD4" stroke-width="14"/>`;
+      for (let x = -3000; x < 6000; x += 300) o += `<path d="M${x},${fy - 260} L${x},${fy}" stroke="#9AA3AD" stroke-width="6"/>`; }
     o += R(-3000, 0, 9000, 1200, '#8C7E70', 0) + `<path d="M-3000,2 L6000,2" stroke="${INK}" stroke-width="8"/>`;
     for (let x = -3000; x < 6000; x += 240) o += `<path d="M${x},2 L${x - 160},1200" stroke="#7C6E60" stroke-width="5"/>`;
     return o;
@@ -52,7 +52,7 @@
     if (xr > 0.01) {
       o += `<g opacity="${f(xr)}"><path d="${panel}" fill="#1A2030"/>`;
       const off = 190;
-      for (let k = -6; k < 24; k++) {
+      for (let k = -6; k < 42; k++) {
         const x = k * SD - ph, y = lineY(x) + off; if (x < -150 || x > RUN + 160) continue;
         o += `<g transform="translate(${f(x)} ${f(y)})"><path d="M0,0 L${SD - 6},0 L${SD - 6},-26 L0,-26Z" fill="#C9CED4" stroke="${INK}" stroke-width="5"/>`;
         for (let c = 8; c < SD - 10; c += 12) o += `<path d="M${c},0 L${c},10" stroke="#9AA1AA" stroke-width="5"/>`;
@@ -63,7 +63,7 @@
     }
     o += `<path d="${panel}" fill="#B9C0C8" stroke="${INK}" stroke-width="7" opacity="${f(1 - 0.85 * xr)}"/>`;
     if (xr < 0.99) for (let x = 0; x < RUN; x += 260) o += `<path d="M${x},${f(lineY(x) + 150)} L${x + 160},${f(lineY(x + 160) + 150)}" stroke="#D5DBE1" stroke-width="10" opacity="${f(1 - xr)}"/>`;
-    for (let k = -6; k < 24; k++) {
+    for (let k = -6; k < 42; k++) {
       const x = k * SD + ph, y = lineY(x); if (x < -250 || x > RUN + 250) continue;
       const y2 = lineY(x + SD);
       o += Pth(`M${f(x)},${f(y)} L${f(x + SD)},${f(y)} L${f(x + SD)},${f(y2)} L${f(x + SD)},${f(y2 + 40)} L${f(x)},${f(y + 40)}Z`, '#C9CED4', 5);
@@ -184,7 +184,7 @@
     const hidA = win(t, tHalf, tHalf + 0.3);
     setStepMats((i, st) => (i === 0 && t > tStep - 0.1 && t < tHalf ? E.hl : (hidA > 0.5 && Math.cos(st.rotation.z) < 0.2 ? E.hid : null)));
     E.mats.blue.emissiveIntensity = 0; E.mats.light.emissiveIntensity = 0;
-    const cWide = [esc.run / 2, esc.rise / 2 - 30, 0, 1250, 8, 10], cTop = [esc.XT - 20, esc.rise - 40, -30, 620, 16, 8], cBot = [esc.XB + 40, -10, -30, 560, 10, 6];
+    const cWide = [esc.run / 2, esc.rise / 2 - 30, 0, 980, 8, 10], cTop = [esc.XT - 20, esc.rise - 40, -30, 620, 16, 8], cBot = [esc.XB + 40, -10, -30, 560, 10, 6];
     let c;
     if (t < S('m2')) c = lerpC([esc.run / 2, esc.rise / 2, 0, 1500, 20, 18], cWide, io(win(t, S('m1') - 0.3, S('m1') + 1.5)));
     else if (t < S('m4')) c = lerpC(cWide, cTop, io(win(t, S('m2') - 0.2, S('m2') + 0.8)));
@@ -198,7 +198,8 @@
     o += lab('DRIVE GEAR', esc.points.driveGear.toArray(), 640, 220, show(t, wordT('m3', 'gear'), S('m4')), '#D7262B');
     o += lab('STEP CHAIN', [esc.run * 0.7, esc.rise * 0.7 - 20, -50], 900, 860, show(t, wordT('m3', 'chain'), S('m5')), '#1F4FE0');
     const pose = esc.at(((sPos % E.L) + E.L) % E.L);
-    o += lab('UPSIDE DOWN', [pose.x, pose.y, 0], 960, 200, show(t, wordT('m5', 'upside'), S('m6')), '#E0393E');
+    o += lab('THIS STEP', [pose.x - 20, pose.y + 12, 0], 960, 300, show(t, S('m4') + 0.2, wordT('m5', 'upside') - 0.1), '#C9A21A');
+    o += lab('UPSIDE DOWN', [pose.x, pose.y, 0], 960, 300, show(t, wordT('m5', 'upside'), S('m6')), '#E0393E');
     o += lab('BOTTOM GEAR', esc.points.bottomGear.toArray(), 760, 260, show(t, wordT('m6', 'gear'), S('m7')), '#1F4FE0');
     o += big('HALF THE STEPS: HIDDEN', 960, 300, show(t, wordT('m7', 'half'), S('t0') + 0.5), '#FFFFFF', 84);
     return o;
@@ -215,7 +216,7 @@
     setStepMats((i) => (i === 0 ? E.hl : null));
     const pose = esc.at(((sPos % E.L) + E.L) % E.L);
     const cupOn = t > S('t5') - 0.4 && t < tEnd;
-    E.cupG.visible = cupOn; if (cupOn) { E.cupG.position.set(pose.x - 22, pose.y + 12, 10); E.cupG.rotation.set(0, 0, 0); }
+    E.cupG.visible = cupOn; if (cupOn) { E.cupG.position.set(pose.x - 22, pose.y + 12, 10); E.cupG.rotation.set(0, 0, 0); E.cupG.scale.setScalar(1.8); }
     const gb = 0.6 * bump(t, S('t2'), S('t3') + 0.6), gl = 0.6 * bump(t, S('t3') - 0.1, S('t4') + 1.5);
     E.mats.blue.emissive = new THREE.Color(0x1f4fe0); E.mats.blue.emissiveIntensity = gb + 0.4 * (t > S('t4') && t < S('t6') ? 1 : 0);
     E.mats.light.emissive = new THREE.Color(0x4fa3e8); E.mats.light.emissiveIntensity = gl;
@@ -231,10 +232,11 @@
     let o = '';
     o += big('WHY NO TIPPING?', 960, 300, show(t, S('t1'), S('t2')), '#FFFFFF', 90);
     const lw = show(t, wordT('t2', 'wheels') - 0.1, S('t4'));
-    o += lab('STEP WHEELS', [pose.x, pose.y, -52], 520, 230, lw, '#1F4FE0') + lab('TRAILER WHEELS', [pose.x + tw[0], pose.y + tw[1], -44], 1400, 860, lw, '#2F86D8');
+    o += lab('FRONT WHEELS', [pose.x, pose.y, -52], 520, 230, lw, '#1F4FE0') + lab('BACK WHEELS', [pose.x + tw[0], pose.y + tw[1], -44], 1400, 860, lw, '#2F86D8');
     const lt = show(t, wordT('t3', 'track') - 0.1, S('t4') + 1.8);
-    o += lab('TRACK 1', [pose.x - 60, pose.y - 60 * 0.577 - 6.5, -52], 420, 820, lt, '#1F4FE0') + lab('TRACK 2', [pose.x - 90, pose.y - 90 * 0.577 - 15.5, -44], 1480, 300, lt, '#2F86D8');
-    o += lab('STAYS LEVEL', [pose.x - 22, pose.y + 26, 10], 960, 200, show(t, wordT('t4', 'flat') - 0.1, S('t6')), '#1E9E57');
+    o += lab('FRONT TRACK', [pose.x - 60, pose.y - 60 * 0.577 - 6.5, -52], 420, 820, lt, '#1F4FE0') + lab('BACK TRACK', [pose.x - 90, pose.y - 90 * 0.577 - 15.5, -44], 1480, 300, lt, '#2F86D8');
+    o += lab("OTTO'S COFFEE", [pose.x - 22, pose.y + 40, 10], 1420, 260, show(t, S('t5') - 0.2, S('t6') + 0.5), '#C86B2A');
+    o += lab('STAYS LEVEL', [pose.x - 22, pose.y + 26, 10], 560, 260, show(t, wordT('t4', 'flat') - 0.1, S('t6')), '#1E9E57');
     o += lab('TRACKS MEET', [esc.XT - 70, esc.rise - 14, -48], 560, 220, show(t, wordT('t6', 'together') - 0.1, tEnd), '#1F4FE0');
     o += lab('FLAT FLOOR', [esc.XT - 90, esc.rise + 14, 0], 1380, 860, show(t, wordT('t6', 'floor') - 0.1, tEnd), INK);
     o += lab('COMB', esc.points.comb.toArray(), 1460, 260, show(t, wordT('t6', 'comb') - 0.1, tEnd), '#C9A21A');
@@ -271,7 +273,8 @@
     o += lab('GROOVES', [tread.x - 20, tread.y + 11, 20], 700, 220, show(t, wordT('g2', 'grooves') - 0.1, S('g4')), '#1F4FE0');
     o += lab('COMB TEETH', esc.points.comb.toArray(), 1300, 230, show(t, wordT('g3', 'comb') - 0.1, S('g4')), '#C9A21A');
     const st = show(t, tStop - 0.05, tGo);
-    o += lab('SAFETY SWITCH', [esc.XT - 20, esc.rise + 10, -48], 560, 240, show(t, tJam, tGo), '#D7262B');
+    o += lab('SAFETY SWITCH', [esc.XT - 20, esc.rise + 10, -48], 560, 240, show(t, tJam, S('g5') - 0.1), '#D7262B');
+    if (E.toy.visible) o += lab('STUCK TOY', E.toy.position.toArray(), 1400, 300, show(t, S('g4') - 0.2, S('g5') - 0.1), '#D7262B');
     if (st > 0) o += `<rect x="20" y="20" width="${W - 40}" height="${HH - 40}" fill="none" stroke="#E0393E" stroke-width="18" opacity="${f(st * (0.6 + 0.4 * Math.sin(t * 14)))}"/>` + big('STOP', 960, 520, st, '#E0393E', 170);
     o += lab('SKIRT BRUSHES', [esc.run * 0.75, esc.rise * 0.75 + 32, 52], 640, 220, show(t, wordT('g5', 'brushes') - 0.1, S('g6')), INK);
     o += lab('YELLOW EDGES', [esc.run * 0.7, esc.rise * 0.7 + 12, 0], 1320, 240, yel, '#C9A21A');
@@ -336,7 +339,7 @@
     if (t < tHK - 0.2) {
       // Moscow, Park Pobedy: 126 m at 30° (≈ 63 m deep). Ride down with Otto, then pull out to see the whole thing.
       const Lm = 126 * M2U, ang = Math.PI / 6, dx = Lm * Math.cos(ang), dy = Lm * Math.sin(ang);
-      const u = clamp01((t - S('r1') + 0.25) / 18), ox = 400 + u * dx * 0.2, oyy = (ox - 0) * Math.tan(ang);
+      const u = clamp01((t - S('r1') + 0.25) / 18), ox = 6000 + u * dx * 0.2, oyy = (ox - 0) * Math.tan(ang);
       let w = R(-6000, -9000, 44000, 9000, '#9CC3E8', 0) + R(-6000, 0, 44000, dy + 3000, '#6B5A48', 0) + R(-6000, 0, 44000, 260, '#4C7A3A', 0);
       for (let i = 0; i < 12; i++) w += R(-5000 + i * 2400, -2200 - (i % 3) * 600, 1600, 2200 + (i % 3) * 600, ['#C9C0AA', '#B9B19E', '#D9D2C0'][i % 3], 10);
       // the tunnel + escalator
@@ -449,8 +452,8 @@
     const a1 = win(t, wordT('x8', 'scala') - 0.1, wordT('x8', 'scala') + 0.2), a2 = win(t, wordT('x8', 'elevator') - 0.1, wordT('x8', 'elevator') + 0.2), merge = io(win(t, S('x9') - 0.5, S('x9') + 0.1));
     let ov = label('CHARLES SEEBERGER', 520, 240, show(t, wordT('x7', 'charles') - 0.1, S('p1') - 0.3), { size: 44 });
     ov += big('FLAT STEPS', 1300, 300, show(t, wordT('x7', 'flat') - 0.1, tName + 0.3), '#FFFFFF', 90);
-    if (merge < 1) ov += `<g opacity="${f(1 - merge)}">` + big('SCALA', lerp(1060, 1300, merge), 600, a1, '#FFD21F', 120) + big('+', 1300, 600, a1 * a2, '#FFFFFF', 120) + big('ELEVATOR', lerp(1520, 1300, merge), 600, a2, '#FFFFFF', 120) + '</g>';
-    ov += big('ESCALATOR', 1300, 600, merge, '#FFD21F', 150) + big('1st PRIZE · PARIS 1900', 1300, 860, show(t, wordT('x9', 'first') - 0.1, S('p1') - 0.3), '#FFFFFF', 76);
+    if (merge < 0.5) ov += `<g opacity="${f(1 - 2 * merge)}">` + big('SCALA', 960, 600, a1, '#FFD21F', 120) + big('+', 1250, 600, a1 * a2, '#FFFFFF', 120) + big('ELEVATOR', 1590, 600, a2, '#FFFFFF', 120) + '</g>';
+    ov += big('ESCALATOR', 1300, 600, win(merge, 0.5, 1), '#FFD21F', 150) + big('1st PRIZE · PARIS 1900', 1300, 860, show(t, wordT('x9', 'first') - 0.1, S('p1') - 0.3), '#FFFFFF', 76);
     return { world: w, cam, lights: [[300, -1500, 2200, 0.85, '#FFE2B0']], bg: '#2E3A5C', dark: 0.22, tint: '#140E08', ov };
   }
 
@@ -478,9 +481,12 @@
       cv.style.display = 'none';
       let Sx;
       if (sh[0] === 'hook') {
-        const xr = io(win(t, wordT('h1', 'upside') - 0.35, wordT('h1', 'upside') + 0.1)) * (1 - io(win(t, S('h2') + 0.2, S('h2') + 0.8)));
+        const dive = win(t, S('h3'), S('m1') - 0.3);
+        const xr = Math.max(io(win(t, 0.2, 0.6)) * (1 - io(win(t, S('h2') + 0.6, S('h2') + 1.2))), io(dive * 2));
         Sx = ride(t, xr);
-        const dive = win(t, S('h3'), S('m1') - 0.3); if (dive > 0) Sx.cam = { cx: lerp(Sx.cam.cx, Sx.q.x + 100, io(dive)), cy: lerp(Sx.cam.cy, Sx.q.y + 200, io(dive)), z: Sx.cam.z * Math.pow(6, dive * dive) };
+        const ot = win(t, wordT('h2', 'otto') - 0.1, wordT('h2', 'otto') + 0.15) * (1 - win(t, S('h3') - 0.3, S('h3')));
+        if (ot > 0) Sx.world += label('OTTO', Sx.q.x - 230, Sx.q.y - 470, ot, { size: 48, color: '#1E5BFF', dot: [Sx.q.x - 40, Sx.q.y - 400] });
+        if (dive > 0) Sx.cam = { cx: lerp(Sx.cam.cx, Sx.q.x - 40, io(dive)), cy: lerp(Sx.cam.cy, Sx.q.y + 170, io(dive)), z: Sx.cam.z * Math.pow(6, dive * dive) };
       } else if (sh[0] === 'payoff') {
         const xr = win(t, S('p1') - 0.3, S('p1') + 0.4) * (1 - io(win(t, END - 1.6, END - 0.4)));
         Sx = ride(t - END, xr);
@@ -492,7 +498,7 @@
       if (sh[0] === 'hook' && !window.CLEAN) { o += questions(t); const fl = win(t, S('m1') - 0.5, S('m1') - 0.3); if (fl > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fl)}"/>`; }
     }
     // white flash on every cut into/out of a chapter
-    const k = SHOTS.indexOf(sh), fin = k > 0 ? 1 - win(t, sh[1], sh[1] + 0.18) : 0; if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fin)}"/>`;
+    const k = SHOTS.indexOf(sh), fin = k > 0 ? 1 - win(t, sh[1], sh[1] + 0.18) : 0; if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(0.55 * fin)}"/>`;
     if (sh[3] && !window.CLEAN) { const first = SHOTS.find((s) => s[3] === sh[3]); o += H.tag(sh[3], win(t, first[1] + 0.15, first[1] + 0.5), W); }
     if (!window.NOCAP) o += captions(t);
     svg.innerHTML = o;
