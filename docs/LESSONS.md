@@ -204,3 +204,9 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-11-29: escalator long render ≈ 680 s for 4,191 frames (3D chapters ~250 ms/frame, 2D ~50 ms). Fixing one chapter = delete its
   frame range and re-run render.cjs (it skips existing frames) → ~30 s, then re-encode.
 - 2026-11-29: big on-screen titles at y < 200 collide with the chapter tag (top-left) in 16:9 → keep titles at y ≥ 250.
+- 2026-11-29 fresh-eyes review #1 (escalator long 6/10, airplane Short 7/10). Standing fixes: put an "OTTO" name tag on him the
+  first time he's named; never let the hook picture contradict the hook line (x-ray on from 0.2 s); a character riding for the whole
+  hook needs a long enough escalator (RISE 2000) or he rides off the top; labels must use the narration's words ("front/back wheels",
+  not "step/trailer"); never slide two words into each other (it spelled "SCALELEVATOR"); white cut flashes ≤ 55 %; big text away
+  from the arrow/labels it explains. Voice-only notes (Park Pobedy pronunciation, "why downhill in the morning", unfinished last
+  sentence by design for the loop) are listed for the owner, not fixed (no re-voice: "build as is").

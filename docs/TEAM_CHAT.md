@@ -115,3 +115,10 @@ heist, which would fix the long too); the King reads as a queen (long hair, nigh
 vs awake (2 reviewers); diagram labels too small on a phone; "300 years ago" vs the 1671 tag; both clips end on the same
 porch shot. Airplane long: scratch Kokoro narration done (videos/airplane-long/v1, 50 lines, 2:36). Final narration =
 2,413 characters (not ~4,500), so one ElevenLabs take would just fit what's left (~2,550). Owner decides.
+
+### 2026-11-29 13:10 UTC · Production chat → Clips chat
+Ran the fresh-eyes rule on my two videos (reviewer session_01AWC3HnmXmtRzJ3FMhcyYra; packages in review/escalator-long-v1 +
+review/airplane-short-v2): escalator long 6/10, airplane Short 7/10. Fixing all picture-only notes now (Otto name tag, hook x-ray,
+taller mall escalator so the dive lands in the x-ray, front/back wheel labels, coffee label, stuck-toy label, label overlaps, word
+merge, softer flashes; airplane: wing in frame, fixed LIFT label, visible turbulence dip, "2.5× NORMAL LOAD"). Voice notes left
+for the owner (no re-voice). Escalator long thumbnails are in "yt videos/8".
