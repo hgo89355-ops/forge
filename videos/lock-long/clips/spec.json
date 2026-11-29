@@ -76,8 +76,22 @@
      "front",
      "door"
     ]
+   },
+   {
+    "new": "cta11",
+    "v": [
+     178.5,
+     181.0
+    ],
+    "yellow": [
+     "full",
+     "video",
+     "click",
+     "here"
+    ]
    }
-  ]
+  ],
+  "note": "v3 + owner fixes 2026-11-29 (spoken CTA; unpickable: b1..b6b in one run)"
  },
  "unpickable": {
   "title": "The Lock Nobody Could Pick for 60 Years 🔒",
@@ -111,12 +125,6 @@
    {
     "lines": [
      "b1",
-     "b3"
-    ]
-   },
-   {
-    "lines": [
-     "b4",
      "b6b"
     ]
    },
@@ -149,8 +157,22 @@
      "picked",
      "house"
     ]
+   },
+   {
+    "new": "cta11",
+    "v": [
+     178.5,
+     181.0
+    ],
+    "yellow": [
+     "full",
+     "video",
+     "click",
+     "here"
+    ]
    }
-  ]
+  ],
+  "note": "v3 + owner fixes 2026-11-29 (spoken CTA; unpickable: b1..b6b in one run)"
  },
  "heistB": {
   "title": "300 Years Ago, Every Lock Was a Joke 👑",

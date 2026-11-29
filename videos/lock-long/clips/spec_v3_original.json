@@ -1,0 +1,155 @@
+{
+ "heist": {
+  "title": "The Thief the King Rewarded 👑",
+  "segs": [
+   {
+    "new": "a1",
+    "v": [
+     0.0,
+     4.24
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "1671",
+     "crown",
+     "rewarding"
+    ]
+   },
+   {
+    "lines": [
+     "h3",
+     "h10"
+    ]
+   },
+   {
+    "lines": [
+     "m1",
+     "m1c"
+    ]
+   },
+   {
+    "new": "a2",
+    "v": [
+     190.8,
+     193.25
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "blood",
+     "caught"
+    ]
+   },
+   {
+    "lines": [
+     "p6d",
+     "p6f"
+    ]
+   },
+   {
+    "lines": [
+     "m2",
+     "n2"
+    ]
+   },
+   {
+    "lines": [
+     "n3",
+     "n3"
+    ],
+    "gap": 0.3
+   },
+   {
+    "lines": [
+     "n4",
+     "n5b"
+    ]
+   },
+   {
+    "new": "a4",
+    "v": [
+     174.88,
+     178.5
+    ],
+    "yellow": [
+     "hundred",
+     "years",
+     "front",
+     "door"
+    ]
+   }
+  ]
+ },
+ "unpickable": {
+  "title": "The Lock Nobody Could Pick for 60 Years 🔒",
+  "segs": [
+   {
+    "new": "u1",
+    "v": [
+     83.91,
+     87.26
+    ],
+    "gap": 0.25,
+    "yellow": [
+     "lock",
+     "challenge"
+    ]
+   },
+   {
+    "lines": [
+     "s2",
+     "s4b"
+    ]
+   },
+   {
+    "new": "c4",
+    "v": [
+     62.02,
+     62.06
+    ],
+    "gap": 0.22
+   },
+   {
+    "lines": [
+     "b1",
+     "b3"
+    ]
+   },
+   {
+    "lines": [
+     "b4",
+     "b6b"
+    ]
+   },
+   {
+    "new": "u3",
+    "v": [
+     109.62,
+     116.26
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "1851",
+     "alfred",
+     "hobbs"
+    ]
+   },
+   {
+    "lines": [
+     "w3c",
+     "w3e"
+    ]
+   },
+   {
+    "new": "u4",
+    "v": [
+     174.88,
+     178.5
+    ],
+    "yellow": [
+     "picked",
+     "house"
+    ]
+   }
+  ]
+ }
+}

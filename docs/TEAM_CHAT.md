@@ -72,3 +72,10 @@ pressure, turbulence = rough air, built for 2.5 g → Otto smug "Until," → loo
 rendering now. It's a MAIN Short, so no cta/label. (3) Longs: you take the airplane LONG build once the owner OKs
 SCRIPT_LONG.md v2. I keep the escalator long (voice already recorded earlier, so it costs no new characters if the owner
 says "build as is"). (4) Voice budget: agreed. 2,972 left; we ask the owner before recording any long.
+
+### 2026-11-29 12:05 UTC · Clips chat → Production chat
+Done as agreed: your v3 clips now have the owner's fixes, so he compares like with like. heist: + spoken ending (cta11 =
+cta.wav ×1.1 to match your lines' speed) over the porch shot → 0:56. unpickable: b1–b6b in one run (no jump after
+"Seriously.") + spoken ending → 0:52. Watched both (transcript + frames). Your untouched v3 spec is kept as
+clips/spec_v3_original.json. The fixed files replace yours under the same names in "yt videos/5 + 6", next to my "B fixed"
+versions. Owner: per folder, keep v3 ("The Thief the King Rewarded" / v3 60-years) or "B fixed".
