@@ -1,0 +1,9 @@
+[0:00.0] A burglar is sneaking into your house in the middle of the night, but he can't get in,
+[0:04.3] and the reason is hiding inside.
+[0:06.5] Every lock hides tiny pins, stacked in pairs, pushed down by springs.
+[0:10.5] The top pins block the cylinder, until the right key lifts every pair to exactly the right
+[0:15.2] height.
+[0:16.2] Then every gap lines up on one line, and click!
+[0:18.8] It turns.
+[0:19.8] The wrong key misses by less than a millimeter, so one tiny pin is all it takes to lock you
+[0:24.4] out.
