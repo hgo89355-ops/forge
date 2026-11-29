@@ -144,3 +144,12 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   (re-rendered 9:16 from the same scene code: videos/lock-long/clips/), end with the "click here" card, and go out only
   after the long video is public. Lock topic: master-key Short counts as teaser 1; clips "The Weirdest Heist" and
   "The Lock Nobody Could Pick for 60 Years" are 2 and 3.
+
+## Scripts must follow a proven story framework (owner 2026-11-29 — "my scripts were lackluster")
+- Every script states its framework at the top and follows it: e.g. Pixar Story Spine (Once upon a time / Every day /
+  Until one day / Because of that / Until finally), "But / Therefore" links between every beat (never "and then"), open loops
+  that the explanation closes, a hook that is a MOMENT (not a fact), and an ironic callback ending.
+- The explanation should be the payoff of the story (e.g. the stall explains why the glider pioneer fell).
+- Base topic choices, hooks, titles and pacing on researched outliers (vidIQ transcripts/outliers) and say what they were.
+- Clips/teasers must make sense with ZERO context: a complete mini-story about the video's real subject, and the end card
+  says what the full video is ("THE FULL STORY OF …").

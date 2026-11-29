@@ -5,12 +5,12 @@
   const T = window.LL_LINES, WORDS = window.LL_WORDS, H = window.History2D, B = window.History2DB, F = window.FILM, G = window.Guide2D;
   const { f, clamp01, win, lerp, sp } = H.util;
   const INK = '#121317', W = 1080, HH = 1920, R_ = window.CLIP_RANGES;
-  const DUR = R_.reduce((s, [a, b]) => s + b - a, 0), END = DUR + 1.6;
+  const DUR = R_.reduce((s, [a, b]) => s + b - a, 0), END = DUR + 2.2;
   window.CLIP = { DUR, END };
   const toLong = (tc) => { let acc = 0; for (const [a, b] of R_) { if (tc < acc + (b - a)) return a + (tc - acc); acc += b - a; } return R_[R_.length - 1][1] - 0.01; };
   const inRanges = (t) => R_.some(([a, b]) => t >= a && t < b);
   // per-scene 9:16 camera tweaks (the long's cameras were framed for 16:9): [zoom factor, x shift in world units]
-  const ADJ = { gate: [0.95, 0], hall: [0.9, 60], chamber: [0.9, 0], morning: [0.85, 0], epilogue: [1.15, -40], shop: [0.85, 0], dockyard: [0.85, 0], hall1851: [0.8, 0], pricey: [0.85, 0] };
+  const ADJ = { gate: [0.95, 0], hall: [0.9, 60], chamber: [0.9, 0], morning: [0.85, 0], epilogue: [1.15, -40], shop: [0.85, 0], dockyard: [0.85, 0], hall1851: [0.8, 0], pricey: [0.85, 0], country: [0.85, 0], warded: [0.7, 115], scared: [0.9, 0], workshop: [0.85, 0], bramahModel: [0.72, 130] };
   // captions: only the words inside the clip's ranges, ≤ 3 words per chunk
   const WD = WORDS.filter((w) => inRanges(w.s));
   const chunks = []; { let cur = []; WD.forEach((w, i) => { cur.push(w); const n = WD[i + 1]; if (/[.,?!:;]$/.test(w.t) || cur.length >= 3 || !n || n.line !== w.line || (n.s - w.e) > 0.35) { chunks.push(cur); cur = []; } }); }
@@ -27,6 +27,7 @@
     const b = 26 * Math.abs(Math.sin((tc - DUR) * 7)), k = sp(win(tc, DUR, DUR + 0.4), 0.8);
     const line = (txt, y, size, col) => `<text x="0" y="${y}" font-family="Inter" font-weight="900" font-size="${size}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="18" paint-order="stroke">${txt}</text>`;
     let o = `<rect width="${W}" height="${HH}" fill="#0D1018" opacity="${f(0.72 * a)}"/>`;
+    o += `<g transform="translate(540 430) scale(${f(k)})"><rect x="-470" y="-62" width="940" height="150" rx="22" fill="#FFFFFF" stroke="${INK}" stroke-width="8"/><text x="0" y="-6" font-family="Inter" font-weight="900" font-size="46" text-anchor="middle" fill="${INK}">THE FULL STORY OF</text><text x="0" y="56" font-family="Inter" font-weight="900" font-size="46" text-anchor="middle" fill="#1E5BFF">THE LOCK ON YOUR FRONT DOOR</text></g>`;
     o += `<g transform="translate(540 700) scale(${f(k)})">` + line('IF YOU WANT TO SEE', 0, 76, '#FFFFFF') + line('THE WHOLE VIDEO,', 100, 76, '#FFFFFF') + line('CLICK HERE', 240, 120, '#FFD21F') + '</g>';
     o += `<g transform="translate(0 ${f(b)})" opacity="${f(a)}"><path d="M540,1060 L540,1440" stroke="${INK}" stroke-width="64" stroke-linecap="round"/><path d="M540,1060 L540,1440" stroke="#FFD21F" stroke-width="40" stroke-linecap="round"/>`
       + H.Pth('M400,1420 L680,1420 L540,1620Z', '#FFD21F', 12) + '</g>';

@@ -13,7 +13,7 @@
 <script src="../v3/film.js"></script>
 <script>
 // which clip: ?clip=heist | unpickable  (ranges are times in the long video)
-const CLIPS = { heist: [[0.0, 22.85], [188.47, 197.75]], unpickable: [[83.92, 100.35], [109.64, 124.75]] };
+const CLIPS = { heist: [[0.0, 15.95], [29.6, 62.0]], unpickable: [[57.4, 64.15], [74.55, 100.3], [109.64, 124.75]] };
 window.CLIP_RANGES = CLIPS[new URLSearchParams(location.search).get('clip') || 'heist'];
 </script>
 <script src="clip.js"></script>
