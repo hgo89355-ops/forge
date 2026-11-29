@@ -83,7 +83,7 @@ add(whoosh(0.6), S_('p2') + 0.5, 1.0); add(thud(70, 0.5), S_('p2') + 1.3, 1.1)
 # monk: wind on the tower, glide whoosh, landing thud + crack
 add(wind(S_('p7') - S_('p4'), 1.0), S_('p4')); add(whoosh(1.2), S_('p5'), 0.8); add(thud(80, 0.4), S_('p6') - 0.1, 1.0); add(metal_tick(1400, 0.1), S_('p6'), 0.6)
 # map + ship
-add(waves(S_('t1') - S_('p8') + 0.2), S_('p8') - 0.1); add(stamp(), at('p8', 'weeks'), 0.4)
+add(waves(S_('t1') - at('p7', 'without') + 0.2), at('p7', 'without') - 0.1); add(stamp(), at('p7', 'weeks'), 0.4)
 # inventors' table: murmur, paper, X-stamps
 add(crowd(S_('g1') - S_('t1'), 0.6), S_('t1')); add(wood(0.4), S_('t2'), 0.6)
 for k in range(4): add(stamp(), S_('t3') + k * 0.18, 0.5)

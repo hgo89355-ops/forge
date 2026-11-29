@@ -121,7 +121,7 @@
     return { world: w, cam, lights: [[0, -6000, 30000, 0.9, '#FFF2D0']], bg: '#B9CCE6', dark: 0.05, tint: '#140E08', ov };
   }
   function sceneShip(t) {   // the world was huge: London → Egypt on a map, then weeks on a rolling ship, Otto seasick
-    const tS = S('p8');
+    const tS = wordT('p7', 'without') - 0.1;   // map on "Otto still had to get to Egypt", ship on "Without wings…"
     if (t < tS - 0.1) {
       let w = R(-2000, -1200, 4000, 2400, '#5DA9D6', 0);
       w += Pth('M-900,-700 C-700,-800 -500,-650 -520,-450 C-560,-250 -700,-150 -760,-300 C-820,-450 -1000,-550 -900,-700Z', '#7FB069', 8);   // Britain-ish
@@ -141,7 +141,7 @@
     for (let i = 0; i < 8; i++) { const x = -3000 + i * 800 + ((t * 300) % 800); w += Pth(`M${x},${f(120 + 30 * Math.sin(t * 2 + i))} q200,-120 400,0 q200,120 400,0 L${x + 800},800 L${x},800Z`, '#3E7FB8', 8); }
     w += Txt(560, -720, '🤢', 0, 'none');
     const cam = { cx: 200, cy: -350, z: 0.85 };
-    return { world: w, cam, lights: [[0, -1500, 2500, 0.9, '#FFF2D0']], bg: '#8FB8DE', dark: 0.05, tint: '#140E08', ov: big('WEEKS AT SEA', 960, 240, show(t, wordT('p8', 'weeks') - 0.1, S('t1') - 0.2), '#FFFFFF', 100) };
+    return { world: w, cam, lights: [[0, -1500, 2500, 0.9, '#FFF2D0']], bg: '#8FB8DE', dark: 0.05, tint: '#140E08', ov: big('WEEKS AT SEA', 960, 240, show(t, wordT('p7', 'weeks') - 0.1, S('t1') - 0.2), '#FFFFFF', 100) };
   }
   // the inventors' table: Otto + four inventors, every plan crashes
   const INV = [
