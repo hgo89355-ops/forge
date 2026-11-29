@@ -202,3 +202,17 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   (videos/escalator-long/v1/recut.py), then every line re-transcribed and checked word-for-word before rendering.
 - **It must be engaging, not just correct.** The owner found the escalator video boring to watch: keep the character present
   (Otto's reactions on the big facts), camera punch-ins on every new fact, something new every 2–3 s.
+
+## Airplane long notes (owner 2026-11-29, evening, on draft 3)
+- **No robotic voices.** Kokoro sounds robotic: never ship it, not even for a long video. Use ElevenLabs Liam (or the owner's
+  own voice).
+- **Scale, again:** the character must never look smaller than furniture. Desks ≈ 1.2 m wide × 0.72 m high (300 × 180 units),
+  tables 0.72 m, people stand BEHIND tables (draw the table after them).
+- **Every attempt is named and its failure given in one short line** ("Plan 1: Leonardo da Vinci's flapping machine: human
+  arms too weak."), and each gets its own quick picture.
+- **Flying looks like flying:** a gliding person is horizontal, wings spread, bobbing, not standing upright while sliding down
+  a diagonal. Falls build up and tumble (pitch up → nose over → tumble → impact), never a sudden flip.
+- **Questions get their own beat:** "Why did the air let go?" ‖ pause ‖ "Hold that thought." (two lines).
+- Avoid flat death statements ("He died the next day"): say it with weight but simply ("…and never flew again").
+- Props must make sense: no unexplained sticks; a ship has a real railing that he leans on.
+- Overall: it must feel professional and fast; slow, unclear animation reads as amateur.
