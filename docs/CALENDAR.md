@@ -75,3 +75,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-11-29: Escalator Short v4 (0:22): gag removed, true loop (sentence + frame), dry irony ending; sent, waiting for owner ✓.
 - 2026-11-29: owner ✓ escalator Short v4 → ready in the upload queue.
 - 2026-11-29: Master-key teaser v1 (0:30, ElevenLabs Liam, 3D master wafers, end card) sent; waiting for owner ✓. Escalator long script v1 ✓ by owner → build started.
+- 2026-11-29: Lock clips made (The Weirdest Heist, The Lock Nobody Could Pick for 60 Years) → lock topic complete (Short + long + 3 teasers/clips). Airplane Short sample script sent.

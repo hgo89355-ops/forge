@@ -9,6 +9,8 @@ The task only touches rows marked **ready**, and updates this file after every u
 | 2 - lock long | Long (16:9, 3:18) | The 2,700-Year-Old Trick That Keeps Burglars Out of Your House | ready | Thumbnail A main, B + C in Test & Compare; chapters in chapters.txt. Publish this BEFORE the Short. |
 | 3 - escalator short | Short (9:16, 0:22, true loop) | Escalator Steps Secretly Flip Upside Down 😱 | ready | Main Short (no teaser card). |
 | 4 - master key short | Short (9:16, 0:29) | One Key Opens Every Door in the Building | waiting for owner ✓ | Stand-alone Short (different idea → no card); Related video = lock long once it is out. A "click here" card version is in the folder too. |
+| 5 - lock clip heist | Clip (9:16, 0:34) | The Weirdest Heist in History 👑 | waiting for owner ✓ | CLIP of the lock long (+ click-here card). Post ONLY after the lock long is public; Related video = lock long. |
+| 6 - lock clip unpickable | Clip (9:16, 0:33) | The Lock Nobody Could Pick for 60 Years | waiting for owner ✓ | CLIP of the lock long (+ click-here card). Post ONLY after the lock long is public; Related video = lock long. |
 
 ## The routine (planned; see docs/AUTOPILOT_PLAN.md)
 Every 3 days: take the next **ready** video → upload as Unlisted with title, description, chapters, thumbnail → wait

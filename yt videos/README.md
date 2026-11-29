@@ -8,3 +8,4 @@ The future autopilot task reads **UPLOAD_QUEUE.md** to see what's ready and what
   chapters.txt and 3 thumbnails (A main, B/C for Test & Compare; see THUMBNAILS.md).
 - 3 - escalator short: "Escalator Steps Secretly Flip Upside Down.mp4" (v4, 0:22, true loop) — ready (owner ✓ 2026-11-29).
 - 4 - master key short: "One Key Opens Every Door in the Building.mp4" (v2, 0:29, stand-alone) + card version — waiting for owner ✓.
+- 5 - lock clip heist / 6 - lock clip unpickable: clips of the lock long with the click-here card — waiting for owner ✓; post only after the lock long.
