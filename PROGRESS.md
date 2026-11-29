@@ -1,6 +1,13 @@
 # Progress
 
 ## Now
+- **2026-11-29 night: Airplane LONG v5** (owner away: "fix the first part", then fresh-eyes review v4 = 6.5/10). Done: Liam voice
+  (not Kokoro), real scale, new opening (jump → broken leg → "people tried this for 1,000 years"), Eilmer really flies, named plans
+  (Leonardo / Montgolfier / Maxim) each with a short failure, glider pitches up → tumbles (pilot stays with the glider to the
+  ground), "Why did the air let go?" ‖ "Hold that thought.", big Langley splashes with the camera following, brighter workshop +
+  gull + "LILIENTHAL'S TABLES" + bigger wind tunnel, Otto reaction bubbles in every history chapter, Flyer redrawn (2 wings in
+  depth, props, rudder, elevator) + pilot in the 12 s replay, big cockpit pilot, Europe/Africa map, 2 s closing beat.
+  SOURCES.md written. Next: fresh-eyes review of v5 → owner ✓.
 - **2026-11-29 late: Escalator LONG v5** (owner: brandy + coffee cut as unfunny; clipped words fixed by re-cutting every line at real
   silences (recut.py) + word-by-word check; more engaging: Otto reaction bubbles, camera punch-ins, ONE isolated step + level line for
   the two tracks, Otto's own sneaker jams the comb, Moscow tunnel + clock, bigger Hong Kong escalator). Fresh-eyes #3 on v4: 6/10.

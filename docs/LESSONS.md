@@ -219,3 +219,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-11-29: owner + 3 fresh-eyes reviews agree on what makes our long videos boring: the character disappears after the hook,
   static two-person rooms, and fact-list chapters. Fix pattern: keep Otto on screen or reacting (bubble) in every chapter, give
   every person an action on every beat, and show the ONE thing being explained in isolation (one step, one wing).
+- 2026-11-29: a shared `ottoBubble(t, [[time, expr]], id, x)` helper made it cheap to keep the guide reacting in every history
+  chapter; move it to the right side (x 1730) when people stand bottom-left. A side-view Wright Flyer reads as a ladder: draw both
+  wings as parallelograms seen slightly from above + props + rudder. Splashes need a tall water plume, not rings.
