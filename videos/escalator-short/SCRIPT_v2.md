@@ -1,6 +1,6 @@
 # Escalator Short — script v2 (2026-11-29) · 9:16 · target 28–33 s · a MAIN Short (no teaser end card)
 
-**Title:** "Escalator Steps Secretly Flip Upside Down" (vidIQ 2026-11-18: escalator Shorts 31× / 24× / 12× outliers —
+**Title:** "Escalator Steps Secretly Flip Upside Down 😱" (vidIQ 2026-11-18: escalator Shorts 31× / 24× / 12× outliers —
 see docs/CALENDAR.md). Alt: "Where Do Escalator Steps Go When They Disappear?"
 **Rules applied (docs/OWNER_TASTE.md):** story hook in the 1st second · narrator only · Liam ~1.1× · tight pauses ·
 faces always show a feeling · props in hands · real physics (escalator3d.js is physically driven) · light "heh" ·

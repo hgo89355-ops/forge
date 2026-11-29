@@ -111,7 +111,10 @@
     const expr = t < wordT('e1', 'thousand') ? 'unimpressed' : t < S('e1b') - 0.1 ? 'unimpressed' : look > 0.5 ? 'curious' : 'unimpressed';
     let w = mallBack(t, q.x) + riders(tt) + escalator(tt, 0);
     w += drawOttoRide(tt, expr, { look: look > 0.5 ? [0.6, 1] : [0.6, 0], face: 0.55, headTilt: 0.12 * look });
-    const cam = { cx: q.x + lerp(-40, 0, io(win(t, 0, 4))), cy: q.y - 330, z: lerp(1.55, 1.5, win(t, 0, 4)) };
+    // vidIQ pattern (escalator outliers 31×/24×/12×): open on ONE small visible detail — the moving steps under his sneakers —
+    // then tilt up to Otto's bored face as the story starts (frame 1 already moves; no static title card)
+    const up = io(win(t, 0.5, 1.7));
+    const cam = { cx: q.x + lerp(70, 0, up), cy: lerp(q.y + 10, q.y - 330, up), z: lerp(3.4, 1.5, up) };
     return { world: w, cam, lights: lights2d(), bg: '#3A3346', dark: 0.28, tint: '#140E08' };
   }
   function sceneXray(t) {
