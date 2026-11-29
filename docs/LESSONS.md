@@ -229,3 +229,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   gone and hand the owner the script-level notes; repeated reviews of the same cut give diminishing returns.
 - 2026-11-29: speeding a finished long 1.1× in ffmpeg (setpts + atempo) keeps captions/animation in sync for free and the Liam
   voice still transcribes word-perfect; ambient SFX beds hurt more than they help in narration videos.
+- 2026-11-29: a one-word ElevenLabs take ("Sooo...", 7 chars) + ffmpeg atempo=0.6 + RMS-matched to its neighbour line slots into
+  the one-take Liam voice without a seam; everything after it shifts by a constant (check old vs new words.js).

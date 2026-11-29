@@ -220,10 +220,12 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 ## Sound + pace (owner 2026-11-29, on airplane long v7)
 - **No ambient sound beds:** wind, air hiss, waves, crowd murmur, motor hum and flutter loops are annoying and make it hard to
   concentrate. Keep only short hits on real events (thud, splash, stamp, pop, warning beep, ending ting), mixed low (0.3).
-- **Long videos play at ~1.1× speed:** after the normal mix, speed the whole finished video up 1.1× (ffmpeg setpts=PTS/1.1 +
-  atempo=1.1); check the voice still transcribes cleanly.
+- **Long videos play at ~1.085× speed** (owner 2026-11-29: 1.1× was a touch fast): after the normal mix, speed the whole finished video up 1.085× (ffmpeg setpts=PTS/1.085 +
+  atempo=1.085); check the voice still transcribes cleanly.
 - **Seated characters sit IN the seat:** hips on the cushion, back against the backrest, armrest at elbow height (not chest),
   feet on the floor, every seat has legs.
+- **Questions that set up a payoff get a drawn-out "Sooo…"** (~0.8 s) before them: "Sooo… why did the air let go?" ‖ pause ‖ "Hold that thought."
+- **Machines face the way they move**, and people on them sit/lie the real way (the 1903 Flyer: pilot lying flat on the lower wing, head forward).
 ## Heist + King (owner ✓ 2026-11-29)
 - The heist now beats a LOCK: a silent 1.5 s beat after "…to the King's bedroom" where Otto opens the bedroom doors with a
   filed-down skeleton key (label "SKELETON KEY", CLICK!, doors swing open). Story beats must SHOW the problem the video is about.

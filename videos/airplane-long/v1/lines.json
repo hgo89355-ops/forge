@@ -133,6 +133,13 @@
   "tempo": 1.1
  },
  {
+  "id": "g8s",
+  "say": "Sooo...",
+  "gap": 0.12,
+  "voice": "liam",
+  "tempo": 1.0
+ },
+ {
   "id": "g8",
   "say": "Why did the air let go?",
   "gap": 0.65,

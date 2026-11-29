@@ -1,6 +1,9 @@
 # Progress
 
 ## Now
+- **2026-11-29 night: Airplane LONG v9 (2:15)** — owner: "Sooo… why did the air let go?" (new 7-char Liam clip, stretched to
+  ~0.8 s, line g8s), 1903 Flyer now faces the way it flies with Orville lying prone on the lower wing, last second cut, speed
+  1.085× (not 1.1×). ElevenLabs ≈ 21 chars left until ~Dec 22. In "yt videos/9" (v8 → old drafts). Next: owner ✓.
 - **2026-11-29 evening: Airplane LONG v8 (2:13)** — owner: plane-seat scene looked weird → rebuilt (Otto sits in a properly sized
   seat, armrest at elbow height, seat in front); wind/air/water/crowd/hum SFX cut (hits only, mixed lower); whole video 1.1×.
   In "yt videos/9" (v7 → old drafts). Next: owner ✓.

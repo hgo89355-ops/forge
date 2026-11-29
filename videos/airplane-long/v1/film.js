@@ -17,7 +17,7 @@
     const say = (window.LL_SAY || {})[id]; if (!say) return T[id][0];
     const i = say.toLowerCase().indexOf(txt); return i < 0 ? T[id][0] : lerp(T[id][0], T[id][1], i / say.length);
   }
-  const END = S('j6', 1) + 2.0;
+  const END = S('j6', 1) + 1.0;
   const SHOTS = [
     ['room', 0, wordT('p1', 'built') - 0.1, ''],
     ['tower', wordT('p1', 'built') - 0.1, S('p3') - 0.1, 'THEY FELL'],
@@ -316,15 +316,20 @@
   // the Wright brothers: 9 days later at Kitty Hawk; the bike shop; control (wing twist); wind tunnel; 12 s / 120 ft
   const WIL = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'bald', hairCol: '#4A3426', coat: '#3B3026', cravat: true };
   const ORV = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#4A3426', mustache: true, coat: '#4A4A50', cravat: true };
-  function flyer(x, y, ang = 0, s = 1, twist = 0) {   // the 1903 Flyer, seen slightly from above: two fabric wings, front elevator, twin rudder, two pusher props
+  function flyer(x, y, ang = 0, s = 1, twist = 0, pilot = false) {   // the 1903 Flyer, seen slightly from above: two fabric wings, front elevator, twin rudder, two pusher props
     const DX = 90, DY = -70, CR = '#EDE2C6', WD = '#8A6A4A';
     const wing = (yy, c) => Pth(`M-520,${yy} L480,${yy} L${480 + DX},${yy + DY} L${-520 + DX},${yy + DY}Z`, c, 6);
-    let o = `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)}) scale(${s})">`;
+    let o = `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)}) scale(${-s} ${s})">`;
     o += wing(50, '#E2D6B8');   // lower wing
     for (const px of [-420, -220, 0, 220, 420]) o += `<path d="M${px},50 L${px + twist * (px / 420) * 30},-120 M${px + DX},${50 + DY} L${px + DX + twist * (px / 420) * 30},${-120 + DY}" stroke="${WD}" stroke-width="7"/>`;
     o += `<path d="M-500,20 L-760,-20 M-440,-60 L-700,-80" stroke="${WD}" stroke-width="6"/>` + Pth('M-820,-40 L-660,-40 L-600,-90 L-760,-90Z', CR, 5);   // front elevator on outriggers
     o += `<path d="M480,20 L680,-30 M480,-100 L680,-60" stroke="${WD}" stroke-width="6"/>` + R(660, -150, 26, 180, CR, 5) + R(700, -190, 26, 180, CR, 5);   // twin rudder
     for (const [px, py] of [[440, -40], [480 + DX * 0.6, -40 + DY * 0.6]]) o += `<ellipse cx="${px}" cy="${py}" rx="22" ry="95" fill="${WD}" fill-opacity="0.35" stroke="#121317" stroke-width="4"/>`;   // spinning props
+    if (pilot) {   // Orville lying flat on his belly on the lower wing, head to the front, hands on the elevator lever (how the 1903 Flyer was flown)
+      const pr = { x: 200, y: -10, s: 0.8, dir: 1, face: 0.65, expr: 'determined', outfit: ORV, blink: 0, ...standLegs(8) };
+      pr.armR = { x: 60, y: -170, bend: 0.2 }; pr.armL = { x: 40, y: -160, bend: 0.2 };
+      o += `<g transform="scale(-1 1) rotate(84 200 -10)">` + G.draw(pr) + '</g>';
+    }
     o += wing(-120, CR) + '</g>';   // upper wing on top
     return o;
   }
@@ -337,9 +342,7 @@
       w = R(-4000, -3000, 9000, 3000, '#C9D9EA', 0) + Pth('M-4000,0 C-2000,-160 0,60 2000,-80 C3000,-140 4000,-40 5000,0 L5000,800 L-4000,800Z', '#E9D9AE', 10);
       w += `<path d="M-1200,-5 L2400,-5" stroke="#8A6A4A" stroke-width="10" stroke-dasharray="40 20"/>`;   // launch rail
       w += `<ellipse cx="${f(fx)}" cy="10" rx="${f(380 - 80 * lift)}" ry="22" fill="#000" opacity="${f(0.25 - 0.1 * lift)}"/>`;   // shadow on the sand
-      w += flyer(fx, fy, -2 - 3 * lift, 0.7);
-      const lo = { x: fx - 40, y: fy + 40, s: 0.8, dir: 1, face: 0.6, expr: 'determined', outfit: ORV, blink: 0, ...standLegs(10) };
-      w += `<g transform="rotate(-84 ${f(fx - 40)} ${f(fy + 40)})">` + G.draw(lo) + '</g>';   // Orville lying on the lower wing, flying it
+      w += flyer(fx, fy, -2 - 3 * lift, 0.7, 0, true);
       const pw = { x: fx + 420, y: 0, s: 1, dir: 1, face: 0.5, expr: 'surprised', outfit: WIL, blink: 0, ...gait(u * 300, 'run', t, { dir: 1 }) }; w += G.draw(pw);
       cam = { cx: lerp(-200, fx + 100, 0.45), cy: -380, z: 0.72 };
       for (let k = 0; k < 8; k++) { const sx = fx - 300 - ((t * 500 + k * 90) % 700); w += `<ellipse cx="${f(sx)}" cy="${f(-20 - (k % 3) * 18)}" rx="40" ry="10" fill="#E9D9AE" opacity="${f(0.6 * lift)}"/>`; }   /* sand blowing back */
@@ -494,9 +497,7 @@
     const tM = S('j4');
     if (t < tM - 0.1) {
       const fx = -250 + 160 * (t - S('j3')), fy = -300 + 12 * Math.sin(t * 3);
-      let w = R(-4000, -3000, 9000, 3000, '#C9D9EA', 0) + Pth('M-4000,0 C-2000,-160 0,60 2000,-80 L5000,0 L5000,800 L-4000,800Z', '#E9D9AE', 10) + `<ellipse cx="${f(fx)}" cy="10" rx="300" ry="20" fill="#000" opacity="0.15"/>` + flyer(fx, fy, -2, 0.7);
-      const lo = { x: fx - 40, y: fy + 40, s: 0.8, dir: 1, face: 0.6, expr: 'determined', outfit: ORV, blink: 0, ...standLegs(10) };
-      w += `<g transform="rotate(-84 ${f(fx - 40)} ${f(fy + 40)})">` + G.draw(lo) + '</g>';
+      let w = R(-4000, -3000, 9000, 3000, '#C9D9EA', 0) + Pth('M-4000,0 C-2000,-160 0,60 2000,-80 L5000,0 L5000,800 L-4000,800Z', '#E9D9AE', 10) + `<ellipse cx="${f(fx)}" cy="10" rx="300" ry="20" fill="#000" opacity="0.15"/>` + flyer(fx, fy, -2, 0.7, 0, true);
       return { world: w, cam: { cx: fx, cy: -300, z: 0.6 }, lights: [[0, -2000, 5000, 0.9, '#FFF2D0']], bg: '#C9D9EA', dark: 0.05, tint: '#140E08', ov: big('12 SECONDS · 1903', 960, 250, show(t, S('j3'), tM - 0.1), '#FFFFFF', 100) };
     }
     let w = R(-4000, -3000, 9000, 4000, '#05070D', 0); for (let i = 0; i < 60; i++) w += Circ(-3000 + (i * 397) % 6000, -2600 + (i * 211) % 2300, 6, '#E8ECF5', 0);

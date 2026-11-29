@@ -196,3 +196,4 @@ sleeping King now shows the beard (fuller beard, face turned to camera); "almost
 doors swinging open with warm light + "click!" pops (history2d_b.js building()/warded street); wards diagram framed at 0.55 in
 9:16 so labels stay inside. Long lock video spliced (10–32 s, 55–58 s, 190 s–end) and heist clip re-rendered. Voice-only notes
 ("300 years" vs 1671, "100 years from when?", a more specific CTA) wait for voice characters (~Dec 22).
+- 2026-11-29 (Production chat): Airplane LONG v9 in yt videos/9 ("Sooo…" line, Flyer fix, 1.085× speed). ElevenLabs ~21 chars left.
