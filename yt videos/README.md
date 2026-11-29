@@ -6,3 +6,4 @@ The future autopilot task reads **UPLOAD_QUEUE.md** to see what's ready and what
 - 1 - lock short: "Why a Burglar's Key Can't Open Your Door.mp4" (v21) — ready.
 - 2 - lock long: "The 2,700-Year-Old Trick That Keeps Burglars Out of Your House.mp4" (v5, 3:18) — ready, with
   chapters.txt and 3 thumbnails (A main, B/C for Test & Compare; see THUMBNAILS.md).
+- 3 - escalator short: "Escalator Steps Secretly Flip Upside Down.mp4" (v2, 0:30) — waiting for owner ✓.

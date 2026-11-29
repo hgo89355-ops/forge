@@ -166,3 +166,9 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - Emotional single lines (ViewMax Liam): stability 0, style 100, speaker boost; record 3 takes in one batch and pick by
   numbers (loudness jump on the key word, pitch swing, no gap > 0.05 s between words). "..." in the text makes him pause
   (owner disliked "Sixteen... DAYS") — write "Sixteen DAYS!!" instead.
+- 9:16 Shorts on the v3 pipeline: copy tools/ + assemble/align/make_video from videos/lock-long/v3, set the viewport to
+  1080×1920 in render.cjs/still.cjs, start the voice at 0.08 s. 30 s Short = 906 frames ≈ 6 min (3D frames are the slow part).
+- Escalator3D in a cutaway: drive the whole loop by the followed step's loop position (cuts may jump), tint tread + cleats
+  (children 0–18) to highlight a step; cameras need dist ≥ 330 cm or the wheels fill the frame.
+- Installing yt-dlp / downloading YouTube videos to study outliers was blocked by the safety check (2026-11-29): use vidIQ
+  transcripts (5 credits each) for competitor hook/pacing research instead.

@@ -146,4 +146,4 @@
   run → white-flash dive into the 3D cutaway (Escalator3D; followed step glows yellow, coffee cup stays level on the
   slope, labels) → stairs payoff (Otto stomps up annoyed, rider sips coffee, Otto wheezes) + "Heh." · sfx_esc.py (no music).
 - Still sheet sent (videos/escalator-short/v2/stills/escalator_v2_sheet.jpg). Next on ✓: node tools/render.cjs <dir> 0 30.21 4
-  && ./make_video.sh <dir> renders/escalator-v2.mp4, watch it, send, copy to "yt videos/3 - escalator short/".
+  — DONE: rendered, checked, sent; in "yt videos/3 - escalator short/" + UPLOAD_QUEUE (waiting for owner ✓).
