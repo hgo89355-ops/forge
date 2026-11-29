@@ -58,7 +58,7 @@
     o += R(372, -150, 110, 30, '#22335E', 6, 6) + R(400, -120, 22, 120, '#555A66', 5, 0);
     return o;
   }
-  function seatBack() { return Pth('M-150,-470 C-150,-505 -66,-505 -66,-470 L-46,-150 L-170,-150Z', '#2B3F73', 6) + R(-146, -478, 86, 62, '#EDEDED', 5, 18) + R(-180, -165, 300, 50, '#2B3F73', 6, 14) + R(-150, -115, 30, 115, '#555A66', 5, 0); }
+  function seatBack() { return Pth('M-150,-470 C-150,-505 -66,-505 -66,-470 L-46,-150 L-170,-150Z', '#2B3F73', 6) + R(-146, -478, 86, 62, '#EDEDED', 5, 18) + R(-180, -135, 270, 46, '#2B3F73', 6, 14) + R(-150, -89, 30, 89, '#555A66', 5, 0); }
   function armrest() { return R(-40, -222, 150, 24, '#22335E', 6, 12) + R(60, -222, 22, 70, '#22335E', 6, 6); }
   // the shake: strong for the drop, gone by "smooth again"
   const shakeAmp = (tr) => (tr < 0 ? 0 : win(tr, 0, 0.08) * (1 - io(win(tr, 1.7, 2.6))));
@@ -71,8 +71,8 @@
       else { expr = 'suspicious'; face = 0.75; look = [0.9, -0.4]; headTilt = -0.06; }
     } else if (tr > -0.25) { expr = 'smug'; }
     const ox = 20 + 6 * amp * noise(tr * 9, 3), oy = -2 + 10 * amp * noise(tr * 11, 5);
-    const p = { x: ox, y: oy - 103, s: 1, dir: 1, face, expr, look, headTilt, blink: tr >= 0 && tr < 2.6 ? 0 : blinkAt(tr + 50, 2.7), outfit: OTTO,
-      sit: 1, legL: { x: 120, y: 145, bend: 0.4 }, legR: { x: 150, y: 145, bend: 0.4 }, lean: -0.05 - 0.08 * amp, bob: 8 * amp * noise(tr * 13, 9) };
+    const p = { x: ox, y: oy, s: 1, dir: 1, face, expr, look, headTilt, blink: tr >= 0 && tr < 2.6 ? 0 : blinkAt(tr + 50, 2.7), outfit: OTTO,
+      sit: 0.45, ...(window.LEGS || { legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 } }), lean: -0.05 - 0.08 * amp, bob: 8 * amp * noise(tr * 13, 9) };
     // right hand: the coffee; sip in the ending
     const sip = phase === 'end' ? bump(tr, S('a10') - END + 0.5, S('a10') - END + 1.7) : 0;
     const cupAt = [ox + 128 - 40 * sip + 10 * amp * noise(tr * 15, 2), oy - 262 - 95 * sip];
@@ -183,7 +183,7 @@
   }
   function render3d(t) {
     const { r, s, wing, glowTop, glowBot, arrow, shaft, head, tubes, parts, down, cam } = E;
-    const tFlow = wordT('a5', 'racing'), tDown = wordT('a5', 'downward'), tLift = S('a6'), tP = S('a7'), tTurb = S('a8'), tTE = S('a9');
+    const tFlow = wordT('a5', 'racing'), tDown = wordT('a5b', 'downward'), tLift = S('a6'), tP = S('a7'), tTurb = S('a8'), tTE = S('a9');
     const flowA = win(t, tFlow - 0.2, tFlow + 0.4);
     const turb = win(t, tTurb, tTurb + 0.5) * (1 - win(t, tTE, tTE + 0.9));
     // wing bob in the rough air (the "drop you feel" dips it on "drop")
@@ -284,7 +284,7 @@
       o += view(Cx.world, Cx.cam, W, HH, '#1A1822') + lighting(cabinLights, Cx.cam, W, HH, 0.35, '#140E08');
       o += overlays2d(t, Cx, open);
     }
-    o += captions(t);
+    if (!window.NOCAP) o += captions(t);
     svg.innerHTML = o;
   };
 })();

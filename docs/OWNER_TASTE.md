@@ -175,3 +175,9 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Open on **Otto staring at a pyramids postcard**, then Otto builds feather wings, jumps and falls; then Otto and a bunch of
   others sit together trying to find a way to get to Egypt / another country; then the real history (attempts → the brothers →
   the physics). Claude picks the best version of the rest.
+
+## Airplane Short v1 notes (owner 2026-11-29)
+- **Seated characters need full-length legs with feet on the floor** (Guide2D: pose.y = the floor, `sit ≈ 0.45` for a chair;
+  `sit: 1` = sitting on the ground and makes legs look stubby).
+- **A comma between two halves of a sentence needs a small audible pause** ("…500 miles an hour, ‖ it throws…"): split such
+  lines in two (≈ 0.3 s gap) instead of squeezing all inner pauses to 0.2 s.

@@ -10,7 +10,8 @@ L=[('a1',0.0,2.56,"Thirty-five thousand feet up, the plane suddenly drops.","35,
 ('a3c',11.54,12.58,"How is it even staying up?",None,0.35),
 ('a4',13.2,13.76,"Look at the wing.",None,0.2),
 ('a4b',14.3,15.96,"It's tilted up a little, and it's curved.",None,0.3),
-('a5',16.76,20.68,"Racing forward at over five hundred miles an hour, it throws a huge river of air downward.","Racing forward at over 500 miles an hour, it throws a huge river of air downward.",0.3),
+('a5',16.76,18.8,"Racing forward at over five hundred miles an hour,","Racing forward at over 500 miles an hour,",0.3),
+('a5b',18.86,20.68,"it throws a huge river of air downward.",None,0.3),
 ('a6',21.3,23.56,"Push air down, and the air pushes the wing up.",None,0.2),
 ('a6b',24.6,25.28,"That's lift.",None,0.38),
 ('a7',26.52,31.04,"On top, the air speeds up and the pressure drops, so the wing gets pulled up too.",None,0.38),
@@ -21,7 +22,7 @@ L=[('a1',0.0,2.56,"Thirty-five thousand feet up, the plane suddenly drops.","35,
 ('a10',44.2,47.14,"Now Otto knows all of this, so he's totally calm.",None,0.18),
 ('a10b',48.36,49.0,"Until,",None,0.0)]
 win=int(0.02*SR)
-def shrink(x,maxgap=0.2,thr=0.012):
+def shrink(x,maxgap=0.28,thr=0.012):
     e=np.array([np.abs(x[i:i+win]).max() for i in range(0,len(x),win)]); loud=e>thr; out=[]; i=0
     while i<len(loud):
         j=i

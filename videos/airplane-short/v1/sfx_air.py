@@ -39,7 +39,7 @@ add(boom(), at('a3b', '400'), 0.9)
 add(whoosh(0.55), T3 - 0.45, 1.0)                                                  # into the window
 # --- 3D
 add(air(T3E - at('a5', 'racing') + 0.2, 1.0), at('a5', 'racing') - 0.1)
-for w_ in [('a4b', 'tilted'), ('a4b', 'curved'), ('a5', 'downward'), ('a6b', 'lift'), ('a7', 'pressure'), ('a9', 'built')]: add(pop(), at(*w_), 0.5)
+for w_ in [('a4b', 'tilted'), ('a4b', 'curved'), ('a5b', 'downward'), ('a6b', 'lift'), ('a7', 'pressure'), ('a9', 'built')]: add(pop(), at(*w_), 0.5)
 add(whoosh(0.4), at('a6', 'pushes'), 0.6)
 add(rumble(T['a8c'][1] - T['a8'][0] + 0.6) * 0.5, T['a8'][0], 0.7); add(thud(70, 0.4), at('a8c', 'drop'), 0.8)
 add(whoosh(0.4), T3E - 0.3, 0.8)                                                   # back to the cabin

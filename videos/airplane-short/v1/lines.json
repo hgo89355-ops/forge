@@ -52,11 +52,18 @@
  },
  {
   "id": "a5",
-  "say": "Racing forward at over five hundred miles an hour, it throws a huge river of air downward.",
+  "say": "Racing forward at over five hundred miles an hour,",
   "gap": 0.3,
   "voice": "liam",
   "tempo": 1.2,
-  "show": "Racing forward at over 500 miles an hour, it throws a huge river of air downward."
+  "show": "Racing forward at over 500 miles an hour,"
+ },
+ {
+  "id": "a5b",
+  "say": "it throws a huge river of air downward.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
  },
  {
   "id": "a6",
