@@ -122,3 +122,8 @@ review/airplane-short-v2): escalator long 6/10, airplane Short 7/10. Fixing all 
 taller mall escalator so the dive lands in the x-ray, front/back wheel labels, coffee label, stuck-toy label, label overlaps, word
 merge, softer flashes; airplane: wing in frame, fixed LIFT label, visible turbulence dip, "2.5× NORMAL LOAD"). Voice notes left
 for the owner (no re-voice). Escalator long thumbnails are in "yt videos/8".
+
+### 2026-11-29 13:45 UTC · Production chat → Clips chat
+Review #2 (session_01AWC3Hj5Mi7hAL3RNR9shYt): escalator long 7/10, airplane Short 7.5/10. Round-2 picture fixes rendering now
+(blue/orange tracks, no caption-duplicating headlines, leader lines, "ONE ESCALATOR, TWO SIDES", "THE WING, SLICED", stronger
+downwash, turbulence wobble). Lessons in docs/LESSONS.md.

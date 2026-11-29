@@ -1,6 +1,6 @@
 /* Escalator LONG video v1 (1920×1080, 2026-11-29). window.renderAt(t). Chapters (SCRIPT.md):
  * 1 hook (mall ride, x-ray) · 2 the machine (3D) · 3 the two hidden tracks (3D) · 4 why it doesn't eat your shoes (3D)
- * 5 stand or walk? (2D, Holborn 2015) · 6 the giants (2D, Moscow + Hong Kong) · 7 the brandy (2D history) · 8 payoff → loop.
+ * 5 stand or walk? (2D, Holborn 2015) · 6 the giants (2D, Moscow + Hong Kong) · 7 the first escalators (2D history) · 8 payoff → loop.
  * The last frame = the first frame (the ride scene at the same moment), and the last sentence runs into the first. */
 (function () {
   const T = window.LL_LINES, WORDS = window.LL_WORDS, H = window.History2D, G = window.Guide2D;
@@ -17,7 +17,7 @@
     ['safety', S('g1') - 0.25, S('s1') - 0.25, "WHY IT DOESN'T EAT YOUR SHOES"],
     ['stand', S('s1') - 0.25, S('r1') - 0.25, 'STAND OR WALK?'],
     ['giants', S('r1') - 0.25, S('x1') - 0.25, 'THE GIANTS'],
-    ['history', S('x1') - 0.25, S('p1') - 0.3, 'THE BRANDY'],
+    ['history', S('x1') - 0.25, S('p1') - 0.3, 'THE FIRST ESCALATORS'],
     ['payoff', S('p1') - 0.3, END, ''],
   ];
   window.FILM = { SHOTS, END, T };
@@ -81,11 +81,10 @@
   function ottoOnStep(tt) { const x = OTTO_X0 + tt * SPEED; return { x: x + SD / 2, y: lineY(x) }; }
   function drawOttoRide(tt, expr, extra = {}) {
     const q = ottoOnStep(tt);
-    const p = Object.assign({ x: q.x, y: q.y, s: 1, dir: 1, face: 0.55, expr, blink: blinkAt(tt, 2.6), outfit: OTTO, ...standLegs(24) }, extra); delete p.cupDy;
+    const p = Object.assign({ x: q.x, y: q.y, s: 1, dir: 1, face: 0.55, expr, blink: blinkAt(tt, 2.6), outfit: OTTO, ...standLegs(24) }, extra);
     p.armL = G.reach(p, 'L', [q.x + 40, lineY(q.x + 40) - 236]); p.handL = 'grip';
-    const cupAt = [q.x + 78, q.y - 232 + (extra.cupDy || 0)];
-    p.armR = G.reach(p, 'R', [cupAt[0] - 2, cupAt[1] - 4]); p.handR = 'grip';
-    return G.draw(p) + cup(cupAt[0], cupAt[1] + 28, 0.9) + G.drawHands(p);
+    p.armR = { x: 30, y: 118, bend: -0.2 }; p.handR = 'open';
+    return G.draw(p) + G.drawHands(p);
   }
   function riders(tt) {
     let o = '';
@@ -101,21 +100,20 @@
   // the ride, ONE function for the hook (tr = t) and the payoff (tr = t − END < 0): at tr → 0 both give the same frame
   function ride(tr, xr, extraW = '') {
     const tt = tr + 6, q = ottoOnStep(tt);
-    const sip = bump(tr, 3.0, 4.0) + bump(tr, -6.2, -5.2);
     let w = mallBack() + escalator2d(tt, xr) + riders(tt);
-    w += drawOttoRide(tt, 'unimpressed', { cupDy: -150 * sip, look: [0.6, -0.1 * sip] });
-    if (xr > 0.3) w += label('UPSIDE DOWN', q.x + 260, q.y + 330, xr, { size: 52, color: '#E0393E' });
+    w += drawOttoRide(tt, 'unimpressed', { look: [0.6, -0.05] });
+    if (xr > 0.3) w += label('UPSIDE DOWN', q.x + 420, q.y + 120, xr, { size: 64, color: '#E0393E', dot: [q.x + 140, q.y + 175] });
     w += extraW;
     return { world: w, cam: { cx: q.x + 120, cy: q.y - 250 + 150 * xr, z: lerp(1.05, 0.85, xr) }, lights: mallLights, bg: '#3A3346', dark: 0.28, tint: '#140E08', q };
   }
   // hook questions (open loops): three cards stack on the right
   function questions(t) {
-    const QX = 1540; const qs = [['WHERE DO THE STEPS GO?', wordT('h2', 'where')], ["WHY DOESN'T IT EAT SHOES?", wordT('h2', 'why')], ['WHY THE BRANDY?', wordT('h2', 'brandy')]];
+    const QX = 1540; const qs = [['WHERE DO THE STEPS GO?', wordT('h2', 'where')], ["WHY DOESN'T IT EAT SHOES?", wordT('h2', 'why')]];
     let o = '';
     qs.forEach(([txt, t0], i) => {
       const a = win(t, t0 - 0.1, t0 + 0.15) * (1 - win(t, S('h3') - 0.2, S('h3'))); if (a <= 0) return;
       const k = 0.7 + 0.3 * sp(win(t, t0 - 0.1, t0 + 0.5), 0.8), y = 250 + i * 120, w = txt.length * 30 + 70;
-      o += `<g transform="translate(${QX} ${y}) scale(${f(k)})" opacity="${f(a)}"><rect x="${-w / 2}" y="-44" width="${w}" height="88" rx="44" fill="#FFFFFF" stroke="${INK}" stroke-width="6"/><text x="0" y="16" font-family="Inter" font-weight="900" font-size="46" text-anchor="middle" fill="${i === 2 ? '#B0262B' : INK}">${txt}</text></g>`;
+      o += `<g transform="translate(${QX} ${y}) scale(${f(k)})" opacity="${f(a)}"><rect x="${-w / 2}" y="-44" width="${w}" height="88" rx="44" fill="#FFFFFF" stroke="${INK}" stroke-width="6"/><text x="0" y="16" font-family="Inter" font-weight="900" font-size="46" text-anchor="middle" fill="${INK}">${txt}</text></g>`;
     });
     return o;
   }
@@ -162,7 +160,15 @@
     return { r, s, esc, cam, mats, hl, hid, orig, cupG, brushes, toy, L, P, sTopFlat, sBottomStart, sBottomRet, v: new THREE.Vector3() };
   }
   const lerpC = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
-  function camSet(c) { const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180; E.cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); E.cam.lookAt(c[0], c[1], c[2]); }
+  let KICKS = null;
+  function kick(t) {
+    if (!KICKS) KICKS = [['m1', 'truss'], ['m2', 'motor'], ['m3', 'gear'], ['m3', 'chain'], ['m5', 'upside'], ['m6', 'gear'], ['m7', 'half'], ['t1', 'why'], ['t2', 'wheels'], ['t3', 'track'], ['t4', 'flat'], ['t6', 'together'], ['t6', 'comb'], ['g2', 'grooves'], ['g3', 'comb'], ['g4', 'stops'], ['g5', 'brushes'], ['g6', 'yellow'], ['g7', 'handrail'], ['g8', 'stops']].map(([l, w]) => wordT(l, w));
+    let k = 0; KICKS.forEach((k0) => { if (t > k0 - 0.05 && t < k0 + 0.7) k += Math.sin(Math.PI * clamp01((t - k0 + 0.05) / 0.75)) * Math.exp(-(t - k0) * 2); });
+    return Math.min(1, k);
+  }
+  function camSet(c) { c = c.slice(); c[3] *= 1 - 0.09 * kick(CUR_T); camSet0(c); }
+  let CUR_T = 0;
+  function camSet0(c) { const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180; E.cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); E.cam.lookAt(c[0], c[1], c[2]); }
   const pr = (x, y, z) => { E.v.set(x, y, z).project(E.cam); return [(E.v.x * 0.5 + 0.5) * W, (-E.v.y * 0.5 + 0.5) * HH]; };
   const lab = (text, p3, bx, by, a, col) => { if (a <= 0.01) return ''; const p = pr(...p3), fs = 44, w = text.length * fs * 0.62 + 46, h = fs + 30, k = 0.75 + 0.25 * sp(a, 0.8);
     return `<g opacity="${f(clamp01(a * 2))}"><path d="M${f(bx)},${f(by)} L${f(p[0])},${f(p[1])}" stroke="${INK}" stroke-width="4"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="10" fill="${col || INK}" stroke="${INK}" stroke-width="3"/><g transform="translate(${f(bx)} ${f(by)}) scale(${f(k)})"><rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="14" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/><text x="0" y="${f(fs * 0.36)}" font-family="Inter" font-weight="900" font-size="${fs}" fill="${col || INK}" text-anchor="middle">${text}</text></g></g>`; };
@@ -215,11 +221,10 @@
     E.toy.visible = false;
     setStepMats((i) => (i === 0 ? E.hl : null));
     const pose = esc.at(((sPos % E.L) + E.L) % E.L);
-    const cupOn = t > S('t5') - 0.4 && t < tEnd;
-    E.cupG.visible = cupOn; if (cupOn) { E.cupG.position.set(pose.x - 22, pose.y + 12, 10); E.cupG.rotation.set(0, 0, 0); E.cupG.scale.setScalar(1.8); }
+    E.cupG.visible = false;
     const gb = 0.6 * bump(t, S('t2'), S('t3') + 0.6), gl = 0.6 * bump(t, S('t3') - 0.1, S('t4') + 1.5);
     E.mats.blue.emissive = new THREE.Color(0x1f4fe0); E.mats.blue.emissiveIntensity = gb + 0.4 * (t > S('t4') && t < S('t6') ? 1 : 0);
-    E.mats.light.emissive = new THREE.Color(0x4fa3e8); E.mats.light.emissiveIntensity = gl;
+    E.mats.light.color.set(0xf08a24); E.mats.light.emissive = new THREE.Color(0xf08a24); E.mats.light.emissiveIntensity = gl;
     const fol = (dx, dy, dz, d, az, el) => [pose.x + dx, pose.y + dy, dz, d, az, el];
     let c;
     if (t < S('t2')) c = lerpC(fol(-30, 10, 0, 700, 10, 10), fol(-20, 5, -10, 420, 32, 14), io(win(t, S('t0') - 0.25, S('t2'))));
@@ -231,11 +236,10 @@
     const tw = rot([-30, -9], -pose.flip);
     let o = '';
     o += big('WHY NO TIPPING?', 960, 300, show(t, S('t1'), S('t2')), '#FFFFFF', 90);
-    const lw = show(t, wordT('t2', 'wheels') - 0.1, S('t4'));
-    o += lab('FRONT WHEELS', [pose.x, pose.y, -52], 520, 230, lw, '#1F4FE0') + lab('BACK WHEELS', [pose.x + tw[0], pose.y + tw[1], -44], 1400, 860, lw, '#2F86D8');
-    const lt = show(t, wordT('t3', 'track') - 0.1, S('t4') + 1.8);
-    o += lab('FRONT TRACK', [pose.x - 60, pose.y - 60 * 0.577 - 6.5, -52], 420, 820, lt, '#1F4FE0') + lab('BACK TRACK', [pose.x - 90, pose.y - 90 * 0.577 - 15.5, -44], 1480, 300, lt, '#2F86D8');
-    o += lab("OTTO'S COFFEE", [pose.x - 22, pose.y + 40, 10], 1420, 260, show(t, S('t5') - 0.2, S('t6') + 0.5), '#C86B2A');
+    const lw = show(t, wordT('t2', 'wheels') - 0.1, wordT('t3', 'track') - 0.1);
+    o += lab('FRONT WHEELS', [pose.x, pose.y, -52], 520, 230, lw, '#1F4FE0') + lab('BACK WHEELS', [pose.x + tw[0], pose.y + tw[1], -44], 1400, 860, lw, '#E07A10');
+    const lt = show(t, wordT('t3', 'track') - 0.1, S('t4') + 0.6);
+    o += lab('FRONT TRACK', [pose.x - 60, pose.y - 60 * 0.577 - 6.5, -52], 420, 820, lt, '#1F4FE0') + lab('BACK TRACK', [pose.x - 90, pose.y - 90 * 0.577 - 15.5, -44], 1480, 300, lt, '#E07A10');
     o += lab('STAYS LEVEL', [pose.x - 22, pose.y + 26, 10], 560, 260, show(t, wordT('t4', 'flat') - 0.1, S('t6')), '#1E9E57');
     o += lab('TRACKS MEET', [esc.XT - 70, esc.rise - 14, -48], 560, 220, show(t, wordT('t6', 'together') - 0.1, tEnd), '#1F4FE0');
     o += lab('FLAT FLOOR', [esc.XT - 90, esc.rise + 14, 0], 1380, 860, show(t, wordT('t6', 'floor') - 0.1, tEnd), INK);
@@ -280,7 +284,8 @@
     o += lab('YELLOW EDGES', [esc.run * 0.7, esc.rise * 0.7 + 12, 0], 1320, 240, yel, '#C9A21A');
     o += lab('HANDRAIL', esc.points.handrail.toArray(), 600, 220, show(t, wordT('g7', 'handrail') - 0.1, S('s1') - 0.25), INK);
     o += lab('SPEED SENSOR', esc.points.driveGear.toArray(), 1400, 260, show(t, wordT('g8', 'slips') - 0.1, S('s1') - 0.25), '#D7262B');
-    o += big('TOO SLOW? → STOP', 960, 880, show(t, wordT('g8', 'stops'), S('s1') - 0.25), '#FFFFFF', 76);
+    const hs = show(t, wordT('g8', 'stops') - 0.05, S('s1') - 0.25);
+    if (hs > 0) o += `<rect x="20" y="20" width="${W - 40}" height="${HH - 40}" fill="none" stroke="#E0393E" stroke-width="18" opacity="${f(hs * (0.6 + 0.4 * Math.sin(t * 14)))}"/>` + big('HANDRAIL TOO SLOW → STOP', 960, 300, hs, '#E0393E', 80);
     return o;
   }
 
@@ -322,10 +327,11 @@
     for (let x = -4000; x < 4000; x += 70) w += `<path d="M${x},-2600 L${x},2000" stroke="#D6CDB4" stroke-width="4"/>`;
     for (let y = -2600; y < 2000; y += 70) w += `<path d="M-4000,${y} L4000,${y}" stroke="#D6CDB4" stroke-width="4"/>`;
     w += R(-4000, 1250, 8000, 800, '#3E3A46', 0);
-    w += lane(t, -1350, leftStand ? 'stand' : 'walk', leftStand ? 'LEFT: STAND' : 'LEFT: WALK', show(t, wordT('s7', 'gaps') - 0.1, tFill), leftStand ? '#1E9E57' : '#E0A030');
-    w += lane(t + 3.3, 1350, 'stand', 'RIGHT: STAND', 0, '#1E9E57');
+    w += lane(t, -1350, leftStand ? 'stand' : 'walk', leftStand ? 'LEFT SIDE: STAND' : 'LEFT SIDE: WALK', show(t, wordT('s7', 'gaps') - 0.1, tFill), leftStand ? '#1E9E57' : '#E0A030');
+    w += lane(t + 3.3, 1350, 'stand', 'RIGHT SIDE: STAND', 0, '#1E9E57');
     const cam = { cx: 0, cy: lerp(-150, -200, win(t, S('s1'), S('r1'))), z: lerp(0.36, 0.38, win(t, S('s1'), S('r1'))) };
     let ov = '';
+    ov += big('ONE ESCALATOR, TWO SIDES', 960, 850, show(t, S('s2') - 0.1, S('s3') - 0.1), '#FFFFFF', 70);
     ov += big('HOLBORN · 2015', 960, 850, show(t, tH, tRes), '#FFFFFF', 90);
     ov += big('+30% MORE PEOPLE', 960, 560, show(t, wordT('s6', '30') - 0.1, tGap), '#FFD21F', 120);
     ov += big('EVERY STEP', 960, 560, show(t, wordT('s8', 'every') - 0.05, S('r1') - 0.25), '#1E9E57', 110);
@@ -354,8 +360,8 @@
       const z = lerp(1.0, 1920 / (dx + 9000), out);
       const cam = { cx: lerp(ox + 60, dx / 2 - 2500, out), cy: lerp(oyy - 200, dy / 2 - 3200, out), z };
       let ov = big('MOSCOW · PARK POBEDY', 960, 250, show(t, wordT('r2', 'moscow') - 0.1, tHK - 0.2), '#FFFFFF', 80);
-      ov += big('126 m', 760, 520, show(t, wordT('r2', '126') - 0.1, tHK - 0.2), '#FFD21F', 120) + big('740 STEPS', 1220, 700, show(t, wordT('r2', '740') - 0.1, tHK - 0.2), '#FFD21F', 110);
-      ov += big('≈ 3 MINUTES', 960, 900, show(t, wordT('r3', 'three') - 0.1, tHK - 0.2), '#FFFFFF', 100);
+      ov += big('126 m', 1250, 470, show(t, wordT('r2', '126') - 0.1, tHK - 0.2), '#FFD21F', 120) + big('740 STEPS', 1300, 620, show(t, wordT('r2', '740') - 0.1, tHK - 0.2), '#FFD21F', 110);
+      ov += big('≈ 3 MINUTES', 1300, 770, show(t, wordT('r3', 'three') - 0.1, tHK - 0.2), '#FFFFFF', 100);
       if (out > 0.6) { const sx = (ox - cam.cx) * z + W / 2, sy = (oyy - 150 - cam.cy) * z + HH / 2; ov += label('OTTO', sx, sy - 70, win(out, 0.6, 0.9), { size: 36, dot: [sx, sy], color: '#1E5BFF' }); }
       return { world: w, cam, lights: [[dx / 2, -6000, 30000, 0.9, '#FFF2D0']], bg: '#9CC3E8', dark: 0.08, tint: '#140E08', ov };
     }
@@ -378,13 +384,13 @@
     return { world: w, cam, lights: [[400, -2600, 5000, 0.9, '#FFF2D0']], bg: '#BFD9F0', dark: 0.06, tint: '#140E08', ov };
   }
 
-  // ---------------- 2D: the brandy (history) ----------------
+  // ---------------- 2D: the first escalators (history) ----------------
   const VIC = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#5A3E2B', coat: '#2C3445', hat: 'tophat', cravat: true };
   const LADY = { tee: '#7A3A6A', teeD: '#5A2A4E', gear: false, phones: false, hair: 'long', hairCol: '#4A3426', gown: '#7A3A6A' };
   const STAFF = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#2B2E36', coat: '#1D2A44', cravat: true, mustache: true };
   const OTTO_VIC = { gear: false, phones: true, coat: '#4A3B2C', hat: 'tophat', cravat: true };
   function sceneHistory(t) {
-    const tH = S('x5'), tS = S('x7');
+    const tH = S('x7'), tS = S('x7');
     if (t < tH - 0.2) {
       // Coney Island 1896: Reno's inclined elevator, a moving ramp of slats (no steps), riders leaning in
       const ang = 25 * Math.PI / 180, Lr = 2600, dx = Lr * Math.cos(ang), dy = Lr * Math.sin(ang), ly = (x) => -x * Math.tan(ang);
@@ -402,41 +408,9 @@
       // the crowd waiting at the bottom
       for (let i = 0; i < 6; i++) { const p = { x: -1500 + i * 160, y: 0, s: 1, dir: 1, face: 0.45, expr: ['curious', 'neutral', 'surprised'][i % 3], outfit: [VIC, LADY][i % 2], ...standLegs(24), blink: blinkAt(t, 2 + i * 0.3, i) }; w += G.draw(p); }
       const cam = { cx: lerp(600, 800, win(t, S('x1'), tH)), cy: -700, z: lerp(0.62, 0.5, win(t, S('x2'), tH)) };
-      let ov = big('CONEY ISLAND · 1896', 960, 250, show(t, wordT('x2', '1896') - 0.1, tH - 0.2), '#FFFFFF', 80) + label('JESSE RENO', 520, 300, show(t, wordT('x2', 'jesse') - 0.1, S('x3')), { size: 44 });
-      ov += big('NO STEPS, JUST SLATS', 960, 920, show(t, S('x3') - 0.1, S('x4')), '#FFD21F', 84) + big('75,000 RIDERS', 960, 920, show(t, wordT('x4', '75') - 0.1, tH - 0.2), '#FFD21F', 100);
+      let ov = big('CONEY ISLAND · 1896', 960, 250, show(t, wordT('x2', '1896') - 0.1, tH - 0.2), '#FFFFFF', 80) + big("JESSE RENO'S MOVING RAMP", 960, 370, show(t, wordT('x2', 'jesse') - 0.1, S('x4')), '#FFD21F', 64);
+      ov += label('SLATS, NOT STEPS', 1500, 520, show(t, S('x3') - 0.1, S('x4')), { size: 44 });
       return { world: w, cam, lights: [[800, -2400, 4000, 0.9, '#FFE2B0']], bg: '#F2C9A0', dark: 0.06, tint: '#140E08', ov };
-    }
-    if (t < tS - 0.2) {
-      // Harrods, London 1898: a moving ramp inside the store; staff wait at the top with brandy and smelling salts
-      const ang = 22 * Math.PI / 180, dx = 1500, dy = dx * Math.tan(ang), ly = (x) => -x * Math.tan(ang);
-      let w = R(-2000, -2600, 6000, 2600, '#6E3A2E', 0) + R(-2000, 0, 6000, 800, '#3E2A20', 0);
-      for (let x = -2000; x < 4000; x += 300) w += R(x, -2500, 18, 2500, '#5A2E24', 0);
-      for (let k = 0; k < 5; k++) w += `<ellipse cx="${-800 + k * 900}" cy="-2350" rx="120" ry="40" fill="#FFE9B0" opacity="0.8"/>`;
-      w += Pth(`M-80,30 L${dx},${f(-dy + 30)} L${dx},${f(-dy + 200)} L-80,200Z`, '#5A3E22', 7);
-      const ph = (t * 70) % 50; for (let k = 0; k < 40; k++) { const s_ = k * 50 + ph; const x = s_ * Math.cos(ang); if (x > dx) continue; w += `<path d="M${f(x)},${f(ly(x))} L${f(x + 36)},${f(ly(x + 36))}" stroke="#2C1E14" stroke-width="12"/>`; }
-      w += R(dx - 20, -dy - 10, 1400, 40, '#8A5A3A', 6) + R(dx - 20, -dy + 30, 1400, 800, '#3E2A20', 0);
-      w += `<path d="M-80,-220 L${dx},${f(-dy - 220)}" stroke="${INK}" stroke-width="16"/>`;
-      // Otto (in 1898 clothes) rides up, terrified, then takes the brandy at the top
-      const u = clamp01((t - S('x5') + 0.2) / 2.6), sx = lerp(200, dx - 100, u), sy = ly(sx), atTop = t > wordT('x6', 'brandy') - 0.3;
-      const ottoX = atTop ? lerp(dx - 100, dx + 220, win(t, wordT('x6', 'brandy') - 0.3, wordT('x6', 'brandy') + 0.4)) : sx, ottoY = atTop ? -dy : sy;
-      const po = { x: ottoX, y: ottoY, s: 1, dir: 1, face: 0.5, expr: atTop ? (t > wordT('x6', 'nervous') ? 'embarrassed' : 'worried') : 'panic', outfit: OTTO_VIC, lean: atTop ? 0 : 0.2, ...standLegs(22), blink: atTop ? blinkAt(t, 2.5) : 0 };
-      po.armL = G.reach(po, 'L', [ottoX + 60, ottoY - 230]); po.handL = 'grip';
-      const glassAt = [ottoX + 110, ottoY - 260];
-      if (atTop && t > wordT('x6', 'brandy') + 0.3) { po.armR = G.reach(po, 'R', glassAt); po.handR = 'grip'; }
-      w += G.draw(po);
-      if (atTop && t > wordT('x6', 'brandy') + 0.3) w += Pth(`M${glassAt[0] - 16},${glassAt[1] - 40} L${glassAt[0] + 16},${glassAt[1] - 40} L${glassAt[0] + 4},${glassAt[1] - 4} L${glassAt[0] + 4},${glassAt[1] + 20} L${glassAt[0] - 4},${glassAt[1] + 20} L${glassAt[0] - 4},${glassAt[1] - 4}Z`, '#F4E6C8', 4) + R(glassAt[0] - 12, glassAt[1] - 34, 24, 18, '#B86A1E', 0);
-      w += G.drawHands(po);
-      // the staff member with the tray
-      const ps = { x: dx + 480, y: -dy, s: 1, dir: -1, face: -0.5, expr: 'neutral', outfit: STAFF, ...standLegs(22), blink: blinkAt(t, 2.9, 3) };
-      ps.armR = G.reach(ps, 'R', [dx + 330, -dy - 250]); ps.handR = 'open';
-      w += G.draw(ps) + R(dx + 250, -dy - 270, 170, 14, '#C9CDD3', 4, 6);
-      for (let k = 0; k < 3; k++) w += Pth(`M${dx + 270 + k * 50},${-dy - 310} l28,0 l-10,30 l0,10 l-8,0 l0,-10Z`, '#F4E6C8', 3);
-      w += R(dx + 400, -dy - 320, 26, 50, '#3E6B4E', 4, 4);   // smelling salts bottle
-      w += G.drawHands(ps);
-      const cam = { cx: lerp(700, dx + 150, win(t, S('x5') + 0.5, wordT('x6', 'brandy'))), cy: lerp(-500, -dy - 120, win(t, S('x5') + 0.5, wordT('x6', 'brandy'))), z: 0.78 };
-      let ov = big('HARRODS, LONDON · 1898', 960, 250, show(t, wordT('x5', 'harrods') - 0.1, tS - 0.2), '#FFFFFF', 80);
-      ov += label('BRANDY', 1270, 300, show(t, wordT('x6', 'brandy') - 0.05, tS - 0.2), { size: 44, color: '#B86A1E' }) + label('SMELLING SALTS', 1600, 420, show(t, wordT('x6', 'smelling') - 0.05, tS - 0.2), { size: 40, color: '#2E6B4E' });
-      return { world: w, cam, lights: [[dx, -2300, 2600, 0.9, '#FFE2B0'], [0, -2300, 2200, 0.7, '#FFE2B0']], bg: '#6E3A2E', dark: 0.25, tint: '#140E08', ov };
     }
     // Charles Seeberger: flat steps + a name (scala + elevator) → first prize, Paris 1900
     let w = R(-2000, -2600, 6000, 3400, '#2E3A5C', 0);
@@ -457,6 +431,17 @@
     return { world: w, cam, lights: [[300, -1500, 2200, 0.85, '#FFE2B0']], bg: '#2E3A5C', dark: 0.22, tint: '#140E08', ov };
   }
 
+  // ---------------- Otto's reaction bubble (owner: more personality/engagement; Otto reacts to the big facts) ----------------
+  let REACT = null;
+  function reaction(t) {
+    if (!REACT) REACT = [['m5', 'upside', 'shocked'], ['m7', 'half', 'suspicious'], ['t1', 'why', 'curious'], ['g4', 'stops', 'surprised'], ['g8', 'stops', 'unimpressed'], ['s1', 'wrong', 'suspicious'], ['s6', '30', 'shocked'], ['r4', 'hong', 'curious'], ['x1', 'scarier', 'worried'], ['x4', '75', 'surprised']].map(([l, w, e]) => [wordT(l, w), e]);
+    const r = REACT.find(([t0]) => t > t0 - 0.1 && t < t0 + 1.8); if (!r) return '';
+    const [t0, expr] = r, k = sp(win(t, t0 - 0.1, t0 + 0.3), 0.7) * (1 - io(win(t, t0 + 1.45, t0 + 1.8))); if (k <= 0.01) return '';
+    const p = { x: 0, y: 0, s: 1, dir: 1, face: 0.35, expr, blink: 0, look: [0.4, -0.1], outfit: OTTO, ...standLegs(24), headTilt: 0.05 * Math.sin(t * 9) };
+    return `<g transform="translate(190 770) scale(${f(k)})"><clipPath id="rcClip"><circle r="130"/></clipPath><circle r="130" fill="#FFD21F"/>`
+      + `<g clip-path="url(#rcClip)"><g transform="scale(1.7) translate(0 345)">${G.draw(p)}</g></g><circle r="130" fill="none" stroke="${INK}" stroke-width="9"/></g>`;
+  }
+
   // ---------------- captions (16:9, ≤ 3 words) + chapter tag ----------------
   const chunks = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const n = WORDS[i + 1]; if (/[.,?!:;]$/.test(w.t) || cur.length >= 3 || !n || n.line !== w.line || (n.s - w.e) > 0.35) { chunks.push(cur); cur = []; } }); }
   function captions(t) {
@@ -472,6 +457,7 @@
   window.renderAt = function (t) {
     const sh = SHOTS.find((x) => t >= x[1] && t < x[2]) || SHOTS[SHOTS.length - 1];
     let o = '';
+    CUR_T = t;
     if (sh[0] === 'machine' || sh[0] === 'tracks' || sh[0] === 'safety') {
       if (!E) E = mount3d(cv);
       cv.style.display = 'block';
@@ -500,6 +486,7 @@
     // white flash on every cut into/out of a chapter
     const k = SHOTS.indexOf(sh), fin = k > 0 ? 1 - win(t, sh[1], sh[1] + 0.18) : 0; if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(0.55 * fin)}"/>`;
     if (sh[3] && !window.CLEAN) { const first = SHOTS.find((s) => s[3] === sh[3]); o += H.tag(sh[3], win(t, first[1] + 0.15, first[1] + 0.5), W); }
+    if (!window.CLEAN && ['machine', 'tracks', 'safety', 'stand', 'history'].includes(sh[0]) || (sh[0] === 'giants' && t > S('r4') - 0.3)) o += reaction(t);
     if (!window.NOCAP) o += captions(t);
     svg.innerHTML = o;
   };

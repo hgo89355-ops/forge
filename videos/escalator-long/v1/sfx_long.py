@@ -85,7 +85,7 @@ add(hum(SH['machine'] + 0.3, 60, 1.0), 0.0); add(hum(END - SH['payoff'] + 0.5, 6
 for k in range(int(SH['machine'] / 0.8)): add(clack() * 0.3, 0.3 + k * 0.8, 0.45)
 for k in range(int((END - SH['payoff']) / 0.8)): add(clack() * 0.3, SH['payoff'] + 0.2 + k * 0.8, 0.45)
 add(whoosh(0.5), at('h1', 'upside') - 0.35, 0.8); add(ting(1800), at('h1', 'upside'), 0.5)
-for w_ in ['where', 'why', 'brandy']: add(pop(), at('h2', w_), 0.5)
+for w_ in ['where', 'why']: add(pop(), at('h2', w_), 0.5)
 add(whoosh(0.7), T['h3'][0] + 0.2, 1.0)
 add(whoosh(0.5), SH['payoff'] - 0.2, 0.8); add(ting(1800), T['p1'][0] + 0.3, 0.4)
 # ---------- 3D chapters: machine hum under everything, chain clacks, pops on labels
@@ -94,7 +94,7 @@ for k in range(int((SH['stand'] - SH['machine']) / 0.45)): add(clack() * 0.35, S
 for w_ in [('m1', 'truss'), ('m2', 'motor'), ('m3', 'gear'), ('m3', 'chain'), ('m5', 'upside'), ('m6', 'gear'), ('m7', 'half'), ('t2', 'wheels'), ('t3', 'track'), ('t4', 'flat'), ('t6', 'together'), ('t6', 'floor'), ('t6', 'comb'), ('g2', 'grooves'), ('g3', 'comb'), ('g5', 'brushes'), ('g6', 'yellow'), ('g7', 'handrail'), ('g8', 'slips')]:
     add(pop(), at(*w_), 0.45)
 add(rewind(T['m6'][1] - T['m5'][0]), T['m5'][0], 0.5)                     # the fast lap
-add(thud(70, 0.4, 1.0), at('m5', 'upside'), 0.6); add(slosh() * 0.5, T['t5'][0] + 0.2, 0.6)
+add(thud(70, 0.4, 1.0), at('m5', 'upside'), 0.6)
 add(clack(), at('g4', 'jam') - 0.05, 0.9); add(alarm(1.1), at('g4', 'stops'), 0.9); add(thud(60, 0.5), at('g4', 'stops'), 0.8)
 add(buzz(0.5, 90), at('g8', 'stops'), 0.6)
 for s_ in ['tracks', 'safety', 'stand', 'giants', 'history']: add(whoosh(0.45), SH[s_] - 0.25, 0.8)
@@ -106,9 +106,9 @@ add(hum(T['r4'][0] - SH['giants'], 40, 1.6), SH['giants']); add(whoosh(1.2), T['
 for w_ in [('r2', '126'), ('r2', '740'), ('r3', 'three'), ('r4', '800')]: add(pop(), at(*w_), 0.5)
 add(wind(SH['history'] - T['r4'][0]), T['r4'][0] - 0.2)
 # ---------- history: seaside crowd at Coney Island, store murmur + glass clink at Harrods, a ting for the prize
-add(crowd(T['x5'][0] - SH['history'], 1.2), SH['history']); add(wood(1.0), T['x3'][0], 0.6)
-add(crowd(T['x7'][0] - T['x5'][0], 0.8), T['x5'][0]); add(clink(), at('x6', 'brandy') + 0.3, 0.8)
+add(crowd(T['x7'][0] - SH['history'], 1.2), SH['history']); add(wood(1.0), T['x3'][0], 0.6)
 for w_ in [('x8', 'scala'), ('x8', 'elevator')]: add(pop(), at(*w_), 0.5)
 add(ting(2400), at('x9', 'first'), 0.6); add(ting(3000), at('x9', 'first') + 0.12, 0.4)
+for l, w_ in [('m5', 'upside'), ('m7', 'half'), ('t1', 'why'), ('g4', 'stops'), ('g8', 'stops'), ('s1', 'wrong'), ('s6', '30'), ('r4', 'hong'), ('x1', 'scarier'), ('x4', '75')]: add(pop(), at(l, w_) - 0.08, 0.35)
 out = out[:int(SR * END)]
 sf.write('audio/sfx.wav', (out / max(1e-6, np.abs(out).max()) * 0.8).astype(np.float32), SR); print('sfx', round(END, 2), 's')

@@ -210,3 +210,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   not "step/trailer"); never slide two words into each other (it spelled "SCALELEVATOR"); white cut flashes ≤ 55 %; big text away
   from the arrow/labels it explains. Voice-only notes (Park Pobedy pronunciation, "why downhill in the morning", unfinished last
   sentence by design for the loop) are listed for the owner, not fixed (no re-voice: "build as is").
+- 2026-11-29 fresh-eyes review #2 (escalator long 7/10, airplane Short 7.5/10): never repeat the caption's words as a big headline
+  (it reads as a stutter); two parts that must be told apart need two clearly different colours (blue vs orange), max two labels
+  at a time; every name/label needs a leader line to the thing; a slice/cutaway needs a "THE WING, SLICED"-style bridge label;
+  every "it stops" in the voice needs a visible stop on screen.

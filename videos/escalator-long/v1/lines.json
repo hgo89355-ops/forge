@@ -9,8 +9,8 @@
  },
  {
   "id": "h2",
-  "say": "Otto has ridden it a thousand times and he's never wondered where the steps go, why it doesn't eat his shoes, or why the very first riders were handed a glass of brandy at the top.",
-  "show": "Otto has ridden it a thousand times and he's never wondered where the steps go, why it doesn't eat his shoes, or why the very first riders were handed a glass of brandy at the top.",
+  "say": "Otto has ridden it a thousand times and he's never wondered where the steps go, why it doesn't eat his shoes.",
+  "show": "Otto has ridden it a thousand times and he's never wondered where the steps go, why it doesn't eat his shoes.",
   "gap": 0.35,
   "voice": "liam",
   "tempo": 1.2
@@ -115,14 +115,6 @@
   "id": "t4",
   "say": "On the slope, the tracks stay at different heights, so the step stays perfectly flat.",
   "show": "On the slope, the tracks stay at different heights, so the step stays perfectly flat.",
-  "gap": 0.3,
-  "voice": "liam",
-  "tempo": 1.2
- },
- {
-  "id": "t5",
-  "say": "Watch Otto's coffee.",
-  "show": "Watch Otto's coffee.",
   "gap": 0.3,
   "voice": "liam",
   "tempo": 1.2
@@ -331,22 +323,6 @@
   "id": "x4",
   "say": "75,000 people rode it.",
   "show": "75,000 people rode it.",
-  "gap": 0.4,
-  "voice": "liam",
-  "tempo": 1.2
- },
- {
-  "id": "x5",
-  "say": "Two years later, Harrods in London opened England's first one.",
-  "show": "Two years later, Harrods in London opened England's first one.",
-  "gap": 0.3,
-  "voice": "liam",
-  "tempo": 1.2
- },
- {
-  "id": "x6",
-  "say": "Staff waited at the top with brandy and smelling salts for the nervous riders.",
-  "show": "Staff waited at the top with brandy and smelling salts for the nervous riders.",
   "gap": 0.4,
   "voice": "liam",
   "tempo": 1.2

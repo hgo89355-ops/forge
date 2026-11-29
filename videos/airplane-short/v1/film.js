@@ -132,9 +132,9 @@
     let c, h = 0;
     if (x < XLE) c = YLE * Math.exp((x - XLE) / 260);
     else if (x <= XTE) { const q = camAt(x); c = q[0]; h = q[1]; }
-    else c = YTE - 330 * (1 - Math.exp(-(x - XTE) / 420));
+    else c = YTE - 470 * (1 - Math.exp(-(x - XTE) / 420));
     let y = y0 + g * c + Math.sign(y0) * g2 * h * 1.25;
-    if (turb > 0) y += turb * 46 * Math.sin(0.006 * x - 5.5 * t + y0 * 0.013) * (0.6 + 0.4 * Math.sin(0.002 * x + t * 2.3));
+    if (turb > 0) y += turb * 70 * Math.sin(0.006 * x - 5.5 * t + y0 * 0.013) * (0.6 + 0.4 * Math.sin(0.002 * x + t * 2.3));
     return y;
   }
   const speedK = (x, y0) => { const g = Math.exp(-Math.abs(y0) / 360), on = Math.exp(-Math.pow((x - (XLE + XTE) / 2) / 300, 2)); return y0 > 0 ? 1 + 0.6 * g * on : 1 - 0.25 * g * on; };
@@ -182,6 +182,7 @@
     const cam = new THREE.PerspectiveCamera(30, W / HH, 1, 20000);
     return { r, s, wing, glowTop, glowBot, arrow, shaft, head, tubes, parts, down, cam, v: new THREE.Vector3(), mtx: new THREE.Matrix4() };
   }
+  const show3 = (t, a, b, fi = 0.2) => win(t, a - fi, a) * (1 - win(t, b - fi, b));
   function render3d(t) {
     const { r, s, wing, glowTop, glowBot, arrow, shaft, head, tubes, parts, down, cam } = E;
     const tFlow = wordT('a5', 'racing'), tDown = wordT('a5b', 'downward'), tLift = S('a6'), tP = S('a7'), tTurb = S('a8'), tTE = S('a9');
@@ -210,10 +211,10 @@
       } }));
     parts.instanceMatrix.needsUpdate = true;
     // downwash arrows on "downward", lift arrow on "pushes the wing up" (it wobbles in turbulence, shrinks on the dip)
-    const dA = sp(win(t, tDown - 0.15, tDown + 0.4), 0.8) * (1 - win(t, tP - 0.3, tP));
+    const dA = sp(win(t, wordT('a5b', 'throws') - 0.1, wordT('a5b', 'throws') + 0.4), 0.8) * (1 - win(t, tP - 0.3, tP));
     down.forEach((a, i) => { a.visible = dA > 0.02; a.scale.setScalar(Math.max(0.01, dA * (1 - 0.15 * i))); });
     const lA = sp(win(t, wordT('a6', 'pushes') + 0.2, wordT('a6', 'up') + 0.3), 0.7);
-    const len = Math.max(1, (420 + 60 * win(t, tP, tP + 1.5)) * lA * (1 + turb * 0.28 * Math.sin(t * 7.3) - 0.7 * dip));
+    const len = Math.max(1, (420 + 60 * win(t, tP, tP + 1.5)) * lA * (1 + turb * 0.45 * Math.sin(t * 9.5) - 0.7 * dip));
     arrow.visible = lA > 0.02; shaft.scale.y = len; shaft.position.y = len / 2; head.position.y = len + 40;
     // pressure: top glows blue, bottom warm
     const pA = win(t, wordT('a7', 'pressure') - 0.2, wordT('a7', 'pressure') + 0.4) * (1 - win(t, tTurb - 0.3, tTurb));
@@ -221,7 +222,7 @@
     glowBot.forEach((m, i) => { m.material.opacity = pA * (0.32 - 0.1 * i); });
     // camera: [tx, ty, tz, dist, az°, el°]
     const lerpC = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
-    const c0 = [-20, 20, 0, 1500, 30, 10], c1 = [0, 10, 0, 1800, 20, 6], c2 = [130, -40, 0, 2800, 12, 3], c3 = [90, 60, 0, 2600, 10, 3], c4 = [110, 0, 0, 2800, 14, 5];
+    const c0 = [-20, 20, 0, 1500, 30, 10], c1 = [0, 10, 0, 1800, 20, 6], c2 = [140, -80, 0, 2350, 12, 3], c3 = [90, 60, 0, 2450, 10, 3], c4 = [110, 0, 0, 2600, 14, 5];
     let c;
     if (t < tFlow) c = lerpC(c0, c1, io(win(t, T3, tFlow)));
     else if (t < tLift) c = lerpC(c1, c2, io(win(t, tFlow - 0.1, tLift)));
@@ -246,13 +247,14 @@
       o += lab('TILTED UP', [XLE, YLE + wy, SPAN], 330, 520, aT, '#E0393E');
     }
     const aC = win(t, tCurv - 0.15, tCurv + 0.2) * (1 - win(t, tFlow + 0.6, tFlow + 0.9));
+    o += lab('THE WING, SLICED', [UP[50][0], UP[50][1] + wy, SPAN], 540, 380, show3(t, T3 + 0.1, tTilt - 0.1), '#1E5BFF');
     o += lab('CURVED', [UP[30][0], UP[30][1] + wy, SPAN], 760, 470, aC, '#1E5BFF');
     o += lab('AIR PUSHED DOWN', [700, streamY(700, 105, turb, t), SPAN], 640, 1460, dA, '#1E5BFF');
     if (lA > 0.02) { const base = pr(-60, 40 + wy, SPAN + 30); o += big('LIFT', Math.min(900, base[0] + 190), Math.max(260, base[1] - 260), win(t, wordT('a6b', 'lift') - 0.2, wordT('a6b', 'lift') + 0.2) + 0.6 * win(t, tP, tP + 0.3), '#FFD21F', 110); }
-    o += lab('LOW PRESSURE', [UP[28][0], UP[28][1] + 30 + wy, SPAN], 330, 400, pA, '#1E6BFF', 42) + lab('HIGH PRESSURE', [LO[40][0], LO[40][1] - 20 + wy, SPAN], 740, 1450, pA * win(t, wordT('a7', 'pressure'), wordT('a7', 'pressure') + 0.3), '#E06A10', 42);
-    o += big('ROUGH AIR', 540, 1470, win(t, wordT('a8', 'rough') - 0.15, wordT('a8', 'rough') + 0.2) * (1 - win(t, S('a8c') - 0.2, S('a8c'))), '#FFFFFF', 110, -3);
+    o += lab('LOW PRESSURE', [UP[28][0], UP[28][1] + 30 + wy, SPAN], 780, 560, pA, '#1E6BFF', 42) + lab('HIGH PRESSURE', [LO[40][0], LO[40][1] - 20 + wy, SPAN], 740, 1450, pA * win(t, wordT('a7', 'pressure'), wordT('a7', 'pressure') + 0.3), '#E06A10', 42);
+    // (no 'ROUGH AIR' headline: the caption already says it)
     const aB = win(t, wordT('a9', 'built') - 0.15, wordT('a9', 'built') + 0.25);
-    o += big('WINGS BUILT FOR', 540, 1430, aB, '#FFFFFF', 80) + big('2.5× NORMAL LOAD', 540, 1545, aB, '#FFD21F', 96);
+    o += big('WINGS HOLD 2.5×', 540, 1430, aB, '#FFFFFF', 86) + big("THE PLANE'S WEIGHT", 540, 1545, aB, '#FFD21F', 86);
     return o;
   }
 

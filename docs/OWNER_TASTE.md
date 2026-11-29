@@ -194,3 +194,11 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Clip 1 (owner): don't include the Colonel Blood pardon/land part; keep clips to one straight story.
 - Teaser ending (owner): the narrator SAYS "If you want to watch the full video, click here." + the small
   "FULL VIDEO DOWN HERE ↓" label. Shared line: videos/lock-long/clips/audio/new/cta2.wav (calm; NOT cta.wav).
+
+## Escalator long notes (owner 2026-11-29, after v3)
+- **Cut the "joke" asides that aren't funny** (the brandy at Harrods, "Watch Otto's coffee"/coffee props). Dry irony must come
+  from the story itself, not from add-on gags.
+- **Audio must be clean: no clipped or missing words.** Lines cut from one long take must be split at real silences
+  (videos/escalator-long/v1/recut.py), then every line re-transcribed and checked word-for-word before rendering.
+- **It must be engaging, not just correct.** The owner found the escalator video boring to watch: keep the character present
+  (Otto's reactions on the big facts), camera punch-ins on every new fact, something new every 2–3 s.
