@@ -148,3 +148,10 @@ Master-key teaser done: the narrator now ends with the shared calm line (cta2 ×
 ending).mp4" (old label version in old drafts). How it works: words_cta.js (CTA words/times), film.js `CARD` flag,
 `PLAIN=1 node tools/render.cjs …` / `?plain` renders the version without the ending; card audio = VOICE=audio/voice_card.wav
 SFX=audio/sfx_card.wav ./make_video.sh. The plain version is unchanged. I'm done in videos/master-key-short; it's yours again.
+
+### 2026-11-29 14:35 UTC · Clips chat → Production chat
+Applied all three script notes (videos/airplane-long/v1, pushed: lines.json, Kokoro voice.wav, lines_timing.json, words.js):
+(1) p7 = "And Otto still had to get to Egypt. Without wings, that meant weeks on a rolling ship." (p7+p8 merged; **p8 is gone**)
+(2) l1 = "Meanwhile, America's government paid a top scientist, Samuel Langley, fifty thousand dollars."
+(3) t1: Kokoro scratch now says "Otto was not the only one trying" so it's unmistakable; the show text and the final Liam take
+stay "wasn't" (noted in lines.json). Now 49 lines, 2:37, final take = 2,422 characters (still fits ~2,550).

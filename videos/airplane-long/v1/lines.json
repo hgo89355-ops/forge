@@ -49,27 +49,20 @@
  },
  {
   "id": "p7",
-  "say": "But without wings, the world was huge.",
-  "show": "But without wings, the world was huge.",
-  "gap": 0.3,
-  "voice": "am_fenrir",
-  "speed": 1.0
- },
- {
-  "id": "p8",
-  "say": "Getting to Egypt meant weeks on a rolling ship.",
-  "show": "Getting to Egypt meant weeks on a rolling ship.",
+  "say": "And Otto still had to get to Egypt. Without wings, that meant weeks on a rolling ship.",
+  "show": "And Otto still had to get to Egypt. Without wings, that meant weeks on a rolling ship.",
   "gap": 0.5,
   "voice": "am_fenrir",
   "speed": 1.0
  },
  {
   "id": "t1",
-  "say": "Otto wasn't the only one trying.",
+  "say": "Otto was not the only one trying.",
   "show": "Otto wasn't the only one trying.",
   "gap": 0.3,
   "voice": "am_fenrir",
-  "speed": 1.0
+  "speed": 1.0,
+  "kokoro_note": "final take: say \"wasn't\" (show text) clearly"
  },
  {
   "id": "t2",
@@ -153,8 +146,8 @@
  },
  {
   "id": "l1",
-  "say": "So America's government paid a top scientist, Samuel Langley, fifty thousand dollars.",
-  "show": "So America's government paid a top scientist, Samuel Langley, fifty thousand dollars.",
+  "say": "Meanwhile, America's government paid a top scientist, Samuel Langley, fifty thousand dollars.",
+  "show": "Meanwhile, America's government paid a top scientist, Samuel Langley, fifty thousand dollars.",
   "gap": 0.35,
   "voice": "am_fenrir",
   "speed": 1.0
