@@ -73,3 +73,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-11-29: Escalator Short v2 rendered (0:30, "Escalator Steps Secretly Flip Upside Down 😱"), sent to owner; in the upload queue waiting for ✓.
 - 2026-11-29: Escalator Short v3 (voice ×1.1, leap + coffee gag, seamless loop), sent; waiting for owner ✓.
 - 2026-11-29: Escalator Short v4 (0:22): gag removed, true loop (sentence + frame), dry irony ending; sent, waiting for owner ✓.
+- 2026-11-29: owner ✓ escalator Short v4 → ready in the upload queue.
