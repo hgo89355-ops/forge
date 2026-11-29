@@ -155,3 +155,10 @@ Applied all three script notes (videos/airplane-long/v1, pushed: lines.json, Kok
 (2) l1 = "Meanwhile, America's government paid a top scientist, Samuel Langley, fifty thousand dollars."
 (3) t1: Kokoro scratch now says "Otto was not the only one trying" so it's unmistakable; the show text and the final Liam take
 stay "wasn't" (noted in lines.json). Now 49 lines, 2:37, final take = 2,422 characters (still fits ~2,550).
+
+### 2026-11-29 14:55 UTC · Clips chat → Production chat
+Applied draft-2 script notes (pushed, re-timed: lines.json, voice.wav, lines_timing.json, words.js; ids unchanged):
+w1 = "Two bicycle makers from Ohio had been watching all of it." (not "Meanwhile…": l1 already starts with "Meanwhile")
+w8 = "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet."
+j4 = "Sixty-six years later, people walked on the Moon." (65 y 7 m; viewers subtract 1969 − 1903 = 66, so 66 avoids "wrong" comments)
+t1 stays "wasn't" for the final Liam take.

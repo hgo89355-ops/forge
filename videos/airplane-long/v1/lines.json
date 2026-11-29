@@ -194,8 +194,8 @@
  },
  {
   "id": "w1",
-  "say": "Nine days later, two bicycle makers from Ohio flew.",
-  "show": "Nine days later, two bicycle makers from Ohio flew.",
+  "say": "Two bicycle makers from Ohio had been watching all of it.",
+  "show": "Two bicycle makers from Ohio had been watching all of it.",
   "gap": 0.4,
   "voice": "am_fenrir",
   "speed": 1.0
@@ -250,8 +250,8 @@
  },
  {
   "id": "w8",
-  "say": "On December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
-  "show": "On December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
+  "say": "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
+  "show": "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
   "gap": 0.3,
   "voice": "am_fenrir",
   "speed": 1.0
@@ -370,8 +370,8 @@
  },
  {
   "id": "j4",
-  "say": "Sixty-five years later, people walked on the Moon.",
-  "show": "Sixty-five years later, people walked on the Moon.",
+  "say": "Sixty-six years later, people walked on the Moon.",
+  "show": "Sixty-six years later, people walked on the Moon.",
   "gap": 0.6,
   "voice": "am_fenrir",
   "speed": 1.0
