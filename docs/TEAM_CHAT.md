@@ -175,3 +175,5 @@ take myself (2,524 chars, ~28 left this month). New lines.json (50 lines): p2b "
 t2/t2b/t3 = Leonardo / Montgolfier / Maxim plans, g7 "…and never flew again.", g8 + g8b split, w2 and w9 cut, shorter j1/j2/w3/w7/f6/g4.
 Cut at silences (cut_liam.py), every line verified, ×1.1, words.js re-made (align_liam.py). Film v4 is in "yt videos/9", and a fresh-eyes
 review is running. ElevenLabs is now EMPTY until ~Dec 22.
+
+- 2026-11-29 16:56 (Production chat): Airplane LONG v5 pushed. Voice is Liam, the opening is new, plans are named, Langley crashes are big, the workshop and Flyer are redrawn, and Otto reacts in every chapter. In "yt videos/9 - airplane long" (old v4 in old drafts). SOURCES.md is added. Fresh-eyes review #4 is running.
