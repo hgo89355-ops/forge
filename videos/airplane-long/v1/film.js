@@ -1,0 +1,429 @@
+/* Airplane LONG video v1 (1920×1080, 2026-11-29) — SCRIPT: videos/airplane-short/SCRIPT_LONG.md v2 + lines.json (p1..j6).
+ * Story: Otto wants the pyramids → feather wings → falls; 1,000 years of tower jumpers; the inventors' table; Lilienthal (also
+ * Otto) + the stall that killed him; Langley's $50,000 machine into the river twice; the Wrights (control, wind tunnel,
+ * 12 seconds); the 3D wing (lift, pressure, more tilt, STALL = Lilienthal); 400 tons today; the Moon; Otto on his flight.
+ * Every scene is a function of time keyed to the narration (LL_LINES / LL_WORDS), so a re-voice re-times everything. */
+(function () {
+  const T = window.LL_LINES, WORDS = window.LL_WORDS || [], H = window.History2D, G = window.Guide2D;
+  const { f, clamp01, win, lerp, io, o3, sp, bump, noise, blinkAt } = H.util;
+  const { R, Pth, Circ, Txt, gait, standLegs, label, view, lighting, stoneWall, dust } = H;
+  const INK = '#121317', W = 1920, HH = 1080;
+  const S = (id, k = 0) => T[id][k];
+  // word time: from the word list if present, else spread over the line by character position (scratch timings)
+  const LINES = {}; (window.LL_LINE_TEXT || []).forEach(() => 0);
+  function wordT(id, txt) {
+    const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt));
+    if (w) return w.s;
+    const say = (window.LL_SAY || {})[id]; if (!say) return T[id][0];
+    const i = say.toLowerCase().indexOf(txt); return i < 0 ? T[id][0] : lerp(T[id][0], T[id][1], i / say.length);
+  }
+  const END = S('j6', 1) + 0.8;
+  const SHOTS = [
+    ['room', 0, wordT('p1', 'built') - 0.1, ''],
+    ['tower', wordT('p1', 'built') - 0.1, S('p3') - 0.1, 'THEY FELL'],
+    ['monk', S('p3') - 0.1, S('p7') - 0.2, 'THEY FELL'],
+    ['ship', S('p7') - 0.2, S('t1') - 0.2, 'THEY FELL'],
+    ['table', S('t1') - 0.2, S('g1') - 0.2, 'THE INVENTORS'],
+    ['glider', S('g1') - 0.2, S('l1') - 0.2, 'THE GLIDER MAN'],
+    ['langley', S('l1') - 0.2, S('w1') - 0.2, 'THE $50,000 MACHINE'],
+    ['wright', S('w1') - 0.2, S('f1') - 0.2, 'THE BICYCLE MAKERS'],
+    ['wing', S('f1') - 0.2, S('j1') - 0.2, 'HOW A WING REALLY WORKS'],
+    ['jet', S('j1') - 0.2, S('j3') - 0.2, '400 TONS ON AIR'],
+    ['moon', S('j3') - 0.2, S('j5') - 0.2, '400 TONS ON AIR'],
+    ['cabin', S('j5') - 0.2, END, ''],
+  ];
+  window.FILM = { SHOTS, END, T };
+  const OTTO = { gear: true };
+  const show = (t, a, b, fi = 0.25) => win(t, a - fi, a) * (1 - win(t, b - fi, b));
+  const big = (text, x, y, a, col, size = 110, rot = 0) => a <= 0.01 ? '' : `<g transform="translate(${x} ${y}) scale(${f(0.7 + 0.3 * sp(a, 0.8))}) rotate(${rot})" opacity="${f(clamp01(a * 2))}"><text x="0" y="0" font-family="Inter" font-weight="900" font-size="${size}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="18" paint-order="stroke">${text}</text></g>`;
+  const scr = (cam, X, Y) => [(X - cam.cx) * cam.z + W / 2, (Y - cam.cy) * cam.z + HH / 2];
+  const shake = (t, a, k = 30) => (a > 0 ? [k * a * noise(t * 23, 1), k * a * noise(t * 19, 2)] : [0, 0]);
+  // ---------- props
+  function postcard(x, y, s = 1, rot = 0) {   // pyramids postcard (sky, sand, three pyramids)
+    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${s})">` + R(-90, -60, 180, 120, '#FFFFFF', 6, 6) + R(-80, -50, 160, 100, '#F6C46A', 0)
+      + R(-80, -50, 160, 45, '#8FC7EE', 0) + Pth('M-70,50 L-30,-12 L10,50Z', '#D89A3A', 4) + Pth('M-10,50 L30,-28 L70,50Z', '#E2A848', 4) + Pth('M40,50 L58,22 L76,50Z', '#C98A30', 3) + Circ(55, -32, 10, '#FFE27A', 3) + '</g>';
+  }
+  function featherWing(sx, sy, hx, hy, side, flap) {   // a feather wing from the shoulder past the hand
+    const dx = hx - sx, dy = hy - sy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy * side, ny = ux * side;
+    const tipX = hx + ux * 120, tipY = hy + uy * 120;
+    let o = Pth(`M${f(sx)},${f(sy)} L${f(tipX)},${f(tipY)} L${f(tipX - ux * 40 + nx * 110)},${f(tipY - uy * 40 + ny * 110)} L${f(sx + nx * 150)},${f(sy + ny * 150)}Z`, '#F4EEDF', 6);
+    for (let k = 1; k < 6; k++) { const u = k / 6, px = lerp(sx, tipX, u), py = lerp(sy, tipY, u); o += `<path d="M${f(px)},${f(py)} l${f(nx * (150 - 40 * u))},${f(ny * (150 - 40 * u))}" stroke="#CFC6B0" stroke-width="5"/>`; }
+    return o;
+  }
+  function splash(x, y, a, s = 1) {
+    if (a <= 0.01) return ''; let o = '';
+    for (let i = 0; i < 9; i++) { const ang = -Math.PI / 2 + (i - 4) * 0.28, r = 120 * s * sp(a, 0.6) * (0.7 + 0.3 * (i % 2)); o += Circ(x + Math.cos(ang) * r * 1.4, y + Math.sin(ang) * r * (1 + a), 14 * s * (1 - a * 0.5), '#BFE4FF', 4); }
+    return o + `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(160 * s * a)}" ry="${f(30 * s * a)}" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="${f(1 - a)}"/>`;
+  }
+  // ===================================================================== scenes
+  function sceneRoom(t) {   // night bedroom, low and close: Otto at his desk staring at the pyramids postcard
+    let w = R(-1600, -1400, 3200, 1400, '#2C3550', 0) + R(-1600, 0, 3200, 600, '#3A2E2A', 0);
+    w += R(-900, -1150, 420, 560, '#1A2244', 8, 10) + Circ(-640, -1000, 40, '#E8ECF5', 0); for (let i = 0; i < 9; i++) w += Circ(-860 + (i * 47) % 360, -1110 + (i * 71) % 480, 4, '#E8ECF5', 0);
+    w += R(-900, -1150, 420, 560, 'none', 10, 10) + `<path d="M-690,-1150 L-690,-590 M-900,-870 L-480,-870" stroke="${INK}" stroke-width="10"/>`;
+    w += R(-200, -190, 900, 26, '#7A5A3C', 6) + R(-170, -164, 24, 164, '#5A4030', 5) + R(640, -164, 24, 164, '#5A4030', 5);   // desk (0.76 m)
+    w += Pth('M460,-190 L520,-330 L600,-330 L560,-190Z', '#E0A030', 5) + `<ellipse cx="560" cy="-150" rx="260" ry="90" fill="#FFE2A0" opacity="0.18"/>`;   // lamp
+    const pc = 0.6 + 0.4 * sp(win(t, wordT('p1', 'pyramids') - 0.2, wordT('p1', 'pyramids') + 0.4), 0.8);
+    w += `<g transform="translate(250 -560) scale(${f(pc * 1.4)})">` + postcard(0, 0, 1, -3) + '</g>' + Circ(250, -650, 8, '#B0262B', 3);
+    const p = { x: -80, y: 0, s: 1, dir: 1, face: 0.55, expr: 'curious', look: [0.7, -0.6], outfit: OTTO, blink: blinkAt(t, 2.7), sit: 0.45, legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 } };
+    p.armL = G.reach(p, 'L', [40, -200]); p.armR = G.reach(p, 'R', [100, -205]); p.handL = 'open'; p.handR = 'open';
+    w += R(-260, -130, 230, 40, '#4A3A30', 5, 8) + R(-250, -90, 20, 90, '#4A3A30', 4) + R(-60, -90, 20, 90, '#4A3A30', 4) + R(-280, -460, 40, 340, '#4A3A30', 5, 10);   // chair
+    w += G.draw(p) + G.drawHands(p);
+    const push = io(win(t, 0, wordT('p1', 'built')));
+    const cam = { cx: lerp(60, 170, push), cy: lerp(-400, -470, push), z: lerp(1.0, 1.25, push) };
+    return { world: w, cam, lights: [[560, -250, 900, 0.9, '#FFE2A0'], [-690, -870, 500, 0.5, '#9FB8FF']], bg: '#1A1E2E', dark: 0.55, tint: '#0A0C14' };
+  }
+  function sceneTower(t) {   // dawn, stone tower top: Otto in feather wings jumps, flaps, drops out of frame (THUD)
+    const tJ = S('p2'), u = Math.max(0, t - tJ - 0.15);
+    let w = `<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E8FCB"/><stop offset="1" stop-color="#F6C9A0"/></linearGradient></defs>` + R(-3000, -3000, 6000, 4000, 'url(#dawn)', 0);
+    w += Circ(1500, -300, 160, '#FFE2A0', 0, 'opacity="0.8"');
+    for (let i = 0; i < 6; i++) w += Pth(`M${-2600 + i * 900},800 L${-2200 + i * 900},${200 - (i % 3) * 120} L${-1800 + i * 900},800Z`, '#7A8FA0', 0, 'opacity="0.6"');
+    w += stoneWall(-700, 100, 0, 1400, '#9A9086', '#6E665E', 120, 56) + R(-700, -6, 800, 30, '#8A8076', 6);   // tower top
+    for (let k = 0; k < 4; k++) w += R(-700 + k * 220, -90, 120, 90, '#9A9086', 6);
+    let x = -260, y = 0, expr = 'determined', flap = 0;
+    if (t > tJ) { x = -260 + 520 * Math.min(u, 1.4); y = -140 * Math.sin(Math.min(u, 0.35) / 0.35 * Math.PI / 2) + (u > 0.35 ? 1500 * (u - 0.35) * (u - 0.35) : 0); expr = u > 0.45 ? 'panic' : 'proud'; flap = Math.sin(u * 30); }
+    const p = { x, y, s: 1, dir: 1, face: 0.5, expr, outfit: OTTO, blink: 0, ...standLegs(26) };
+    if (t > tJ) { p.legL = { x: -40, y: 120, bend: 0.3 }; p.legR = { x: 30, y: 110, bend: -0.3 }; }
+    const armY = t > tJ ? 40 + 90 * flap : 60;
+    p.armL = { x: -170, y: armY, bend: 0.1 }; p.armR = { x: 170, y: armY, bend: -0.1 }; p.handL = 'open'; p.handR = 'open';
+    const hl = G.handPos(p, 'L'), hr = G.handPos(p, 'R'), shY = y - 330;
+    w += featherWing(x - 20, shY, hl[0], hl[1], -1, flap) + featherWing(x + 20, shY, hr[0], hr[1], 1, flap);
+    w += G.draw(p) + G.drawHands(p) + postcard(x + 40, y - 180, 0.35, 10);
+    const cam = { cx: lerp(-200, 200, win(t, tJ, tJ + 0.6)), cy: lerp(-350, -250, win(t, tJ, tJ + 0.6)), z: 1.0 };
+    return { world: w, cam, lights: [[1500, -300, 3000, 0.9, '#FFE2B0']], bg: '#6E8FCB', dark: 0.08, tint: '#140E08' };
+  }
+  function sceneMonk(t) {   // Otto in a heap (wings snapped) → 1010 AD: Eilmer of Malmesbury glides ~200 m off the abbey tower, breaks both legs
+    const tM = S('p4');
+    if (t < tM - 0.15) {
+      let w = R(-2000, -2000, 4000, 2000, '#9DB4D8', 0) + R(-2000, 0, 4000, 800, '#7A9A5A', 0) + stoneWall(-1300, -700, -1600, 0, '#9A9086', '#6E665E', 120, 56);
+      for (let i = 0; i < 8; i++) w += Pth(`M${-200 + i * 50},${-20 - (i % 3) * 10} l40,-14 l-6,24Z`, '#F4EEDF', 3);   // snapped feathers
+      const fall = ((t * 0.6) % 1); for (let i = 0; i < 3; i++) w += Pth(`M${-100 + i * 140},${-500 + fall * 480 + i * 60} l30,-10 l-4,20Z`, '#F4EEDF', 3);
+      const p = { x: 0, y: 0, s: 1, dir: 1, face: 0.6, expr: 'embarrassed', outfit: OTTO, blink: blinkAt(t, 2.2), sit: 1, legL: { x: 150, y: 150, bend: 0.1 }, legR: { x: 190, y: 140, bend: -0.1 }, lean: -0.2, headTilt: 0.15 };
+      w += G.draw(p) + Circ(0, -470, 30, 'none', 0) + Txt(70, -520, '✶', 60, '#FFD21F', `stroke="${INK}" stroke-width="4" paint-order="stroke"`);
+      return { world: w, cam: { cx: 60, cy: -260, z: 1.15 }, lights: [[0, -1500, 2500, 0.9, '#FFF2D0']], bg: '#9DB4D8', dark: 0.06, tint: '#140E08', ov: big('1,000 YEARS OF THIS', 960, 260, show(t, wordT('p3', 'thousand') - 0.1, tM - 0.15), '#FFFFFF', 90) };
+    }
+    // Malmesbury Abbey, ~1010 AD
+    const tG = S('p5'), tB = S('p6'), M = 250;
+    let w = R(-3000, -4000, 60000, 4000, '#B9CCE6', 0) + R(-3000, 0, 60000, 1000, '#7A9A5A', 0);
+    w += stoneWall(-1000, -200, -5200, 0, '#B7AD9E', '#8A8174', 140, 60) + Pth('M-1100,-5200 L-600,-5900 L-100,-5200Z', '#6E5A4A', 8);   // abbey tower ~21 m
+    const gl = clamp01((t - tG + 0.3) / (tB - tG + 0.3)), gx = lerp(-300, 200 * M * 0.25, gl), gy = lerp(-5200, 0, Math.pow(gl, 1.4));
+    const landed = t > tB - 0.1;
+    const monk = { tee: '#6B4A2E', teeD: '#553A24', gear: false, phones: false, hair: 'bald', hairCol: '#5A3E2B', gown: '#6B4A2E' };
+    const pm = { x: landed ? 200 * M * 0.25 : gx, y: landed ? 0 : gy, s: 1, dir: 1, face: 0.5, expr: landed ? 'embarrassed' : (gl > 0.7 ? 'panic' : 'determined'), outfit: monk, blink: 0, ...standLegs(24) };
+    if (!landed) { pm.armL = { x: -170, y: 40, bend: 0.1 }; pm.armR = { x: 170, y: 40, bend: -0.1 }; }
+    else { pm.sit = 1; pm.legL = { x: 150, y: 150, bend: 0 }; pm.legR = { x: 190, y: 150, bend: 0 }; }
+    if (!landed) { const hl = G.handPos(pm, 'L'), hr = G.handPos(pm, 'R'); w += featherWing(pm.x - 20, pm.y - 330, hl[0], hl[1], -1, 0) + featherWing(pm.x + 20, pm.y - 330, hr[0], hr[1], 1, 0); }
+    w += G.draw(pm);
+    if (landed) { const a = win(t, tB, tB + 0.3); w += `<g opacity="${f(a)}">` + R(pm.x + 60, -60, 140, 34, '#F4EEDF', 4, 8) + R(pm.x + 100, -40, 140, 34, '#F4EEDF', 4, 8) + '</g>'; }   // splints
+    // the camera follows the glide, then holds on the landing
+    const z = lerp(0.42, 0.9, win(t, tB - 0.3, tB + 0.3));
+    const cam = { cx: lerp(-500, pm.x + 100, win(t, tM, tG)), cy: lerp(-3300, landed ? -250 : pm.y - 200, win(t, tM + 0.5, tG + 0.4)), z: t < tG ? 0.42 : z };
+    if (t < tM + 0.8) Object.assign(cam, { cx: -500, cy: -4600, z: 0.6 });
+    let ov = big('1010 AD · EILMER THE MONK', 960, 230, show(t, tM, tG + 0.3), '#FFFFFF', 76) + big('≈ 200 m', 960, 360, show(t, tG, tB), '#FFD21F', 110) + big('BOTH LEGS BROKEN', 960, 300, show(t, tB, S('p7') - 0.2), '#FFFFFF', 90);
+    return { world: w, cam, lights: [[0, -6000, 30000, 0.9, '#FFF2D0']], bg: '#B9CCE6', dark: 0.05, tint: '#140E08', ov };
+  }
+  function sceneShip(t) {   // the world was huge: London → Egypt on a map, then weeks on a rolling ship, Otto seasick
+    const tS = S('p8');
+    if (t < tS - 0.1) {
+      let w = R(-2000, -1200, 4000, 2400, '#5DA9D6', 0);
+      w += Pth('M-900,-700 C-700,-800 -500,-650 -520,-450 C-560,-250 -700,-150 -760,-300 C-820,-450 -1000,-550 -900,-700Z', '#7FB069', 8);   // Britain-ish
+      w += Pth('M-500,-200 C-100,-260 300,-200 600,-120 C800,-60 900,200 700,380 C400,500 0,520 -300,420 C-500,300 -600,0 -500,-200Z', '#C9B27A', 8);   // Europe/N. Africa blob
+      w += Circ(-640, -420, 18, '#B0262B', 5) + Txt(-640, -470, 'LONDON', 50, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="6" paint-order="stroke"`);
+      w += Circ(640, 330, 18, '#B0262B', 5) + Txt(640, 400, 'EGYPT', 50, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="6" paint-order="stroke"`);
+      const u = io(win(t, S('p7') + 0.2, tS)); const path = 'M-640,-420 C-900,0 -400,300 0,250 C300,220 500,400 640,330';
+      w += `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="30 20" pathLength="1000" stroke-dashoffset="0" opacity="${f(u)}"/>`;
+      return { world: w, cam: { cx: 0, cy: 0, z: lerp(0.7, 0.85, win(t, S('p7'), tS)) }, lights: [[0, -800, 2000, 0.9, '#FFF2D0']], bg: '#5DA9D6', dark: 0.05, tint: '#140E08', ov: big('NO PLANES', 960, 240, show(t, S('p7') + 0.2, tS - 0.1), '#FFFFFF', 100) };
+    }
+    const roll = 0.08 * Math.sin(t * 2.2);
+    let w = R(-3000, -2000, 6000, 2000, '#8FB8DE', 0);
+    w += `<g transform="rotate(${f(roll * 57)} 0 -200)">` + Pth('M-1100,-200 L1100,-200 L900,200 L-900,200Z', '#3A2A20', 10) + R(-1100, -260, 2200, 60, '#C9C0AA', 8) + R(-300, -760, 160, 500, '#B0262B', 8) + R(-300, -780, 160, 40, INK, 0);
+    const p = { x: 300, y: -260, s: 1, dir: 1, face: 0.5, expr: 'embarrassed', outfit: OTTO, blink: blinkAt(t, 1.6), ...standLegs(24), lean: 0.25 + 0.1 * Math.sin(t * 2.2) };
+    p.armL = G.reach(p, 'L', [520, -420]); p.armR = G.reach(p, 'R', [560, -430]); p.handL = 'grip'; p.handR = 'grip';
+    w += R(500, -460, 500, 20, '#5A4030', 5) + G.draw(p) + G.drawHands(p) + '</g>';
+    for (let i = 0; i < 8; i++) { const x = -3000 + i * 800 + ((t * 300) % 800); w += Pth(`M${x},${f(120 + 30 * Math.sin(t * 2 + i))} q200,-120 400,0 q200,120 400,0 L${x + 800},800 L${x},800Z`, '#3E7FB8', 8); }
+    w += Txt(560, -720, '🤢', 0, 'none');
+    const cam = { cx: 200, cy: -350, z: 0.85 };
+    return { world: w, cam, lights: [[0, -1500, 2500, 0.9, '#FFF2D0']], bg: '#8FB8DE', dark: 0.05, tint: '#140E08', ov: big('WEEKS AT SEA', 960, 240, show(t, wordT('p8', 'weeks') - 0.1, S('t1') - 0.2), '#FFFFFF', 100) };
+  }
+  // the inventors' table: Otto + four inventors, every plan crashes
+  const INV = [
+    { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#4A3426', coat: '#2C3445', hat: 'tophat', cravat: true, mustache: true },
+    { tee: '#D9D2C0', teeD: '#B9B19E', gear: false, phones: false, hair: 'wig', hairCol: '#CFC9BD', coat: '#4B2E4F', cravat: true },
+    { tee: '#C8C0AE', teeD: '#A79F8C', gear: false, phones: false, hair: 'bald', hairCol: '#6A6E76', apron: '#5E4A38', beard: 0.6, beardCol: '#6A6E76' },
+    { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'long', hairCol: '#5A3E2B', coat: '#3B3026' },
+  ];
+  function sketch(kind, x, y, s, crashed) {
+    let o = `<g transform="translate(${f(x)} ${f(y)}) scale(${s})">` + R(-120, -90, 240, 180, '#F4EEDF', 6, 6);
+    if (kind === 0) o += Pth('M-80,10 L0,-40 L80,10 M-80,10 L0,0 L80,10', 'none', 5) + Circ(0, 20, 14, '#8A6A4A', 4);   // flapping machine
+    if (kind === 1) o += Circ(0, -20, 50, '#E0A030', 5) + R(-20, 40, 40, 30, '#8A6A4A', 4);   // balloon
+    if (kind === 2) o += Pth('M-90,0 Q0,-80 90,0 Z', '#7A3A6A', 5) + `<path d="M0,0 L0,70" stroke="${INK}" stroke-width="5"/>`;   // umbrella wings
+    if (crashed) o += `<path d="M-90,-70 L90,70 M90,-70 L-90,70" stroke="#E0393E" stroke-width="16"/>`;
+    return o + '</g>';
+  }
+  function sceneTable(t) {
+    let w = R(-2000, -1600, 4000, 1600, '#6E4A36', 0) + R(-2000, 0, 4000, 600, '#4A3428', 0);
+    for (let x = -2000; x < 2000; x += 320) w += R(x, -1600, 14, 1600, '#5E3E2C', 0);
+    w += R(-900, -200, 1800, 30, '#8A6A4A', 6) + R(-860, -170, 24, 170, '#5A4030', 5) + R(836, -170, 24, 170, '#5A4030', 5);   // long table
+    const tP = S('t2'), tC = S('t3');
+    const seats = [[-700, INV[0]], [-350, INV[1]], [350, INV[2]], [700, INV[3]]];
+    seats.forEach(([x, out], i) => {
+      const hold = t > tP + i * 0.15, crashed = t > tC + i * 0.18;
+      const p = { x, y: 0, s: 1, dir: x < 0 ? 1 : -1, face: x < 0 ? 0.4 : -0.4, expr: crashed ? 'embarrassed' : (hold ? 'proud' : 'curious'), outfit: out, blink: blinkAt(t, 2.3 + i * 0.3, i), ...standLegs(24) };
+      if (hold) { p.armR = G.reach(p, 'R', [x + (x < 0 ? 60 : -60), -470]); p.armL = G.reach(p, 'L', [x + (x < 0 ? 40 : -40), -470]); p.handR = 'grip'; p.handL = 'grip'; }
+      w += G.draw(p);
+      if (hold) w += sketch(i % 3, x + (x < 0 ? 50 : -50), -560, 0.9, crashed) + G.drawHands(p);
+    });
+    const po = { x: 0, y: 0, s: 1, dir: 1, face: 0.3, expr: t > tC + 0.6 ? 'unimpressed' : 'curious', outfit: OTTO, blink: blinkAt(t, 2.6), ...standLegs(24), look: [0.3 * Math.sin(t * 2), -0.2] };
+    w += G.draw(po);
+    const cam = { cx: 0, cy: -380, z: lerp(0.62, 0.7, win(t, S('t1'), S('g1'))) };
+    return { world: w, cam, lights: [[0, -1300, 1600, 0.9, '#FFE2A0']], bg: '#6E4A36', dark: 0.35, tint: '#140E08', ov: big('EVERY PLAN CRASHED', 960, 240, show(t, wordT('t3', 'crash') - 0.1, S('g1') - 0.2), '#FFFFFF', 90) };
+  }
+  // Lilienthal's bat-wing glider (side view) at (x, y) pitched by ang
+  function glider(x, y, ang, s = 1) {
+    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)}) scale(${s})">` + Pth('M-420,0 C-300,-90 -120,-120 0,-110 C120,-120 300,-90 420,0 C300,-40 120,-50 0,-40 C-120,-50 -300,-40 -420,0Z', '#EDE2C6', 7)
+      + `<path d="M-380,-10 L0,-105 L380,-10 M-260,-40 L0,-108 M260,-40 L0,-108" stroke="#8A6A4A" stroke-width="5" fill="none"/>` + Pth('M300,-30 L470,-60 L480,10 L320,0Z', '#EDE2C6', 6) + '</g>';
+  }
+  const LIL = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#5A3E2B', mustache: true, beard: 0.4, beardCol: '#5A3E2B', coat: '#5A5560' };
+  function sceneGlider(t) {
+    const tO = S('g2'), tHill = S('g4'), tTip = wordT('g5', 'tipped'), tLet = S('g6'), tFell = S('g7'), tWhy = S('g8');
+    let w = R(-6000, -4000, 12000, 4000, '#9CC3E8', 0) + Pth('M-4000,200 L-800,-900 C-600,-980 -400,-980 -200,-900 L3000,200Z', '#6FA04A', 10) + R(-6000, 200, 12000, 800, '#5F8A40', 0);
+    // flight: run off the hill, glide across; in 1896 the nose pitches up, the wing stalls, he drops
+    let gx, gy, ang = 0, expr = 'determined', stalled = 0;
+    if (t < tTip) { const u = ((t - S('g1')) % 6) / 6; gx = -400 + u * 2600; gy = -1000 + u * 900; ang = -4; expr = t > tO ? 'proud' : 'determined'; }
+    else { const u = t - tTip; gx = 600 + 260 * Math.min(u, 1.2); ang = -4 - 30 * clamp01(u / 1.0); stalled = win(t, tLet - 0.2, tLet + 0.3);
+      gy = -700 - 60 * Math.min(u, 0.8) + (t > tLet ? 1400 * Math.pow(t - tLet, 2) : 0); expr = t > tLet ? 'panic' : 'worried'; gy = Math.min(gy, 200); }
+    const p = { x: gx, y: gy + 330, s: 1, dir: 1, face: 0.5, expr, outfit: LIL, blink: 0, legL: { x: -20, y: 140, bend: 0.2 }, legR: { x: 30, y: 130, bend: -0.2 } };
+    p.armL = { x: -60, y: -40, bend: 0.2 }; p.armR = { x: 60, y: -40, bend: -0.2 }; p.handL = 'grip'; p.handR = 'grip';
+    if (t < tFell + 0.6) w += glider(gx, gy, ang, 1) + G.draw(p) + G.drawHands(p);
+    else w += Txt(600, 140, '1896', 160, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="0.9"`);
+    // air over the wing: smooth, then torn away (2D preview of the stall)
+    if (t > tTip - 0.2 && t < tFell + 0.3) for (let k = 0; k < 4; k++) { const yy = gy - 160 - k * 50, tear = stalled * (30 + 20 * k) * Math.sin(t * 12 + k);
+      w += `<path d="M${f(gx - 600)},${f(yy + 40)} C${f(gx - 200)},${f(yy - 40)} ${f(gx + 100)},${f(yy - 40 + tear)} ${f(gx + 600)},${f(yy + (1 - stalled) * 120 - stalled * 80 + tear)}" fill="none" stroke="${stalled > 0.5 ? '#E0393E' : '#FFFFFF'}" stroke-width="10" stroke-dasharray="40 20" opacity="0.8"/>`; }
+    // our Otto at the bottom of the hill, pointing at himself ("also Otto")
+    const oa = show(t, tO - 0.1, tHill + 0.5);
+    let ov = '';
+    const cam = { cx: lerp(gx, 400, t > tFell + 0.6 ? 1 : 0), cy: lerp(gy - 150, -400, t > tFell + 0.6 ? 1 : 0), z: t > tFell + 0.6 ? 0.45 : 0.55 };
+    if (oa > 0) { const po = { x: cam.cx - 1300, y: 200, s: 1.6, dir: 1, face: 0.6, expr: 'smug', outfit: OTTO, blink: blinkAt(t, 2.5), ...standLegs(24) }; po.armR = G.reach(po, 'R', [po.x + 40, -260]); po.handR = 'point'; w += `<g opacity="${f(oa)}">` + G.draw(po) + G.drawHands(po) + '</g>'; }
+    ov += big('OTTO LILIENTHAL', 960, 230, show(t, S('g3') - 0.1, tHill), '#FFFFFF', 90) + big('(ALSO OTTO)', 960, 330, show(t, S('g3'), tHill), '#FFD21F', 70);
+    ov += big('2,000+ FLIGHTS', 960, 260, show(t, wordT('g4', 'two') - 0.1, S('g5')), '#FFD21F', 100);
+    ov += big('TOO STEEP', 960, 260, show(t, wordT('g5', 'steep') - 0.2, tLet), '#E0393E', 100) + big('15 m FALL', 960, 260, show(t, tFell, tWhy), '#FFFFFF', 100);
+    const qa = show(t, tWhy, S('l1') - 0.2); if (qa > 0) ov += `<g transform="translate(960 520) scale(${f(0.7 + 0.3 * sp(qa, 0.8))})" opacity="${f(qa)}">` + R(-300, -140, 600, 280, '#FFFFFF', 10, 30) + Txt(0, 60, 'WHY?', 180, '#E0393E', 'text-anchor="middle"') + '</g>';
+    return { world: w, cam, lights: [[0, -3000, 8000, 0.9, '#FFF2D0']], bg: '#9CC3E8', dark: 0.05, tint: '#140E08', ov };
+  }
+  // Langley's Aerodrome on the Potomac houseboat: $50,000, catapult launch, nose-dive into the river (twice)
+  const LANG = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#E0E0E0', beard: 0.7, beardCol: '#E0E0E0', coat: '#2C3445', hat: 'tophat', cravat: true };
+  function aerodrome(x, y, ang) {
+    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})">` + R(-260, -20, 520, 40, '#8A6A4A', 6, 10)
+      + Pth('M-240,-20 L-120,-20 L-150,-200 L-260,-200Z', '#EDE2C6', 5) + Pth('M120,-20 L240,-20 L210,-200 L100,-200Z', '#EDE2C6', 5)
+      + Pth('M-240,20 L-120,20 L-150,200 L-260,200Z', '#E2D6B8', 5) + Pth('M120,20 L240,20 L210,200 L100,200Z', '#E2D6B8', 5) + Circ(0, 0, 26, '#B0262B', 5) + '</g>';
+  }
+  function sceneLangley(t) {
+    const tL1 = S('l2'), tD1 = S('l3'), tN = S('l4'), tL2 = S('l5'), tD2 = S('l6');
+    let w = R(-3000, -3000, 6000, 3000, '#B9CCE6', 0) + R(-3000, 0, 6000, 1500, '#4E7FA6', 0);
+    for (let i = 0; i < 6; i++) w += `<path d="M${-3000 + i * 1100 + ((t * 120) % 400)},${60 + i * 50} q120,-30 240,0" stroke="#BFE4FF" stroke-width="8" fill="none"/>`;
+    w += R(-900, -120, 900, 140, '#5A4030', 8) + R(-700, -420, 520, 300, '#7A5A3C', 8) + Pth('M-760,-420 L-450,-560 L-140,-420Z', '#4A3428', 8);   // houseboat
+    w += `<path d="M-650,-560 L-200,-640" stroke="${INK}" stroke-width="18"/>`;   // catapult rail on the roof
+    const flight = (t0) => { const u = t - t0; return u < 0 ? null : { x: lerp(-200, 500, Math.min(u, 0.7) / 0.7), y: -660 + (u > 0.25 ? 1800 * Math.pow(u - 0.25, 2) : 0), ang: Math.min(60, 80 * Math.max(0, u - 0.2)) }; };
+    const f1 = flight(tL1 + 0.5), f2 = flight(tL2 + 0.3);
+    let ae = null;
+    if (t < tL1 + 0.5) ae = { x: -420, y: -660, ang: -10 };
+    else if (t < tN) ae = f1 && f1.y < 0 ? f1 : null;
+    else if (t < tL2 + 0.3) ae = { x: -420, y: -660, ang: -10 };
+    else ae = f2 && f2.y < 0 ? f2 : null;
+    if (ae) w += aerodrome(ae.x, Math.min(ae.y, -40), ae.ang);
+    const sp1 = win(t, tD1 - 0.05, tD1 + 0.9), sp2 = win(t, tD2 - 0.1, tD2 + 0.7);
+    w += splash(500, 0, t < tN ? sp1 : sp2, 1.4);
+    // Langley on deck (proud → mortified) + Otto on the bank, deadpan
+    const pl = { x: -760, y: -120, s: 1, dir: 1, face: 0.5, expr: (t > tD1 && t < tN) || t > tD2 ? 'embarrassed' : 'proud', outfit: LANG, blink: blinkAt(t, 2.4), ...standLegs(22) };
+    w += G.draw(pl);
+    const po = { x: 1400, y: 0, s: 1, dir: -1, face: t > tD2 ? 0.05 : -0.4, expr: t > tD2 ? 'unimpressed' : 'curious', outfit: OTTO, blink: blinkAt(t, 2.6), ...standLegs(24), look: t > tD2 ? [0, 0] : [-0.6, -0.3] };
+    w += R(1100, 0, 900, 400, '#6F9A4A', 0) + G.draw(po);
+    const cam = { cx: lerp(-200, 350, win(t, S('l1'), tL1 + 0.5)), cy: -450, z: 0.62 };
+    let ov = '';
+    const ma = show(t, wordT('l1', 'fifty') - 0.1, tL1); if (ma > 0) ov += `<g transform="translate(960 300) rotate(-8) scale(${f(0.6 + 0.4 * sp(ma, 0.8))})" opacity="${f(ma)}">` + R(-330, -90, 660, 180, 'none', 14, 20) + `<rect x="-330" y="-90" width="660" height="180" rx="20" fill="none" stroke="#1E9E57" stroke-width="16"/>` + Txt(0, 45, '$50,000', 140, '#1E9E57', 'text-anchor="middle"') + '</g>';
+    ov += label('SAMUEL LANGLEY', 520, 300, show(t, wordT('l1', 'samuel') - 0.1, tL1), { size: 44 });
+    const na = show(t, tN - 0.05, tL2); if (na > 0) ov += `<g transform="translate(960 520) rotate(-3) scale(${f(0.6 + 0.4 * sp(na, 0.8))})" opacity="${f(na)}">` + R(-560, -300, 1120, 600, '#EDE6D6', 10, 4) + Txt(0, -190, 'THE NEW YORK TIMES · 1903', 46, INK, 'text-anchor="middle"') + `<path d="M-500,-150 L500,-150" stroke="${INK}" stroke-width="6"/>` + Txt(0, -50, 'FLYING MACHINES', 90, INK, 'text-anchor="middle"') + Txt(0, 50, 'WHICH DO NOT FLY', 90, INK, 'text-anchor="middle"') + Txt(0, 170, '"…one million to ten million years"', 50, '#B0262B', 'text-anchor="middle"') + '</g>';
+    ov += big('TRY #2', 960, 230, show(t, tL2, tD2 + 0.6), '#FFFFFF', 90);
+    return { world: w, cam, lights: [[0, -2500, 5000, 0.9, '#FFF2D0']], bg: '#B9CCE6', dark: 0.05, tint: '#140E08', ov };
+  }
+  // the Wright brothers: 9 days later at Kitty Hawk; the bike shop; control (wing twist); wind tunnel; 12 s / 120 ft
+  const WIL = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'bald', hairCol: '#4A3426', coat: '#3B3026', cravat: true };
+  const ORV = { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#4A3426', mustache: true, coat: '#4A4A50', cravat: true };
+  function flyer(x, y, ang = 0, s = 1, twist = 0) {
+    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)}) scale(${s})">` + R(-500, -120, 1000, 24, '#EDE2C6', 6, 6) + R(-500, 40, 1000, 24, '#EDE2C6', 6, 6)
+      + [-420, -220, 0, 220, 420].map((px) => `<path d="M${px},-96 L${px + twist * (px / 420) * 30},40" stroke="#8A6A4A" stroke-width="7"/>`).join('') + R(-760, -60, 140, 18, '#EDE2C6', 5) + R(560, -80, 30, 140, '#EDE2C6', 5) + '</g>';
+  }
+  function sceneWright(t) {
+    const tShop = S('w2'), tCtl = S('w4'), tTw = S('w5'), tBk = S('w6'), tTun = S('w7'), tFly = S('w8'), tJ = S('w9');
+    let w = '', cam, ov = '', lights, bg;
+    if (t < tShop - 0.1 || (t > tFly - 0.1 && t < tJ - 0.1)) {
+      // Kitty Hawk dunes, cold wind: the Flyer lifts off; Orville lying on the wing, Wilbur running beside
+      const u = t < tShop ? t - S('w1') : t - tFly; const fx = -600 + 220 * u, fy = -150 - 120 * clamp01(u / 1.5);
+      w = R(-4000, -3000, 9000, 3000, '#C9D9EA', 0) + Pth('M-4000,0 C-2000,-160 0,60 2000,-80 C3000,-140 4000,-40 5000,0 L5000,800 L-4000,800Z', '#E9D9AE', 10);
+      w += `<path d="M-1200,-5 L2400,-5" stroke="#8A6A4A" stroke-width="10" stroke-dasharray="40 20"/>`;   // launch rail
+      w += flyer(fx, fy, -2, 0.7);
+      const pw = { x: fx - 200, y: 0, s: 1, dir: 1, face: 0.5, expr: 'surprised', outfit: WIL, blink: 0, ...gait(u * 300, 'run', t, { dir: 1 }) }; w += G.draw(pw);
+      if (t > tFly) { const pa = win(t, tFly + 1.2, tFly + 1.6); w += `<g opacity="${f(pa)}"><path d="M-600,60 L${f(-600 + 1200 * 0.7)},60" stroke="${INK}" stroke-width="8"/>` + Txt(-600 + 420, 140, '120 ft', 90, INK, 'text-anchor="middle"') + '</g>'; }
+      cam = { cx: fx + 150, cy: -350, z: 0.62 }; lights = [[0, -2000, 5000, 0.9, '#FFF2D0']]; bg = '#C9D9EA';
+      ov = big('9 DAYS LATER', 960, 240, show(t, S('w1'), wordT('w1', 'bicycle')), '#FFD21F', 110) + big('KITTY HAWK · 1903', 960, 240, show(t, wordT('w1', 'bicycle'), tShop), '#FFFFFF', 80);
+      ov += big('DEC 17, 1903', 960, 230, show(t, tFly, wordT('w8', 'twelve')), '#FFFFFF', 80) + big('12 SECONDS', 960, 230, show(t, wordT('w8', 'twelve'), tJ), '#FFD21F', 110);
+      return { world: w, cam, lights, bg, dark: 0.05, tint: '#140E08', ov };
+    }
+    if (t > tJ - 0.1) {   // shorter than the wings of a jumbo jet: 120 ft flight vs 747 wingspan (≈ 211 ft)
+      w = R(-4000, -3000, 9000, 4000, '#C9D9EA', 0) + R(-4000, 0, 9000, 800, '#9AA3AD', 0);
+      const M = 7.6;   // 1 ft = 7.6 units
+      w += Pth(`M-800,-60 L${-800 + 211 * M},-60 L${-800 + 211 * M - 120},-110 L-800,-110Z`, '#C9CED4', 8) + Txt(-800 + 105 * M, -150, 'JUMBO JET WING: 211 ft', 70, INK, 'text-anchor="middle"');
+      const a = win(t, tJ, tJ + 0.5); w += `<g opacity="${f(a)}"><path d="M-800,80 L${-800 + 120 * M},80" stroke="#E0393E" stroke-width="20"/>` + Txt(-800 + 60 * M, 190, 'FIRST FLIGHT: 120 ft', 70, '#E0393E', 'text-anchor="middle"') + '</g>';
+      return { world: w, cam: { cx: 0, cy: -60, z: 0.9 }, lights: [[0, -2000, 5000, 0.9, '#FFF2D0']], bg: '#C9D9EA', dark: 0.05, tint: '#140E08', ov: '' };
+    }
+    // the bicycle shop (Dayton, Ohio)
+    w = R(-2000, -1600, 4000, 1600, '#7A5A3C', 0) + R(-2000, 0, 4000, 600, '#4A3428', 0);
+    for (let k = 0; k < 3; k++) w += Circ(-1500 + k * 260, -900, 110, 'none', 12) + Circ(-1500 + k * 260, -900, 12, INK, 0);   // bicycle wheels on the wall
+    w += R(-500, -200, 1000, 30, '#8A6A4A', 6);
+    const pw = { x: -650, y: 0, s: 1, dir: 1, face: 0.45, expr: t > tCtl ? 'determined' : 'curious', outfit: WIL, blink: blinkAt(t, 2.4), ...standLegs(24) };
+    const po = { x: 650, y: 0, s: 1, dir: -1, face: -0.45, expr: t > tBk && t < tTun ? 'annoyed' : 'curious', outfit: ORV, blink: blinkAt(t, 2.7, 2), ...standLegs(24) };
+    if (t < tCtl) { pw.armR = G.reach(pw, 'R', [-480, -400]); pw.handR = 'grip'; }
+    w += G.draw(pw) + G.draw(po);
+    if (t < tCtl) w += `<g transform="translate(-440 -440) rotate(-5)">` + R(-110, -80, 220, 160, '#EDE6D6', 5, 3) + Txt(0, -30, 'LILIENTHAL', 30, INK, 'text-anchor="middle"') + Txt(0, 10, 'KILLED', 40, '#B0262B', 'text-anchor="middle"') + '</g>' + G.drawHands(pw);
+    if (t > tTw - 0.1 && t < tBk) { const tw = Math.sin((t - tTw) * 3); w += flyer(0, -520, 0, 0.6, tw * 1.5); ov += label('WINGS TWIST', 960, 220, show(t, tTw, tBk), { size: 48 }); }
+    if (t > tBk - 0.1 && t < tTun) { w += `<g transform="translate(0 -500)">` + R(-260, -170, 520, 340, '#EDE6D6', 8, 4) + `<path d="M0,-170 L0,170" stroke="${INK}" stroke-width="5"/>`; for (let k = 0; k < 5; k++) w += `<path d="M-230,${-120 + k * 55} L-30,${-120 + k * 55} M30,${-120 + k * 55} L230,${-120 + k * 55}" stroke="#8A8F98" stroke-width="6"/>`; w += `<path d="M-240,-150 L240,150 M240,-150 L-240,150" stroke="#E0393E" stroke-width="16" opacity="${f(win(t, wordT('w6', 'wrong') - 0.1, wordT('w6', 'wrong') + 0.1))}"/></g>`; }
+    if (t > tTun - 0.1) {   // the wind tunnel: a wooden box, a fan, tiny wings swapped in and out, 200 tested
+      w += R(-420, -640, 840, 260, '#8A6A4A', 8) + R(-380, -600, 760, 180, '#2A2C31', 0) + Circ(-330, -510, 70, '#5A5560', 6);
+      for (let k = 0; k < 4; k++) { const a = t * 20 + k * Math.PI / 2; w += `<path d="M-330,-510 L${f(-330 + 60 * Math.cos(a))},${f(-510 + 60 * Math.sin(a))}" stroke="#C9CED4" stroke-width="12"/>`; }
+      for (let k = 0; k < 6; k++) w += `<path d="M${-240 + k * 40},${-560 + k * 5} L${f(-200 + k * 40 + ((t * 600 + k * 50) % 400))},${-560 + k * 5}" stroke="#BFE4FF" stroke-width="4" opacity="0.7"/>`;
+      const wk = Math.floor((t - tTun) * 4) % 3; w += Pth(['M100,-500 C140,-540 220,-540 260,-500 C220,-515 140,-515 100,-500Z', 'M100,-500 C150,-560 220,-550 260,-500 C220,-520 140,-520 100,-500Z', 'M100,-505 C130,-530 230,-530 260,-505 C220,-512 140,-512 100,-505Z'][wk], '#C9CED4', 4);
+      const n = Math.min(200, Math.floor(200 * clamp01((t - tTun) / 3.5)));
+      ov += big(`${n} WINGS TESTED`, 960, 240, show(t, wordT('w7', 'tested') - 0.3, tFly - 0.1), '#FFD21F', 90);
+    }
+    ov += label('WILBUR', 560, 330, show(t, wordT('w3', 'wilbur') - 0.1, tCtl), { size: 44 }) + label('ORVILLE', 1360, 330, show(t, wordT('w3', 'orville') - 0.1, tCtl), { size: 44 });
+    ov += big('LIFT ✓', 760, 260, show(t, wordT('w4', 'lift') - 0.1, tTw), '#1E9E57', 100) + big('CONTROL ✗', 1200, 260, show(t, wordT('w4', 'control') - 0.1, tTw), '#E0393E', 100);
+    return { world: w, cam: { cx: 0, cy: -420, z: 0.78 }, lights: [[0, -1300, 1800, 0.9, '#FFE2A0']], bg: '#7A5A3C', dark: 0.3, tint: '#140E08', ov };
+  }
+  // ---- the 3D wing (lib/components/wing3d.js)
+  let E = null;
+  function mount3d(canvas) {
+    const r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(W, HH, false);
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace; r.shadowMap.enabled = true;
+    const s = new THREE.Scene(); s.background = new THREE.Color(0xdfe3e8);
+    { const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.BoxGeometry(100, 100, 100), new THREE.MeshBasicMaterial({ color: 0x9aa1aa, side: THREE.BackSide })));
+      const lt = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })); lt.position.set(-30, 40, 20); lt.lookAt(0, 0, 0); env.add(lt);
+      s.environment = new THREE.PMREMGenerator(r).fromScene(env, 0.02).texture; }
+    s.add(new THREE.HemisphereLight(0xffffff, 0x8a9099, 0.7));
+    const k = new THREE.DirectionalLight(0xffffff, 2.0); k.position.set(-300, 900, 700); s.add(k);
+    { const fl = new THREE.DirectionalLight(0xffffff, 0.6); fl.position.set(600, 200, 500); s.add(fl); }
+    const wing = Wing3D.build(THREE, s, { span: 110 });
+    const cam = new THREE.PerspectiveCamera(30, W / HH, 1, 20000);
+    return { r, s, wing, cam, v: new THREE.Vector3() };
+  }
+  function render3d(t) {
+    const { r, s, wing, cam } = E;
+    const tCurv = wordT('f2', 'curved'), tAng = wordT('f2', 'angle'), tFlow = S('f3'), tDown = wordT('f3', 'downward'), tLift = S('f4'), tHand = S('f5'), tP = S('f6'), tMore = S('f7'), tFar = S('f8'), tPeel = S('f9'), tStall = S('f10');
+    const aoa = t < tMore ? 6 : t < tFar ? lerp(6, 12, io(win(t, tMore, tMore + 1.2))) : lerp(12, 20, io(win(t, tFar, tFar + 1.4)));
+    const stall = io(win(t, tFar + 0.8, tPeel + 0.6));
+    const flow = win(t, tFlow - 0.2, tFlow + 0.8);
+    const lift = sp(win(t, wordT('f4', 'pushes') + 0.1, wordT('f4', 'up') + 0.3), 0.7);
+    const liftScale = t < tMore ? 1 : lerp(1, 1.45, io(win(t, tMore, tMore + 1.2)));
+    wing.update(t, { aoa, stall, flow, lift, liftScale, pressure: show(t, wordT('f6', 'pressure') - 0.1, tMore + 0.4, 0.3), down: show(t, tDown - 0.1, tLift + 1.2, 0.3), t0: tFlow });
+    const lerpC = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
+    const c0 = [-20, 20, 0, 1100, 30, 10], c1 = [140, -40, 0, 1550, 12, 4], c2 = [160, 20, 0, 1650, 8, 3];
+    const c = t < tFlow ? lerpC(c0, c1, io(win(t, S('f1') - 0.2, tFlow))) : lerpC(c1, c2, io(win(t, tFlow, tStall)));
+    const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180;
+    cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); cam.lookAt(c[0], c[1], c[2]);
+    r.render(s, cam);
+    const pr = (p) => { E.v.set(p[0], p[1], p[2]).project(cam); return [(E.v.x * 0.5 + 0.5) * W, (-E.v.y * 0.5 + 0.5) * HH]; };
+    const lab = (text, p3, bx, by, al, col) => { if (al <= 0.01) return ''; const p = pr(p3); return label(text, bx, by, al, { size: 44, color: col, dot: p }); };
+    let o = '';
+    o += lab('THE WING, SLICED', wing.pt.top(50), 600, 200, show(t, S('f1') + 0.1, tAng - 0.1), '#1E5BFF');
+    o += lab('TILTED UP', wing.pt.le, 520, 760, show(t, tAng - 0.1, tFlow + 0.5), '#E0393E') + lab('CURVED', wing.pt.top(30), 1300, 220, show(t, tCurv - 0.1, tFlow + 0.5), '#1E5BFF');
+    o += lab('AIR PUSHED DOWN', [700, wing.streamY(700, 110), wing.Z], 1250, 860, show(t, tDown - 0.1, tLift + 1.2), '#1E5BFF');
+    if (lift > 0.02 && stall < 0.6) { const b = pr([-60, 30, wing.Z]); o += big('LIFT', Math.min(1700, b[0] + 230), Math.max(300, b[1] - 300), win(t, wordT('f4', 'up') - 0.1, wordT('f4', 'up') + 0.2), '#FFD21F', 110); }
+    const pa = show(t, wordT('f6', 'pressure') - 0.1, tMore + 0.4, 0.3);
+    o += lab('LOW PRESSURE', wing.pt.top(28), 1300, 200, pa, '#1E6BFF') + lab('HIGH PRESSURE', wing.pt.bottom(40), 1300, 880, pa, '#E06A10');
+    o += big('MORE TILT = MORE LIFT', 960, 840, show(t, tMore + 0.3, tFar - 0.1), '#FFFFFF', 80);
+    o += big('TOO FAR', 960, 840, show(t, tFar + 0.2, tPeel), '#E0393E', 110) + big('STALL', 700, 840, show(t, tStall - 0.1, S('j1') - 0.2), '#E0393E', 170);
+    // car-window hand (2D inset): a tilted hand gets pushed up by the air
+    const ha = show(t, tHand - 0.1, tP - 0.1);
+    if (ha > 0) { const tilt = -12 - 8 * Math.sin((t - tHand) * 3); o += `<g transform="translate(1560 560) scale(${f(0.6 + 0.4 * sp(ha, 0.8))})" opacity="${f(ha)}">` + R(-260, -200, 520, 400, '#9CC3E8', 10, 30) + R(-260, 60, 520, 140, '#3E3A46', 0) + `<g transform="rotate(${f(tilt)})">` + Pth('M-120,-10 C-60,-40 80,-40 140,-10 C80,10 -60,12 -120,-10Z', '#FFFFFF', 8) + '</g>'
+      + `<path d="M-240,-120 L-130,-40 M-240,-60 L-140,-10 M-240,0 L-140,20" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="20 14"/>` + `<path d="M0,-40 L0,-130" stroke="#FFD21F" stroke-width="12"/>` + Pth('M0,-175 L-26,-125 L26,-125Z', '#FFD21F', 5) + R(-260, -200, 520, 400, 'none', 10, 30) + '</g>'; }
+    // stall callback: Lilienthal's glider in a bubble
+    const la = show(t, wordT('f10', 'lilienthal') - 0.3, S('j1') - 0.2);
+    if (la > 0) o += `<g transform="translate(1560 620) scale(${f(0.6 + 0.4 * sp(la, 0.8))})" opacity="${f(la)}"><clipPath id="lc"><circle r="200"/></clipPath><circle r="200" fill="#9CC3E8"/><g clip-path="url(#lc)">` + glider(0, 40, -30, 0.4) + `</g><circle r="200" fill="none" stroke="${INK}" stroke-width="10"/></g>` + label('1896', 1560, 380, la, { size: 44, color: '#E0393E' });
+    return o;
+  }
+  function sceneJet(t) {   // a jumbo jet at cruise; then the cockpit: STALL warning in training
+    const tT = S('j2');
+    if (t < tT - 0.1) {
+      let w = `<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E6FB8"/><stop offset="1" stop-color="#BFD9F0"/></linearGradient></defs>` + R(-6000, -4000, 12000, 8000, 'url(#sky2)', 0);
+      for (let i = 0; i < 6; i++) { const x = ((i * 1700 - t * 900) % 9000 + 9000) % 9000 - 4500; w += `<ellipse cx="${x}" cy="${600 + (i % 3) * 300}" rx="700" ry="140" fill="#FFFFFF" opacity="0.8"/>`; }
+      w += `<g transform="translate(0 ${f(20 * Math.sin(t))})">` + Pth('M-1800,0 C-1700,-110 -1400,-140 -1100,-140 L1400,-140 C1650,-140 1800,-60 1850,0 C1800,60 1650,90 1400,90 L-1100,90 C-1500,90 -1750,60 -1800,0Z', '#F4F6F8', 12)
+        + Pth('M-100,0 L700,0 L-500,600 L-800,600Z', '#C9CED4', 10) + Pth('M-1450,-140 L-1200,-140 L-1550,-560 L-1700,-560Z', '#1E5BFF', 10) + R(-1500, -70, 2700, 26, '#1E5BFF', 0);
+      for (let k = 0; k < 18; k++) w += R(-1100 + k * 130, -90, 40, 50, '#2A3A5A', 4, 18);
+      w += '</g>';
+      return { world: w, cam: { cx: 0, cy: 0, z: 0.42 }, lights: [[0, -3000, 8000, 0.9, '#FFF2D0']], bg: '#3E6FB8', dark: 0.04, tint: '#140E08', ov: big('≈ 400 TONS', 960, 250, show(t, wordT('j1', 'four') - 0.1, tT - 0.1), '#FFD21F', 130) };
+    }
+    let w = R(-2000, -1400, 4000, 2400, '#2A2C31', 0) + Pth('M-1700,-1300 L1700,-1300 L1300,-500 L-1300,-500Z', '#7FA8D8', 10) + R(-1500, -500, 3000, 900, '#3A3D44', 10);
+    for (let k = 0; k < 6; k++) w += Circ(-1000 + k * 400, -150, 120, '#1A1B1F', 8);
+    const blink = Math.sin(t * 14) > 0 ? 1 : 0.3;
+    w += `<g opacity="${f(win(t, wordT('j2', 'stall') - 0.4, wordT('j2', 'stall')) * blink + 0.15)}">` + R(-260, -420, 520, 130, '#E0393E', 8, 14) + Txt(0, -330, 'STALL', 90, '#FFFFFF', 'text-anchor="middle"') + '</g>';
+    const pp = { x: 900, y: 600, s: 1.2, dir: -1, face: -0.4, expr: t > wordT('j2', 'stall') - 0.3 ? 'determined' : 'neutral', outfit: { tee: '#FFFFFF', teeD: '#D9D2C0', gear: false, phones: false, hair: 'short', hairCol: '#4A3426', coat: '#1D2A44' }, blink: blinkAt(t, 2.5), ...standLegs(24) };
+    pp.armR = G.reach(pp, 'R', [700, 120]); pp.handR = 'grip';
+    w += G.draw(pp) + R(660, 100, 40, 500, '#1A1B1F', 6) + G.drawHands(pp);
+    return { world: w, cam: { cx: 0, cy: -300, z: 0.55 }, lights: [[0, -800, 2000, 0.8, '#FFE2B0']], bg: '#2A2C31', dark: 0.2, tint: '#140E08', ov: big('PILOTS TRAIN TO AVOID IT', 960, 230, show(t, wordT('j2', 'train') - 0.1, S('j3') - 0.2), '#FFFFFF', 76) };
+  }
+  function sceneMoon(t) {   // 12 seconds in 1903 → 65 years later, a boot print on the Moon
+    const tM = S('j4');
+    if (t < tM - 0.1) {
+      let w = R(-4000, -3000, 9000, 3000, '#C9D9EA', 0) + Pth('M-4000,0 C-2000,-160 0,60 2000,-80 L5000,0 L5000,800 L-4000,800Z', '#E9D9AE', 10) + flyer(0, -300, -2, 0.7);
+      return { world: w, cam: { cx: 0, cy: -300, z: 0.6 }, lights: [[0, -2000, 5000, 0.9, '#FFF2D0']], bg: '#C9D9EA', dark: 0.05, tint: '#140E08', ov: big('12 SECONDS · 1903', 960, 250, show(t, S('j3'), tM - 0.1), '#FFFFFF', 100) };
+    }
+    let w = R(-4000, -3000, 9000, 4000, '#05070D', 0); for (let i = 0; i < 60; i++) w += Circ(-3000 + (i * 397) % 6000, -2600 + (i * 211) % 2300, 6, '#E8ECF5', 0);
+    w += Circ(1400, -1600, 260, '#3E7FB8', 8) + Pth('M1250,-1700 C1350,-1800 1450,-1650 1550,-1700 C1500,-1550 1350,-1500 1250,-1700Z', '#6FA04A', 0);
+    w += Pth('M-4000,0 C-2000,-120 0,40 2000,-60 L5000,0 L5000,1000 L-4000,1000Z', '#9A9AA0', 10);
+    const a = win(t, tM + 0.3, tM + 0.8);
+    w += `<g opacity="${f(a)}" transform="translate(0 120)">` + `<ellipse cx="0" cy="0" rx="200" ry="70" fill="#7A7A82" stroke="${INK}" stroke-width="6"/>`; for (let k = 0; k < 8; k++) w += R(-170 + k * 44, -40, 26, 80, '#5A5A62', 0); w += '</g>';
+    return { world: w, cam: { cx: 300, cy: -500, z: 0.62 }, lights: [[1400, -1600, 3000, 0.6, '#FFFFFF']], bg: '#05070D', dark: 0.1, tint: '#05070D', ov: big('1969', 960, 250, show(t, wordT('j4', 'moon') - 0.3, S('j5') - 0.2), '#FFFFFF', 130) + big('65 YEARS LATER', 960, 380, show(t, tM, S('j5') - 0.2), '#FFD21F', 80) };
+  }
+  function sceneCabin(t) {   // Otto on his flight to Egypt: pyramids below the wing; now he knows what a stall is
+    const tK = S('j6');
+    let w = R(-1400, -1300, 2800, 1300, '#B9B2A6', 0) + R(-1400, -1300, 2800, 520, '#D9D4CB', 0) + R(-1400, -30, 2800, 600, '#3E3A46', 0);
+    const WX = 230, WY = -335;
+    w += `<defs><clipPath id="wc"><rect x="${WX - 60}" y="${WY - 90}" width="120" height="180" rx="54"/></clipPath></defs><g clip-path="url(#wc)">` + R(WX - 80, WY - 110, 160, 220, '#9CC3E8', 0) + R(WX - 80, WY + 10, 160, 120, '#E9C98A', 0)
+      + Pth(`M${WX - 40},${WY + 40} L${WX - 25},${WY + 18} L${WX - 10},${WY + 40}Z`, '#C98A30', 2) + Pth(`M${WX - 5},${WY + 44} L${WX + 15},${WY + 14} L${WX + 35},${WY + 44}Z`, '#D89A3A', 2) + Pth(`M${WX - 80},${WY - 5} L${WX + 80},${WY - 40} L${WX + 80},${WY - 25} L${WX - 80},${WY + 15}Z`, '#9AA3B0', 3) + '</g>'
+      + `<rect x="${WX - 60}" y="${WY - 90}" width="120" height="180" rx="54" fill="none" stroke="#C9CDD3" stroke-width="14"/><rect x="${WX - 60}" y="${WY - 90}" width="120" height="180" rx="54" fill="none" stroke="${INK}" stroke-width="5"/>`;
+    w += Pth('M-150,-470 C-150,-505 -66,-505 -66,-470 L-46,-150 L-170,-150Z', '#2B3F73', 6) + R(-146, -478, 86, 62, '#EDEDED', 5, 18) + R(-180, -135, 270, 46, '#2B3F73', 6, 14);
+    const nervous = t > tK + 0.4;
+    const p = { x: 20, y: 0, s: 1, dir: 1, face: nervous ? 0.75 : 0.45, expr: nervous ? 'worried' : 'joy', look: nervous ? [0.9, -0.3] : [0.2, -0.1], outfit: OTTO, blink: blinkAt(t, 2.6), sit: 0.45, legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 }, bob: nervous ? 3 * Math.sin(t * 30) : 0 };
+    p.armL = G.reach(p, 'L', [90, -226]); p.handL = 'grip';
+    if (!nervous) { p.armR = G.reach(p, 'R', [150, -320]); p.handR = 'grip'; }
+    w += G.draw(p) + (nervous ? '' : postcard(160, -350, 0.5, -8)) + R(-40, -222, 150, 24, '#22335E', 6, 12) + G.drawHands(p);
+    const cam = { cx: 150, cy: -280, z: lerp(1.6, 1.9, win(t, S('j5'), END)) };
+    return { world: w, cam, lights: [[300, -900, 1100, 0.75, '#FFE2A0'], [WX, WY, 260, 0.4, '#FFF2D0']], bg: '#1A1822', dark: 0.25, tint: '#140E08', ov: big('5 HOURS TO EGYPT', 960, 230, show(t, wordT('j5', 'booked') - 0.1, tK), '#FFFFFF', 76) };
+  }
+
+  // ---------------- captions + tag ----------------
+  const chunks = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const n = WORDS[i + 1]; if (/[.,?!:;]$/.test(w.t) || cur.length >= 3 || !n || n.line !== w.line || (n.s - w.e) > 0.35) { chunks.push(cur); cur = []; } }); }
+  function captions(t) {
+    const c = chunks.find((ch, i) => t >= ch[0].s - 0.05 && t < (chunks[i + 1] ? Math.min(chunks[i + 1][0].s - 0.05, ch[ch.length - 1].e + 0.6) : ch[ch.length - 1].e + 0.6));
+    if (!c) return '';
+    const Y = 1000, pop = 0.9 + 0.1 * sp(win(t, c[0].s - 0.05, c[0].s + 0.3), 0.9);
+    let o = `<g transform="translate(960 ${Y - 25}) scale(${f(pop)}) translate(-960 ${-(Y - 25)})"><text x="960" y="${Y}" font-family="Inter" font-weight="900" font-size="74" text-anchor="middle" stroke="#121317" stroke-width="16" stroke-linejoin="round" paint-order="stroke">`;
+    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.3 + 0.7 * a)}" stroke-opacity="${f(0.45 + 0.55 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
+    return o + '</text></g>';
+  }
+  const SC = { room: sceneRoom, tower: sceneTower, monk: sceneMonk, ship: sceneShip, table: sceneTable, glider: sceneGlider, langley: sceneLangley, wright: sceneWright, jet: sceneJet, moon: sceneMoon, cabin: sceneCabin };
+  const svg = document.getElementById('s'), cv = document.getElementById('c');
+  window.renderAt = function (t) {
+    const sh = SHOTS.find((x) => t >= x[1] && t < x[2]) || SHOTS[SHOTS.length - 1];
+    let o = '';
+    if (sh[0] === 'wing') { if (!E) E = mount3d(cv); cv.style.display = 'block'; const lab = render3d(t); if (!window.CLEAN) o += lab; }
+    else {
+      cv.style.display = 'none';
+      const Sx = SC[sh[0]](t);
+      o += view(Sx.world, Sx.cam, W, HH, Sx.bg) + lighting(Sx.lights, Sx.cam, W, HH, Sx.dark, Sx.tint);
+      if (Sx.ov && !window.CLEAN) o += Sx.ov;
+    }
+    const k = SHOTS.indexOf(sh), fin = k > 0 && SHOTS[k - 1][0] !== sh[0] ? 1 - win(t, sh[1], sh[1] + 0.16) : 0; if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(0.5 * fin)}"/>`;
+    if (sh[3] && !window.CLEAN) { const first = SHOTS.find((s) => s[3] === sh[3]); o += H.tag(sh[3], win(t, first[1] + 0.15, first[1] + 0.5), W); }
+    if (!window.NOCAP) o += captions(t);
+    svg.innerHTML = o;
+  };
+})();
