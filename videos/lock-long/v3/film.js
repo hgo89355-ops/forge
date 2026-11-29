@@ -46,7 +46,7 @@
     let o = `<g transform="translate(960 935) scale(${f(pop)}) translate(-960 -935)"><text x="960" y="960" font-family="Inter" font-weight="900" font-size="${fs}" text-anchor="middle" stroke="#121317" stroke-width="16" stroke-linejoin="round" paint-order="stroke">`;
     c.forEach((w, i) => {
       const a = win(t, w.s - 0.06, w.s + 0.04);
-      o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.3 + 0.7 * a)}" stroke-opacity="${f(0.45 + 0.55 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`;
+      o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.62 + 0.38 * a)}" stroke-opacity="1">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`;
     });
     o += '</text></g>';
     return o;

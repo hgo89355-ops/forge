@@ -51,7 +51,7 @@
         // upside-down step: tread facing DOWN, cleats underneath, riser up; wheels on top
         o += `<g transform="translate(${f(x)} ${f(y)})"><path d="M0,0 L${SD - 6},0 L${SD - 6},${f(-26)} L0,${f(-26 + 0)}Z" fill="#C9CED4" stroke="${INK}" stroke-width="5"/>`;
         for (let c = 8; c < SD - 10; c += 12) o += `<path d="M${c},0 L${c},10" stroke="#9AA1AA" stroke-width="5"/>`;
-        o += `<path d="M${SD - 6},-26 L${SD - 6},10" stroke="#F2C230" stroke-width="7"/>` + Circ(14, -40, 15, '#1F4FE0', 5) + Circ(SD - 30, -34, 13, '#4FA3E8', 5) + '</g>';
+        o += `<path d="M${SD - 6},-26 L${SD - 6},10" stroke="#F2C230" stroke-width="7"/>` + Circ(14, -40, 15, '#1F4FE0', 5) + Circ(SD - 30, -34, 13, '#F08A24', 5) + '</g>';
       }
       o += `<path d="M-60,${off - 60} L${f(RUN)},${f(-RISE + off - 60)}" stroke="#5D636C" stroke-width="10" stroke-dasharray="20 10"/>`;
       // the two tracks (blue / light blue) under the working steps
@@ -140,10 +140,10 @@
     const k = new THREE.DirectionalLight(0xffffff, 2.2); k.position.set(-300, 700, 600); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); Object.assign(k.shadow.camera, { left: -700, right: 700, top: 700, bottom: -700, near: 10, far: 3000 }); s.add(k);
     const fl = new THREE.DirectionalLight(0xffffff, 0.7); fl.position.set(500, 200, 400); s.add(fl);
     const g = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.ShadowMaterial({ opacity: 0.15 })); g.rotation.x = -Math.PI / 2; g.position.y = -140; g.receiveShadow = true; s.add(g);
-    const esc = Escalator3D.build(THREE, s, { rise: 300, angle: 30 });
+    const esc = Escalator3D.build(THREE, s, { rise: 300, angle: 30, trailerColor: 0xf08a24 });   // audit: two blues read as one → trailer wheels + track orange
     const cam = new THREE.PerspectiveCamera(32, W / HH, 1, 10000);
     // shared materials of the wheels+tracks (blue = step wheels + track 1, light blue = trailer wheels + track 2)
-    const mats = {}; esc.root.traverse((o) => { if (o.isMesh && o.material && o.material.color) { const h = o.material.color.getHex(); if (h === 0x1f4fe0) mats.blue = o.material; if (h === 0x4fa3e8) mats.light = o.material; } });
+    const mats = {}; esc.root.traverse((o) => { if (o.isMesh && o.material && o.material.color) { const h = o.material.color.getHex(); if (h === 0x1f4fe0) mats.blue = o.material; if (h === 0x4fa3e8 || h === 0xf08a24) mats.light = o.material; } });
     // a highlight material for the followed step's tread + a coffee cup that rides it
     const hl = new THREE.MeshStandardMaterial({ color: 0xffd21f, metalness: 0.2, roughness: 0.4, emissive: 0xffb000, emissiveIntensity: 0.6 });
     const cupG = new THREE.Group(); { const c = new THREE.Mesh(new THREE.CylinderGeometry(5, 4, 12, 24), new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.5 })); c.position.y = 6; cupG.add(c);
@@ -179,7 +179,7 @@
     const gb = t > S('e3') && t < S('e3b') + 0.6 ? 0.6 * bump(t, S('e3'), S('e3b') + 0.6) : 0;
     const gl = t > S('e3b') - 0.1 && t < S('e4') + 1.5 ? 0.6 * bump(t, S('e3b') - 0.1, S('e4') + 1.5) : 0;
     mats.blue.emissive = new THREE.Color(0x1f4fe0); mats.blue.emissiveIntensity = gb + 0.4 * (t > S('e4') && t < S('e5') ? 1 : 0);
-    mats.light.emissive = new THREE.Color(0x4fa3e8); mats.light.emissiveIntensity = gl;
+    mats.light.emissive = new THREE.Color(0xf08a24); mats.light.emissiveIntensity = gl;
     // camera: [target x, y, z, dist, az°, el°]
     let c;
     const fol = (dx, dy, dz, d, az, el) => [pose.x + dx, pose.y + dy, dz, d, az, el];
@@ -201,9 +201,9 @@
     const tw = rot([-30, -9], -pose.flip);
     let o = '';
     const lw = win(t, wordT('e3', 'wheels') - 0.3, wordT('e3', 'wheels')) * (1 - win(t, S('e4') - 0.3, S('e4')));
-    o += lab('STEP WHEELS', [pose.x, pose.y, -52], 300, 560, lw, '#1F4FE0') + lab('TRAILER WHEELS', [pose.x + tw[0], pose.y + tw[1], -44], 780, 1520, lw, '#2F86D8');
+    o += lab('STEP WHEELS', [pose.x, pose.y, -52], 300, 560, lw, '#1F4FE0') + lab('TRAILER WHEELS', [pose.x + tw[0], pose.y + tw[1], -44], 780, 1520, lw, '#E07A1F');
     const lt = win(t, wordT('e3b', 'track') - 0.3, wordT('e3b', 'track')) * (1 - win(t, S('e4') + 1.6, S('e4') + 1.9));
-    o += lab('TRACK 1', [pose.x - 60, pose.y - 60 * 0.577 - 6.5, -52], 260, 1360, lt, '#1F4FE0') + lab('TRACK 2', [pose.x - 90, pose.y - 90 * 0.577 - 15.5, -44], 800, 380, lt, '#2F86D8');
+    o += lab('TRACK 1', [pose.x - 60, pose.y - 60 * 0.577 - 6.5, -52], 260, 1360, lt, '#1F4FE0') + lab('TRACK 2', [pose.x - 90, pose.y - 90 * 0.577 - 15.5, -44], 800, 380, lt, '#E07A1F');
     const ll = win(t, wordT('e4', 'flat') - 0.3, wordT('e4', 'flat')) * (1 - win(t, S('e5') - 0.3, S('e5')));
     o += lab('STAYS LEVEL', [pose.x - 22, pose.y + 26, 10], 540, 520, ll, '#1E9E57');
     const lc = win(t, wordT('e5', 'together') - 0.3, wordT('e5', 'together')) * (1 - win(t, t6 - 0.2, t6));
@@ -224,7 +224,7 @@
     if (!c) return '';
     const Y = 1240, pop = 0.9 + 0.1 * sp(win(t, c[0].s - 0.05, c[0].s + 0.3), 0.9);
     let o = `<g transform="translate(540 ${Y - 30}) scale(${f(pop)}) translate(-540 ${-(Y - 30)})"><text x="540" y="${Y}" font-family="Inter" font-weight="900" font-size="88" text-anchor="middle" stroke="#121317" stroke-width="18" stroke-linejoin="round" paint-order="stroke">`;
-    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.3 + 0.7 * a)}" stroke-opacity="${f(0.45 + 0.55 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
+    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.62 + 0.38 * a)}" stroke-opacity="1">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
     return o + '</text></g>';
   }
 

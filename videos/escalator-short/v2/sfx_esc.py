@@ -67,12 +67,12 @@ def pant(d=1.2):
     return out
 
 ## ---------- hook: the ride + the x-ray (Otto doesn't notice); hum runs the whole video so the loop seam is seamless
-add(hum(END + 0.5, 60, 1.0), 0.0, 1.0)
-for k in range(int(END / 0.8)): add(clack() * 0.3, 0.3 + k * 0.8, 0.45)            # steps passing the comb plate, all the way
+# (owner rule 2026-11-29: no ambient beds) removed: add(hum(END + 0.5, 60, 1.0), 0.0, 1.0)
+# (owner rule 2026-11-29: no ambient beds) removed: for k in range(int(END / 0.8)): add(clack() * 0.3, 0.3 + k *
 add(whoosh(0.5), at('h0', 'upside') - 0.35, 0.8); add(ting(1800), at('h0', 'upside'), 0.5); add(slosh() * 0.4, 1.2, 0.4)
 add(whoosh(0.6), T['e3'][0] - 0.6, 1.0)                                                    # dive into the cutaway
 # ---------- 3D cutaway
-add(hum(T['e8'][0] + 1.5 - T['e3'][0], 48, 1.4), T['e3'][0] - 0.2, 1.0)
+# (owner rule: no ambient beds) removed the 3D-section hum
 for k in range(8): add(metal_tick(2200 + 80 * k, 0.06), at('e3', 'wheels') + k * 0.09, 0.25)
 for w_ in [('e3b', 'track'), ('e4', 'flat'), ('e5', 'floor')]: add(pop(), at(*w_), 0.45)
 for k in range(10): add(clack() * 0.6, at('e6', 'gear') + k * 0.22, 0.45)

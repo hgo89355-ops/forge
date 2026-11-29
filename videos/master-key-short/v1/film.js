@@ -62,6 +62,7 @@
       p = { x: ox, y: 0, s: 1, dir: 1, face: 0.3, ...standLegs(26), expr: 'smug', outfit: OTTO, blink: blinkAt(t, 2.6) };
       const rp = [ox + 165, -470 + 6 * Math.sin(t * 6)]; p.armR = G.reach(p, 'R', [rp[0] - 8, rp[1] - 34]); p.handR = 'grip';
       extra = keyRing(rp[0], rp[1], bump(t, 0.5, 1.4) + bump(t, 1.6, 2.2), 1);
+      extra += label('MASTER KEY', rp[0] + 10, rp[1] - 190, win(t, 0.25, 0.5), { size: 34, color: '#B8860B' });   // audit: which ONE key? point at the gold one
     } else if (t < tOwn) {                                // walks the doors: key in the lock (hand at the cylinder)
       const at = t < tNei ? 0 : t < tClo ? 560 : 1120, k = io(win(t, t < tNei ? tDoor - 0.15 : t < tClo ? tNei - 0.15 : tClo - 0.15, (t < tNei ? tDoor : t < tClo ? tNei : tClo) + 0.1));
       ox = at - 150; p = { x: ox, y: 0, s: 1, dir: 1, face: 0.6, ...standLegs(26), expr: t < tClo ? 'sneaky' : 'smug', outfit: OTTO, look: [1, 0.2] };
@@ -71,7 +72,7 @@
       ox = 240; p = { x: ox, y: 0, s: 1, dir: 1, face: 0.1, ...standLegs(26), expr: 'curious', outfit: OTTO, look: [0, -0.4] };
       p.armR = G.reach(p, 'R', [ox + 95, -300]); p.armL = G.reach(p, 'L', [ox - 95, -300]); p.handR = p.handL = 'grip';
       extra = oneKey(ox + 95, -330, '#C7CDD4', -80, 1.0) + oneKey(ox - 95, -330, '#D8AD4F', -80, 1.15) + (t > tHow - 0.3 ? Txt(ox, -740, '?', 140, '#FFD21F', `stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${f(win(t, tHow - 0.3, tHow))}"`) : '');
-      extra += label('HIS KEY', ox + 150, -560, win(t, tOwn + 0.1, tOwn + 0.3), { size: 34 }) + label('MASTER', ox - 150, -560, win(t, tOwn + 0.1, tOwn + 0.3), { size: 34, color: '#B8860B' });
+      extra += label('HIS KEY', ox + 150, -460, win(t, tOwn + 0.1, tOwn + 0.3), { size: 34 }) + label('MASTER', ox - 150, -460, win(t, tOwn + 0.1, tOwn + 0.3), { size: 34, color: '#B8860B' });
     }
     w += G.draw(p) + extra + G.drawHands(p);
     // camera: punchy cuts per beat; the end dives into door 4B's lock
@@ -105,7 +106,8 @@
     if (t < tIncl) { p = { x: -90, y: 0, s: 1, dir: 1, face: 0.5, ...standLegs(26), expr: 'worried', outfit: OTTO, look: [1, 0], blink: blinkAt(t, 2.0) }; p.armR = { x: -50, y: 80, bend: 0.3 }; p.armL = { x: -60, y: 90, bend: 0.3 }; w += keyRing(-170, -230, 0, 0.6) + G.draw(p); }
     else { const fight = win(t, tIncl, tIncl + 0.25), stare = win(t, tIncl + 0.45, tIncl + 0.6);
       p = { x: -150, y: 0, s: 1, dir: 1, face: lerp(0.6, 0, stare), ...standLegs(28), expr: stare > 0.5 ? 'annoyed' : 'effort', outfit: OTTO, bob: noise(t * 30, 2) * 3 * fight * (1 - stare), look: stare > 0.5 ? [0, 0] : [1, 0] };
-      p.armR = G.reach(p, 'R', [LOCK[0] - 20 + 4 * Math.sin(t * 40) * fight * (1 - stare), LOCK[1] + 6]); p.handR = 'grip'; w += G.draw(p) + oneKey(LOCK[0] - 18, LOCK[1] + 4, '#C7CDD4', 0, 0.5) + G.drawHands(p);
+      p.armR = G.reach(p, 'R', [LOCK[0] - 20 + 4 * Math.sin(t * 40) * fight * (1 - stare), LOCK[1] + 6]); p.handR = 'grip';
+      /* audit: the ending was a static pose: he lets go and stares at us */ if (stare > 0.5) { p.armR = { x: 25, y: 100, bend: -0.1 }; p.handR = 'open'; p.expr = 'deadpan'; } w += G.draw(p) + oneKey(LOCK[0] - 18, LOCK[1] + 4, '#C7CDD4', 0, 0.5) + G.drawHands(p);
       if (fight > 0.5 && stare < 0.5) w += Txt(LOCK[0] + 40, LOCK[1] - 90, '✕', 90, '#E0393E', `stroke="${INK}" stroke-width="8" paint-order="stroke"`); }
     const cam = t < tIncl ? { cx: lerp(640, 160, io(win(t, tC, tC + 1.0))), cy: -380, z: 1.3 } : { cx: 40, cy: -360, z: lerp(1.6, 1.9, win(t, tIncl, tEnd)) };
     return { world: w, cam, lights: [[-560, -1300, 700, 0.8, '#FFE9B0'], [0, -1300, 700, 0.8, '#FFE9B0'], [560, -1300, 700, 0.8, '#FFE9B0'], [1120, -1300, 700, 0.8, '#FFE9B0']], bg: '#2A2420', dark: 0.3, tint: '#140E08' };
@@ -136,7 +138,7 @@
     if (!c) return '';
     const Y = 1240, pop = 0.9 + 0.1 * sp(win(t, c[0].s - 0.05, c[0].s + 0.3), 0.9);
     let o = `<g transform="translate(540 ${Y - 30}) scale(${f(pop)}) translate(-540 ${-(Y - 30)})"><text x="540" y="${Y}" font-family="Inter" font-weight="900" font-size="88" text-anchor="middle" stroke="#121317" stroke-width="18" stroke-linejoin="round" paint-order="stroke">`;
-    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.3 + 0.7 * a)}" stroke-opacity="${f(0.45 + 0.55 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
+    c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.62 + 0.38 * a)}" stroke-opacity="1">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
     return o + '</text></g>';
   }
   const svg = document.getElementById('s'), cv = document.getElementById('c');

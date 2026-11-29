@@ -124,7 +124,7 @@ for i in range(3): add(stamp(), T['w1'][0] + i * 0.3 + 0.1, 0.8)
 tRaid = T['w1b'][0]; add(wood(0.6), tRaid + 0.2, 0.9)
 for k in range(8): add(tiptoe(), tRaid + 0.6 + k * 0.33, 0.45)
 add(clack(), at('w1b', 'jams'), 0.8); add(pop(), T['w1c'][0] + 0.45, 0.6); add(buzz(0.4, 180), T['w1c'][0] + 0.5, 0.4)
-add(crowd(T['w4'][0] - T['w2'][0] + 0.5), T['w2'][0], 1.0)
+# (audit 2026-11-29 + owner rule: no ambient beds) crowd murmur under the whole 1851 scene removed; the gasp on the opening stays
 for k in range(int((T['w3b'][0] + 0.7 - T['w3'][0]) / 0.09)): add(metal_tick(4200, 0.03), T['w3'][0] + k * 0.09, 0.3)
 add(click_big(), T['w3b'][0] + 0.35, 0.8)
 for k in range(10): add(wood(0.08), T['w3d'][0] - 0.1 + k * 0.06, 0.4)
