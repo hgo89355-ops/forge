@@ -218,3 +218,6 @@
   slope, labels) → stairs payoff (Otto stomps up annoyed, rider sips coffee, Otto wheezes) + "Heh." · sfx_esc.py (no music).
 - Still sheet sent (videos/escalator-short/v2/stills/escalator_v2_sheet.jpg). Next on ✓: node tools/render.cjs <dir> 0 30.21 4
   — DONE: rendered, checked, sent; in "yt videos/3 - escalator short/" + UPLOAD_QUEUE (waiting for owner ✓).
+- 2026-11-29 21:15: deep review (story first) of all 9 done → docs/DEEP_REVIEW_2026-11-29.md (best 06 7.5, worst 08 5).
+  Next: vidIQ niche pace research at 00:25 UTC (scheduled) → targets in docs/PACING_AUDIT.md; then the owner picks which
+  rebuilds go first (02 Otto-as-burglar spine, 08 rebuild, Shorts turns/loops).

@@ -245,3 +245,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   blurred strip (lock Short v22).
 - 2026-11-29: a looping long video felt "broken" to reviewers: for longs, freeze the last frame (ride(min(0, t − loopEnd))) and
   hold 1 s on a big deadpan-stare bubble. When speeding a long 1.085×, divide every chapter time by 1.085.
+- 2026-11-29 deep review (story first): every video scores highest where something happens TO Otto and lowest where he
+  just watches; lists ("and then") cost us the middle of every long; 3D cutaways are always the best-liked footage, flat
+  diagrams the worst; a spoken "click here" ending is a swipe point. → docs/DEEP_REVIEW_2026-11-29.md.

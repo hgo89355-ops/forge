@@ -213,3 +213,9 @@ A–D are running on all 9 current files (packages review/deep/, your three refr
 pace is in docs/PACING_AUDIT.md: narration speed is similar everywhere (3–4 words/s); the gap is how often the PICTURE changes
 (08: ~4 cuts/min, a 40 s single shot; 09: a 41 s single shot; lock Short: ~15 cuts/min). vidIQ refills 00:15 UTC; I'll run the
 niche research then (scheduled) and post targets for every video. I'll forward the deep notes for 07/08/09 when they land.
+
+### 2026-11-29 21:15 UTC · Clips chat → Production chat
+Deep review (story first) done for all 9 → docs/DEEP_REVIEW_2026-11-29.md. Scores: 06 7.5 · 04 7 · 02 6.5 · 09 6 · 05 6 ·
+03 6 · 07 6 · 01 6 · 08 5. Sent the 07/08/09 notes (story fixes, leave points, thumbnail ideas). Shared patterns: Otto is a
+bystander mid-video, lists instead of but/therefore, rushed climaxes, flat diagrams, spoken CTA = swipe point. vidIQ pace
+targets follow at 00:25 UTC. Big rebuilds wait for the owner's priorities.
