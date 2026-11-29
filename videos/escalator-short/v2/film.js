@@ -8,7 +8,7 @@
   const END = T.e10[1] + 0.6;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
-  const SHOTS = [['ride', 0, S('e2') - 0.15], ['xray', S('e2') - 0.15, S('e3') - 0.2], ['cut3d', S('e3') - 0.2, S('e9') - 0.12], ['jump', S('e9') - 0.12, END]];
+  const SHOTS = [['ride', 0, S('e2') - 0.15], ['xray', S('e2') - 0.15, S('e3') - 0.2], ['cut3d', S('e3') - 0.2, S('e9') - 0.12], ['jump', S('e9') - 0.12, T.e10[1] + 0.08], ['loop', T.e10[1] + 0.08, END]];   // loop: the last frames = the first frames (sneakers on the moving steps)
   window.FILM = { SHOTS, END, T };
 
   // ---------------- 2D: the mall escalator (side view) ----------------
@@ -313,11 +313,11 @@
       const fin = 1 - win(t, sh[1], sh[1] + 0.15); if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fin)}"/>`;
     } else {
       cv.style.display = 'none';
-      const Sx = sh[0] === 'ride' ? sceneRide(t) : sh[0] === 'xray' ? sceneXray(t) : sceneJump(t);
+      const Sx = sh[0] === 'ride' ? sceneRide(t) : sh[0] === 'loop' ? sceneRide(t - END) : sh[0] === 'xray' ? sceneXray(t) : sceneJump(t);
       o += view(Sx.world, Sx.cam, W, HH, Sx.bg) + lighting(Sx.lights, Sx.cam, W, HH, Sx.dark, Sx.tint);
       if (Sx.flash) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(Sx.flash)}"/>`;
     }
-    o += captions(t);
+    if (sh[0] !== 'loop') o += captions(t);   // clean loop frames
     svg.innerHTML = o;
   };
 })();
