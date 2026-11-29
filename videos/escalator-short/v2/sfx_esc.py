@@ -78,10 +78,11 @@ for k in range(8): add(metal_tick(2200 + 80 * k, 0.06), at('e3', 'wheels') + k *
 for w_ in [('e3b', 'track'), ('e4', 'flat'), ('e5', 'floor')]: add(pop(), at(*w_), 0.45)
 for k in range(10): add(clack() * 0.6, at('e6', 'gear') + k * 0.22, 0.45)                   # gear teeth
 add(thud(70, 0.4, 1.0), at('e7', 'upside'), 0.7); add(thud(80, 0.35, 1.0), at('e8', 'flips'), 0.8); add(ting(2600), at('e8', 'next'), 0.4)
-# ---------- stairs payoff
-t0 = T['e9'][0] - 0.1
-for k in range(int((T['e10'][0] - t0) / 0.28)): add(step(), t0 + 0.1 + k * 0.28, 0.8)       # stomping up the stairs
-add(pant(1.4), T['e10'][0] - 0.3, 1.0); add(slosh() * 0.4, T['e10'][0] + 0.1, 0.5)         # wheeze + the rider's sip
+# ---------- payoff: the leap off the top + coffee on the head
+tJ = at('e9', 'jumps') - 0.05
+for k in range(3): add(clack() * 0.35, T['e9'][0] - 0.1 + k * 0.4, 0.5)
+add(whoosh(0.6), tJ, 1.0); add(thud(65, 0.45, 1.3), tJ + 0.62, 1.0)                        # leap + superhero landing
+add(whoosh(0.3), at('e9b', 'just'), 0.5); add(slosh(), at('e9b', 'case'), 1.0); add(thud(140, 0.15, 1.0), at('e9b', 'case'), 0.6)   # splat
 add(hum(END - T['e9'][0], 60, 0.7), T['e9'][0] - 0.1, 1.0)
 out = out / max(1e-6, np.abs(out).max()) * 0.8
 sf.write('audio/sfx.wav', out.astype(np.float32), SR)

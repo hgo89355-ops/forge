@@ -2,625 +2,655 @@
 {
 "text": "Otto",
 "start": 0.08,
-"end": 0.3,
+"end": 0.28,
 "line": "e1"
 },
 {
 "text": "has",
-"start": 0.3,
-"end": 0.48,
+"start": 0.28,
+"end": 0.44,
 "line": "e1"
 },
 {
 "text": "ridden",
-"start": 0.48,
-"end": 0.68,
+"start": 0.44,
+"end": 0.62,
 "line": "e1"
 },
 {
 "text": "this",
-"start": 0.68,
-"end": 0.92,
+"start": 0.62,
+"end": 0.84,
 "line": "e1"
 },
 {
 "text": "escalator",
-"start": 0.92,
-"end": 1.42,
+"start": 0.84,
+"end": 1.32,
 "line": "e1"
 },
 {
 "text": "a",
-"start": 1.42,
-"end": 1.56,
+"start": 1.32,
+"end": 1.44,
 "line": "e1"
 },
 {
 "text": "thousand",
-"start": 1.56,
-"end": 1.86,
+"start": 1.44,
+"end": 1.7,
 "line": "e1"
 },
 {
 "text": "times.",
-"start": 1.86,
-"end": 2.26,
+"start": 1.7,
+"end": 2.08,
 "line": "e1"
 },
 {
 "text": "and",
-"start": 2.582,
-"end": 2.742,
+"start": 2.373,
+"end": 2.533,
 "line": "e1b"
 },
 {
 "text": "he",
-"start": 2.742,
-"end": 2.842,
+"start": 2.533,
+"end": 2.633,
 "line": "e1b"
 },
 {
 "text": "has",
-"start": 2.842,
-"end": 2.942,
+"start": 2.633,
+"end": 2.713,
 "line": "e1b"
 },
 {
 "text": "no",
-"start": 2.942,
-"end": 3.202,
+"start": 2.713,
+"end": 2.953,
 "line": "e1b"
 },
 {
 "text": "idea",
-"start": 3.202,
-"end": 3.462,
+"start": 2.953,
+"end": 3.193,
 "line": "e1b"
 },
 {
 "text": "what's",
-"start": 3.462,
-"end": 3.722,
+"start": 3.193,
+"end": 3.433,
 "line": "e1b"
 },
 {
 "text": "under",
-"start": 3.722,
-"end": 3.862,
+"start": 3.433,
+"end": 3.553,
 "line": "e1b"
 },
 {
 "text": "his",
-"start": 3.862,
-"end": 4.022,
+"start": 3.553,
+"end": 3.693,
 "line": "e1b"
 },
 {
 "text": "feet.",
-"start": 4.022,
-"end": 4.242,
+"start": 3.693,
+"end": 3.913,
 "line": "e1b"
 },
 {
 "text": "About",
-"start": 4.719,
-"end": 4.959,
+"start": 4.334,
+"end": 4.574,
 "line": "e2"
 },
 {
 "text": "half",
-"start": 4.959,
-"end": 5.179,
+"start": 4.574,
+"end": 4.774,
 "line": "e2"
 },
 {
 "text": "the",
-"start": 5.179,
-"end": 5.359,
+"start": 4.774,
+"end": 4.934,
 "line": "e2"
 },
 {
 "text": "steps",
-"start": 5.359,
-"end": 5.579,
+"start": 4.934,
+"end": 5.134,
 "line": "e2"
 },
 {
 "text": "are",
-"start": 5.579,
-"end": 5.739,
+"start": 5.134,
+"end": 5.294,
 "line": "e2"
 },
 {
 "text": "upside",
-"start": 5.739,
-"end": 5.999,
+"start": 5.294,
+"end": 5.534,
 "line": "e2"
 },
 {
 "text": "down.",
-"start": 5.999,
-"end": 6.379,
+"start": 5.534,
+"end": 5.874,
 "line": "e2"
 },
 {
 "text": "Every",
-"start": 6.906,
-"end": 7.186,
+"start": 6.347,
+"end": 6.587,
 "line": "e3"
 },
 {
 "text": "step",
-"start": 7.186,
-"end": 7.426,
+"start": 6.587,
+"end": 6.807,
 "line": "e3"
 },
 {
 "text": "has",
-"start": 7.426,
-"end": 7.646,
+"start": 6.807,
+"end": 7.027,
 "line": "e3"
 },
 {
 "text": "two",
-"start": 7.646,
-"end": 7.886,
+"start": 7.027,
+"end": 7.227,
 "line": "e3"
 },
 {
 "text": "pairs",
-"start": 7.886,
-"end": 8.086,
+"start": 7.227,
+"end": 7.407,
 "line": "e3"
 },
 {
 "text": "of",
-"start": 8.086,
-"end": 8.286,
+"start": 7.407,
+"end": 7.607,
 "line": "e3"
 },
 {
 "text": "wheels.",
-"start": 8.286,
-"end": 8.526,
+"start": 7.607,
+"end": 7.827,
 "line": "e3"
 },
 {
 "text": "and",
-"start": 8.895,
-"end": 9.035,
+"start": 8.179,
+"end": 8.319,
 "line": "e3b"
 },
 {
 "text": "each",
-"start": 9.035,
-"end": 9.195,
+"start": 8.319,
+"end": 8.459,
 "line": "e3b"
 },
 {
 "text": "pair",
-"start": 9.195,
-"end": 9.415,
+"start": 8.459,
+"end": 8.659,
 "line": "e3b"
 },
 {
 "text": "rolls",
-"start": 9.415,
-"end": 9.675,
+"start": 8.659,
+"end": 8.899,
 "line": "e3b"
 },
 {
 "text": "on",
-"start": 9.675,
-"end": 9.855,
+"start": 8.899,
+"end": 9.079,
 "line": "e3b"
 },
 {
 "text": "its",
-"start": 9.855,
-"end": 9.975,
+"start": 9.079,
+"end": 9.179,
 "line": "e3b"
 },
 {
 "text": "own",
-"start": 9.975,
-"end": 10.175,
+"start": 9.179,
+"end": 9.359,
 "line": "e3b"
 },
 {
 "text": "hidden",
-"start": 10.175,
-"end": 10.395,
+"start": 9.359,
+"end": 9.559,
 "line": "e3b"
 },
 {
 "text": "track.",
-"start": 10.395,
-"end": 10.715,
+"start": 9.559,
+"end": 9.859,
 "line": "e3b"
 },
 {
 "text": "On",
-"start": 11.184,
-"end": 11.344,
+"start": 10.275,
+"end": 10.415,
 "line": "e4"
 },
 {
 "text": "the",
-"start": 11.344,
-"end": 11.464,
+"start": 10.415,
+"end": 10.535,
 "line": "e4"
 },
 {
 "text": "slope,",
-"start": 11.464,
-"end": 11.704,
+"start": 10.535,
+"end": 10.755,
 "line": "e4"
 },
 {
 "text": "the",
-"start": 11.924,
-"end": 12.024,
+"start": 10.995,
+"end": 11.035,
 "line": "e4"
 },
 {
 "text": "tracks",
-"start": 12.024,
-"end": 12.324,
+"start": 11.035,
+"end": 11.315,
 "line": "e4"
 },
 {
 "text": "stay",
-"start": 12.324,
-"end": 12.604,
+"start": 11.315,
+"end": 11.575,
 "line": "e4"
 },
 {
 "text": "at",
-"start": 12.604,
-"end": 12.744,
+"start": 11.575,
+"end": 11.695,
 "line": "e4"
 },
 {
 "text": "different",
-"start": 12.744,
-"end": 12.984,
+"start": 11.695,
+"end": 11.915,
 "line": "e4"
 },
 {
 "text": "heights,",
-"start": 12.984,
-"end": 13.324,
+"start": 11.915,
+"end": 12.235,
 "line": "e4"
 },
 {
 "text": "so",
-"start": 13.664,
-"end": 13.864,
+"start": 12.555,
+"end": 12.715,
 "line": "e4"
 },
 {
 "text": "your",
-"start": 13.864,
-"end": 14.004,
+"start": 12.715,
+"end": 12.835,
 "line": "e4"
 },
 {
 "text": "step",
-"start": 14.004,
-"end": 14.244,
+"start": 12.835,
+"end": 13.075,
 "line": "e4"
 },
 {
 "text": "stays",
-"start": 14.244,
-"end": 14.524,
+"start": 13.075,
+"end": 13.315,
 "line": "e4"
 },
 {
 "text": "flat.",
-"start": 14.524,
-"end": 14.824,
+"start": 13.315,
+"end": 13.575,
 "line": "e4"
 },
 {
 "text": "At",
-"start": 15.325,
-"end": 15.485,
+"start": 14.044,
+"end": 14.184,
 "line": "e5"
 },
 {
 "text": "the",
-"start": 15.485,
-"end": 15.605,
+"start": 14.184,
+"end": 14.304,
 "line": "e5"
 },
 {
 "text": "top,",
-"start": 15.605,
-"end": 15.825,
+"start": 14.304,
+"end": 14.484,
 "line": "e5"
 },
 {
 "text": "they",
-"start": 16.045,
-"end": 16.205,
+"start": 14.704,
+"end": 14.844,
 "line": "e5"
 },
 {
 "text": "come",
-"start": 16.205,
-"end": 16.405,
+"start": 14.844,
+"end": 15.024,
 "line": "e5"
 },
 {
 "text": "together",
-"start": 16.405,
-"end": 16.765,
+"start": 15.024,
+"end": 15.364,
 "line": "e5"
 },
 {
 "text": "and",
-"start": 16.765,
-"end": 17.165,
+"start": 15.364,
+"end": 15.724,
 "line": "e5"
 },
 {
 "text": "the",
-"start": 17.165,
-"end": 17.265,
+"start": 15.724,
+"end": 15.824,
 "line": "e5"
 },
 {
 "text": "steps",
-"start": 17.265,
-"end": 17.525,
+"start": 15.824,
+"end": 16.044,
 "line": "e5"
 },
 {
 "text": "flatten",
-"start": 17.525,
-"end": 17.965,
+"start": 16.044,
+"end": 16.464,
 "line": "e5"
 },
 {
 "text": "into",
-"start": 17.965,
-"end": 18.145,
+"start": 16.464,
+"end": 16.624,
 "line": "e5"
 },
 {
 "text": "a",
-"start": 18.145,
-"end": 18.285,
+"start": 16.624,
+"end": 16.744,
 "line": "e5"
 },
 {
 "text": "floor.",
-"start": 18.285,
-"end": 18.505,
+"start": 16.744,
+"end": 16.944,
 "line": "e5"
 },
 {
 "text": "Then",
-"start": 18.997,
-"end": 19.177,
+"start": 17.385,
+"end": 17.545,
 "line": "e6"
 },
 {
 "text": "a",
-"start": 19.177,
-"end": 19.277,
+"start": 17.545,
+"end": 17.665,
 "line": "e6"
 },
 {
 "text": "big",
-"start": 19.277,
-"end": 19.437,
+"start": 17.665,
+"end": 17.805,
 "line": "e6"
 },
 {
 "text": "gear",
-"start": 19.437,
-"end": 19.697,
+"start": 17.805,
+"end": 18.025,
 "line": "e6"
 },
 {
 "text": "pulls",
-"start": 19.697,
-"end": 19.997,
+"start": 18.025,
+"end": 18.305,
 "line": "e6"
 },
 {
 "text": "the",
-"start": 19.997,
-"end": 20.157,
+"start": 18.305,
+"end": 18.445,
 "line": "e6"
 },
 {
 "text": "chain",
-"start": 20.157,
-"end": 20.357,
+"start": 18.445,
+"end": 18.645,
 "line": "e6"
 },
 {
 "text": "around.",
-"start": 20.357,
-"end": 20.637,
+"start": 18.645,
+"end": 18.905,
 "line": "e6"
 },
 {
 "text": "and",
-"start": 20.903,
-"end": 21.043,
+"start": 19.142,
+"end": 19.282,
 "line": "e7"
 },
 {
 "text": "your",
-"start": 21.043,
-"end": 21.163,
+"start": 19.282,
+"end": 19.382,
 "line": "e7"
 },
 {
 "text": "step",
-"start": 21.163,
-"end": 21.403,
+"start": 19.382,
+"end": 19.602,
 "line": "e7"
 },
 {
 "text": "rides",
-"start": 21.403,
-"end": 21.663,
+"start": 19.602,
+"end": 19.862,
 "line": "e7"
 },
 {
 "text": "back",
-"start": 21.663,
-"end": 21.903,
+"start": 19.862,
+"end": 20.082,
 "line": "e7"
 },
 {
 "text": "underneath",
-"start": 21.903,
-"end": 22.343,
+"start": 20.082,
+"end": 20.482,
 "line": "e7"
 },
 {
 "text": "upside",
-"start": 22.343,
-"end": 22.723,
+"start": 20.482,
+"end": 20.802,
 "line": "e7"
 },
 {
 "text": "down.",
-"start": 22.723,
-"end": 23.063,
+"start": 20.802,
+"end": 21.122,
 "line": "e7"
 },
 {
 "text": "At",
-"start": 23.531,
-"end": 23.691,
+"start": 21.565,
+"end": 21.705,
 "line": "e8"
 },
 {
 "text": "the",
-"start": 23.691,
-"end": 23.811,
+"start": 21.705,
+"end": 21.825,
 "line": "e8"
 },
 {
 "text": "bottom,",
-"start": 23.811,
-"end": 24.091,
+"start": 21.825,
+"end": 22.085,
 "line": "e8"
 },
 {
 "text": "it",
-"start": 24.471,
-"end": 24.571,
+"start": 22.405,
+"end": 22.525,
 "line": "e8"
 },
 {
 "text": "flips",
-"start": 24.571,
-"end": 24.791,
+"start": 22.525,
+"end": 22.705,
 "line": "e8"
 },
 {
 "text": "back",
-"start": 24.791,
-"end": 25.051,
+"start": 22.705,
+"end": 22.945,
 "line": "e8"
 },
 {
 "text": "over",
-"start": 25.051,
-"end": 25.291,
+"start": 22.945,
+"end": 23.165,
 "line": "e8"
 },
 {
 "text": "and",
-"start": 25.291,
-"end": 25.471,
+"start": 23.165,
+"end": 23.325,
 "line": "e8"
 },
 {
 "text": "comes",
-"start": 25.471,
-"end": 25.651,
+"start": 23.325,
+"end": 23.505,
 "line": "e8"
 },
 {
 "text": "up",
-"start": 25.651,
-"end": 25.831,
+"start": 23.505,
+"end": 23.665,
 "line": "e8"
 },
 {
 "text": "for",
-"start": 25.831,
-"end": 25.971,
+"start": 23.665,
+"end": 23.785,
 "line": "e8"
 },
 {
 "text": "the",
-"start": 25.971,
-"end": 26.051,
+"start": 23.785,
+"end": 23.865,
 "line": "e8"
 },
 {
 "text": "next",
-"start": 26.051,
-"end": 26.271,
+"start": 23.865,
+"end": 24.065,
 "line": "e8"
 },
 {
 "text": "ride.",
-"start": 26.271,
-"end": 26.551,
+"start": 24.065,
+"end": 24.305,
 "line": "e8"
 },
 {
-"text": "Auto",
-"start": 27.076,
-"end": 27.316,
+"text": "So",
+"start": 24.8,
+"end": 24.96,
 "line": "e9"
 },
 {
-"text": "meanwhile,",
-"start": 27.316,
-"end": 27.696,
+"text": "now,",
+"start": 24.96,
+"end": 25.16,
 "line": "e9"
 },
 {
-"text": "now",
-"start": 27.956,
-"end": 28.076,
+"text": "auto",
+"start": 25.46,
+"end": 25.62,
 "line": "e9"
 },
 {
-"text": "takes",
-"start": 28.076,
-"end": 28.336,
+"text": "jumps",
+"start": 25.62,
+"end": 25.84,
+"line": "e9"
+},
+{
+"text": "off",
+"start": 25.84,
+"end": 26.04,
+"line": "e9"
+},
+{
+"text": "at",
+"start": 26.04,
+"end": 26.14,
 "line": "e9"
 },
 {
 "text": "the",
-"start": 28.336,
-"end": 28.516,
+"start": 26.14,
+"end": 26.24,
 "line": "e9"
 },
 {
-"text": "stairs.",
-"start": 28.516,
-"end": 28.756,
+"text": "top.",
+"start": 26.24,
+"end": 26.4,
 "line": "e9"
+},
+{
+"text": "just",
+"start": 26.953,
+"end": 27.113,
+"line": "e9b"
+},
+{
+"text": "in",
+"start": 27.113,
+"end": 27.273,
+"line": "e9b"
+},
+{
+"text": "case.",
+"start": 27.273,
+"end": 27.473,
+"line": "e9b"
 },
 {
 "text": "Heh.",
-"start": 29.323,
-"end": 29.543,
+"start": 27.996,
+"end": 28.236,
 "line": "e10"
 }
 ]

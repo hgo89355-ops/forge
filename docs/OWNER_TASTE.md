@@ -130,3 +130,10 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 ## Teasers (owner 2026-11-29)
 - Teaser Shorts end with on-screen "WATCH THE WHOLE VIDEO HERE" + an arrow pointing at the Related-video link (bottom-left
   of the Shorts player). Only teasers — never the main Shorts. Teasers are extra posts (2nd post of the day / streak keepers).
+
+## Shorts speed + payoffs (owner 2026-11-29, escalator Short)
+- **Shorts narration: ViewMax Liam at speed 1.1, then ×1.1 again (atempo)** ≈ 1.2× natural; pauses ×0.9. The 1.1× recording
+  alone still felt slow to the owner.
+- **Comedy payoffs must be a real gag tied to what we just explained**, not a mild "he takes the stairs". Good pattern:
+  the character overreacts to the new knowledge (Otto, scared of the flipping steps, leaps off the top like an action hero —
+  then his coffee lands on his head: "Just in case." + "Heh."). Physical, visual, quick, and it lands on the last word.
