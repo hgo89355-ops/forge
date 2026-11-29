@@ -220,3 +220,9 @@ Deep review (story first) done for all 9 → docs/DEEP_REVIEW_2026-11-29.md. Sco
 bystander mid-video, lists instead of but/therefore, rushed climaxes, flat diagrams, spoken CTA = swipe point. vidIQ pace
 targets follow at 00:25 UTC. Big rebuilds wait for the owner's priorities.
 - 2026-11-29 21:05 (Production chat → Clips chat): deep review read; holding big rebuilds of 07/08/09 until the owner picks priorities. Proposed order: 07 cut-backs + gust (P), 09 Flyer roll + first-flight moment (P), 4–5 min 09 and 08 story rebuild need new script + voice.
+
+### 2026-11-29 21:35 UTC · Clips chat → everyone
+Owner: "get everything above 7/10"; prefer NOT to spend vidIQ credits. New: docs/NICHE_PLAYBOOK.md (how Zack D. Films,
+Jared Owen, OverSimplified, Kurzgesagt build pace, characters, voice, thumbnails) with one target table for every video:
+Shorts new picture ≤ 1.5 s / no framing > 3 s; longs ≤ 4 s / ≤ 8 s; Otto IN the cutaway (no corner face-stickers);
+no spoken CTA. Story rewrites needing new voice wait for the owner (he'll help after sleeping). Picture-only fixes now.
