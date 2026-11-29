@@ -1,3 +1,5 @@
+> **Superseded (2026-11-29):** owner wants this story in the LONG video; see SCRIPT_LONG.md v2. The Short is now SCRIPT_SHORT_v4.md.
+
 # Airplane Short — script v3 (2026-11-29) · 9:16 · ~55 s · MAIN Short (no "full video" label)
 
 Replaces A (SCRIPT.md) and B (SCRIPT_B_owner_outline.md). Owner's new outline (2026-11-29): **open on Otto staring at a

@@ -7,7 +7,8 @@
   "unpickable" → toilet-maker's shop-window challenge → 60 years → Hobbs 1851, 16 DAYS → "what's keeping thieves out of your house?".
   No end card: small "FULL VIDEO DOWN HERE ↓" label in the last 2 s while the story plays. Build: videos/lock-long/clips
   (spec.json v3, tools/cut_new_v3.py, ./make_clip.sh NAME). v2 spec kept as spec_v2.json.
-- Airplane Short script v3 (owner's new opening: Otto + pyramids postcard → feather wings → falls → inventors' table → Lilienthal
+- **Airplane (owner 2026-11-29, later): the story goes in the LONG (SCRIPT_LONG.md v2, no loop); the Short is a pure mechanics
+  explainer (SCRIPT_SHORT_v4.md, ~35 s, 400-ton jet, lift + flaps + stall, loop). Both waiting for owner ✓.** (Old:) Airplane Short script v3 (owner's new opening: Otto + pyramids postcard → feather wings → falls → inventors' table → Lilienthal
   ("also Otto") → Langley ×2 → Wrights → 3D lift + stall → Moon → postcard loop): videos/airplane-short/SCRIPT_v3.md. Waiting ✓.
 - **2026-11-29 (owner feedback on the clips + airplane):** Lock clips v2 rebuilt so each stands alone (owner: v1 gave no
   context). New build: videos/lock-long/clips/spec.json (segments) + build.py (audio + data) + make_clip.sh NAME. 4 new Liam
