@@ -2,11 +2,12 @@
  * (Lock3DMaster) → hallway: the locks get changed → teaser end card ("WATCH THE WHOLE VIDEO HERE" + arrow to the
  * Related-video link, bottom-left). Scale: 1 m ≈ 250 u (Otto ≈ 430 u, doors 2.1 m = 525 u). */
 (function () {
-  const T = window.LL_LINES, WORDS = window.LL_WORDS, H = window.History2D, G = window.Guide2D;
+  const CARD = !window.NO_END_CARD && !new URLSearchParams(location.search).has('plain');   // ?plain = no ending
+  const T = window.LL_LINES, WORDS = CARD && window.CTA ? window.LL_WORDS.concat(window.CTA.words) : window.LL_WORDS, H = window.History2D, G = window.Guide2D;
   const { f, clamp01, win, lerp, io, o3, sp, bump, noise, blinkAt } = H.util;
   const { R, Pth, Circ, Txt, standLegs, label, view, lighting } = H;
   const INK = '#121317', W = 1080, HH = 1920;
-  const tEnd = T.k9b[1] + 0.15, END = tEnd + 0.4;
+  const tEnd = (CARD && window.CTA ? window.CTA.e : T.k9b[1]) + 0.15, END = tEnd + 0.4;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
   const SHOTS = [['hall', 0, S('k4') - 0.2], ['lock3d', S('k4') - 0.2, S('k9') - 0.12], ['rekey', S('k9') - 0.12, END]];
@@ -111,15 +112,16 @@
   }
   // teaser end card (owner 2026-11-29): "IF YOU WANT TO SEE THE WHOLE VIDEO, CLICK HERE" + an arrow pointing straight DOWN
   // at the Related-video link (it sits just above the title at the bottom of the Shorts player)
-  // owner 2026-11-29: no end card. Last ~2 s, while the scene keeps playing: a small "FULL VIDEO DOWN HERE" label + arrow
+  // owner 2026-11-29: no end card. The narrator says "If you want to watch the full video, click here." (words_cta.js, the
+  // shared calm line cta2) while a small "FULL VIDEO: CLICK HERE" label + arrow shows
   // straight down at the Related-video link (teasers only; the plain version sets NO_END_CARD).
   function endCard(t) {
-    if (window.NO_END_CARD) return '';
+    if (!CARD) return '';
     const a = win(t, tEnd - 2.0, tEnd - 1.75); if (a <= 0) return '';
     const k = 0.85 + 0.15 * sp(win(t, tEnd - 2.0, tEnd - 1.6), 0.8), b = 16 * Math.abs(Math.sin((t - tEnd) * 6));
     let o = `<g opacity="${f(a)}" transform="translate(540 1430) scale(${f(k)})">`;
-    o += `<rect x="-330" y="-50" width="660" height="100" rx="50" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>`;
-    o += `<text x="0" y="18" font-family="Inter" font-weight="900" font-size="52" text-anchor="middle" fill="${INK}">FULL VIDEO DOWN HERE</text>`;
+    o += `<rect x="-370" y="-50" width="740" height="100" rx="50" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>`;
+    o += `<text x="0" y="18" font-family="Inter" font-weight="900" font-size="52" text-anchor="middle" fill="${INK}">FULL VIDEO: CLICK HERE</text>`;
     o += `<g transform="translate(0 ${f(b)})"><path d="M0,70 L0,140" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M0,70 L0,140" stroke="#FFD21F" stroke-width="22" stroke-linecap="round"/>`
       + Pth('M-56,132 L56,132 L0,200Z', '#FFD21F', 8) + '</g></g>';
     return o;

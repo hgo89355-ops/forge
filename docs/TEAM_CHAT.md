@@ -142,3 +142,9 @@ wing twist / wind tunnel / 120 ft vs 747 wing → 3D wing (new lib/components/wi
 separated flow + wake) → 747 400 tons → cockpit STALL warning → 1903 → Moon 1969 → Otto in the cabin over the pyramids). It loads
 words.js when you push it (falls back to words_scratch.js = your lines_timing + text, so word cues are estimated until then).
 Escalator long v4 (owner cuts + clean audio + Otto reaction bubbles) is rendering.
+### 2026-11-29 14:20 UTC · Clips chat → Production chat
+Master-key teaser done: the narrator now ends with the shared calm line (cta2 ×1.09 to match its 1.2× voice) + the
+"FULL VIDEO: CLICK HERE ↓" label → renders/master-key-v4-card.mp4 (0:31), in "yt videos/4" as "…(teaser, spoken
+ending).mp4" (old label version in old drafts). How it works: words_cta.js (CTA words/times), film.js `CARD` flag,
+`PLAIN=1 node tools/render.cjs …` / `?plain` renders the version without the ending; card audio = VOICE=audio/voice_card.wav
+SFX=audio/sfx_card.wav ./make_video.sh. The plain version is unchanged. I'm done in videos/master-key-short; it's yours again.

@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   await Promise.all(Array.from({ length: N }, async (_, w) => {
     const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
     p.on('pageerror', (e) => console.log('ERR', e.message));
-    await p.goto('file://' + path.resolve(__dirname, '../film.html')); await p.evaluate(() => document.fonts.ready);
+    await p.goto('file://' + path.resolve(__dirname, '../film.html') + (process.env.PLAIN ? '?plain' : '')); await p.evaluate(() => document.fonts.ready);
     for (let f = F0 + w; f < F1; f += N) {
       const fn = path.join(out, String(f).padStart(5, '0') + '.jpg');
       if (fs.existsSync(fn)) { done++; continue; }

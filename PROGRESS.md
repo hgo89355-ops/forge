@@ -1,6 +1,8 @@
 # Progress
 
 ## Now
+- 2026-11-29 14:20 (Clips chat): master-key teaser now has the spoken ending + "FULL VIDEO: CLICK HERE" label (yt videos/4).
+  Airplane LONG film → Production chat; this chat keeps its voice (words.js pushed; final Liam take waits for the owner).
 - **Lock clips v4 (2026-11-29, Clips chat):** heist "Why Nothing Was Safe From Thieves 300 Years Ago" (0:55, no pardon part)
   + "The Lock Nobody Could Pick for 60 Years" (0:50); fresh-eyes review #1 fixes in; calm CTA (cta2); review #2 running.
   Long lock video: 1851 lock placards fixed (spliced). Next for this chat: airplane LONG (videos/airplane-long/, Kokoro
