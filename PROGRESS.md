@@ -227,3 +227,9 @@
 - 2026-11-29 21:15: deep review (story first) of all 9 done → docs/DEEP_REVIEW_2026-11-29.md (best 06 7.5, worst 08 5).
   Next: vidIQ niche pace research at 00:25 UTC (scheduled) → targets in docs/PACING_AUDIT.md; then the owner picks which
   rebuilds go first (02 Otto-as-burglar spine, 08 rebuild, Shorts turns/loops).
+- 2026-11-29 night (owner: "get everything above 7"; sleeping): picture-only deep-review fixes. Heist clip v7 (near-miss:
+  King snorts; Otto files the skeleton key in a vice; big bright lock diagram; 50 s). Unpickable clip v7 (window: push-in,
+  passer-by points, "200" stamps in, pan to lock; Hobbs followed + tag fixed; slider model 3× bigger). Lock long v8 (Hobbs
+  16-day beat +3 s: calendar runs, day/night, sweat; chapters re-timed). Escalator Short v6 (glowing step, others ghosted,
+  side-on flip, coffee cup falls off at the flip, no white flash). Master-key v6 (6 big named doors, smaller plug turn, Otto
+  in the 3D part). Story fixes needing new voice → docs/STORY_FIXES_FOR_OWNER.md. Next: fresh-eyes re-review of the new files.

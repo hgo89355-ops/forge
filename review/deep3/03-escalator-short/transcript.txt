@@ -1,0 +1,6 @@
+[0:00.0] Half the steps on this escalator are upside down right now.
+[0:03.0] Every step has two pairs of wheels, and each pair rolls on its own hidden track.
+[0:06.9] On the slope, the tracks stay at different heights, so your step stays flat.
+[0:10.6] At the top, they come together, and the steps flatten into a floor.
+[0:14.0] Then a big gear pulls the chain around, and your step rides back underneath upside down.
+[0:18.2] At the bottom, it flips back over and comes back up right under Otto, who has no idea that

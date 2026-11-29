@@ -1,0 +1,7 @@
+[0:00.0] This one key opens every door in Otto's building. His door, his neighbors, even the janitor's closet.
+[0:05.0] But his own key only opens one. So how? Inside every lock, pins sit in pairs. The right key lifts
+[0:11.0] every gap to one line, and it turns. But in these locks, some pins hide a tiny extra piece.
+[0:16.2] That makes two gaps, so two different keys work. His key uses one. The master key uses the other,
+[0:22.2] and every door in the building shares it. So when a master key goes missing,
+[0:25.8] the whole building gets new locks, including Otto's.
+[0:28.8] If you want to watch the full video, click here.

@@ -250,3 +250,9 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   diagrams the worst; a spoken "click here" ending is a swipe point. → docs/DEEP_REVIEW_2026-11-29.md.
 - 2026-11-29: Escalator3D step materials can't be swapped to glass (setStepMats only touches some children); hiding the other
   steps (st.visible) works, but every 3D chapter must reset visibility itself (workers render frames out of order).
+- 2026-11-29 night: YouTube (yt-dlp) and most web pages are blocked here, so niche research = web search + knowledge
+  (docs/NICHE_PLAYBOOK.md), with a small capped vidIQ check. Picture fixes that need no new voice: give the climax its own
+  silent beat (insert silence into voice.wav, shift words.js/LL_LINES/lines_timing + clip spec `v` times > X, regenerate SFX);
+  in 9:16 clips, scenes can return `part` and check `window.CLIP` (PORT) to move labels above/below the diagram so it fills
+  the frame; in 3D, ghost every other step (cloned transparent materials) so ONE glowing part reads.
+- tools/render.cjs does not clamp END: pass the film's real END (a "999" started a 30,000-frame render).
