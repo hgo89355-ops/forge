@@ -39,10 +39,11 @@
   "id": "h5",
   "show": "and creep all the way to the King's bedroom.",
   "say": "and creep all the way to the King's bedroom.",
-  "gap": 0.3,
+  "gap": 1.8,
   "voice": "liam",
   "speed": 1.0,
-  "tempo": 1.1
+  "tempo": 1.1,
+  "note": "gap +1.5 s: skeleton-key beat (owner 2026-11-29)"
  },
  {
   "id": "h6",

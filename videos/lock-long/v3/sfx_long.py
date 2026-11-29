@@ -56,7 +56,7 @@ def rewind(d):
 def stamp(): s = thud(80, 0.35, 1.4) * 1.1; return s
 
 # ---------- shot cuts (soft whoosh) + year tags (pop) — same anchors as film.js
-cuts = [T['h4'][1] + 0.15, T['h5'][1], T['h11'][1] + 0.4, T['m2'][1] + 0.3, T['n2'][0], T['n6'][0], T['b1'][0] - 0.1, T['b5'][0], T['s1'][0], T['w1'][0], T['w2'][0], T['y0'][0], T['y1'][0], T['y2'][0], T['y3'][0], T['y4'][0], T['p1'][0], T['p6'][0]]
+cuts = [T['h4'][1] + 0.15, T['h6'][0] - 0.35, T['h11'][1] + 0.4, T['m2'][1] + 0.3, T['n2'][0], T['n6'][0], T['b1'][0] - 0.1, T['b5'][0], T['s1'][0], T['w1'][0], T['w2'][0], T['y0'][0], T['y1'][0], T['y2'][0], T['y3'][0], T['y4'][0], T['p1'][0], T['p6'][0]]
 for c in cuts: add(whoosh(0.3), c - 0.18, 0.3)
 for c in [0.45, T['m2'][1] + 0.45, T['b1'][0] + 0.05, T['b5'][0] + 0.15, T['s1'][0] + 0.15, T['w1'][0] + 0.15, T['w2'][0] + 0.15, T['y2'][0] + 0.15, T['y3'][0] + 0.15, T['y4'][0] + 0.15, T['p1'][0] + 0.15, T['p6'][0] + 0.15]: add(pop(), c, 0.45)
 
@@ -68,9 +68,12 @@ for k in range(int((tGo - tGuard) / 0.42)): add(step(), tGuard + 0.1 + k * 0.42,
 for k in range(6): add(tiptoe(), tGo + 0.1 + k * 0.28, 0.5)
 t0 = T['h4'][1] + 0.15
 for k in range(5): add(tiptoe(), t0 + 0.55 + k * 0.25, 0.5)
-add(wood(0.6), T['h5'][1] - 0.85, 0.7)                                                  # bedroom door creaks open
-for k in range(5): add(snore(1.1), T['h5'][1] + k * 1.6, 0.8)
-for k in range(5): add(tiptoe(), T['h5'][1] + 0.1 + k * 0.3, 0.4)
+tN6 = T['h6'][0]                                                                         # skeleton-key beat (owner 2026-11-29)
+add(scrape(0.25, 1.4), tN6 - 1.25, 0.9)                                                  # key slides into the keyhole
+add(metal_tick(2400, 0.12), tN6 - 0.82, 1.4); add(metal_tick(1500, 0.1), tN6 - 0.78, 1.0) # CLICK as it turns
+add(wood(0.6), tN6 - 0.75, 0.7)                                                           # bedroom doors creak open
+for k in range(5): add(snore(1.1), T['h6'][0] - 0.35 + k * 1.6, 0.8)
+for k in range(5): add(tiptoe(), T['h6'][0] - 0.25 + k * 0.3, 0.4)
 add(ting(2600), T['h8'][0] + 0.4, 0.8)                                                  # crown glint
 add(metal_tick(2200, 0.2), T['h8'][0] + 0.95, 0.5)                                      # crown on his head
 for k in range(int((T['h10'][0] - 0.4 - T['h9'][0]) / 0.14)): add(metal_tick(3800 + rng.uniform(-600, 600), 0.1), T['h9'][0] + k * 0.14, 0.4)

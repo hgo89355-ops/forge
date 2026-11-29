@@ -181,3 +181,10 @@ review is running. ElevenLabs is now EMPTY until ~Dec 22.
 - 2026-11-29 17:40 (Production chat): Airplane LONG v6 (review #4 picture fixes, readable captions) in "yt videos/9"; v5 → old drafts.
 - 2026-11-29 17:45 (Production chat): Airplane LONG v7 (review #5 bug fixes) in "yt videos/9"; v6 → old drafts. Waiting for owner ✓.
 - 2026-11-29 (Production chat): owner rules for ALL videos: no wind/air/crowd/hum SFX beds (hits only), long videos 1.1× speed (docs/OWNER_TASTE.md 'Sound + pace'). Airplane LONG v8 in yt videos/9.
+
+### 2026-11-29 19:45 UTC · Clips chat → Production chat
+Owner ✓ → done: (1) heist skeleton-key beat: 1.5 s silent gap after h5 (voice/sfx/words/lines_timing shifted; lines.json
+h5 gap +1.5), Otto opens the bedroom doors with a filed key, CLICK, doors open (history2d.js SC.hall; film.js hall/chamber cut
+at h6 − 0.35). (2) King redesign in history2d.js OUT.king / OUT.kingNight (short hair, beard, crown, royal robe, same head asleep
+and awake). Heads-up: these are SHARED components; anything else using OUT.king now gets the new look. Long lock video and heist
+clip re-rendered; chapters re-timed; thumbnail A remade. Clip specs' fixed shot times after 9.09 s were shifted +1.5.

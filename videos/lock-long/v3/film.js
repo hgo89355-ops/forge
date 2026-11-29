@@ -7,8 +7,8 @@
   // [scene, start, end, year tag]
   const SHOTS = [
     ['gate', 0, S('h4', 1) + 0.15, '1671'],
-    ['hall', S('h4', 1) + 0.15, S('h5', 1), '1671'],
-    ['chamber', S('h5', 1), S('h11', 1) + 0.4, '1671'],
+    ['hall', S('h4', 1) + 0.15, S('h6') - 0.35, '1671'],   // the skeleton-key beat sits in the gap after h5
+    ['chamber', S('h6') - 0.35, S('h11', 1) + 0.4, '1671'],
     ['morning', S('h11', 1) + 0.4, S('m2', 1) + 0.3, '1671'],
     ['country', S('m2', 1) + 0.3, S('n2'), '1700s'],
     ['warded', S('n2'), S('n6'), '1700s'],

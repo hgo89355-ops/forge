@@ -224,3 +224,8 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   atempo=1.1); check the voice still transcribes cleanly.
 - **Seated characters sit IN the seat:** hips on the cushion, back against the backrest, armrest at elbow height (not chest),
   feet on the floor, every seat has legs.
+## Heist + King (owner ✓ 2026-11-29)
+- The heist now beats a LOCK: a silent 1.5 s beat after "…to the King's bedroom" where Otto opens the bedroom doors with a
+  filed-down skeleton key (label "SKELETON KEY", CLICK!, doors swing open). Story beats must SHOW the problem the video is about.
+- The King: short dark hair, trimmed beard + moustache, crown (asleep), red royal coat/robe with ermine; same head asleep
+  and awake. No long curly wig / nightgown on male characters (read as a queen to 2 reviewers).

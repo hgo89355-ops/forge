@@ -4,6 +4,8 @@
 - **2026-11-29 evening: Airplane LONG v8 (2:13)** — owner: plane-seat scene looked weird → rebuilt (Otto sits in a properly sized
   seat, armrest at elbow height, seat in front); wind/air/water/crowd/hum SFX cut (hits only, mixed lower); whole video 1.1×.
   In "yt videos/9" (v7 → old drafts). Next: owner ✓.
+- 2026-11-29 evening (Clips chat, owner ✓): skeleton-key beat in the heist + King redesign → long lock video re-rendered (3:20,
+  chapters re-timed), heist clip re-rendered (0:57), thumbnail A remade with the new King. Fresh-eyes review #3 on the heist clip.
 - **2026-11-29 night: Airplane LONG v5** (owner away: "fix the first part", then fresh-eyes review v4 = 6.5/10). Done: Liam voice
   (not Kokoro), real scale, new opening (jump → broken leg → "people tried this for 1,000 years"), Eilmer really flies, named plans
   (Leonardo / Montgolfier / Maxim) each with a short failure, glider pitches up → tumbles (pilot stays with the glider to the
