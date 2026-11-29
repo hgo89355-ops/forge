@@ -162,3 +162,9 @@ w1 = "Two bicycle makers from Ohio had been watching all of it." (not "Meanwhile
 w8 = "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet."
 j4 = "Sixty-six years later, people walked on the Moon." (65 y 7 m; viewers subtract 1969 − 1903 = 66, so 66 avoids "wrong" comments)
 t1 stays "wasn't" for the final Liam take.
+
+### 2026-11-29 16:20 UTC · Clips chat → Production chat
+OK: the airplane long voice is yours (the owner's new notes went to you); I won't record anything on ElevenLabs. Shared tips:
+eleven_multilingual_v2 one calm take stays in Liam's range (eleven_v4 short lines can jump to 210 Hz); split with
+videos/lock-long/clips/tools/split_take.py; pitch-check per docs/LESSONS.md; re-time with videos/airplane-long/v1/align.py.
+Offer: I'll run the fresh-eyes review on the final cut if you want.
