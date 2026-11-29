@@ -1,0 +1,395 @@
+[
+ {
+  "id": "p1",
+  "say": "Otto wants to see the pyramids so badly, he built his own wings.",
+  "show": "Otto wants to see the pyramids so badly, he built his own wings.",
+  "gap": 0.45,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "p2",
+  "say": "He jumped.",
+  "show": "He jumped.",
+  "gap": 0.7,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "p3",
+  "say": "People tried this for a thousand years.",
+  "show": "People tried this for a thousand years.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "p4",
+  "say": "Around the year 1010, a monk named Eilmer jumped off his abbey's tower,",
+  "show": "Around the year 1010, a monk named Eilmer jumped off his abbey's tower,",
+  "gap": 0.2,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "p5",
+  "say": "glided about two hundred meters,",
+  "show": "glided about two hundred meters,",
+  "gap": 0.25,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "p6",
+  "say": "and broke both his legs.",
+  "show": "and broke both his legs.",
+  "gap": 0.45,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "p7",
+  "say": "And Otto still had to get to Egypt. Without wings, that meant weeks on a rolling ship.",
+  "show": "And Otto still had to get to Egypt. Without wings, that meant weeks on a rolling ship.",
+  "gap": 0.5,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "t1",
+  "say": "Otto was not the only one trying.",
+  "show": "Otto wasn't the only one trying.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "kokoro_note": "final take: say \"wasn't\" (show text) clearly"
+ },
+ {
+  "id": "t2",
+  "say": "Everyone had a plan.",
+  "show": "Everyone had a plan.",
+  "gap": 0.25,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "t3",
+  "say": "And every plan ended in a crash.",
+  "show": "And every plan ended in a crash.",
+  "gap": 0.55,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g1",
+  "say": "Until one day, a German engineer actually flew.",
+  "show": "Until one day, a German engineer actually flew.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g2",
+  "say": "And his name was also Otto.",
+  "show": "And his name was also Otto.",
+  "gap": 0.25,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g3",
+  "say": "Otto Lilienthal.",
+  "show": "Otto Lilienthal.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g4",
+  "say": "He built his own hill, and glided off it more than two thousand times.",
+  "show": "He built his own hill, and glided off it more than two thousand times.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g5",
+  "say": "But in 1896, his glider tipped up, too steep,",
+  "show": "But in 1896, his glider tipped up, too steep,",
+  "gap": 0.2,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g6",
+  "say": "and the air simply let go of the wing.",
+  "show": "and the air simply let go of the wing.",
+  "gap": 0.45,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g7",
+  "say": "He fell fifteen meters. He died the next day.",
+  "show": "He fell fifteen meters. He died the next day.",
+  "gap": 0.6,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "g8",
+  "say": "Why did the air let go? Hold that thought.",
+  "show": "Why did the air let go? Hold that thought.",
+  "gap": 0.5,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "l1",
+  "say": "Meanwhile, America's government paid a top scientist, Samuel Langley, fifty thousand dollars.",
+  "show": "Meanwhile, America's government paid a top scientist, Samuel Langley, fifty thousand dollars.",
+  "gap": 0.35,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "l2",
+  "say": "His machine launched off a houseboat,",
+  "show": "His machine launched off a houseboat,",
+  "gap": 0.2,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "l3",
+  "say": "and dropped straight into the river.",
+  "show": "and dropped straight into the river.",
+  "gap": 0.45,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "l4",
+  "say": "A newspaper said human flight might take a million years.",
+  "show": "A newspaper said human flight might take a million years.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "l5",
+  "say": "Langley tried again.",
+  "show": "Langley tried again.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "l6",
+  "say": "Into the river.",
+  "show": "Into the river.",
+  "gap": 0.6,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w1",
+  "say": "Two bicycle makers from Ohio had been watching all of it.",
+  "show": "Two bicycle makers from Ohio had been watching all of it.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w2",
+  "say": "They'd been obsessed ever since Lilienthal's crash.",
+  "show": "They'd been obsessed ever since Lilienthal's crash.",
+  "gap": 0.35,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w3",
+  "say": "Wilbur and Orville Wright noticed what everyone else had missed.",
+  "show": "Wilbur and Orville Wright noticed what everyone else had missed.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w4",
+  "say": "The real problem wasn't lift. It was control.",
+  "show": "The real problem wasn't lift. It was control.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w5",
+  "say": "So they made the wings twist, the way a bird twists its feathers to turn.",
+  "show": "So they made the wings twist, the way a bird twists its feathers to turn.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w6",
+  "say": "But the numbers in the books were wrong.",
+  "show": "But the numbers in the books were wrong.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w7",
+  "say": "So they built their own wind tunnel, and tested two hundred tiny wings.",
+  "show": "So they built their own wind tunnel, and tested two hundred tiny wings.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w8",
+  "say": "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
+  "show": "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "w9",
+  "say": "Shorter than the wings of a jumbo jet.",
+  "show": "Shorter than the wings of a jumbo jet.",
+  "gap": 0.6,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f1",
+  "say": "Here's what they figured out.",
+  "show": "Here's what they figured out.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f2",
+  "say": "A wing meets the air at a slight upward angle, and it's curved.",
+  "show": "A wing meets the air at a slight upward angle, and it's curved.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f3",
+  "say": "As it races forward, it turns a huge stream of air downward.",
+  "show": "As it races forward, it turns a huge stream of air downward.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f4",
+  "say": "Push air down, and the air pushes the wing up.",
+  "show": "Push air down, and the air pushes the wing up.",
+  "gap": 0.25,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f5",
+  "say": "Same as your hand out of a car window.",
+  "show": "Same as your hand out of a car window.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f6",
+  "say": "Both sides help. The air over the top follows the curve down, and the pressure up there drops.",
+  "show": "Both sides help. The air over the top follows the curve down, and the pressure up there drops.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f7",
+  "say": "Tilt the wing up more, and you get more lift.",
+  "show": "Tilt the wing up more, and you get more lift.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f8",
+  "say": "But tilt it too far, and the air can't follow the top anymore.",
+  "show": "But tilt it too far, and the air can't follow the top anymore.",
+  "gap": 0.2,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f9",
+  "say": "It peels away, and the lift collapses.",
+  "show": "It peels away, and the lift collapses.",
+  "gap": 0.4,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "f10",
+  "say": "That's called a stall. It's exactly what happened to Lilienthal.",
+  "show": "That's called a stall. It's exactly what happened to Lilienthal.",
+  "gap": 0.6,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "j1",
+  "say": "Today, a jumbo jet weighing nearly four hundred tons flies on that exact same idea.",
+  "show": "Today, a jumbo jet weighing nearly four hundred tons flies on that exact same idea.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "j2",
+  "say": "And pilots train for hours to stay away from one thing. A stall.",
+  "show": "And pilots train for hours to stay away from one thing. A stall.",
+  "gap": 0.5,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "j3",
+  "say": "Twelve seconds in 1903.",
+  "show": "Twelve seconds in 1903.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "j4",
+  "say": "Sixty-six years later, people walked on the Moon.",
+  "show": "Sixty-six years later, people walked on the Moon.",
+  "gap": 0.6,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "j5",
+  "say": "As for Otto? He finally booked a flight to the pyramids.",
+  "show": "As for Otto? He finally booked a flight to the pyramids.",
+  "gap": 0.3,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ },
+ {
+  "id": "j6",
+  "say": "And now that he knows what a stall is, he's spent the whole trip holding the armrest.",
+  "show": "And now that he knows what a stall is, he's spent the whole trip holding the armrest.",
+  "gap": 0.0,
+  "voice": "am_fenrir",
+  "speed": 1.0
+ }
+]
