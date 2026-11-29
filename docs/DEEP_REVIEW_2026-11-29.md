@@ -15,9 +15,10 @@ as first-time viewers. Grading order (owner): **STORY** → pacing → animation
 | 03 | Escalator Short (22 s) | 6 | 8 | 6 | 7 | **6** | 4–5 s (jargon before the promised flip) |
 | 07 | Airplane Short (34 s) | 5 | 5 | 7 | 7 | **6** | 0:13 (22 s on one diagram) |
 | 01 | Lock Short (25 s) | **4** | 8 | 7 | 6 | **6** | 1.5 s (weak first frame) |
-| 08 | Escalator long (2:09) | **4** | 7 | 6 | 5 | **5** | 0:58 (safety checklist) |
+| 08 | Escalator long (v7, 2:01) | **4** | 8 | 6 | 5 | **5.5** | 0:53 (safety checklist) |
 
-Matches the owner's gut: the lock long is the best long (6.5), the escalator long is the worst video (5).
+Re-checked on the newest files (08 v7, 09 v10, 07 v5): only 08 moved (+0.5 for tighter pace and the end stare;
+story unchanged). Matches the owner's gut: the lock long is the best long (6.5), the escalator long is the worst video (5).
 
 ## The 5 patterns behind every low score
 1. **Otto wants nothing in the middle.** He's set up in the first 10 s, then becomes a bystander (02: 0:38–2:42; 08: whole
