@@ -194,3 +194,10 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   recreate output dirs before encoding.
 - 2026-11-29: 3D airflow that reads well in 9:16: a THIN wing slice (span ±110), ONE layer of thick stream tubes in front of the
   cut face, camera nearly side-on (el ≈ 3–6°) so the downwash bend is visible; 3 depth layers looked like a tangle.
+- Fresh-eyes reviewer = a new session with sparse checkout of review/ only (~1.5 min, ~$1). It found 10+ context gaps we
+  all missed. Packages: tools/review_package.sh. Use a NEW reviewer for each round (an old one remembers the last version).
+- Voice match: librosa pyin median pitch + MFCC distance vs the long's lines (scratch script in LESSONS above); eleven_v4
+  short lines can jump an octave; eleven_multilingual_v2 one-take reads stay in range. tools/split_take.py splits a one-read
+  take by each line's first word (whisper writes numbers as digits: "300", "16").
+- 1851 hall: "CHUBB"/"BRAMAH" tags at head height read as name tags (Bramah died 1814) → now "CHUBB'S LOCK"/"BRAMAH'S LOCK"
+  placards on the table front (history2d_b.js). Long spliced: frames 3288–3745 only (19 s).

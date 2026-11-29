@@ -1,6 +1,10 @@
 # Progress
 
 ## Now
+- **Lock clips v4 (2026-11-29, Clips chat):** heist "Why Nothing Was Safe From Thieves 300 Years Ago" (0:55, no pardon part)
+  + "The Lock Nobody Could Pick for 60 Years" (0:50); fresh-eyes review #1 fixes in; calm CTA (cta2); review #2 running.
+  Long lock video: 1851 lock placards fixed (spliced). Next for this chat: airplane LONG (videos/airplane-long/, Kokoro
+  scratch voice until the owner picks the voice). Team chat: docs/TEAM_CHAT.md.
 - **2026-11-29: Airplane Short v1 RENDERED (0:33, true loop) → "yt videos/7 - airplane short/", waiting for owner ✓.** Script
   SCRIPT_SHORT_v5.md (owner: open on turbulence). Build: videos/airplane-short/v1 (split_take.py → assemble.py → tools/linewords.py →
   align.py → sfx_air.py → node tools/render.cjs DIR 0 33.391 4 → ./make_video.sh DIR renders/…). Voice = ElevenLabs Liam, one take

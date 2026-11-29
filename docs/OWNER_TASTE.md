@@ -181,3 +181,16 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   `sit: 1` = sitting on the ground and makes legs look stubby).
 - **A comma between two halves of a sentence needs a small audible pause** ("…500 miles an hour, ‖ it throws…"): split such
   lines in two (≈ 0.3 s gap) instead of squeezing all inner pauses to 0.2 s.
+
+## Fresh eyes + one voice (owner 2026-11-29)
+- **Every video gets a fresh-eyes review before the owner sees it**: `tools/review_package.sh VIDEO review/<name>` (timed
+  transcript + a frame every 1.5 s) → push → open a NEW chat (create_session, sparse checkout of `review/` only) that knows
+  nothing and reports what's confusing, missing or lacking context (brief: review/README.md). Fix, then review again with a
+  new chat. (First run caught: heist not tied to locks, unexplained "Otto tried", "16 days" of what, dead Bramah "in the
+  crowd" = mislabeled locks.)
+- **The voice must never change mid-video.** New lines added to old narration must match it: check pitch/tone with
+  librosa (the long's Liam ≈ 127 Hz). eleven_v4 can read short lines excited (the first "click here" came out at 210 Hz);
+  eleven_multilingual_v2 read in one calm take, split by line, ×1.1, matched (117–138 Hz). Record 2 takes, pick per line.
+- Clip 1 (owner): don't include the Colonel Blood pardon/land part; keep clips to one straight story.
+- Teaser ending (owner): the narrator SAYS "If you want to watch the full video, click here." + the small
+  "FULL VIDEO DOWN HERE ↓" label. Shared line: videos/lock-long/clips/audio/new/cta2.wav (calm; NOT cta.wav).

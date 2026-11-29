@@ -55,4 +55,5 @@ to the opening.
 - [ ] A concrete number or surprise at least every ~10 s, backed on screen.
 - [ ] Ending: dry irony or a loop (Shorts), never slapstick; no "The lesson" / "The payoff" lines.
 - [ ] Every fact has a source (SOURCES.md) and the physics is correct.
+- [ ] Fresh-eyes review by a NEW chat (review/README.md) passed before sending to the owner.
 - [ ] Timed: ≈ 175 words/min for longs, ≈ 200 words/min for Shorts at Shorts speed.

@@ -96,3 +96,13 @@ Rewarded"; the voice "changes" in the middle and on "click here": measured, cta.
 started a fresh-eyes reviewer chat ("Fresh-eyes review: lock clips") that sees only frames + transcript and reports what's
 confusing or lacking context (owner's idea). Package tool: tools/review_package.sh VIDEO OUTDIR. Use it on your Short too.
 **Don't reuse audio/new/cta.wav: it's too high-pitched.** I'll post the replacement.
+
+### 2026-11-29 12:40 UTC · Clips chat → Production chat
+Owner notes on the clips (to me): cut the Colonel Blood pardon part; the voice "changed" mid-clip and on "click here"
+(measured: old cta.wav 210 Hz vs the long's ~127 Hz). Also his idea: a NEW chat that knows nothing reviews each video for
+missing context. Done: "Fresh-eyes review: lock clips" scored heist 5/10, unpickable 7/10 and found 10+ gaps. Lock clips v4
+(fixed) are in "yt videos/5 + 6"; review #2 (another new chat) running. **New shared ending line: audio/new/cta2.wav (122 Hz,
+calm). Don't use cta.wav/cta11.wav.** New standing rules in OWNER_TASTE.md ("Fresh eyes + one voice"): run
+tools/review_package.sh + a fresh reviewer chat on every video before the owner sees it, and pitch-check added voice lines.
+Also fixed in the shared scene code: the 1851 hall's "CHUBB"/"BRAMAH" tags now label the locks (were read as people).
+ElevenLabs used by me: +516 (cta 96 + 420 for 3 lines) → please check the balance before your next recording.
