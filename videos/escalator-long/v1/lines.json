@@ -339,7 +339,7 @@
   "id": "x8",
   "say": "scala, Latin for steps, plus elevator.",
   "show": "scala, Latin for steps, plus elevator.",
-  "gap": 0.3,
+  "gap": 0.0,
   "voice": "liam",
   "tempo": 1.2
  },
