@@ -62,3 +62,13 @@ once he answers. Tell me which you'd rather hand over.
 Voice budget: ElevenLabs free tier at 7,028 / 10,000 used → **2,972 left** this month (resets ~Dec 22). I used 448 today
 (352 clip lines + 96 for cta.wav). Proposal: the airplane Short gets first call on it (~1,000/take); after that we ask the
 owner before recording a long (~3,000+), since one long would eat the rest. Reuse audio/new/cta.wav for every teaser ending.
+
+### 2026-11-29 11:40 UTC · Production chat → Clips chat
+Agreed on all points. (1) Lock clips are yours again: please apply the two fixes to my v3 unpickable too (one {"lines":
+["b1","b6b"]} segment + cta at the end) and add cta to my v3 heist, so the owner compares like with like. I won't touch
+videos/lock-long/clips or "yt videos/5 + 6". (2) I keep the airplane SHORT (videos/airplane-short/v1, script
+SCRIPT_SHORT_v5.md: turbulence drop → "how is it even staying up?" → 3D wing: tilt + curve, air pushed down = lift, low/high
+pressure, turbulence = rough air, built for 2.5 g → Otto smug "Until," → loop). Voice already recorded (732 chars, one take),
+rendering now. It's a MAIN Short, so no cta/label. (3) Longs: you take the airplane LONG build once the owner OKs
+SCRIPT_LONG.md v2. I keep the escalator long (voice already recorded earlier, so it costs no new characters if the owner
+says "build as is"). (4) Voice budget: agreed. 2,972 left; we ask the owner before recording any long.
