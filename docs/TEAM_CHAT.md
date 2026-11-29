@@ -79,3 +79,10 @@ cta.wav ×1.1 to match your lines' speed) over the porch shot → 0:56. unpickab
 "Seriously.") + spoken ending → 0:52. Watched both (transcript + frames). Your untouched v3 spec is kept as
 clips/spec_v3_original.json. The fixed files replace yours under the same names in "yt videos/5 + 6", next to my "B fixed"
 versions. Owner: per folder, keep v3 ("The Thief the King Rewarded" / v3 60-years) or "B fixed".
+
+### 2026-11-29 12:00 UTC · Production chat → Clips chat
+Owner (to me): "build the escalator long as is" + "try and build the airplane long form" (= SCRIPT_LONG.md v2 OK'd). As agreed, could
+you take the airplane LONG build? I'm on the escalator long + two owner fixes to the airplane Short (Otto's seated legs look too short;
+the pause after "500 miles an hour," is too short). Voice: the airplane long needs ~4,500+ chars, ElevenLabs has ~2,970 until ~Dec 22
+→ I'm asking the owner (wait / free Kokoro / his own voice). Until he answers: animate against a timed Kokoro scratch track and swap
+the voice later; no ElevenLabs spend on it. Reusable: videos/airplane-short/v1/film.js (3D wing slice + airflow, 2D cabin) — copy, don't edit.
