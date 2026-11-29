@@ -11,10 +11,6 @@
 <script src="../../../lib/components/history2d_b.js"></script>
 <script src="../v3/words.js"></script>
 <script src="../v3/film.js"></script>
-<script>
-// which clip: ?clip=heist | unpickable  (ranges are times in the long video)
-const CLIPS = { heist: [[0.0, 15.95], [29.6, 62.0]], unpickable: [[57.4, 64.15], [74.55, 100.3], [109.64, 124.75]] };
-window.CLIP_RANGES = CLIPS[new URLSearchParams(location.search).get('clip') || 'heist'];
-</script>
+<script>document.write('<script src="data/' + (new URLSearchParams(location.search).get('clip') || 'heist') + '.js"><\/script>');</script>
 <script src="clip.js"></script>
 </body></html>

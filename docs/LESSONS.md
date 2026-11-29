@@ -172,3 +172,16 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   (children 0–18) to highlight a step; cameras need dist ≥ 330 cm or the wheels fill the frame.
 - Installing yt-dlp / downloading YouTube videos to study outliers was blocked by the safety check (2026-11-29): use vidIQ
   transcripts (5 credits each) for competitor hook/pacing research instead.
+
+## 2026-11-29 (lock clips v2)
+- Clips of a long video: re-cut by line ids (spec.json), new voice lines placed over a chosen shot (stretched); voice and SFX
+  come from the long's separate voice.wav/sfx.wav so pauses can be set per cut. Watch the shot-start times: a new line's picture
+  must start AFTER the shot boundary (F.SHOTS), or the previous scene flashes.
+- 9:16 re-framing of 16:9 diagrams: zoom 0.6 fits the warded-lock and Bramah-slider diagrams with labels. Porch scenes
+  (Door2D) can render natively at 9:16 (History2DB.porchSize).
+- words.js can hold estimated (evenly spaced) times inside a long line: check captions vs lines_timing.json; the h11 line was
+  3.4 s off. Fix with per-line whisper.
+- Don't re-run build.py while make_clip.sh is encoding: it rewrites the audio file and the MP4 comes out short.
+- ViewMax is at 0 credits until Dec 24: new Liam lines via the ElevenLabs connector (voice TX3LPaxmHKxFdv7VOQHJ, eleven_v4),
+  ~1 free character each; one read of all lines, split by word timings. Hugging Face rate-limits model downloads: retry after ~2 min.
+- vidIQ was at 0 credits (refill 2026-11-30 00:15 UTC); framework research done with web search instead.

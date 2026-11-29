@@ -1,13 +1,10 @@
 #!/bin/bash
-# usage: CLIP=heist ./make_clip.sh FRAMES_DIR OUT.mp4  — cut the long video's mixed audio to the clip's ranges + 1.6 s card tail
-set -e
-FR=$1; OUT=$2
-R=$(python3 -c "
-import re;s=open('clip.html').read();m=re.search(r\"$CLIP: (\[\[.*?\]\])\",s);print(m.group(1))")
-F=$(python3 -c "
-import json;R=json.loads('$R');p=[]
-for i,(a,b) in enumerate(R): p.append(f'[0]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={b-a-0.05:.3f}:d=0.05[a{i}]')
-print(';'.join(p)+';'+''.join(f'[a{i}]' for i in range(len(R)))+f'concat=n={len(R)}:v=0:a=1,apad=pad_dur=2.2[o]')")
-ffmpeg -v error -y -i ../v3/audio/mix.wav -filter_complex "$F" -map "[o]" -ar 48000 /tmp/claude-0/clip_$CLIP.wav
-ffmpeg -v error -y -framerate 30 -i "$FR/%05d.jpg" -i /tmp/claude-0/clip_$CLIP.wav -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"
-ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"
+# usage: ./make_clip.sh NAME   — build audio + data (build.py), render 9:16 frames, encode renders/clip-NAME.mp4
+set -e; cd "$(dirname "$0")"; N=$1; PY=${PY:-/home/user/tts-venv/bin/python}
+$PY build.py $N
+END=$(node -e "global.window={};require('./data/$N.js');console.log((window.CLIP_DATA.dur+1.6).toFixed(3))")
+FR=/tmp/claude-0/frames_$N; rm -rf $FR
+CLIP=$N node tools/render.cjs $FR 0 $END 4
+mkdir -p renders
+ffmpeg -v error -y -framerate 30 -i "$FR/%05d.jpg" -i audio/$N.wav -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart renders/clip-$N.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 renders/clip-$N.mp4

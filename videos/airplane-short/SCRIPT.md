@@ -1,4 +1,7 @@
 # Airplane SHORT — story script v2 (2026-11-29) · 9:16 · ~35 s · the topic's original Short (no card)
+> **Two versions (2026-11-29, two chats did this task):** A = this file (35 s, stall story, Lilienthal → Wrights). B =
+> SCRIPT_B_owner_outline.md (≈ 55 s, the owner's own outline: fallers → Otto stuck with a pyramids postcard → three failed
+> machines → the Wrights → lift → loop). Owner picks one. The long version: SCRIPT_LONG.md.
 **Framework:** a 4-beat Story Spine squeeze (They fell → one man flew → he fell too, WHY → the trick) + "But/Therefore"
 links + a true loop. **Title:** "For 900 Years, Everyone Who Tried to Fly Fell ✈️" (alt: "The Mistake That Killed the First Pilots").
 

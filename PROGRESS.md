@@ -1,6 +1,16 @@
 # Progress
 
 ## Now
+- **2026-11-29 (owner feedback on the clips + airplane):** Lock clips v2 rebuilt so each stands alone (owner: v1 gave no
+  context). New build: videos/lock-long/clips/spec.json (segments) + build.py (audio + data) + make_clip.sh NAME. 4 new Liam
+  lines (ElevenLabs free tier, 352 chars, take A). Rendered, watched (frames + transcript). Another chat did the same task in
+  parallel (cut-only v2 + "THE FULL STORY OF…" end banner, now in clip.js too): both are in "yt videos/5…" and "6…" as
+  A (cut only) and B (new intro line). Waiting for owner to pick A or B.
+- Long lock video: caption bug fixed (h11 "And what happened to him…" showed ~3 s early) → re-rendered, replaces the file in
+  "yt videos/2 - lock long/".
+- Airplane Short: two script versions — A videos/airplane-short/SCRIPT.md (35 s, stall story, other chat) and B
+  SCRIPT_B_owner_outline.md (~55 s, owner's outline incl. the pyramids guy; 42 s cut listed). Long: SCRIPT_LONG.md. **Waiting for owner ✓ before building** (≈ 8 new 2D sets + 3D wing).
+- New: docs/SCRIPT_FRAMEWORKS.md (proven frameworks + checklist), linked from CLAUDE.md.
 - Content plan written: docs/CONTENT_PLAN.md (6 weeks incl. owner's AI topics: "How AI works" Short + long, "What if 4 AIs took an IQ test" Short) + the formula to refill it.
 - **Long lock video v3 BUILT, waiting for owner ✓ on the still before the full render (2026-11-28).** Narration = owner's own
   "Hamza" voice via ViewMax (47 lines, hook 1.0×, rest 1.1×) → 2:39 (video 2:39 + tail). Project: videos/lock-long/v3/

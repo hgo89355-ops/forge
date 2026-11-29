@@ -153,3 +153,11 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Base topic choices, hooks, titles and pacing on researched outliers (vidIQ transcripts/outliers) and say what they were.
 - Clips/teasers must make sense with ZERO context: a complete mini-story about the video's real subject, and the end card
   says what the full video is ("THE FULL STORY OF …").
+## Scripts + clips (owner 2026-11-29)
+- **Scripts must follow a proven story framework** (docs/SCRIPT_FRAMEWORKS.md): the owner found earlier scripts
+  "lackluster" with no story. Name the framework in every script; keep the owner's own outline when he gives one.
+- **Clips must stand alone**: someone with zero context must understand what the video is about and what they'd be
+  clicking on. Topic in the first 3 s, introduce people before "he", one complete mini-story, end on a question the
+  long video answers. Never cut from the opening straight to the long video's ending.
+- Owner's airplane idea (2026-11-29): people trying to fly and falling → no travel (a guy in his room looking at a
+  picture of the pyramids) → prototypes that crash → the brothers → the physics of flight. Story first, then physics.

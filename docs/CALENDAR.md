@@ -76,3 +76,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-11-29: owner ✓ escalator Short v4 → ready in the upload queue.
 - 2026-11-29: Master-key teaser v1 (0:30, ElevenLabs Liam, 3D master wafers, end card) sent; waiting for owner ✓. Escalator long script v1 ✓ by owner → build started.
 - 2026-11-29: Lock clips made (The Weirdest Heist, The Lock Nobody Could Pick for 60 Years) → lock topic complete (Short + long + 3 teasers/clips). Airplane Short sample script sent.
+- 2026-11-29: Lock clips v2 (stand-alone) rendered: "300 Years Ago, Every Lock Was a Joke" (0:57) and "The Lock Nobody Could Pick for 60 Years" (0:40); waiting for owner ✓. Airplane Short script v2 waiting for ✓.
