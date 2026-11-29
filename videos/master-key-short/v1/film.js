@@ -154,7 +154,7 @@
         const inA = io(win(t, sh[1], sh[1] + 0.5)), dy = lerp(420, 0, inA) + 6 * Math.sin(t * 2.2);
         const p = { x: 0, y: 0, s: 1, dir: -1, face: -0.35, look: [-0.6, -0.8], lean: 0.12, ...standLegs(26), expr: ex, outfit: OTTO, blink: blinkAt(t, 2.4) };
         if (t > T.k8[0] && t < T.k8b[0]) { p.armR = { x: -40, y: -60, bend: 0.2 }; p.handR = 'point'; }
-        o += `<g transform="translate(860 ${f(1910 + dy)}) scale(1.35)">${G.draw(p)}</g>`; }
+        o += `<g transform="translate(560 ${f(1915 + dy)}) scale(1.2)">${G.draw(p)}</g>`; }
     } else {
       cv.style.display = 'none';
       const Sx = sh[0] === 'hall' ? sceneHall(t) : sceneRekey(t);

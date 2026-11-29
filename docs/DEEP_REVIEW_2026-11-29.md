@@ -95,3 +95,21 @@ Lilienthal "never flew again" (he died the next day); "every lock hides pins" �
 step-wheel naming differs between 03 and 08. Fix when the voice is re-recorded.
 
 Full reviewer notes: the four messages from the reviewer chats (2026-11-29 ~20:50 UTC), summarised above.
+
+## Round 3 (new reviewer, after the picture-only fixes, 2026-11-29 ~21:40 UTC)
+| # | Video | Story | Pace | Look | Title | Overall | Leave point |
+|---|---|---|---|---|---|---|---|
+| 02 | Lock long v8 | 5 | 6 | 6 | 6 | **5** (was 6.5) | 0:20 (the "real thief" aside), 0:40, 2:02 |
+| 03 | Escalator Short v6 | 6 | 8 | 7 | 7 | **6.5** (was 6) | 0:01 (legs-only first frame) |
+| 04 | Master-key v6 | 6 | 7 | 7 | 6 | **6** (was 7) | 0:13 (pin lecture, nothing happens to Otto) |
+| 05 | Heist clip v7 | 5 | 6 | 6 | 6 | **5** (was 6) | 0:05 (dark wall after the hook) |
+| 06 | Unpickable clip v7 | 6.5 | 7 | 7 | 8 | **6.5** (was 7.5) | 0:13 (jump back to 1778) |
+Read: a different (harsher) reviewer, so the scores aren't directly comparable, but the message is the same and louder. The new
+pictures landed (SNORT, Hobbs's days, the glowing step, the 6 doors), but **story structure caps every video at ~6**. Picture fixes
+can't get anything above 7. The remaining fixes are story/voice → docs/STORY_FIXES_FOR_OWNER.md.
+Fixed right after round 3 (picture only): the heist clip no longer shows the crown grab twice (it opens on the thieves-everywhere
+street, 46 s); the 1851 lock labels stay inside the 9:16 frame and off Hobbs's tag; Otto no longer hides "2 GAPS" in the master-key 3D.
+New points for the owner: (a) the master-key teaser's "full video" is the lock long, which never covers master keys; (b) the heist
+clip says "the fix is on your front door", but the long says Bramah fixed it, and your door's lock is Yale's (pick one);
+(c) the lock long has no single spine: heist hook → Bramah challenge → a "2,700-year trick" title that only shows at 2:05.
+Reviewer's pick: thumbnail C with the title "The Lock Nobody Could Pick for 60 Years", OR rebuild the spine around Otto and Gus.

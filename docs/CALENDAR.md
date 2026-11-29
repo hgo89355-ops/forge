@@ -82,3 +82,5 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
   Airplane Short script v3 (Otto + pyramids postcard opening) waiting for owner ✓.
 - 2026-11-29: escalator long v1 (2:20) and airplane Short v2 (0:34) finished, waiting for owner ✓ (folders 8 and 7). Airplane long:
   Clips chat builds it on a Kokoro scratch voice until the owner picks the final voice (ElevenLabs has ~2,970 chars left).
+- 2026-11-29 night: picture-only deep-review round on 02–06 (lock long v8, clips v8, escalator Short v6, master-key v7). Nothing
+  posted. Round-3 fresh review: 5–6.5. Story structure is the ceiling → docs/STORY_FIXES_FOR_OWNER.md waits for the owner.

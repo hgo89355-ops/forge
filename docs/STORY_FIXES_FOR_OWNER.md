@@ -1,5 +1,9 @@
 # Story fixes that need you (2026-11-29, for after you wake up)
 
+**Bottom line from tonight:** I did every picture-only fix (see docs/DEEP_REVIEW_2026-11-29.md, round 3). A fresh reviewer
+still scored 02/04/05/06 at 5–6.5. The pictures improved, but **story structure is now the ceiling**. Nothing gets above 7
+without the changes below, and they need your OK plus new voice lines.
+
 Everything picture-only from the deep review is done or in progress, without you. These need a decision from you because
 they change **what the narrator says** (new voice lines). The ElevenLabs free characters come back around Dec 22, or you
 can record them yourself (videos/<slug>/RECORD_YOUR_VOICE.md). Each one has a recommended draft so you can just say "yes".
@@ -35,13 +39,22 @@ New lines needed (short):
 - A 3D peek in the first 20 s: "And the trick that finally stopped them? It's in your front door right now." over a 2-second
   shot of the 3D pins.
 
+### 2b. Quicker alternative for the lock long (no rebuild)
+The reviewer's pick: rename it **"The Lock Nobody Could Pick for 60 Years"**, use **thumbnail C**, and cut the "real thief"
+aside at 0:16–0:22 and the Chubb detour (both are cuts, no new voice). The title then matches the strongest part of the video.
+
 ## 3. Master-key Short — story 6/10: one line makes it Otto's fault
 > "So when a master key goes missing… **(and Otto just lost his)** … the whole building gets new locks. Including Otto's."
 or open with "Otto *found* this key. It opens every door in his building." Then the lockout at the end is his own doing.
 
+Also: its "click here for the full video" sends people to the lock long, which **never mentions master keys**, so they'll feel
+baited. Options: post it without the teaser ending (the plain version is in the folder), or reword the ending to "how your lock
+works: full video".
+
 ## 4. Heist clip
 "Three hundred years ago" over 1671 is ~355 years. New line: "**Three and a half centuries ago**…" or "**In 1671**, nothing was
 safe from thieves…" (both short).
+Also: "the fix is on your front door" vs the long, where Bramah fixed it but your door has Yale's lock. Pick one line.
 
 ## 5. Airplane Short (the Production chat's video)
 Promise the answer early: "That drop? **It's not what you think.**" (≈ 5 s in).

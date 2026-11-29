@@ -256,3 +256,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   in 9:16 clips, scenes can return `part` and check `window.CLIP` (PORT) to move labels above/below the diagram so it fills
   the frame; in 3D, ghost every other step (cloned transparent materials) so ONE glowing part reads.
 - tools/render.cjs does not clamp END: pass the film's real END (a "999" started a 30,000-frame render).
+- 2026-11-29: picture-only fixes did NOT raise scores above ~6.5 (a new, harsher reviewer scored 02/05 at 5). Story structure
+  (one spine, Otto wanting something in every scene, payoff inside the Short) caps the score; fix the story before polishing.
+  When a clip opens with a flash-forward line, don't reuse a shot that plays again 10 s later (reviewers call it "shown twice").

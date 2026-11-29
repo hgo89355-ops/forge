@@ -1,13 +1,13 @@
 {
  "heist": {
   "title": "Why Nothing Was Safe From Thieves 300 Years Ago 👑",
-  "note": "v5 2026-11-29 deep review: near-miss (King snorts), Otto files the key at his bench (no dark diagram), big lock diagram, cut the unanswered 'day job' tease and the 'right key' line (shorter), first frame = crown lift with both thieves",
+  "note": "v5 2026-11-29 deep review: near-miss (King snorts), Otto files the key at his bench (no dark diagram), big lock diagram, cut the unanswered 'day job' tease and the 'right key' line (shorter), first frame = crown lift with both thieves | v8 round-3 review: opening over the thieves-everywhere street (the crown grab was shown twice); n1 cut ('FURIOUS. Because locks back then were a joke.')",
   "segs": [
    {
     "new": "o1",
     "v": [
-     14.15,
-     16.4
+     31.27,
+     34.89
     ],
     "gap": 0.3,
     "yellow": [
@@ -32,7 +32,7 @@
    },
    {
     "lines": [
-     "n1",
+     "n2",
      "n2"
     ]
    },

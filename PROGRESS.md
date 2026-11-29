@@ -233,3 +233,5 @@
   16-day beat +3 s: calendar runs, day/night, sweat; chapters re-timed). Escalator Short v6 (glowing step, others ghosted,
   side-on flip, coffee cup falls off at the flip, no white flash). Master-key v6 (6 big named doors, smaller plug turn, Otto
   in the 3D part). Story fixes needing new voice → docs/STORY_FIXES_FOR_OWNER.md. Next: fresh-eyes re-review of the new files.
+  Round-3 fresh review after those fixes: 02 = 5, 03 = 6.5, 04 = 6, 05 = 5, 06 = 6.5. Story is the ceiling. Next: owner session on
+  docs/STORY_FIXES_FOR_OWNER.md (lock Short turn, lock long spine or retitle, master-key 'Otto lost it', teaser CTA choice).
