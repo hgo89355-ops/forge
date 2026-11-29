@@ -126,7 +126,7 @@
       let w = R(-2000, -1200, 4000, 2400, '#5DA9D6', 0);
       w += Pth('M-900,-700 C-700,-800 -500,-650 -520,-450 C-560,-250 -700,-150 -760,-300 C-820,-450 -1000,-550 -900,-700Z', '#7FB069', 8);   // Britain-ish
       w += Pth('M-500,-200 C-100,-260 300,-200 600,-120 C800,-60 900,200 700,380 C400,500 0,520 -300,420 C-500,300 -600,0 -500,-200Z', '#C9B27A', 8);   // Europe/N. Africa blob
-      w += Circ(-640, -420, 18, '#B0262B', 5) + Txt(-640, -470, 'LONDON', 50, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="6" paint-order="stroke"`);
+      w += Circ(-640, -420, 18, '#B0262B', 5) + Txt(-640, -470, "OTTO'S HOME", 50, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="6" paint-order="stroke"`);
       w += Circ(640, 330, 18, '#B0262B', 5) + Txt(640, 400, 'EGYPT', 50, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="6" paint-order="stroke"`);
       const u = io(win(t, S('p7') + 0.2, tS)); const path = 'M-640,-420 C-900,0 -400,300 0,250 C300,220 500,400 640,330';
       w += `<path d="${path}" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="30 20" pathLength="1000" stroke-dashoffset="0" opacity="${f(u)}"/>`;
@@ -193,7 +193,8 @@
     const p = { x: gx, y: gy + 330, s: 1, dir: 1, face: 0.5, expr, outfit: LIL, blink: 0, legL: { x: -20, y: 140, bend: 0.2 }, legR: { x: 30, y: 130, bend: -0.2 } };
     p.armL = { x: -60, y: -40, bend: 0.2 }; p.armR = { x: 60, y: -40, bend: -0.2 }; p.handL = 'grip'; p.handR = 'grip';
     if (t < tFell + 0.6) w += glider(gx, gy, ang, 1) + G.draw(p) + G.drawHands(p);
-    else w += Txt(600, 140, '1896', 160, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="0.9"`);
+    else { w += glider(950, 120, 28, 0.9) + `<path d="M700,60 L1200,200" stroke="#8A6A4A" stroke-width="10"/>` + Txt(600, -300, '1896', 160, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="0.9"`);
+      const ps = { x: -500, y: 200, s: 1.6, dir: 1, face: 0.4, expr: 'worried', outfit: OTTO, blink: blinkAt(t, 3.1), ...standLegs(24), headTilt: 0.12 }; w += G.draw(ps); }
     // air over the wing: smooth, then torn away (2D preview of the stall)
     if (t > tTip - 0.2 && t < tFell + 0.3) for (let k = 0; k < 4; k++) { const yy = gy - 160 - k * 50, tear = stalled * (30 + 20 * k) * Math.sin(t * 12 + k);
       w += `<path d="M${f(gx - 600)},${f(yy + 40)} C${f(gx - 200)},${f(yy - 40)} ${f(gx + 100)},${f(yy - 40 + tear)} ${f(gx + 600)},${f(yy + (1 - stalled) * 120 - stalled * 80 + tear)}" fill="none" stroke="${stalled > 0.5 ? '#E0393E' : '#FFFFFF'}" stroke-width="10" stroke-dasharray="40 20" opacity="0.8"/>`; }
@@ -239,7 +240,7 @@
     const cam = { cx: lerp(-200, 350, win(t, S('l1'), tL1 + 0.5)), cy: -450, z: 0.62 };
     let ov = '';
     const ma = show(t, wordT('l1', 'fifty') - 0.1, tL1); if (ma > 0) ov += `<g transform="translate(960 300) rotate(-8) scale(${f(0.6 + 0.4 * sp(ma, 0.8))})" opacity="${f(ma)}">` + R(-330, -90, 660, 180, 'none', 14, 20) + `<rect x="-330" y="-90" width="660" height="180" rx="20" fill="none" stroke="#1E9E57" stroke-width="16"/>` + Txt(0, 45, '$50,000', 140, '#1E9E57', 'text-anchor="middle"') + '</g>';
-    ov += label('SAMUEL LANGLEY', 520, 300, show(t, wordT('l1', 'samuel') - 0.1, tL1), { size: 44 });
+    ov += label('SAMUEL LANGLEY', 330, 760, show(t, wordT('l1', 'samuel') - 0.1, tL1), { size: 44 });
     const na = show(t, tN - 0.05, tL2); if (na > 0) ov += `<g transform="translate(960 520) rotate(-3) scale(${f(0.6 + 0.4 * sp(na, 0.8))})" opacity="${f(na)}">` + R(-560, -300, 1120, 600, '#EDE6D6', 10, 4) + Txt(0, -190, 'THE NEW YORK TIMES · 1903', 46, INK, 'text-anchor="middle"') + `<path d="M-500,-150 L500,-150" stroke="${INK}" stroke-width="6"/>` + Txt(0, -50, 'FLYING MACHINES', 90, INK, 'text-anchor="middle"') + Txt(0, 50, 'WHICH DO NOT FLY', 90, INK, 'text-anchor="middle"') + Txt(0, 170, '"…one million to ten million years"', 50, '#B0262B', 'text-anchor="middle"') + '</g>';
     ov += big('TRY #2', 960, 230, show(t, tL2, tD2 + 0.6), '#FFFFFF', 90);
     return { world: w, cam, lights: [[0, -2500, 5000, 0.9, '#FFF2D0']], bg: '#B9CCE6', dark: 0.05, tint: '#140E08', ov };
@@ -256,10 +257,11 @@
     let w = '', cam, ov = '', lights, bg;
     if (t < tShop - 0.1 || (t > tFly - 0.1 && t < tJ - 0.1)) {
       // Kitty Hawk dunes, cold wind: the Flyer lifts off; Orville lying on the wing, Wilbur running beside
-      const u = t < tShop ? t - S('w1') : t - tFly; const fx = -600 + 220 * u, fy = -150 - 120 * clamp01(u / 1.5);
+      const u = t < tShop ? t - S('w1') : t - tFly; const lift = io(clamp01((u - 0.5) / 1.4)), fx = -600 + 220 * u, fy = -70 - 230 * lift + 12 * lift * Math.sin(u * 5);
       w = R(-4000, -3000, 9000, 3000, '#C9D9EA', 0) + Pth('M-4000,0 C-2000,-160 0,60 2000,-80 C3000,-140 4000,-40 5000,0 L5000,800 L-4000,800Z', '#E9D9AE', 10);
       w += `<path d="M-1200,-5 L2400,-5" stroke="#8A6A4A" stroke-width="10" stroke-dasharray="40 20"/>`;   // launch rail
-      w += flyer(fx, fy, -2, 0.7);
+      w += `<ellipse cx="${f(fx)}" cy="10" rx="${f(380 - 80 * lift)}" ry="22" fill="#000" opacity="${f(0.25 - 0.1 * lift)}"/>`;   // shadow on the sand
+      w += flyer(fx, fy, -2 - 3 * lift, 0.7);
       const lo = { x: fx - 40, y: fy + 40, s: 0.8, dir: 1, face: 0.6, expr: 'determined', outfit: ORV, blink: 0, ...standLegs(10) };
       w += `<g transform="rotate(-84 ${f(fx - 40)} ${f(fy + 40)})">` + G.draw(lo) + '</g>';   // Orville lying on the lower wing, flying it
       const pw = { x: fx + 420, y: 0, s: 1, dir: 1, face: 0.5, expr: 'surprised', outfit: WIL, blink: 0, ...gait(u * 300, 'run', t, { dir: 1 }) }; w += G.draw(pw);
@@ -276,28 +278,56 @@
       const a = win(t, tJ, tJ + 0.5); w += `<g opacity="${f(a)}"><path d="M-800,80 L${-800 + 120 * M},80" stroke="#E0393E" stroke-width="20"/>` + Txt(-800 + 60 * M, 190, 'FIRST FLIGHT: 120 ft', 70, '#E0393E', 'text-anchor="middle"') + '</g>';
       return { world: w, cam: { cx: 0, cy: -60, z: 0.9 }, lights: [[0, -2000, 5000, 0.9, '#FFF2D0']], bg: '#C9D9EA', dark: 0.05, tint: '#140E08', ov: '' };
     }
-    // the bicycle shop (Dayton, Ohio)
+    // the bicycle shop (Dayton, Ohio): the brothers act every beat; Otto watches from the door
     w = R(-2000, -1600, 4000, 1600, '#7A5A3C', 0) + R(-2000, 0, 4000, 600, '#4A3428', 0);
     for (let k = 0; k < 3; k++) w += Circ(-1500 + k * 260, -900, 110, 'none', 12) + Circ(-1500 + k * 260, -900, 12, INK, 0);   // bicycle wheels on the wall
-    w += R(-500, -200, 1000, 30, '#8A6A4A', 6);
-    const pw = { x: -650, y: 0, s: 1, dir: 1, face: 0.45, expr: t > tCtl ? 'determined' : 'curious', outfit: WIL, blink: blinkAt(t, 2.4), ...standLegs(24) };
-    const po = { x: 650, y: 0, s: 1, dir: -1, face: -0.45, expr: t > tBk && t < tTun ? 'annoyed' : 'curious', outfit: ORV, blink: blinkAt(t, 2.7, 2), ...standLegs(24) };
-    if (t < tCtl) { pw.armR = G.reach(pw, 'R', [-480, -400]); pw.handR = 'grip'; }
+    w += R(-500, -200, 1000, 30, '#8A6A4A', 6) + R(-470, -170, 24, 170, '#5A4030', 5) + R(446, -170, 24, 170, '#5A4030', 5);   // workbench
+    const reading = t < tCtl - 0.2, shocked = t > wordT('w2', 'crash') - 0.2 && t < tCtl;
+    const pw = { x: -420, y: 0, s: 1, dir: 1, face: 0.45, expr: reading ? (shocked ? 'shocked' : 'curious') : t > tCtl ? 'determined' : 'curious', outfit: WIL, blink: blinkAt(t, 2.4), ...standLegs(24) };
+    const po = { x: -170, y: 0, s: 1, dir: -1, face: -0.3, expr: shocked ? 'shocked' : t > tBk && t < tTun ? 'annoyed' : t > tTun ? 'proud' : 'curious', outfit: ORV, blink: blinkAt(t, 2.7, 2), ...standLegs(24), lean: reading ? -0.12 : 0 };
+    if (reading) { pw.armR = G.reach(pw, 'R', [-260, -420]); pw.armL = G.reach(pw, 'L', [-300, -380]); pw.handR = 'grip'; pw.handL = 'grip'; }
+    else if (t < tTw) { pw.armR = G.reach(pw, 'R', [-200, -560]); pw.handR = 'point'; }   // "control!"
+    if (t > tBk - 0.1 && t < tTun) { po.armL = G.reach(po, 'L', [-60, -420]); po.handL = 'point'; }
     w += G.draw(pw) + G.draw(po);
-    if (t < tCtl) w += `<g transform="translate(-440 -440) rotate(-5)">` + R(-110, -80, 220, 160, '#EDE6D6', 5, 3) + Txt(0, -30, 'LILIENTHAL', 30, INK, 'text-anchor="middle"') + Txt(0, 10, 'KILLED', 40, '#B0262B', 'text-anchor="middle"') + '</g>' + G.drawHands(pw);
-    if (t > tTw - 0.1 && t < tBk) { const tw = Math.sin((t - tTw) * 3); w += flyer(0, -520, 0, 0.6, tw * 1.5); ov += label('WINGS TWIST', 960, 220, show(t, tTw, tBk), { size: 48 }); }
-    if (t > tBk - 0.1 && t < tTun) { w += `<g transform="translate(0 -500)">` + R(-260, -170, 520, 340, '#EDE6D6', 8, 4) + `<path d="M0,-170 L0,170" stroke="${INK}" stroke-width="5"/>`; for (let k = 0; k < 5; k++) w += `<path d="M-230,${-120 + k * 55} L-30,${-120 + k * 55} M30,${-120 + k * 55} L230,${-120 + k * 55}" stroke="#8A8F98" stroke-width="6"/>`; w += `<path d="M-240,-150 L240,150 M240,-150 L-240,150" stroke="#E0393E" stroke-width="16" opacity="${f(win(t, wordT('w6', 'wrong') - 0.1, wordT('w6', 'wrong') + 0.1))}"/></g>`; }
+    if (reading) w += `<g transform="translate(-280 -430) rotate(-5)">` + R(-120, -90, 240, 180, '#EDE6D6', 5, 3) + Txt(0, -40, 'LILIENTHAL', 32, INK, 'text-anchor="middle"') + Txt(0, 10, 'KILLED', 46, '#B0262B', 'text-anchor="middle"') + Txt(0, 60, 'GLIDER CRASH', 24, INK, 'text-anchor="middle"') + '</g>';
+    w += G.drawHands(pw) + G.drawHands(po);
+    // Otto in the doorway, watching (keeps the guide in the story)
+    w += R(980, -560, 300, 560, '#2A2018', 8) + R(950, -590, 360, 40, '#5A4030', 6);
+    const ot = { x: 1130, y: 0, s: 1, dir: -1, face: -0.5, expr: t > tFly - 1 ? 'starstruck' : t > tTun ? 'curious' : 'curious', look: [-0.6, -0.2], outfit: OTTO, blink: blinkAt(t, 2.6), ...standLegs(22) };
+    w += G.draw(ot);
+    cam = { cx: lerp(-200, 120, win(t, tShop, tCtl)), cy: -420, z: 0.8 };
+    if (t > tTw - 0.1 && t < tBk) {   // the wing twist: a big wing warping, next to a bird's wingtip doing the same
+      const tw = Math.sin((t - tTw) * 2.6), a = show(t, tTw, tBk);
+      w += `<g opacity="${f(a)}" transform="translate(150 -900)">` + Pth(`M-560,${f(-60 - 70 * tw)} L560,${f(-60 + 70 * tw)} L520,${f(60 + 70 * tw)} L-520,${f(60 - 70 * tw)}Z`, '#EDE2C6', 10)
+        + `<path d="M-560,${f(-60 - 70 * tw)} L-520,${f(60 - 70 * tw)} M560,${f(-60 + 70 * tw)} L520,${f(60 + 70 * tw)}" stroke="#E0393E" stroke-width="14"/>`
+        + Pth(`M-600,${f(-140 - 90 * tw)} l0,-60 l-40,30Z`, '#E0393E', 5) + Pth(`M600,${f(-140 + 90 * tw)} l0,60 l40,-30Z`, '#E0393E', 5) + '</g>';
+      // bird: wingtip feathers fan and tilt
+      w += `<g opacity="${f(a)}" transform="translate(-1250 -1050) rotate(${f(-10 * tw)})">` + Pth('M0,0 C80,-40 180,-40 260,-10 L300,40 L0,30Z', '#6B5A4A', 6);
+      for (let k = 0; k < 5; k++) w += Pth(`M${220 + k * 18},0 l${f(40 + 10 * tw)},${f(-50 + k * 22 + 20 * tw)} l10,14Z`, '#4A3A2E', 4);
+      w += '</g>' + Txt(-1100, -760, 'BIRD', 70, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke" opacity="${f(a)}"`);
+      ov += big('THE WINGS TWIST', 1150, 230, a, '#FFD21F', 86);
+      cam = { cx: lerp(cam.cx, -100, io(a)), cy: lerp(-420, -720, io(a)), z: 0.62 };
+    }
+    if (t > tBk - 0.1 && t < tTun) {   // the book of numbers everyone used: wrong (red ✗ stamp)
+      w += `<g transform="translate(150 -620)">` + R(-300, -190, 600, 380, '#EDE6D6', 8, 4) + `<path d="M0,-190 L0,190" stroke="${INK}" stroke-width="5"/>`;
+      const nums = ['0.0054', '0.0049', '0.0051', '0.0055', '0.0050'];
+      nums.forEach((n, k) => { w += Txt(-150, -110 + k * 62, n, 40, '#3A3D44', 'text-anchor="middle"') + Txt(150, -110 + k * 62, nums[(k + 2) % 5], 40, '#3A3D44', 'text-anchor="middle"'); });
+      const xa = sp(win(t, wordT('w6', 'wrong') - 0.15, wordT('w6', 'wrong') + 0.25), 0.8);
+      if (xa > 0) w += `<g transform="scale(${f(xa)})"><path d="M-240,-150 L240,150 M240,-150 L-240,150" stroke="#E0393E" stroke-width="22"/>` + Txt(0, 260, 'WRONG', 110, '#E0393E', `text-anchor="middle" stroke="${INK}" stroke-width="6" paint-order="stroke"`) + '</g>';
+      w += '</g>'; cam = { cx: 120, cy: -560, z: 0.85 };
+    }
     if (t > tTun - 0.1) {   // the wind tunnel: a wooden box, a fan, tiny wings swapped in and out, 200 tested
-      w += R(-420, -640, 840, 260, '#8A6A4A', 8) + R(-380, -600, 760, 180, '#2A2C31', 0) + Circ(-330, -510, 70, '#5A5560', 6);
+      w += `<g transform="translate(150 -60)">` + R(-420, -640, 840, 260, '#8A6A4A', 8) + R(-380, -600, 760, 180, '#2A2C31', 0) + Circ(-330, -510, 70, '#5A5560', 6);
       for (let k = 0; k < 4; k++) { const a = t * 20 + k * Math.PI / 2; w += `<path d="M-330,-510 L${f(-330 + 60 * Math.cos(a))},${f(-510 + 60 * Math.sin(a))}" stroke="#C9CED4" stroke-width="12"/>`; }
       for (let k = 0; k < 6; k++) w += `<path d="M${-240 + k * 40},${-560 + k * 5} L${f(-200 + k * 40 + ((t * 600 + k * 50) % 400))},${-560 + k * 5}" stroke="#BFE4FF" stroke-width="4" opacity="0.7"/>`;
-      const wk = Math.floor((t - tTun) * 4) % 3; w += Pth(['M100,-500 C140,-540 220,-540 260,-500 C220,-515 140,-515 100,-500Z', 'M100,-500 C150,-560 220,-550 260,-500 C220,-520 140,-520 100,-500Z', 'M100,-505 C130,-530 230,-530 260,-505 C220,-512 140,-512 100,-505Z'][wk], '#C9CED4', 4);
-      const n = Math.min(200, Math.floor(200 * clamp01((t - tTun) / 3.5)));
-      ov += big(`${n} WINGS TESTED`, 960, 240, show(t, wordT('w7', 'tested') - 0.3, tFly - 0.1), '#FFD21F', 90);
+      const wk = Math.floor((t - tTun) * 6) % 3; w += Pth(['M100,-500 C140,-540 220,-540 260,-500 C220,-515 140,-515 100,-500Z', 'M100,-500 C150,-560 220,-550 260,-500 C220,-520 140,-520 100,-500Z', 'M100,-505 C130,-530 230,-530 260,-505 C220,-512 140,-512 100,-505Z'][wk], '#C9CED4', 4) + '</g>';
+      const n = Math.min(200, Math.floor(200 * clamp01((t - tTun) / Math.max(0.5, wordT('w7', 'hundred') - tTun + 0.3))));
+      ov += big(`${n} WINGS TESTED`, 960, 240, show(t, tTun, tFly - 0.1), '#FFD21F', 90);
+      cam = { cx: 150, cy: -560, z: 0.8 };
     }
-    ov += label('WILBUR', 560, 330, show(t, wordT('w3', 'wilbur') - 0.1, tCtl), { size: 44 }) + label('ORVILLE', 1360, 330, show(t, wordT('w3', 'orville') - 0.1, tCtl), { size: 44 });
+    ov += label('WILBUR', 520, 330, show(t, wordT('w3', 'wilbur') - 0.1, tCtl), { size: 44 }) + label('ORVILLE', 900, 330, show(t, wordT('w3', 'orville') - 0.1, tCtl), { size: 44 });
     ov += big('LIFT ✓', 760, 260, show(t, wordT('w4', 'lift') - 0.1, tTw), '#1E9E57', 100) + big('CONTROL ✗', 1200, 260, show(t, wordT('w4', 'control') - 0.1, tTw), '#E0393E', 100);
-    return { world: w, cam: { cx: 0, cy: -420, z: 0.78 }, lights: [[0, -1300, 1800, 0.9, '#FFE2A0']], bg: '#7A5A3C', dark: 0.3, tint: '#140E08', ov };
+    return { world: w, cam, lights: [[0, -1300, 1800, 0.9, '#FFE2A0']], bg: '#7A5A3C', dark: 0.3, tint: '#140E08', ov };
   }
   // ---- the 3D wing (lib/components/wing3d.js)
   let E = null;
@@ -340,11 +370,23 @@
     const pa = show(t, wordT('f6', 'pressure') - 0.1, tMore + 0.4, 0.3);
     o += lab('LOW PRESSURE', wing.pt.top(28), 1300, 200, pa, '#1E6BFF') + lab('HIGH PRESSURE', wing.pt.bottom(40), 1300, 880, pa, '#E06A10');
     o += big('MORE TILT = MORE LIFT', 960, 840, show(t, tMore + 0.3, tFar - 0.1), '#FFFFFF', 80);
-    o += big('TOO FAR', 960, 840, show(t, tFar + 0.2, tPeel), '#E0393E', 110) + big('STALL', 700, 840, show(t, tStall - 0.1, S('j1') - 0.2), '#E0393E', 170);
+    o += big('TOO FAR', 960, 840, show(t, tFar + 0.8, tPeel), '#E0393E', 110) + big('STALL', 700, 840, show(t, tStall - 0.1, S('j1') - 0.2), '#E0393E', 170);
     // car-window hand (2D inset): a tilted hand gets pushed up by the air
-    const ha = show(t, tHand - 0.1, tP - 0.1);
-    if (ha > 0) { const tilt = -12 - 8 * Math.sin((t - tHand) * 3); o += `<g transform="translate(1560 560) scale(${f(0.6 + 0.4 * sp(ha, 0.8))})" opacity="${f(ha)}">` + R(-260, -200, 520, 400, '#9CC3E8', 10, 30) + R(-260, 60, 520, 140, '#3E3A46', 0) + `<g transform="rotate(${f(tilt)})">` + Pth('M-120,-10 C-60,-40 80,-40 140,-10 C80,10 -60,12 -120,-10Z', '#FFFFFF', 8) + '</g>'
-      + `<path d="M-240,-120 L-130,-40 M-240,-60 L-140,-10 M-240,0 L-140,20" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="20 14"/>` + `<path d="M0,-40 L0,-130" stroke="#FFD21F" stroke-width="12"/>` + Pth('M0,-175 L-26,-125 L26,-125Z', '#FFD21F', 5) + R(-260, -200, 520, 400, 'none', 10, 30) + '</g>'; }
+    const ha = show(t, tHand - 0.1, tP + 0.4);
+    if (ha > 0) {   // Otto in a car, hand out of the window: tilt the hand and the air pushes it up
+      const tilt = -14 - 8 * Math.sin((t - tHand) * 3), lift = 30 * (0.5 + 0.5 * Math.sin((t - tHand) * 3 - 1));
+      const po = { x: -60, y: 260, s: 0.8, dir: 1, face: 0.55, expr: 'joy', outfit: OTTO, blink: blinkAt(t, 2.5), ...standLegs(20) };
+      po.armR = G.reach(po, 'R', [150, -90 - lift]); po.handR = 'open'; po.handRotR = tilt * Math.PI / 180;
+      o += `<g transform="translate(1500 600) scale(${f(0.75 + 0.25 * sp(ha, 0.8))})" opacity="${f(ha)}"><clipPath id="carc"><rect x="-330" y="-260" width="660" height="460" rx="40"/></clipPath><g clip-path="url(#carc)">`
+        + R(-330, -260, 660, 460, '#9CC3E8', 0) + R(-330, 60, 660, 200, '#5A9A4A', 0) + G.draw(po) + R(-330, 40, 660, 200, '#B0262B', 8, 0) + R(-330, -260, 90, 330, '#B0262B', 0) + G.drawHands(po);
+      for (let k = 0; k < 4; k++) o += `<path d="M${f(330 - ((t * 700 + k * 170) % 700))},${-160 + k * 45} l-90,0" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>`;
+      o += `<path d="M150,${f(-130 - lift)} L150,${f(-230 - lift)}" stroke="#FFD21F" stroke-width="12"/>` + Pth(`M150,${f(-270 - lift)} l-24,44 l48,0Z`, '#FFD21F', 5) + `</g><rect x="-330" y="-260" width="660" height="460" rx="40" fill="none" stroke="${INK}" stroke-width="10"/></g>`;
+    }
+    // Otto reacts (bubble, bottom-left): smug at "more lift", shocked at the stall
+    const rx = [[wordT('f7', 'more'), 'smug'], [wordT('f9', 'peels'), 'shocked']].find(([t0]) => t > t0 - 0.1 && t < t0 + 1.7);
+    if (rx) { const k = sp(win(t, rx[0] - 0.1, rx[0] + 0.3), 0.7) * (1 - io(win(t, rx[0] + 1.4, rx[0] + 1.7)));
+      const pb = { x: 0, y: 0, s: 1, dir: 1, face: 0.35, expr: rx[1], blink: 0, look: [0.4, -0.1], outfit: OTTO, ...standLegs(24) };
+      o += `<g transform="translate(190 770) scale(${f(k)})"><clipPath id="rcA"><circle r="130"/></clipPath><circle r="130" fill="#FFD21F"/><g clip-path="url(#rcA)"><g transform="scale(1.7) translate(0 345)">${G.draw(pb)}</g></g><circle r="130" fill="none" stroke="${INK}" stroke-width="9"/></g>`; }
     // stall callback: Lilienthal's glider in a bubble
     const la = show(t, wordT('f10', 'lilienthal') - 0.3, S('j1') - 0.2);
     if (la > 0) o += `<g transform="translate(1560 620) scale(${f(0.6 + 0.4 * sp(la, 0.8))})" opacity="${f(la)}"><clipPath id="lc"><circle r="200"/></clipPath><circle r="200" fill="#9CC3E8"/><g clip-path="url(#lc)">` + glider(0, 40, -30, 0.4) + `</g><circle r="200" fill="none" stroke="${INK}" stroke-width="10"/></g>` + label('1896', 1560, 380, la, { size: 44, color: '#E0393E' });
@@ -377,10 +419,10 @@
       return { world: w, cam: { cx: 0, cy: -300, z: 0.6 }, lights: [[0, -2000, 5000, 0.9, '#FFF2D0']], bg: '#C9D9EA', dark: 0.05, tint: '#140E08', ov: big('12 SECONDS · 1903', 960, 250, show(t, S('j3'), tM - 0.1), '#FFFFFF', 100) };
     }
     let w = R(-4000, -3000, 9000, 4000, '#05070D', 0); for (let i = 0; i < 60; i++) w += Circ(-3000 + (i * 397) % 6000, -2600 + (i * 211) % 2300, 6, '#E8ECF5', 0);
-    w += Circ(1400, -1600, 260, '#3E7FB8', 8) + Pth('M1250,-1700 C1350,-1800 1450,-1650 1550,-1700 C1500,-1550 1350,-1500 1250,-1700Z', '#6FA04A', 0);
+    w += Circ(1100, -1150, 220, '#3E7FB8', 8) + Pth('M980,-1240 C1060,-1320 1140,-1190 1220,-1240 C1180,-1110 1060,-1070 980,-1240Z', '#6FA04A', 0);
     w += Pth('M-4000,0 C-2000,-120 0,40 2000,-60 L5000,0 L5000,1000 L-4000,1000Z', '#9A9AA0', 10);
     const a = win(t, tM + 0.3, tM + 0.8);
-    w += `<g opacity="${f(a)}" transform="translate(0 120)">` + `<ellipse cx="0" cy="0" rx="200" ry="70" fill="#7A7A82" stroke="${INK}" stroke-width="6"/>`; for (let k = 0; k < 8; k++) w += R(-170 + k * 44, -40, 26, 80, '#5A5A62', 0); w += '</g>';
+    w += `<g opacity="${f(a)}" transform="translate(0 -230) scale(1.7)">` + `<ellipse cx="0" cy="0" rx="200" ry="70" fill="#7A7A82" stroke="${INK}" stroke-width="6"/>`; for (let k = 0; k < 8; k++) w += R(-170 + k * 44, -40, 26, 80, '#5A5A62', 0); w += '</g>';
     return { world: w, cam: { cx: 300, cy: -500, z: 0.62 }, lights: [[1400, -1600, 3000, 0.6, '#FFFFFF']], bg: '#05070D', dark: 0.1, tint: '#05070D', ov: big('1969', 960, 250, show(t, wordT('j4', 'moon') - 0.3, S('j5') - 0.2), '#FFFFFF', 130) + big('65 YEARS LATER', 960, 380, show(t, tM, S('j5') - 0.2), '#FFD21F', 80) };
   }
   function sceneCabin(t) {   // Otto on his flight to Egypt: pyramids below the wing; now he knows what a stall is

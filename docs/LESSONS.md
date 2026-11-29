@@ -214,3 +214,8 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   (it reads as a stutter); two parts that must be told apart need two clearly different colours (blue vs orange), max two labels
   at a time; every name/label needs a leader line to the thing; a slice/cutaway needs a "THE WING, SLICED"-style bridge label;
   every "it stops" in the voice needs a visible stop on screen.
+- 2026-11-29: a render that runs alongside other renders can die silently (the escalator v5 render stopped at frame 2,127): always
+  check the frame count against the expected total, and resume with the same render.cjs command (it skips frames that exist).
+- 2026-11-29: owner + 3 fresh-eyes reviews agree on what makes our long videos boring: the character disappears after the hook,
+  static two-person rooms, and fact-list chapters. Fix pattern: keep Otto on screen or reacting (bubble) in every chapter, give
+  every person an action on every beat, and show the ONE thing being explained in isolation (one step, one wing).

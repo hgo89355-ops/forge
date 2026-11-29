@@ -1,6 +1,15 @@
 # Progress
 
 ## Now
+- **2026-11-29 late: Escalator LONG v5** (owner: brandy + coffee cut as unfunny; clipped words fixed by re-cutting every line at real
+  silences (recut.py) + word-by-word check; more engaging: Otto reaction bubbles, camera punch-ins, ONE isolated step + level line for
+  the two tracks, Otto's own sneaker jams the comb, Moscow tunnel + clock, bigger Hong Kong escalator). Fresh-eyes #3 on v4: 6/10.
+  Next: render v5 → "yt videos/8" → review #4 → send.
+- **Airplane LONG (this chat builds the film; Clips chat owns the voice):** videos/airplane-long/v1/film.js (12 scenes) +
+  lib/components/wing3d.js (lift, pressure, stall). Draft 1 review 6/10 → draft 2 fixes (Wright shop acts every beat + Otto in the
+  doorway, wing-twist + bird, WRONG numbers, 200-wing counter, Flyer lift-off with shadow, Lilienthal aftermath, Otto's hand out of a
+  car window, Otto reaction bubbles, stronger downwash). Voice = Kokoro scratch until the owner picks the final voice (Liam take
+  2,413 chars fits the ~2,550 left). Script notes sent to the Clips chat (p7/p8 merge, "Meanwhile" for l1, "wasn't").
 - 2026-11-29 14:20 (Clips chat): master-key teaser now has the spoken ending + "FULL VIDEO: CLICK HERE" label (yt videos/4).
   Airplane LONG film → Production chat; this chat keeps its voice (words.js pushed; final Liam take waits for the owner).
 - **Lock clips v4 (2026-11-29, Clips chat):** heist "Why Nothing Was Safe From Thieves 300 Years Ago" (0:55, no pardon part)
