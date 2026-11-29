@@ -7,7 +7,7 @@ The task only touches rows marked **ready**, and updates this file after every u
 |---|---|---|---|---|
 | 1 - lock short | Short (9:16) | Why a Burglar's Key Can't Open Your Door | ready | Teaser for the long video: set its Related video to the long one once that is public. |
 | 2 - lock long | Long (16:9, 3:18) | The 2,700-Year-Old Trick That Keeps Burglars Out of Your House | ready | Thumbnail A main, B + C in Test & Compare; chapters in chapters.txt. Publish this BEFORE the Short. |
-| 3 - escalator short | Short (9:16, 0:30) | Escalator Steps Secretly Flip Upside Down 😱 | waiting for owner ✓ | Main Short (no teaser card). |
+| 3 - escalator short | Short (9:16, 0:29, loops) | Escalator Steps Secretly Flip Upside Down 😱 | waiting for owner ✓ | Main Short (no teaser card). |
 
 ## The routine (planned; see docs/AUTOPILOT_PLAN.md)
 Every 3 days: take the next **ready** video → upload as Unlisted with title, description, chapters, thumbnail → wait
