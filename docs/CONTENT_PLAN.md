@@ -38,9 +38,20 @@ A complete 25–45 s Short on its own (hook in 1 s), made from ONE striking mome
 sets and look, so it costs little extra to build (≈ half a day each, ~15 voice credits).
 - **Teasers are filler, not the main Shorts:** post them as a 2nd post on a day (twice-a-day schedule) or when we have
   no strong new idea, to keep the posting streak. The main Shorts are stand-alone ideas from the formula.
-- **Teasers only:** the last ~1.5 s shows big text **"WATCH THE WHOLE VIDEO HERE"** with an animated arrow pointing
-  down-left at the spot where YouTube shows the Related-video link (just above the title/channel name in the Shorts
-  player). The long video is set as the Short's Related video. Real (non-teaser) Shorts never get this card.
+- **Teasers = CLIPS of the long video** (owner 2026-11-29): a striking moment cut from the long one (re-rendered 9:16 from
+  the same scene code), so the "whole video" really continues it. A Short about a DIFFERENT idea (e.g. master keys) is a
+  normal Short, not a teaser (it may still have the long video as its Related video, but no card).
+- **Teaser end card:** last ~1.5 s: "IF YOU WANT TO SEE THE WHOLE VIDEO, CLICK HERE" + a yellow arrow pointing straight
+  DOWN at the Related-video link. Only on teasers/clips.
+- **Teasers/clips are posted only AFTER their long video is public**, spread out between other Shorts (never back to back).
 Example "The Lock Nobody Could Pick for 60 Years": 1790 shop window, sign "200 guineas to whoever picks it" → our thief
 tries… seasons change, his beard grows, still nothing → 1851: a stranger in a top hat walks up… and it clicks open →
 deadpan stare. The long video explains the rest.
+
+## Launch order (proposed 2026-11-29 — owner to confirm)
+Goal: the first posts must not be mostly locks; every teaser leads to a long video that is already out.
+1. Escalator Short (strongest proven topic, non-lock) · 2. Lock Short · 3. a NEW non-lock Short (elevator or airplane)
+4. **Lock LONG** (same day: set it as the lock Short's Related video) · 5. Lock clip #1 ("16 DAYS!" / unpickable lock) + card
+6. NEW non-lock Short · 7. Master-key Short (stand-alone, no card; Related video = lock long) · 8. **Escalator LONG**
+9. Lock clip #2 (the 1671 heist) · 10. Escalator clip (the brandy / Harrods) · then new Shorts + clips of whatever long is newest.
+Mix check: of the first 10 posts, locks = 5 (incl. the long + 2 clips), other topics = 5.

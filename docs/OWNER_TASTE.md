@@ -128,8 +128,9 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - The app's speed buttons can't be changed by us. Make the video itself the right speed instead.
 
 ## Teasers (owner 2026-11-29)
-- Teaser Shorts end with on-screen "WATCH THE WHOLE VIDEO HERE" + an arrow pointing at the Related-video link (bottom-left
-  of the Shorts player). Only teasers — never the main Shorts. Teasers are extra posts (2nd post of the day / streak keepers).
+- Teasers are CLIPS of the long video and end with "IF YOU WANT TO SEE THE WHOLE VIDEO, CLICK HERE" + an arrow pointing
+  straight DOWN (at the Related-video link). Only teasers. Post them only after the long video is out, spread between other
+  Shorts. Don't let the first posts be mostly one topic (e.g. all locks).
 
 ## Shorts speed + payoffs (owner 2026-11-29, escalator Short)
 - **Shorts narration: ViewMax Liam at speed 1.1, then ×1.1 again (atempo)** ≈ 1.2× natural; pauses ×0.9. The 1.1× recording

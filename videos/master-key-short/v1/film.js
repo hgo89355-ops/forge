@@ -109,17 +109,17 @@
     const cam = t < tIncl ? { cx: lerp(640, 160, io(win(t, tC, tC + 1.0))), cy: -380, z: 1.3 } : { cx: 40, cy: -360, z: lerp(1.6, 1.9, win(t, tIncl, tEnd)) };
     return { world: w, cam, lights: [[-560, -1300, 700, 0.8, '#FFE9B0'], [0, -1300, 700, 0.8, '#FFE9B0'], [560, -1300, 700, 0.8, '#FFE9B0'], [1120, -1300, 700, 0.8, '#FFE9B0']], bg: '#2A2420', dark: 0.3, tint: '#140E08' };
   }
-  // teaser end card: big text + an arrow bouncing toward the Related-video link (bottom-left of the Shorts player)
+  // teaser end card (owner 2026-11-29): "IF YOU WANT TO SEE THE WHOLE VIDEO, CLICK HERE" + an arrow pointing straight DOWN
+  // at the Related-video link (it sits just above the title at the bottom of the Shorts player)
   function endCard(t) {
+    if (window.NO_END_CARD) return '';
     const a = win(t, tEnd, tEnd + 0.25); if (a <= 0) return '';
-    const b = 18 * Math.abs(Math.sin((t - tEnd) * 7)), k = sp(win(t, tEnd, tEnd + 0.4), 0.8);
+    const b = 26 * Math.abs(Math.sin((t - tEnd) * 7)), k = sp(win(t, tEnd, tEnd + 0.4), 0.8);
+    const line = (txt, y, size, col) => `<text x="0" y="${y}" font-family="Inter" font-weight="900" font-size="${size}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="18" paint-order="stroke">${txt}</text>`;
     let o = `<rect width="${W}" height="${HH}" fill="#0D1018" opacity="${f(0.72 * a)}"/>`;
-    o += `<g transform="translate(540 820) scale(${f(k)})"><text x="0" y="0" font-family="Inter" font-weight="900" font-size="104" text-anchor="middle" fill="#FFFFFF" stroke="${INK}" stroke-width="18" paint-order="stroke">WATCH THE</text>`
-      + `<text x="0" y="120" font-family="Inter" font-weight="900" font-size="104" text-anchor="middle" fill="#FFD21F" stroke="${INK}" stroke-width="18" paint-order="stroke">WHOLE VIDEO</text>`
-      + `<text x="0" y="240" font-family="Inter" font-weight="900" font-size="104" text-anchor="middle" fill="#FFFFFF" stroke="${INK}" stroke-width="18" paint-order="stroke">HERE</text></g>`;
-    // arrow from the text down to the bottom-left (where YouTube shows the Related video link)
-    o += `<g transform="translate(${f(-b * 0.6)} ${f(b)})" opacity="${f(a)}"><path d="M470,1130 Q330,1330 230,1500" stroke="${INK}" stroke-width="40" fill="none" stroke-linecap="round"/><path d="M470,1130 Q330,1330 230,1500" stroke="#FFD21F" stroke-width="24" fill="none" stroke-linecap="round"/>`
-      + Pth('M160,1450 L290,1520 L170,1600Z', '#FFD21F', 9) + '</g>';
+    o += `<g transform="translate(540 700) scale(${f(k)})">` + line('IF YOU WANT TO SEE', 0, 76, '#FFFFFF') + line('THE WHOLE VIDEO,', 100, 76, '#FFFFFF') + line('CLICK HERE', 240, 120, '#FFD21F') + '</g>';
+    o += `<g transform="translate(0 ${f(b)})" opacity="${f(a)}"><path d="M540,1060 L540,1440" stroke="${INK}" stroke-width="64" stroke-linecap="round"/><path d="M540,1060 L540,1440" stroke="#FFD21F" stroke-width="40" stroke-linecap="round"/>`
+      + Pth('M400,1420 L680,1420 L540,1620Z', '#FFD21F', 12) + '</g>';
     return o;
   }
 
