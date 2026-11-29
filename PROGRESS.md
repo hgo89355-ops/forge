@@ -139,3 +139,11 @@
 - videos/master-key-short/SCRIPT.md (v1, ~32 s, 13 shots, Otto finds the janitor's key → 3D master wafer → building
   re-keyed, Otto locked out) + SOURCES.md. Waiting for owner ✓ on the script + vidIQ outlier check (credits refill
   2026-11-30 00:15 UTC). Then: Liam voice (ViewMax) → 9:16 build reusing v3 2D rig/sets + lock 3D with a master wafer.
+
+## 2026-11-29 — escalator Short v2 built (owner ✓ on script)
+- videos/escalator-short/v2: Liam voice (ViewMax, 1.1×; "About HALF the steps are upside DOWN!" = most emotional of 3
+  takes) → 29.9 s; film.html/film.js (1080×1920): 2D mall ride (Otto + coffee, riders) → x-ray of the upside-down return
+  run → white-flash dive into the 3D cutaway (Escalator3D; followed step glows yellow, coffee cup stays level on the
+  slope, labels) → stairs payoff (Otto stomps up annoyed, rider sips coffee, Otto wheezes) + "Heh." · sfx_esc.py (no music).
+- Still sheet sent (videos/escalator-short/v2/stills/escalator_v2_sheet.jpg). Next on ✓: node tools/render.cjs <dir> 0 30.21 4
+  && ./make_video.sh <dir> renders/escalator-v2.mp4, watch it, send, copy to "yt videos/3 - escalator short/".
