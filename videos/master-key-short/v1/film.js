@@ -6,7 +6,7 @@
   const { f, clamp01, win, lerp, io, o3, sp, bump, noise, blinkAt } = H.util;
   const { R, Pth, Circ, Txt, standLegs, label, view, lighting } = H;
   const INK = '#121317', W = 1080, HH = 1920;
-  const tEnd = T.k9b[1] + 0.15, END = tEnd + 1.6;
+  const tEnd = T.k9b[1] + 0.15, END = tEnd + 0.4;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
   const SHOTS = [['hall', 0, S('k4') - 0.2], ['lock3d', S('k4') - 0.2, S('k9') - 0.12], ['rekey', S('k9') - 0.12, END]];
@@ -111,15 +111,17 @@
   }
   // teaser end card (owner 2026-11-29): "IF YOU WANT TO SEE THE WHOLE VIDEO, CLICK HERE" + an arrow pointing straight DOWN
   // at the Related-video link (it sits just above the title at the bottom of the Shorts player)
+  // owner 2026-11-29: no end card. Last ~2 s, while the scene keeps playing: a small "FULL VIDEO DOWN HERE" label + arrow
+  // straight down at the Related-video link (teasers only; the plain version sets NO_END_CARD).
   function endCard(t) {
     if (window.NO_END_CARD) return '';
-    const a = win(t, tEnd, tEnd + 0.25); if (a <= 0) return '';
-    const b = 26 * Math.abs(Math.sin((t - tEnd) * 7)), k = sp(win(t, tEnd, tEnd + 0.4), 0.8);
-    const line = (txt, y, size, col) => `<text x="0" y="${y}" font-family="Inter" font-weight="900" font-size="${size}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="18" paint-order="stroke">${txt}</text>`;
-    let o = `<rect width="${W}" height="${HH}" fill="#0D1018" opacity="${f(0.72 * a)}"/>`;
-    o += `<g transform="translate(540 700) scale(${f(k)})">` + line('IF YOU WANT TO SEE', 0, 76, '#FFFFFF') + line('THE WHOLE VIDEO,', 100, 76, '#FFFFFF') + line('CLICK HERE', 240, 120, '#FFD21F') + '</g>';
-    o += `<g transform="translate(0 ${f(b)})" opacity="${f(a)}"><path d="M540,1060 L540,1440" stroke="${INK}" stroke-width="64" stroke-linecap="round"/><path d="M540,1060 L540,1440" stroke="#FFD21F" stroke-width="40" stroke-linecap="round"/>`
-      + Pth('M400,1420 L680,1420 L540,1620Z', '#FFD21F', 12) + '</g>';
+    const a = win(t, tEnd - 2.0, tEnd - 1.75); if (a <= 0) return '';
+    const k = 0.85 + 0.15 * sp(win(t, tEnd - 2.0, tEnd - 1.6), 0.8), b = 16 * Math.abs(Math.sin((t - tEnd) * 6));
+    let o = `<g opacity="${f(a)}" transform="translate(540 1430) scale(${f(k)})">`;
+    o += `<rect x="-330" y="-50" width="660" height="100" rx="50" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>`;
+    o += `<text x="0" y="18" font-family="Inter" font-weight="900" font-size="52" text-anchor="middle" fill="${INK}">FULL VIDEO DOWN HERE</text>`;
+    o += `<g transform="translate(0 ${f(b)})"><path d="M0,70 L0,140" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M0,70 L0,140" stroke="#FFD21F" stroke-width="22" stroke-linecap="round"/>`
+      + Pth('M-56,132 L56,132 L0,200Z', '#FFD21F', 8) + '</g></g>';
     return o;
   }
 

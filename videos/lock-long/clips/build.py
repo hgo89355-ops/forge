@@ -86,7 +86,7 @@ words = [w for w in words if w['t']]
 for w in words:
     if w['t'].lower().startswith('sixty'): w['t'] = '60' + w['t'][5:]
 dur = round(t, 3)
-tail = np.zeros(int(1.6 * SR), np.float32)
+tail = np.zeros(int(0.4 * SR), np.float32)
 V, F = np.concatenate(vo + [tail]), np.concatenate(fx + [tail])
 sf.write('/tmp/claude-0/clip_v.wav', V, SR); sf.write('/tmp/claude-0/clip_f.wav', F, SR)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/claude-0/clip_v.wav', '-i', '/tmp/claude-0/clip_f.wav', '-filter_complex',
@@ -95,4 +95,4 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/claude-0/clip_v.wav',
 import os
 os.makedirs(f'{HERE}/data', exist_ok=True)
 open(f'{HERE}/data/{name}.js', 'w').write('window.CLIP_DATA=' + json.dumps({'segs': segs, 'words': words, 'dur': dur}) + ';\n')
-print(name, 'clip', dur, 's +1.6 s card =', round(dur + 1.6, 2), 's;', len(segs), 'segments')
+print(name, 'clip', dur, 's +0.4 s tail =', round(dur + 0.4, 2), 's;', len(segs), 'segments')

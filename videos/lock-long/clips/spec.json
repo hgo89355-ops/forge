@@ -1,91 +1,48 @@
 {
  "heist": {
-  "title": "300 Years Ago, Locks Were a Joke 👑",
+  "title": "The Thief the King Rewarded \ud83d\udc51",
   "segs": [
    {
-    "new": "c1",
+    "new": "a1",
     "v": [
-     149.5,
-     152.1
+     0.0,
+     4.24
     ],
     "gap": 0.3,
     "yellow": [
-     "lock",
-     "door",
-     "robbery"
+     "1671",
+     "crown",
+     "rewarding"
     ]
    },
    {
     "lines": [
-     "h1",
+     "h3",
      "h10"
     ]
    },
    {
     "lines": [
-     "h11",
-     "h11"
+     "m1",
+     "m1c"
+    ]
+   },
+   {
+    "new": "a2",
+    "v": [
+     190.8,
+     193.25
     ],
-    "end": 19.15,
-    "words": [
-     [
-      "A",
-      16.07,
-      16.2
-     ],
-     [
-      "real",
-      16.2,
-      16.46,
-      1
-     ],
-     [
-      "thief",
-      16.46,
-      16.72
-     ],
-     [
-      "tried",
-      16.72,
-      16.96
-     ],
-     [
-      "to",
-      16.96,
-      17.08
-     ],
-     [
-      "steal",
-      17.08,
-      17.24
-     ],
-     [
-      "the",
-      17.24,
-      17.4
-     ],
-     [
-      "crown",
-      17.4,
-      17.58,
-      1
-     ],
-     [
-      "jewels",
-      17.58,
-      17.84,
-      1
-     ],
-     [
-      "in",
-      17.84,
-      18.04
-     ],
-     [
-      "1671.",
-      18.04,
-      19.02
-     ]
+    "gap": 0.3,
+    "yellow": [
+     "blood",
+     "caught"
+    ]
+   },
+   {
+    "lines": [
+     "p6d",
+     "p6f"
     ]
    },
    {
@@ -108,38 +65,39 @@
     ]
    },
    {
-    "lines": [
-     "n7",
-     "b3"
-    ]
-   },
-   {
-    "new": "c2",
-    "shot": [
-     "s3c",
-     "s4b"
+    "new": "a4",
+    "v": [
+     174.88,
+     178.5
     ],
     "yellow": [
-     "sixty",
-     "years"
+     "hundred",
+     "years",
+     "front",
+     "door"
     ]
    }
   ]
  },
  "unpickable": {
-  "title": "The Lock Nobody Could Pick for 60 Years 🔒",
+  "title": "The Lock Nobody Could Pick for 60 Years \ud83d\udd12",
   "segs": [
    {
-    "new": "c3",
-    "shot": [
-     "s2",
-     "s2c"
+    "new": "u1",
+    "v": [
+     83.91,
+     87.26
     ],
-    "gap": 0.3,
+    "gap": 0.25,
     "yellow": [
-     "sixty",
-     "years",
-     "lock"
+     "lock",
+     "challenge"
+    ]
+   },
+   {
+    "lines": [
+     "s2",
+     "s4b"
     ]
    },
    {
@@ -163,9 +121,33 @@
     ]
    },
    {
+    "new": "u3",
+    "v": [
+     109.62,
+     116.26
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "1851",
+     "alfred",
+     "hobbs"
+    ]
+   },
+   {
     "lines": [
-     "s1",
-     "s5"
+     "w3c",
+     "w3e"
+    ]
+   },
+   {
+    "new": "u4",
+    "v": [
+     174.88,
+     178.5
+    ],
+    "yellow": [
+     "picked",
+     "house"
     ]
    }
   ]

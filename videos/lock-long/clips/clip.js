@@ -2,13 +2,12 @@
  * window.CLIP_DATA (data/<name>.js, made by build.py) lists segments: each one plays a stretch of the long video's
  * picture (v0..v1, long-video seconds) for d clip-seconds. Runs of the long play at 1×; a new voice line plays over a
  * chosen shot, stretched to the line's length. The long's own scenes (History2D/History2DB) are re-rendered with a
- * 9:16 camera, 9:16 captions from CLIP_DATA.words, then the teaser end card
- * ("IF YOU WANT TO SEE THE WHOLE VIDEO, CLICK HERE" + arrow straight down at the Related-video link). */
+ * 9:16 camera, 9:16 captions from CLIP_DATA.words, and (v3) a small "FULL VIDEO DOWN HERE" label + arrow in the last 2 s. */
 (function () {
   const T = window.LL_LINES, H = window.History2D, B = window.History2DB, F = window.FILM;
   const { f, win, sp } = H.util;
   const INK = '#121317', W = 1080, HH = 1920, D = window.CLIP_DATA;
-  const DUR = D.dur, END = DUR + 1.6;
+  const DUR = D.dur, END = DUR + 0.4;
   window.CLIP = { DUR, END };
   // clip time → long-video time
   const starts = []; { let acc = 0; D.segs.forEach((s) => { starts.push(acc); acc += s.d; }); }
@@ -20,8 +19,8 @@
     return u < s.vd ? s.v0 + u * k : s.v1 + (u - s.vd);   // after the line: keep playing at 1× through the pause
   };
   // per-scene 9:16 camera tweaks (the long's cameras were framed for 16:9): [zoom factor, x shift in world units]
-  const ADJ = { gate: [0.95, 0], hall: [0.9, 60], chamber: [0.9, 0], morning: [0.85, 0], epilogue: [1.15, -40], shop: [0.85, 0], dockyard: [0.85, 0], hall1851: [0.8, 0], pricey: [0.85, 0], warded: [0.6, 0], bramahModel: [0.6, 0] };
-  new URLSearchParams(location.search).getAll('adj').forEach((a) => { const [n, k, x] = a.split(':'); ADJ[n] = [+k, +x]; });   // test framings
+  const ADJ = { gate: [0.95, 0], hall: [0.9, 60], chamber: [0.9, 0], morning: [0.85, 0], epilogue: [1.15, -40], shop: [0.85, 0], dockyard: [0.85, 0], hall1851: [0.8, 0], pricey: [0.85, 0], warded: [0.72, 0], bramahModel: [0.6, 0] };
+  new URLSearchParams(location.search).getAll('adj').forEach((a) => { const [n, k, x, y] = a.split(':'); ADJ[n] = [+k, +x, +(y || 0)]; });   // test framings
   // captions: ≤ 3 words per chunk, words pop in as spoken
   const WD = D.words;
   const chunks = []; { let cur = []; WD.forEach((w, i) => { cur.push(w); const n = WD[i + 1]; if (/[.,?!:;]$/.test(w.t) || cur.length >= 3 || !n || n.line !== w.line || (n.s - w.e) > 0.35) { chunks.push(cur); cur = []; } }); }
@@ -34,16 +33,16 @@
     c.forEach((w, i) => { const a = win(t, w.s - 0.06, w.s + 0.04); o += `<tspan fill="${w.y ? '#FFD21F' : '#FFFFFF'}" fill-opacity="${f(0.3 + 0.7 * a)}" stroke-opacity="${f(0.45 + 0.55 * a)}">${(i ? ' ' : '') + w.t.replace(/&/g, '&amp;')}</tspan>`; });
     return o + '</text></g>';
   }
+  // owner 2026-11-29: no end card. In the last ~2 s, while the story keeps playing, a small label near the bottom
+  // ("FULL VIDEO DOWN HERE" + arrow straight down at the Related-video link). Keeps the loop open for re-watches.
   function endCard(tc) {
-    const a = win(tc, DUR, DUR + 0.25); if (a <= 0) return '';
-    const b = 26 * Math.abs(Math.sin((tc - DUR) * 7)), k = sp(win(tc, DUR, DUR + 0.4), 0.8);
-    const line = (txt, y, size, col) => `<text x="0" y="${y}" font-family="Inter" font-weight="900" font-size="${size}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="18" paint-order="stroke">${txt}</text>`;
-    let o = `<rect width="${W}" height="${HH}" fill="#0D1018" opacity="${f(0.72 * a)}"/>`;
-    // what the full video is (from the other chat's v2, 2026-11-29): the viewer knows what they'd click on
-    o += `<g transform="translate(540 430) scale(${f(k)})"><rect x="-470" y="-62" width="940" height="150" rx="22" fill="#FFFFFF" stroke="${INK}" stroke-width="8"/><text x="0" y="-6" font-family="Inter" font-weight="900" font-size="46" text-anchor="middle" fill="${INK}">THE FULL STORY OF</text><text x="0" y="56" font-family="Inter" font-weight="900" font-size="46" text-anchor="middle" fill="#1E5BFF">THE LOCK ON YOUR FRONT DOOR</text></g>`;
-    o += `<g transform="translate(540 700) scale(${f(k)})">` + line('IF YOU WANT TO SEE', 0, 76, '#FFFFFF') + line('THE WHOLE VIDEO,', 100, 76, '#FFFFFF') + line('CLICK HERE', 240, 120, '#FFD21F') + '</g>';
-    o += `<g transform="translate(0 ${f(b)})" opacity="${f(a)}"><path d="M540,1060 L540,1440" stroke="${INK}" stroke-width="64" stroke-linecap="round"/><path d="M540,1060 L540,1440" stroke="#FFD21F" stroke-width="40" stroke-linecap="round"/>`
-      + H.Pth('M400,1420 L680,1420 L540,1620Z', '#FFD21F', 12) + '</g>';
+    const a = win(tc, DUR - 2.0, DUR - 1.75); if (a <= 0) return '';
+    const k = 0.85 + 0.15 * sp(win(tc, DUR - 2.0, DUR - 1.6), 0.8), b = 16 * Math.abs(Math.sin((tc - DUR) * 6));
+    let o = `<g opacity="${f(a)}" transform="translate(540 1430) scale(${f(k)})">`;
+    o += `<rect x="-330" y="-50" width="660" height="100" rx="50" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>`;
+    o += `<text x="0" y="18" font-family="Inter" font-weight="900" font-size="52" text-anchor="middle" fill="${INK}">FULL VIDEO DOWN HERE</text>`;
+    o += `<g transform="translate(0 ${f(b)})"><path d="M0,70 L0,140" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M0,70 L0,140" stroke="#FFD21F" stroke-width="22" stroke-linecap="round"/>`
+      + H.Pth('M-56,132 L56,132 L0,200Z', '#FFD21F', 8) + '</g></g>';
     return o;
   }
   if (B && B.porchSize) B.porchSize(W, HH);
@@ -58,8 +57,8 @@
       if (tc != null) { if (tc < DUR) o += captions(tc); o += endCard(tc); }
       svg.innerHTML = o; return;
     }
-    const [kz, dx] = ADJ[sh[0]] || [0.85, 0];
-    const cam = { cx: S.cam.cx + dx, cy: S.cam.cy, z: S.cam.z * kz };
+    const [kz, dx, dy = 0] = ADJ[sh[0]] || [0.85, 0];
+    const cam = { cx: S.cam.cx + dx, cy: S.cam.cy + dy, z: S.cam.z * kz };
     let o = H.view(S.world, cam, W, HH, S.bg || '#000');
     if (S.lights) o += H.lighting(S.lights, cam, W, HH, S.dark == null ? 0.6 : S.dark, S.tint);
     if (S.overlay) o += S.overlay;

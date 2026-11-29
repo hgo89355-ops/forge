@@ -1,6 +1,14 @@
 # Progress
 
 ## Now
+- **2026-11-29 (owner: clips must be re-told stories):** Lock clips v3 — each clip = pieces of the long + NEW Liam lines (ElevenLabs
+  take C, 504 chars) that add context and a true twist, ending on the big idea. "heist" → "The Thief the King Rewarded" (1671 gang →
+  heist → furious King → Colonel Blood caught, pardoned, given land → locks were a joke → "the fix is on your front door right now"),
+  "unpickable" → toilet-maker's shop-window challenge → 60 years → Hobbs 1851, 16 DAYS → "what's keeping thieves out of your house?".
+  No end card: small "FULL VIDEO DOWN HERE ↓" label in the last 2 s while the story plays. Build: videos/lock-long/clips
+  (spec.json v3, tools/cut_new_v3.py, ./make_clip.sh NAME). v2 spec kept as spec_v2.json.
+- Airplane Short script v3 (owner's new opening: Otto + pyramids postcard → feather wings → falls → inventors' table → Lilienthal
+  ("also Otto") → Langley ×2 → Wrights → 3D lift + stall → Moon → postcard loop): videos/airplane-short/SCRIPT_v3.md. Waiting ✓.
 - **2026-11-29 (owner feedback on the clips + airplane):** Lock clips v2 rebuilt so each stands alone (owner: v1 gave no
   context). New build: videos/lock-long/clips/spec.json (segments) + build.py (audio + data) + make_clip.sh NAME. 4 new Liam
   lines (ElevenLabs free tier, 352 chars, take A). Rendered, watched (frames + transcript). Another chat did the same task in

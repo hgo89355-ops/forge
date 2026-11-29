@@ -161,3 +161,17 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   long video answers. Never cut from the opening straight to the long video's ending.
 - Owner's airplane idea (2026-11-29): people trying to fly and falling → no travel (a guy in his room looking at a
   picture of the pyramids) → prototypes that crash → the brothers → the physics of flight. Story first, then physics.
+
+## Clips / teasers v3 (owner 2026-11-29, after the v2 clips)
+- **Clips are re-told stories, not plain cuts.** Take pieces of the long video, add a few NEW narration lines that give the
+  context and a twist (e.g. "the thief stole the King's crown, and the King rewarded him"), and end by linking to the big idea
+  of the long video (the lock on your front door). The twist must still be TRUE (facts rule); the order can change.
+- **No end card.** No "THE FULL STORY OF…", no dark screen. Instead, during the last ~2 s, while the story is still playing
+  and the characters are fully visible, a small label near the bottom: **"FULL VIDEO DOWN HERE" + an arrow pointing down**.
+  Reason (owner): a "the end" card stops people re-watching; keep the loop open. Teasers/clips only — never on main Shorts.
+- The video ends ≤ 0.5 s after the last word (no tail).
+
+## Airplane Short (owner 2026-11-29)
+- Open on **Otto staring at a pyramids postcard**, then Otto builds feather wings, jumps and falls; then Otto and a bunch of
+  others sit together trying to find a way to get to Egypt / another country; then the real history (attempts → the brothers →
+  the physics). Claude picks the best version of the rest.
