@@ -1,10 +1,10 @@
 [0:00.0] 35,000 feet up, the plane suddenly drops. And then, just like that, it's smooth again.
-[0:04.9] But wait, this plane weighs almost 400 ton. How's it even staying up?
+[0:04.9] But wait, this plane weighs almost 400 ton. How is it even staying up?
 [0:08.4] Look at the wing. It's tilted up a little, and it's curved.
 [0:10.9] Racing forward at over 500 miles an hour, it throws a huge river of air downward.
 [0:15.0] Push air down, and the air pushes the wing up. That's lift.
 [0:18.1] On top, the air speeds up and the pressure drops, so the wing gets pulled up too.
 [0:22.2] Turbulence is just rough air. For a moment, the lift jumps up and down.
 [0:25.4] That's the drop you feel. But the wing never stops throwing air down,
-[0:28.5] and it's built to take far bigger hits than that.
-[0:30.6] Now Otto knows all of this, so he's totally calm. Until...
+[0:28.5] and it's built to take far bigger hits than that. Now Otto knows all of this, so he's totally calm.
+[0:33.4] Until...

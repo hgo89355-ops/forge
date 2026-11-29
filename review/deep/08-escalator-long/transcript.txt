@@ -1,30 +1,50 @@
-[0:00.0] Half the steps on this escalator are upside down right now. Otto has ridden it a thousand times,
-[0:04.3] and he's never wondered where the steps go, why it doesn't eat his shoes. Let's open it up.
-[0:08.9] Under the floor plates hides a long steel frame called the truss. At the top sits the motor.
-[0:13.4] It turns a big gear, and that gear pulls a loop of chain around and around.
-[0:17.0] Every step is fixed to that chain. Up the front, flat across the top and back down underneath,
-[0:21.5] upside down. At the bottom, a second gear turns them back over, and up they come again.
-[0:26.0] So about half the steps are always hidden down there. But here's the clever part.
-[0:29.9] Why don't the steps tip over on the slope? Every step has two pairs of wheels. The front pair rolls
-[0:34.4] on one track, the back pair on another. On the slope, the tracks stay at different heights,
-[0:38.6] so the step stays perfectly flat. At the top, the two tracks come together, so the steps
-[0:42.9] fold flat into a floor and slide under the comb, right where Otto steps off.
-[0:47.4] Look closely at any step. It's covered in grooves. The comb's teeth slot into those grooves,
-[0:52.0] so nothing gets dragged under. And if something does jam there, a sensor stops the whole
-[0:56.1] escalator. The brushes along the sides keep shoes away from the gap. The yellow lines show
-[1:00.5] you exactly where a step ends. Even the handrail is watched. It's driven by the same machine,
-[1:05.2] and if it slips too far behind the steps, the escalator stops itself.
-[1:09.0] Here's one that sounds wrong. In London, people stand on the right and walk on the left.
-[1:13.0] So in 2015, the underground tried something at Holborn station. Everyone had to stand,
-[1:17.4] on both sides. The result? About 30 percent more people got through at rush hour.
-[1:22.1] Walkers leave big gaps between them. Standards fill every step.
-[1:25.7] And some escalators are monsters. In Moscow, at Park Pobody station,
-[1:29.5] a single escalator is 126 meters long, with 740 steps. The ride takes about three minutes.
-[1:35.6] In Hong Kong, a chain of escalators climbs a hillside for more than 800 meters.
-[1:40.0] It runs downhill in the morning rush, and uphill for the rest of the day.
-[1:43.8] The first ones were a lot scarier. In 1896, an inventor named Jesse Reno
-[1:48.4] put a moving ramp on Coney Island. No steps, just slats. 75,000 people rode it.
-[1:53.8] Then Charles Seaburger gave it flat steps and a name. Scala. Latin for steps, plus elevator.
-[1:58.7] His escalator won first prize at the Paris exhibition of 1900.
-[2:02.5] So next time you ride one, remember, the step under your feet has already been upside down.
-[2:06.7] And it's coming back around for Otto, who still has no idea that
+[0:00.0] Half the steps on this escalator are upside down right now.
+[0:02.7] Otto has ridden it a thousand times and he's never wondered where the steps go, why it
+[0:06.0] doesn't eat his shoes.
+[0:07.2] Let's open it up.
+[0:08.5] Under the floor plates hides a long steel frame called the truss.
+[0:11.2] At the top sits the motor.
+[0:12.5] It turns a big gear, and that gear pulls a loop of chain around and around.
+[0:16.0] Every step is fixed to that chain.
+[0:17.5] Up the front, flat across the top and back down underneath, upside down.
+[0:20.9] At the bottom, a second gear turns them back over, and up they come again.
+[0:24.2] So about half the steps are always hidden down there.
+[0:26.7] But here's the clever part.
+[0:27.8] Why don't the steps tip over on the slope?
+[0:29.6] Every step has two pairs of wheels.
+[0:31.2] The front pair rolls on one track, the back pair on another.
+[0:33.7] On the slope, the tracks stay at different heights, so the step stays perfectly flat.
+[0:37.4] At the top, the two tracks come together, so the steps fold flat into a floor and slide
+[0:41.3] under the comb, right where Otto steps off.
+[0:43.9] Look closely at any step.
+[0:45.2] It's covered in grooves.
+[0:46.2] The comb's teeth slot into those grooves, so nothing gets dragged under.
+[0:49.5] And if something does jam there, a sensor stops the whole escalator.
+[0:52.6] The brushes along the sides keep shoes away from the gap.
+[0:55.0] The yellow lines show you exactly where a step ends.
+[0:57.6] Even the handrail is watched.
+[0:59.0] It's driven by the same machine, and if it slips too far behind the steps, the escalator
+[1:02.5] stops itself.
+[1:03.5] Here's one that sounds wrong.
+[1:05.1] In London, people stand on the right and walk on the left.
+[1:07.4] So in 2015, the underground tried something at Holborn station.
+[1:10.7] Everyone had to stand, on both sides.
+[1:12.5] The result?
+[1:13.6] About 30% more people got through at rush hour.
+[1:16.0] Walkers leave big gaps between them.
+[1:17.7] Standers fill every step.
+[1:19.2] And some escalators are monsters.
+[1:20.8] In Moscow, at Park Pobody station, a single escalator is 126 meters long, with 740 steps.
+[1:26.6] The ride takes about three minutes.
+[1:28.3] In Hong Kong, a chain of escalators climbs a hillside for more than 800 meters.
+[1:32.4] It runs downhill in the morning rush, and uphill for the rest of the day.
+[1:35.8] The first ones were a lot scarier.
+[1:37.6] In 1896, an inventor named Jesse Reno put a moving ramp on Coney Island.
+[1:41.8] No steps, just slats.
+[1:43.3] 75,000 people rode it.
+[1:45.1] Then Charles Seaburger gave it flat steps and a name.
+[1:47.6] Scala.
+[1:48.6] Latin for steps, plus elevator.
+[1:49.7] His escalator won first prize at the Paris Exhibition of 1900.
+[1:53.2] So next time you ride one, remember, the step under your feet has already been upside
+[1:56.4] down, and it's coming back around for Otto, who still has no idea that

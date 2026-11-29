@@ -26,23 +26,22 @@
 [1:14.0] So they made the wings twist the way a bird twists its feathers to turn.
 [1:17.5] But the numbers in the books were wrong.
 [1:19.2] So they built a wind tunnel and tested 200 tiny wings.
-[1:22.2] Nine days after Langley's second crash, on December 17, 1903, their plane flew for 12 seconds and
-[1:28.2] 120 feet.
-[1:29.2] Here's what they figured out.
-[1:30.4] A wing meets the air at a slight upward angle, and it's curved.
-[1:33.3] As it races forward, it turns a huge stream of air downward.
-[1:36.4] Push air down, and the air pushes the wing up.
-[1:39.0] Same as your hand out of a car window.
-[1:40.7] The air over the top follows the curve, and the pressure up there drops.
-[1:44.4] Tilt the wing up more, and you get more lift.
-[1:46.7] But tilt it too far, and the air can't follow the top anymore.
-[1:49.7] It peels away, and the lift collapses.
-[1:51.8] That's called a stall.
-[1:53.3] It's exactly what happened to Lilianthal.
-[1:55.4] Today, a 400-ton jumbo jet flies on that same idea.
-[1:59.4] Pilots train for hours to avoid one thing.
-[2:01.8] A stall.
-[2:02.8] 12 seconds in 1903.
-[2:04.8] 66 years later, people walked on the moon.
-[2:07.7] As for Otto, he finally booked a flight to the pyramids.
-[2:10.9] Now that he knows what a stall is, he spends the whole trip gripping the armrest.
+[1:22.1] Nine days after Langley's second crash, on December 17, 1903, their plane flew for 12
+[1:27.6] seconds and 120 feet.
+[1:30.5] Here's what they figured out.
+[1:31.5] A wing meets the air at a slight upward angle and it's curved.
+[1:34.4] As it races forward, it turns a huge stream of air downward, push air down, and the air
+[1:38.7] pushes the wing up, same as your hand out of a car window.
+[1:41.8] The air over the top follows the curve and the pressure up there drops.
+[1:45.6] Tilt the wing up more and you get more lift.
+[1:47.8] But tilt it too far and the air can't follow the top anymore.
+[1:50.8] It peels away and the lift collapses.
+[1:53.2] That's called a stall.
+[1:54.6] It's exactly what happened to Lilienthal.
+[1:56.4] Today, a 400 ton jumbo jet flies on that same idea.
+[2:00.8] Pilots train for hours to avoid one thing.
+[2:02.9] A stall.
+[2:03.9] 12 seconds in 1903.
+[2:05.8] 66 years later, people walked on the moon.
+[2:09.0] As for Otto, he finally booked a flight to the pyramids.
+[2:12.2] Now that he knows what a stall is, he spends the whole trip gripping the armrest.
