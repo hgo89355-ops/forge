@@ -36,7 +36,19 @@ The yellow lines show you exactly where a step ends.
 Even the handrail is watched: it's driven by the same machine,
 and if it slips too far behind the steps, the escalator stops itself.
 
-## 5 · The Brandy (history)
+## 5 · Stand or Walk? (added, owner ✓ 2026-11-29)
+Here's one that sounds wrong. In London, people stand on the right and walk on the left.
+So in 2015, the Underground tried something at Holborn station: everyone had to stand, on both sides.
+The result? About thirty percent more people got through at rush hour.
+Walkers leave big gaps between them. Standers fill every step.
+
+## 6 · The Giants (added)
+And some escalators are monsters. In Moscow, at Park Pobedy station, a single escalator is 126 meters long, with 740 steps.
+The ride takes about three minutes.
+In Hong Kong, a chain of escalators climbs a hillside for more than 800 meters.
+It runs downhill in the morning rush, and uphill for the rest of the day.
+
+## 7 · The Brandy (history)
 The first ones were a lot scarier.
 In 1896, an inventor named Jesse Reno put a moving ramp on Coney Island.
 No steps, just slats. Seventy-five thousand people rode it.
@@ -45,7 +57,7 @@ Staff waited at the top with brandy and smelling salts for the nervous riders.
 Then Charles Seeberger gave it flat steps and a name: scala, Latin for steps, plus elevator.
 His escalator won first prize at the Paris Exhibition of 1900.
 
-## 6 · Your Next Ride (payoff → loops to the hook)
+## 8 · Your Next Ride (payoff → loops to the hook)
 So next time you ride one, remember:
 the step under your feet has already been upside down,
 and it's coming back around for Otto, who still has no idea that

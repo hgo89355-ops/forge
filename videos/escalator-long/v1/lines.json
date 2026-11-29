@@ -1,0 +1,386 @@
+[
+ {
+  "id": "h1",
+  "say": "Half the steps on this escalator are upside down right now.",
+  "show": "Half the steps on this escalator are upside down right now.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "h2",
+  "say": "Otto has ridden it a thousand times and he's never wondered where the steps go, why it doesn't eat his shoes, or why the very first riders were handed a glass of brandy at the top.",
+  "show": "Otto has ridden it a thousand times and he's never wondered where the steps go, why it doesn't eat his shoes, or why the very first riders were handed a glass of brandy at the top.",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "h3",
+  "say": "Let's open it up.",
+  "show": "Let's open it up.",
+  "gap": 0.6,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "m1",
+  "say": "Under the floor plates hides a long steel frame called the truss.",
+  "show": "Under the floor plates hides a long steel frame called the truss.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "m2",
+  "say": "At the top sits the motor.",
+  "show": "At the top sits the motor.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "m3",
+  "say": "It turns a big gear and that gear pulls a loop of chain around and around.",
+  "show": "It turns a big gear and that gear pulls a loop of chain around and around.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "m4",
+  "say": "Every step is fixed to that chain.",
+  "show": "Every step is fixed to that chain.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "m5",
+  "say": "Up the front, flat across the top, and back down underneath, upside down.",
+  "show": "Up the front, flat across the top, and back down underneath, upside down.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "m6",
+  "say": "At the bottom, a second gear turns them back over, and up they come again.",
+  "show": "At the bottom, a second gear turns them back over, and up they come again.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "m7",
+  "say": "So about half the steps are always hidden down there.",
+  "show": "So about half the steps are always hidden down there.",
+  "gap": 0.6,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "t0",
+  "say": "But here's the clever part.",
+  "show": "But here's the clever part.",
+  "gap": 0.25,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "t1",
+  "say": "Why don't the steps tip over on the slope?",
+  "show": "Why don't the steps tip over on the slope?",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "t2",
+  "say": "Every step has two pairs of wheels.",
+  "show": "Every step has two pairs of wheels.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "t3",
+  "say": "The front pair rolls on one track, the back pair on another.",
+  "show": "The front pair rolls on one track, the back pair on another.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "t4",
+  "say": "On the slope, the tracks stay at different heights, so the step stays perfectly flat.",
+  "show": "On the slope, the tracks stay at different heights, so the step stays perfectly flat.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "t5",
+  "say": "Watch Otto's coffee.",
+  "show": "Watch Otto's coffee.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "t6",
+  "say": "At the top, the two tracks come together, so the steps fold flat into a floor and slide under the comb, right where Otto steps off.",
+  "show": "At the top, the two tracks come together, so the steps fold flat into a floor and slide under the comb, right where Otto steps off.",
+  "gap": 0.6,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g1",
+  "say": "Look closely at any step.",
+  "show": "Look closely at any step.",
+  "gap": 0.15,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g2",
+  "say": "It's covered in grooves.",
+  "show": "It's covered in grooves.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g3",
+  "say": "The comb's teeth slot into those grooves, so nothing gets dragged under.",
+  "show": "The comb's teeth slot into those grooves, so nothing gets dragged under.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g4",
+  "say": "And if something does jam there, a sensor stops the whole escalator.",
+  "show": "And if something does jam there, a sensor stops the whole escalator.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g5",
+  "say": "The brushes along the sides keep shoes away from the gap.",
+  "show": "The brushes along the sides keep shoes away from the gap.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g6",
+  "say": "The yellow lines show you exactly where a step ends.",
+  "show": "The yellow lines show you exactly where a step ends.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g7",
+  "say": "Even the handrail is watched.",
+  "show": "Even the handrail is watched.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "g8",
+  "say": "It's driven by the same machine, and if it slips too far behind the steps, the escalator stops itself.",
+  "show": "It's driven by the same machine, and if it slips too far behind the steps, the escalator stops itself.",
+  "gap": 0.6,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s1",
+  "say": "Here's one that sounds wrong.",
+  "show": "Here's one that sounds wrong.",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s2",
+  "say": "In London, people stand on the right and walk on the left.",
+  "show": "In London, people stand on the right and walk on the left.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s3",
+  "say": "So in 2015, the Underground tried something at Holborn station:",
+  "show": "So in 2015, the Underground tried something at Holborn station:",
+  "gap": 0.15,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s4",
+  "say": "Everyone had to stand on both sides.",
+  "show": "Everyone had to stand on both sides.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s5",
+  "say": "The result?",
+  "show": "The result?",
+  "gap": 0.45,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s6",
+  "say": "About 30% more people got through at rush hour.",
+  "show": "About 30% more people got through at rush hour.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s7",
+  "say": "Walkers leave big gaps between them.",
+  "show": "Walkers leave big gaps between them.",
+  "gap": 0.15,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "s8",
+  "say": "Standers fill every step.",
+  "show": "Standers fill every step.",
+  "gap": 0.6,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "r1",
+  "say": "And some escalators are monsters.",
+  "show": "And some escalators are monsters.",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "r2",
+  "say": "In Moscow, at Park Pobedy station, a single escalator is 126 meters long, with 740 steps.",
+  "show": "In Moscow, at Park Pobedy station, a single escalator is 126 meters long, with 740 steps.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "r3",
+  "say": "The ride takes about three minutes.",
+  "show": "The ride takes about three minutes.",
+  "gap": 0.45,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "r4",
+  "say": "In Hong Kong, a chain of escalators climbs a hillside for more than 800 meters.",
+  "show": "In Hong Kong, a chain of escalators climbs a hillside for more than 800 meters.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "r5",
+  "say": "It runs downhill in the morning rush and uphill for the rest of the day.",
+  "show": "It runs downhill in the morning rush and uphill for the rest of the day.",
+  "gap": 0.6,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x1",
+  "say": "The first ones were a lot scarier.",
+  "show": "The first ones were a lot scarier.",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x2",
+  "say": "In 1896, an inventor named Jesse Reno put a moving ramp on Coney Island.",
+  "show": "In 1896, an inventor named Jesse Reno put a moving ramp on Coney Island.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x3",
+  "say": "No steps, just slats.",
+  "show": "No steps, just slats.",
+  "gap": 0.2,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x4",
+  "say": "75,000 people rode it.",
+  "show": "75,000 people rode it.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x5",
+  "say": "Two years later, Harrods in London opened England's first one.",
+  "show": "Two years later, Harrods in London opened England's first one.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x6",
+  "say": "Staff waited at the top with brandy and smelling salts for the nervous riders.",
+  "show": "Staff waited at the top with brandy and smelling salts for the nervous riders.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x7",
+  "say": "Then Charles Seeberger gave it flat steps and a name:",
+  "show": "Then Charles Seeberger gave it flat steps and a name:",
+  "gap": 0.15,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x8",
+  "say": "scala, Latin for steps, plus elevator.",
+  "show": "scala, Latin for steps, plus elevator.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "x9",
+  "say": "His escalator won first prize at the Paris Exhibition of 1900.",
+  "show": "His escalator won first prize at the Paris Exhibition of 1900.",
+  "gap": 0.6,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "p1",
+  "say": "So next time you ride one, remember: the step under your feet has already been upside down, and it's coming back around for Otto, who still has no idea that",
+  "show": "So next time you ride one, remember: the step under your feet has already been upside down, and it's coming back around for Otto, who still has no idea that",
+  "gap": 0.0,
+  "voice": "liam",
+  "tempo": 1.2
+ }
+]
