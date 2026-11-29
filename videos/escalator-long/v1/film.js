@@ -336,8 +336,8 @@
     w += lane(t + 3.3, 1350, 'stand', 'RIGHT SIDE: STAND', 0, '#1E9E57');
     const cam = { cx: 0, cy: lerp(-150, -200, win(t, S('s1'), S('r1'))), z: lerp(0.36, 0.38, win(t, S('s1'), S('r1'))) };
     let ov = '';
-    ov += big('ONE ESCALATOR, TWO SIDES', 960, 520, show(t, S('s2') - 0.1, S('s3') - 0.1), '#FFFFFF', 70);
-    ov += big('LONDON UNDERGROUND · HOLBORN · 2015', 960, 850, show(t, tH, tRes), '#FFFFFF', 90);
+    ov += big('LEFT SIDE vs RIGHT SIDE', 960, 520, show(t, S('s2') - 0.1, S('s3') - 0.1), '#FFFFFF', 70);
+    ov += big('HOLBORN STATION, LONDON · 2015', 960, 850, show(t, tH, tRes), '#FFFFFF', 70);
     ov += big('+30% MORE PEOPLE', 960, 560, show(t, wordT('s6', '30') - 0.1, tGap), '#FFD21F', 120);
     ov += big('EVERY STEP', 960, 560, show(t, wordT('s8', 'every') - 0.05, S('r1') - 0.25), '#1E9E57', 110);
     return { world: w, cam, lights: [[0, -1800, 4200, 0.85, '#FFF2D0']], bg: '#2A2A30', dark: 0.14, tint: '#140E08', ov };
@@ -350,7 +350,7 @@
     if (t < tHK - 0.2) {
       // Moscow, Park Pobedy: 126 m at 30° (≈ 63 m deep). Ride down with Otto, then pull out to see the whole thing.
       const Lm = 126 * M2U, ang = Math.PI / 6, dx = Lm * Math.cos(ang), dy = Lm * Math.sin(ang);
-      const u = clamp01((t - S('r1') + 0.25) / 18), ox = 6000 + u * dx * 0.2, oyy = (ox - 0) * Math.tan(ang);
+      const u = clamp01((t - S('r1') + 0.25) / 18), ox = 6000 + u * dx * 0.2, oyy = (ox - 0) * Math.tan(ang) - 55;
       let w = R(-6000, -9000, 44000, 9000, '#9CC3E8', 0) + R(-6000, 0, 44000, dy + 3000, '#6B5A48', 0) + R(-6000, 0, 44000, 260, '#4C7A3A', 0);
       for (let i = 0; i < 12; i++) w += R(-5000 + i * 2400, -2200 - (i % 3) * 600, 1600, 2200 + (i % 3) * 600, ['#C9C0AA', '#B9B19E', '#D9D2C0'][i % 3], 10);
       // the tunnel + escalator
@@ -425,7 +425,9 @@
     const tName = wordT('x7', 'name'), tParis = S('x9');
     // a little stepped escalator model on a plinth + Seeberger beside it
     w += R(-200, -60, 1300, 60, '#8A6A4A', 6) + R(-200, 0, 1300, 700, '#6A4E36', 6);
+    w += Pth('M-120,-60 L900,-650 L1000,-650 L1000,-560 L-20,-60Z', '#8A8F98', 6);
     for (let k = 0; k < 6; k++) w += Pth(`M${-80 + k * 160},${-60 - k * 92} l160,0 l0,-92 l-160,0Z`, k % 2 ? '#C9CED4' : '#B4BAC2', 5);
+    w += `<path d="M-140,-260 L960,-880" stroke="${INK}" stroke-width="22"/><path d="M-140,-260 L960,-880" stroke="#2A2C31" stroke-width="12"/>`;
     const pz = { x: -560, y: 0, s: 1, dir: 1, face: 0.5, expr: t > tParis ? 'proud' : 'confident', outfit: { tee: '#E9E2D0', teeD: '#C9C0AA', gear: false, phones: false, hair: 'short', hairCol: '#6A6E76', mustache: true, coat: '#3B3026', cravat: true }, ...standLegs(24), blink: blinkAt(t, 2.6, 2) };
     pz.armR = G.reach(pz, 'R', [-330, -260]); pz.handR = 'point';
     w += G.draw(pz);
@@ -434,7 +436,7 @@
     const a1 = win(t, wordT('x8', 'scala') - 0.1, wordT('x8', 'scala') + 0.2), a2 = win(t, wordT('x8', 'elevator') - 0.1, wordT('x8', 'elevator') + 0.2), merge = io(win(t, S('x9') + 0.5, S('x9') + 1.1 + 0.1));
     let ov = label('CHARLES SEEBERGER', 520, 240, show(t, wordT('x7', 'charles') - 0.1, S('p1') - 0.3), { size: 44 });
     ov += big('FLAT STEPS', 1300, 300, show(t, wordT('x7', 'flat') - 0.1, tName + 0.3), '#FFFFFF', 90);
-    if (merge < 0.5) ov += `<g opacity="${f(1 - 2 * merge)}">` + big('SCALA', 960, 600, a1, '#FFD21F', 120) + big('+', 1250, 600, a1 * a2, '#FFFFFF', 120) + big('ELEVATOR', 1590, 600, a2, '#FFFFFF', 120) + '</g>';
+    if (merge < 0.5) ov += `<g opacity="${f(1 - 2 * merge)}">` + big('SCALA', 680, 600, a1, '#FFD21F', 120) + big('+', 960, 600, a1 * a2, '#FFFFFF', 120) + big('ELEVATOR', 1350, 600, a2, '#FFFFFF', 120) + '</g>';
     ov += big('ESCALATOR', 1300, 600, win(merge, 0.5, 1), '#FFD21F', 150) + big('1st PRIZE · PARIS 1900', 1300, 860, show(t, wordT('x9', 'first') - 0.1, S('p1') - 0.3), '#FFFFFF', 76);
     return { world: w, cam, lights: [[300, -1500, 2200, 0.85, '#FFE2B0']], bg: '#2E3A5C', dark: 0.22, tint: '#140E08', ov };
   }
@@ -442,7 +444,7 @@
   // ---------------- Otto's reaction bubble (owner: more personality/engagement; Otto reacts to the big facts) ----------------
   let REACT = null;
   function reaction(t) {
-    if (!REACT) REACT = [['m5', 'upside', 'shocked'], ['m7', 'half', 'suspicious'], ['t1', 'why', 'curious'], ['g4', 'stops', 'surprised'], ['g8', 'stops', 'unimpressed'], ['s1', 'wrong', 'suspicious'], ['s6', '30', 'shocked'], ['r4', 'hong', 'curious'], ['x1', 'scarier', 'worried'], ['x4', '75', 'surprised']].map(([l, w, e]) => [wordT(l, w), e]);
+    if (!REACT) REACT = [['m5', 'upside', 'shocked'], ['m7', 'half', 'suspicious'], ['t1', 'why', 'curious'], ['g4', 'stops', 'surprised'], ['s1', 'wrong', 'suspicious'], ['s6', '30', 'shocked'], ['r4', 'hong', 'curious'], ['x1', 'scarier', 'worried'], ['x4', '75', 'surprised']].map(([l, w, e]) => [wordT(l, w), e]);
     const r = REACT.find(([t0]) => t > t0 - 0.1 && t < t0 + 1.8); if (!r) return '';
     const [t0, expr] = r, k = sp(win(t, t0 - 0.1, t0 + 0.3), 0.7) * (1 - io(win(t, t0 + 1.45, t0 + 1.8))); if (k <= 0.01) return '';
     const p = { x: 0, y: 0, s: 1, dir: 1, face: 0.35, expr, blink: 0, look: [0.4, -0.1], outfit: OTTO, ...standLegs(24), headTilt: 0.05 * Math.sin(t * 9) };
