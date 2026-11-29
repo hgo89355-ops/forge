@@ -5,7 +5,7 @@ import json, re, numpy as np, soundfile as sf
 SR = 48000
 T = json.load(open('audio/lines_timing.json'))
 W = json.loads(re.search(r'window\.LL_WORDS=(\[.*?\]);', open('words.js').read(), re.S).group(1))
-END = T['e10'][1] + 0.6
+END = T['e8'][1] + 0.1
 out = np.zeros(int(SR * (END + 1))); bed = np.zeros_like(out); rng = np.random.default_rng(7)
 def at(line, word):
     ws = [w for w in W if w['line'] == line]
@@ -66,24 +66,18 @@ def pant(d=1.2):
         i = int(k*0.32*SR); out[i:i+len(n)] += n[:len(out)-i]
     return out
 
-# ---------- the mall ride (2D) + x-ray
-add(hum(T['e2'][0] + 0.3, 60, 1.0), 0.0, 1.0)
-for k in range(int(T['e2'][0] / 0.8)): add(clack() * 0.35, 0.3 + k * 0.8, 0.5)          # steps passing the comb plate
-add(whoosh(0.5), at('e2', 'steps') - 0.2, 0.8); add(ting(1800), at('e2', 'upside') - 0.05, 0.6)
-add(slosh(), at('e2', 'upside'), 0.9); add(pop(), at('e2', 'down'), 0.5)
+## ---------- hook: the ride + the x-ray (Otto doesn't notice); hum runs the whole video so the loop seam is seamless
+add(hum(END + 0.5, 60, 1.0), 0.0, 1.0)
+for k in range(int(END / 0.8)): add(clack() * 0.3, 0.3 + k * 0.8, 0.45)            # steps passing the comb plate, all the way
+add(whoosh(0.5), at('h0', 'upside') - 0.35, 0.8); add(ting(1800), at('h0', 'upside'), 0.5); add(slosh() * 0.4, 1.2, 0.4)
 add(whoosh(0.6), T['e3'][0] - 0.6, 1.0)                                                    # dive into the cutaway
-# ---------- 3D cutaway: machine hum, wheel ticks, gear clank, flip clunks
-add(hum(T['e9'][0] - T['e3'][0], 48, 1.4), T['e3'][0] - 0.2, 1.0)
+# ---------- 3D cutaway
+add(hum(T['e8'][0] + 1.5 - T['e3'][0], 48, 1.4), T['e3'][0] - 0.2, 1.0)
 for k in range(8): add(metal_tick(2200 + 80 * k, 0.06), at('e3', 'wheels') + k * 0.09, 0.25)
 for w_ in [('e3b', 'track'), ('e4', 'flat'), ('e5', 'floor')]: add(pop(), at(*w_), 0.45)
-for k in range(10): add(clack() * 0.6, at('e6', 'gear') + k * 0.22, 0.45)                   # gear teeth
-add(thud(70, 0.4, 1.0), at('e7', 'upside'), 0.7); add(thud(80, 0.35, 1.0), at('e8', 'flips'), 0.8); add(ting(2600), at('e8', 'next'), 0.4)
-# ---------- payoff: the leap off the top + coffee on the head
-tJ = at('e9', 'jumps') - 0.05
-for k in range(3): add(clack() * 0.35, T['e9'][0] - 0.1 + k * 0.4, 0.5)
-add(whoosh(0.6), tJ, 1.0); add(thud(65, 0.45, 1.3), tJ + 0.62, 1.0)                        # leap + superhero landing
-add(whoosh(0.3), at('e9b', 'just'), 0.5); add(slosh(), at('e9b', 'case'), 1.0); add(thud(140, 0.15, 1.0), at('e9b', 'case'), 0.6)   # splat
-add(hum(END - T['e9'][0], 60, 0.7), T['e9'][0] - 0.1, 1.0)
-out = out / max(1e-6, np.abs(out).max()) * 0.8
+for k in range(10): add(clack() * 0.6, at('e6', 'gear') + k * 0.22, 0.45)
+add(thud(70, 0.4, 1.0), at('e7', 'upside'), 0.7); add(thud(80, 0.35, 1.0), at('e8', 'flips'), 0.8)
+add(whoosh(0.4), at('e8', 'comes') - 0.15, 0.7)                                             # back to the mall
+ut = out / max(1e-6, np.abs(out).max()) * 0.8
 sf.write('audio/sfx.wav', out.astype(np.float32), SR)
 print('sfx', round(len(out) / SR, 2), 's')

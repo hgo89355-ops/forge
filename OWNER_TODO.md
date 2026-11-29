@@ -33,3 +33,8 @@
 
 - Ad categories (owner 2026-11-28: no haram ads): blocking ad categories lives in AdSense, a money account our rules say
   I never touch — the owner must do it himself, and only once the channel is monetized (YPP). Not monetized = no control.
+
+## ViewMax voice credits ran out (2026-11-29)
+- The ViewMax account hit 0 credits while recording the escalator Short (the 3 lines needed were saved). New voice lines
+  need credits again — your decision (rule: Claude spends no money). Until then: free local Kokoro voice, or wait for
+  the plan's monthly credits.

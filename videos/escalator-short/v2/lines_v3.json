@@ -1,0 +1,95 @@
+[
+ {
+  "id": "e1",
+  "say": "Otto has ridden this escalator a thousand times,",
+  "gap": 0.11,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e1b",
+  "say": "and he has no idea what's under his feet.",
+  "gap": 0.27,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e2",
+  "say": "About HALF the steps are upside DOWN!",
+  "gap": 0.32,
+  "voice": "liam",
+  "tempo": 1.1,
+  "clip": "e2c"
+ },
+ {
+  "id": "e3",
+  "say": "Every step has two pairs of wheels,",
+  "gap": 0.11,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e3b",
+  "say": "and each pair rolls on its own hidden track.",
+  "gap": 0.27,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e4",
+  "say": "On the slope, the tracks stay at different heights, so your step stays flat.",
+  "gap": 0.32,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e5",
+  "say": "At the top, they come together, and the steps flatten into a floor.",
+  "gap": 0.27,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e6",
+  "say": "Then a big gear pulls the chain around,",
+  "gap": 0.11,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e7",
+  "say": "and your step rides back underneath, upside down.",
+  "gap": 0.32,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e8",
+  "say": "At the bottom, it flips back over, and comes up for the next ride.",
+  "gap": 0.36,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e9",
+  "say": "So now, Otto jumps off at the top.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.1,
+  "clip": "e9n"
+ },
+ {
+  "id": "e9b",
+  "say": "Just in case.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.1
+ },
+ {
+  "id": "e10",
+  "say": "Heh.",
+  "gap": 0.27,
+  "voice": "liam",
+  "tempo": 1.1
+ }
+]

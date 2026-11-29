@@ -134,6 +134,8 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 ## Shorts speed + payoffs (owner 2026-11-29, escalator Short)
 - **Shorts narration: ViewMax Liam at speed 1.1, then ×1.1 again (atempo)** ≈ 1.2× natural; pauses ×0.9. The 1.1× recording
   alone still felt slow to the owner.
-- **Comedy payoffs must be a real gag tied to what we just explained**, not a mild "he takes the stairs". Good pattern:
-  the character overreacts to the new knowledge (Otto, scared of the flipping steps, leaps off the top like an action hero —
-  then his coffee lands on his head: "Just in case." + "Heh."). Physical, visual, quick, and it lands on the last word.
+- ~~Overreaction gag (leap + coffee on head)~~ → owner found it cringy; see "No slapstick payoffs" below.
+- **No slapstick payoffs** (owner 2026-11-29: the leap + coffee-on-head gag was "cringy"). Prefer dry irony and loops:
+  the viewer now knows something the character doesn't (Otto rides on, oblivious, while the x-ray shows the steps).
+- **Shorts must truly loop**: the last sentence finishes in the first one ("…who has no idea that" → "half the steps on
+  this escalator are upside down right now") AND the last frame = the first frame (same shot, same motion).

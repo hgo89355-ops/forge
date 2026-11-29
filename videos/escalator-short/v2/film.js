@@ -5,10 +5,11 @@
   const { f, clamp01, win, lerp, io, o3, sp, bump, noise, blinkAt } = H.util;
   const { R, Pth, Circ, Txt, gait, standLegs, label, view, lighting, speedLines } = H;
   const INK = '#121317', W = 1080, HH = 1920;
-  const END = T.e10[1] + 0.6;
+  const END = T.e8[1] + 0.1;   // the last word runs straight into the first line (loop)
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
-  const SHOTS = [['ride', 0, S('e2') - 0.15], ['xray', S('e2') - 0.15, S('e3') - 0.2], ['cut3d', S('e3') - 0.2, S('e9') - 0.12], ['jump', S('e9') - 0.12, T.e10[1] + 0.08], ['loop', T.e10[1] + 0.08, END]];   // loop: the last frames = the first frames (sneakers on the moving steps)
+  const tBack = () => wordT('e8', 'comes') - 0.12;
+  const SHOTS = [['ride', 0, S('e3') - 0.2], ['cut3d', S('e3') - 0.2, wordT('e8', 'comes') - 0.12], ['ending', wordT('e8', 'comes') - 0.12, END]];
   window.FILM = { SHOTS, END, T };
 
   // ---------------- 2D: the mall escalator (side view) ----------------
@@ -85,7 +86,7 @@
   function ottoOnStep(tt) { const x = OTTO_X0 + tt * SPEED; return { x: x + SD / 2, y: lineY(x) }; }
   function drawOttoRide(tt, expr, extra = {}) {
     const q = ottoOnStep(tt);
-    const p = Object.assign({ x: q.x, y: q.y, s: 1, dir: 1, face: 0.55, expr, blink: blinkAt(tt, 2.6), outfit: OTTO, ...standLegs(24) }, extra);
+    const p = Object.assign({ x: q.x, y: q.y, s: 1, dir: 1, face: 0.55, expr, blink: blinkAt(tt, 2.6), outfit: OTTO, ...standLegs(24) }, extra); delete p.cupDy;
     p.armL = G.reach(p, 'L', [q.x + 40, lineY(q.x + 40) - 236]); p.handL = 'grip';          // left hand resting on the handrail
     const cupAt = [q.x + 78, q.y - 232 + (extra.cupDy || 0)];
     p.armR = G.reach(p, 'R', [cupAt[0] - 2, cupAt[1] - 4]); p.handR = 'grip';
@@ -104,102 +105,26 @@
   }
   const lights2d = (camx) => [[200, -2600, 1400, 0.7, '#FFE2A0'], [1400, -2600, 1400, 0.7, '#FFE2A0'], [2600, -2600, 1400, 0.7, '#FFE2A0'], [-800, -2600, 1200, 0.6, '#FFE2A0']];
 
-  function sceneRide(t) {
-    const tt = t + 6;                              // he's already mid-ride at the start
-    const q = ottoOnStep(tt);
-    const look = win(t, wordT('e1b', 'under') - 0.3, wordT('e1b', 'under') + 0.1);
-    const expr = t < wordT('e1', 'thousand') ? 'unimpressed' : t < S('e1b') - 0.1 ? 'unimpressed' : look > 0.5 ? 'curious' : 'unimpressed';
-    let w = mallBack(t, q.x) + riders(tt) + escalator(tt, 0);
-    w += drawOttoRide(tt, expr, { look: look > 0.5 ? [0.6, 1] : [0.6, 0], face: 0.55, headTilt: 0.12 * look });
-    // vidIQ pattern (escalator outliers 31×/24×/12×): open on ONE small visible detail — the moving steps under his sneakers —
-    // then tilt up to Otto's bored face as the story starts (frame 1 already moves; no static title card)
-    const up = io(win(t, 0.5, 1.7));
-    const cam = { cx: q.x + lerp(70, 0, up), cy: lerp(q.y + 10, q.y - 330, up), z: lerp(3.4, 1.5, up) };
-    return { world: w, cam, lights: lights2d(), bg: '#3A3346', dark: 0.28, tint: '#140E08' };
-  }
-  function sceneXray(t) {
-    const t0 = S('e2') - 0.15, tt = t + 6, q = ottoOnStep(tt);
-    const xr = io(win(t, wordT('e2', 'steps') - 0.2, wordT('e2', 'upside') - 0.1));
-    const jump = bump(t, wordT('e2', 'upside') - 0.05, wordT('e2', 'upside') + 0.55);
-    let w = mallBack(t, q.x) + escalator(tt, xr) + riders(tt);
-    w += drawOttoRide(tt, xr > 0.5 ? 'bugeyed' : 'surprised', { bob: -70 * jump, look: [0.3, 1], face: 0.35, tilt: 18 * Math.sin(t * 18) * jump, slosh: jump, armLift: 1 });
-    if (xr > 0.3) w += label('UPSIDE DOWN', q.x + 160, q.y + 260, xr, { size: 52, color: '#E0393E' });
-    // pull back to show the x-ray, then dive into the truss (toward the 3D cutaway)
-    const dive = win(t, S('e3') - 0.75, S('e3') - 0.2);
-    let cam = { cx: lerp(q.x, q.x - 60, io(win(t, t0, t0 + 0.6))), cy: lerp(q.y - 330, q.y - 120, io(win(t, t0, t0 + 0.6))), z: lerp(1.5, 1.05, io(win(t, t0, t0 + 0.6))) };
+  // ONE ride scene for the start (tr = t ≥ 0) and the end (tr = t − END < 0): at tr → 0 both are the same frame → seamless loop.
+  // Otto rides up bored, sipping coffee, completely unaware; the x-ray shows the upside-down steps right under him.
+  function sceneRide(tr, xr, dive) {
+    const tt = tr + 6, q = ottoOnStep(tt);
+    const up = tr >= 0 ? io(win(tr, 0.5, 1.7)) : 1 - io(win(tr, -1.4, -0.12));    // sneakers close-up ↔ Otto
+    const sip = bump(tr, 1.0, 1.9) + bump(tr, -2.6, -1.7);
+    let w = mallBack(tr, q.x) + escalator(tt, xr) + riders(tt);
+    w += drawOttoRide(tt, 'unimpressed', { cupDy: -150 * sip, face: 0.55, look: [0.6, -0.1 * sip], blink: blinkAt(tt, 2.6) });
+    if (xr > 0.3) w += label('UPSIDE DOWN', q.x + 180, q.y + 300, xr, { size: 52, color: '#E0393E' });
+    let cam = { cx: q.x + lerp(70, 0, up), cy: lerp(q.y + 10, q.y - 330, up) + 120 * xr * up, z: lerp(3.4, 1.5, up) * lerp(1, 0.82, xr * up) };
     if (dive > 0) cam = { cx: lerp(cam.cx, q.x + 100, io(dive)), cy: lerp(cam.cy, q.y + 200, io(dive)), z: cam.z * Math.pow(6, dive * dive) };
-    return { world: w, cam, lights: lights2d(), bg: '#3A3346', dark: 0.28, tint: '#140E08', flash: win(t, S('e3') - 0.3, S('e3') - 0.2) };
-  }
-  // stairs payoff: escalator (left) full of happy riders, Otto stomps up the stairs (right), wheezing at the top
-  function sceneStairs(t) {
-    const t0 = S('e9') - 0.12, tTop = S('e10') - 0.25;
-    const tt = t + 3;
-    let w = mallBack(t, 0) + escalator(tt, 0);
-    // riders behind (on the escalator): one right beside Otto, relaxed, sipping coffee; one further ahead
-    const X0 = 520, dist = Math.min(tTop - t0, Math.max(0, t - t0)) * SPEED * 1.35;   // Otto climbs about as fast as the escalator — and it shows
-    const rx = X0 + 200 + (t - t0) * SPEED * 1.35 * (t < tTop ? 1 : 0.4) + (t > tTop ? (tTop - t0) * SPEED * 1.35 * 0.6 : 0);
-    [[rx, SHOP1, 'confident', true], [rx + 560, SHOP2, 'neutral', false]].forEach(([x, out, ex, coffee], i) => {
-      const y = lineY(x - 50); const p = { x, y, s: 1, dir: 1, face: 0.45, expr: ex, outfit: out, ...standLegs(24), blink: blinkAt(t, 2.2 + i, i) };
-      p.armL = G.reach(p, 'L', [x + 40, lineY(x + 40) - 236]); p.handL = 'grip';
-      if (coffee) { const sip = bump(t, tTop - 0.1, tTop + 0.7); const ca = [x + 60 - 20 * sip, y - 232 - 110 * sip]; p.armR = G.reach(p, 'R', ca); p.handR = 'grip'; w += G.draw(p) + cup(ca[0], ca[1] + 28, 0.9, -25 * sip) + G.drawHands(p); }
-      else w += G.draw(p);
-    });
-    // the stairs in front: same slope, solid side panel (hides the escalator truss)
-    let st = Pth(`M-300,60 L0,60 L${f(RUN)},${f(-RISE + 60)} L${f(RUN + 400)},${-RISE + 60} L${f(RUN + 400)},${-RISE + 700} L-300,700Z`, '#B8AC9E', 7);
-    for (let k = 0; k < 18; k++) { const x = k * SD, y = lineY(x); st += Pth(`M${f(x)},${f(y + 2)} L${f(x + SD)},${f(y + 2)} L${f(x + SD)},${f(y - SD * TAN + 2)} L${f(x + SD)},${f(y + 60)} L${f(x)},${f(y + 60)}Z`, '#CFC4B6', 7) + `<path d="M${f(x + 4)},${f(y + 6)} L${f(x + SD - 4)},${f(y + 6)}" stroke="#E6DDD0" stroke-width="8"/>`; }
-    w += st;
-    // Otto: stomps up, glaring at the escalator; at the top he's bent over, wheezing
-    const sx = X0 + dist, sy = lineY(Math.floor(sx / SD) * SD);
-    const p = gait(dist, 'walk', t, { x: sx, y: sy, s: 1, dir: 1, face: 0.2, look: [-0.6, -0.4], expr: t < tTop ? 'annoyed' : 'embarrassed', outfit: OTTO });
-    p.lean = 0.14;
-    if (t > tTop) { Object.assign(p, standLegs(30), { crouch: 0.3, lean: 0.38, face: 0.3, look: [0.3, 0.6], bob: Math.sin(t * 14) * 6 }); p.armR = G.reach(p, 'R', [sx + 60, sy - 140]); p.armL = G.reach(p, 'L', [sx + 30, sy - 140]); p.handR = p.handL = 'grip'; }
-    w += G.draw(p);
-    if (t > tTop) for (let k = 0; k < 3; k++) { const a = ((t * 2 + k / 3) % 1); w += Pth(`M${f(sx + 80 + k * 30)},${f(sy - 420 + a * 60)} q8,14 0,22 q-8,-8 0,-22Z`, '#8FD3FF', 3, `opacity="${f(1 - a)}"`); }
-    const cam = { cx: sx + 120, cy: sy - 280, z: lerp(1.35, 1.65, io(win(t, t0, t0 + 1.2))) };
     return { world: w, cam, lights: lights2d(), bg: '#3A3346', dark: 0.28, tint: '#140E08' };
   }
-  // payoff: now scared of being flipped, Otto rides the last steps crouched and nervous, does a huge action-hero leap off
-  // at the top, lands in a superhero crouch, stands up proud… and his coffee comes down on his head ("Just in case.")
-  function sceneJump(t) {
-    const t0 = S('e9') - 0.12, tLeap = wordT('e9', 'jumps') - 0.05, tLand = tLeap + 0.62, tUp = tLand + 0.45, tCup = wordT('e9b', 'case') + 0.05;
-    const xT = RUN + 70, xL = xT + 470, FL = -RISE;
-    const tt = t + 30;
-    let w = mallBack(t, 0) + escalator(tt, 0);
-    // the shopper riding behind him: sees the leap, jaw drops
-    { const x = xT - 380 - (tLeap - t) * SPEED, y = lineY(Math.min(x, RUN + 300) - 50); const p = { x: Math.min(x, RUN + 300), y: x > RUN + 100 ? FL : y, s: 1, dir: 1, face: 0.5, expr: t > tLeap + 0.1 ? 'shocked' : 'neutral', outfit: SHOP1, ...standLegs(24), blink: blinkAt(t, 2.3) };
-      p.armL = G.reach(p, 'L', [p.x + 40, lineY(p.x + 40) - 236]); p.handL = 'grip'; if (t > tLeap + 0.2) { p.armR = { x: -10, y: -40, bend: 0.2 }; p.handR = 'open'; } w += G.draw(p); }
-    // a man on the upper floor stops and stares
-    { const k = win(t, t0, tLeap + 0.3), x = xL + 520 - 260 * io(k); const p = gait(260 * io(k), 'walk', t, { x, y: FL, s: 1, dir: -1, face: -0.5, outfit: SHOP2, expr: t > tLand ? 'bugeyed' : 'neutral' });
-      if (k >= 1) Object.assign(p, standLegs(26), { bob: 0 }); w += G.draw(p); }
-    let p, cupXY = null, cupRot = 0;
-    if (t < tLeap) {                                   // the last steps: crouched, eyeing the comb plate
-      const x = xT - (tLeap - t) * SPEED, y = lineY(x);
-      p = { x: x + 30, y, s: 1, dir: 1, ...standLegs(26), crouch: 0.35, lean: 0.1, face: 0.7, look: [0.6, 0.7], expr: 'worried', outfit: OTTO, bob: noise(t * 25, 3) * 3 };
-      cupXY = [x + 110, y - 210]; p.armR = G.reach(p, 'R', [cupXY[0] - 2, cupXY[1] - 4]); p.handR = 'grip'; p.armL = { x: -40, y: 60, bend: 0.2 };
-    } else if (t < tLand) {                            // the leap: arms flung up, legs tucked, determined face
-      const u = (t - tLeap) / (tLand - tLeap), x = lerp(xT + 30, xL, u), y = FL - 280 * Math.sin(Math.PI * u);
-      p = { x, y, s: 1, dir: 1, face: 0.6, expr: 'determined', outfit: OTTO, lean: 0.15,
-        legL: { x: -40, y: 110, bend: 0.5 }, legR: { x: 50, y: 100, bend: -0.5 }, armL: { x: -60, y: -120, bend: 0.1 }, armR: { x: 80, y: -110, bend: -0.1 }, handL: 'open', handR: 'open' };
-    } else {                                           // superhero landing → stands up proud → coffee on the head
-      const up = io(win(t, tUp, tUp + 0.35));
-      p = { x: xL, y: FL, s: 1, dir: 1, ...standLegs(lerp(46, 26, up)), crouch: lerp(0.55, 0, up), lean: lerp(0.35, 0, up), face: lerp(0.6, 0.1, up),
-        expr: t > tCup ? 'embarrassed' : up > 0.5 ? 'smug' : 'determined', outfit: OTTO, look: t > tCup ? [0, 0.3] : [0.3, 0] };
-      if (up < 0.5) { p.armR = G.reach(p, 'R', [xL + 90, FL - 8]); p.handR = 'fist'; p.armL = { x: -110, y: 10, bend: 0.2 }; }
-      else if (t < tCup) { p.armR = { x: 40, y: 20, bend: -0.2 }; p.armL = { x: -40, y: 20, bend: 0.2 }; p.handR = p.handL = 'fist'; }   // hands on hips
-    }
-    w += G.draw(p);
-    // the coffee: leaves his hand at the leap, tumbles up, lands upside down on his head on "case"
-    if (t >= tLeap) {
-      const rel = [xT + 140, lineY(xT) - 210], head = [xL + 6, FL - 452];
-      if (t < tCup) { const u = clamp01((t - tLeap) / (tCup - tLeap)); cupXY = [lerp(rel[0], head[0], u), lerp(rel[1], head[1], u) - 700 * Math.sin(Math.PI * u) * (1 - 0.3 * u)]; cupRot = u * 540; }
-      else { cupXY = [head[0], head[1]]; cupRot = 180;
-        for (let k = 0; k < 4; k++) { const a = ((t - tCup) * 1.6 + k / 4) % 1; w += Pth(`M${f(head[0] - 48 + k * 30)},${f(FL - 390 + a * 150)} q7,12 0,20 q-7,-7 0,-20Z`, '#7A4A22', 3, `opacity="${f(1 - a)}"`); } }
-      w += cup(cupXY[0], cupXY[1] + (cupRot === 180 ? 0 : 28), 0.9, cupRot);
-      if (t >= tCup && t < tCup + 0.3) w += Txt(head[0] + 150, FL - 560, 'SPLAT', 64, '#FFFFFF', `stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${f(bump(t, tCup, tCup + 0.3))}"`);
-    } else w += cup(cupXY[0], cupXY[1] + 28, 0.9, 0) + G.drawHands(p);
-    const cx = t < tLeap ? xT : t < tLand ? lerp(xT, xL, io((t - tLeap) / (tLand - tLeap))) : xL;
-    const cam = { cx: cx + 60, cy: FL - 330 + (t < tLeap ? lineY(xT - (tLeap - t) * SPEED) - FL : 0), z: t < tLand ? 1.35 : lerp(1.35, 1.6, io(win(t, tLand, tCup))) };
-    return { world: w, cam, lights: lights2d(), bg: '#3A3346', dark: 0.28, tint: '#140E08' };
+  function sceneHook(t) {
+    const xr = io(win(t, wordT('h0', 'upside') - 0.35, wordT('h0', 'upside') + 0.1)), dive = win(t, S('e3') - 0.75, S('e3') - 0.2);
+    const R = sceneRide(t, xr, dive); R.flash = win(t, S('e3') - 0.3, S('e3') - 0.2); return R;
+  }
+  function sceneEnding(t) {   // the step comes back up right under Otto (x-ray on), then we push into his sneakers = frame 1
+    const tr = t - END, xr = 1 - io(win(t, END - 1.5, END - 0.5));
+    const R = sceneRide(tr, xr, 0); R.flash = 1 - win(t, tBack(), tBack() + 0.15); return R;
   }
 
   // ---------------- 3D: the cutaway ----------------
@@ -264,7 +189,7 @@
     else if (t < t6) { const u = io(win(t, S('e5') - 0.2, S('e5') + 1.6)); c = lerpC([esc.XT - 120, esc.rise - 20, 0, 560, 14, 12], [esc.XT - 60, esc.rise - 20, 0, 460, 22, 18], u); }
     else if (t < t7) { const u = io(win(t, t6, t7)); c = lerpC([esc.XT + 20, esc.rise - 40, -40, 520, 8, 4], [esc.XT + 10, esc.rise - 50, -40, 460, 4, 2], u); }
     else if (t < t8) c = fol(-10, -10, -30, 460, 4, 2);
-    else { const u = io(win(t, t8, S('e9') - 0.2)); c = lerpC([esc.XB + 20, -30, -30, 460, 8, 4], [esc.XB + 60, -10, -30, 520, 12, 8], u); }
+    else { const u = io(win(t, t8, tBack())); c = lerpC([esc.XB + 20, -30, -30, 460, 8, 4], [esc.XB + 60, -10, -30, 520, 12, 8], u); }
     const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180;
     cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); cam.lookAt(c[0], c[1], c[2]);
     r.render(s, cam);
@@ -313,11 +238,11 @@
       const fin = 1 - win(t, sh[1], sh[1] + 0.15); if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fin)}"/>`;
     } else {
       cv.style.display = 'none';
-      const Sx = sh[0] === 'ride' ? sceneRide(t) : sh[0] === 'loop' ? sceneRide(t - END) : sh[0] === 'xray' ? sceneXray(t) : sceneJump(t);
+      const Sx = sh[0] === 'ride' ? sceneHook(t) : sceneEnding(t);
       o += view(Sx.world, Sx.cam, W, HH, Sx.bg) + lighting(Sx.lights, Sx.cam, W, HH, Sx.dark, Sx.tint);
       if (Sx.flash) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(Sx.flash)}"/>`;
     }
-    if (sh[0] !== 'loop') o += captions(t);   // clean loop frames
+    o += captions(t);
     svg.innerHTML = o;
   };
 })();

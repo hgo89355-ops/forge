@@ -2,7 +2,7 @@
 Output words.js: window.LL_WORDS = [{t, s, e, line, y}] and window.LL_LINES = {id: [start, end]}."""
 import json, re
 L = json.load(open('lines.json')); T = json.load(open('audio/lines_timing.json')); W = json.load(open('audio/words_whisper.json'))
-YEL = set('otto thousand idea feet half upside down two wheels hidden track slope different heights flat top together floor gear chain underneath bottom flips stairs'.split())
+YEL = set('otto half upside down right now two wheels hidden track slope different heights flat top together floor gear chain underneath bottom flips idea'.split())
 out = []
 for l in L:
     a, b = T[l['id']]
