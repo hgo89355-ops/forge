@@ -9,7 +9,7 @@ ends ≤ 1 s after the last line, loops.
 | # | Narration (Liam) | Picture | Otto's face |
 |---|---|---|---|
 | 1 | Otto has ridden this escalator a thousand times, and he has no idea what's under his feet. | Mall at night-ish, warm light. Otto rides up holding a coffee, bored. | bored → curious |
-| 2 | Half the steps are UPSIDE DOWN. | The floor turns see-through (X-ray): a row of upside-down steps gliding back beneath him. He jumps, coffee wobbles. | bugeyed shock |
+| 2 | About half the steps are UPSIDE DOWN. | The floor turns see-through (X-ray): a row of upside-down steps gliding back beneath him. He jumps, coffee wobbles. | bugeyed shock |
 | 3 | Every step has two pairs of wheels, and each pair rolls on its own hidden track. | Dive into the 3D cutaway: STEP WHEELS (blue) on track 1, TRAILER WHEELS (light blue) on track 2. | — |
 | 4 | On the slope, the tracks stay at different heights, so your step stays flat. | Push along the incline; spirit-level joke: Otto's coffee stays perfectly level. | smug |
 | 5 | At the top, they come together, and the steps flatten into a floor. | Top landing: tracks converge, steps flatten and slide under the comb plate. | — |
