@@ -179,3 +179,4 @@ review is running. ElevenLabs is now EMPTY until ~Dec 22.
 - 2026-11-29 16:56 (Production chat): Airplane LONG v5 pushed. Voice is Liam, the opening is new, plans are named, Langley crashes are big, the workshop and Flyer are redrawn, and Otto reacts in every chapter. In "yt videos/9 - airplane long" (old v4 in old drafts). SOURCES.md is added. Fresh-eyes review #4 is running.
 
 - 2026-11-29 17:40 (Production chat): Airplane LONG v6 (review #4 picture fixes, readable captions) in "yt videos/9"; v5 → old drafts.
+- 2026-11-29 17:45 (Production chat): Airplane LONG v7 (review #5 bug fixes) in "yt videos/9"; v6 → old drafts. Waiting for owner ✓.

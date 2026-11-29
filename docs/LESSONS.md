@@ -225,3 +225,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-11-29: a camera that follows a moving thing makes it look still (the glider "stood" on the hill for 9 s): for "he did it
   2,000 times" keep the camera wide and fixed so the motion reads. Time every crash so the impact lands on the spoken word
   ("river"), never between frames. Not-yet-spoken caption words at 30% opacity are unreadable on phones: use ~60% + full stroke.
+- 2026-11-29: fresh-eyes reviewers keep finding new things each round (5 rounds on airplane long). Stop after the clear bugs are
+  gone and hand the owner the script-level notes; repeated reviews of the same cut give diminishing returns.

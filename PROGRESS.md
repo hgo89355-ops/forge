@@ -10,7 +10,9 @@
   SOURCES.md written. Fresh-eyes v5: 6/7/6 → v6 picture fixes: monk tests his wings then jumps on "jumped", Lilienthal
   visibly glides down the hill (fixed wide camera), wreck lies on the ground, Langley's machine visibly plunges and hits the
   water on "river" (both tries), lift arrow collapses on "collapses", readable not-yet-spoken caption words, wind-tunnel counter
-  from 1, bird/newspaper/bubbles off faces, 3/4 jumbo jet. Next: fresh-eyes review #5 → owner ✓. Script ideas for the owner
+  from 1, bird/newspaper/bubbles off faces, 3/4 jumbo jet. Review #5 (6/6.5/5) → v7 bug fixes: "1 WING", Leonardo signature inside the frame, closer glider camera + no seam line,
+  edge-cropped wall wheels removed, bigger wing twist, runway under the jumbo-wing comparison, 1969 / 66 YEARS apart, Flyer moves
+  across the frame, Otto sits back in his plane seat. v7 in "yt videos/9". Next: owner ✓. Script ideas for the owner
   (need new voice lines): say why bike makers (balance + steering = control).
 - **2026-11-29 late: Escalator LONG v5** (owner: brandy + coffee cut as unfunny; clipped words fixed by re-cutting every line at real
   silences (recut.py) + word-by-word check; more engaging: Otto reaction bubbles, camera punch-ins, ONE isolated step + level line for
