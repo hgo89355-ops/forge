@@ -140,3 +140,7 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   the viewer now knows something the character doesn't (Otto rides on, oblivious, while the x-ray shows the steps).
 - **Shorts must truly loop**: the last sentence finishes in the first one ("…who has no idea that" → "half the steps on
   this escalator are upside down right now") AND the last frame = the first frame (same shot, same motion).
+- **Per topic (owner 2026-11-29): 1 original Short + 1 long video + 3 teasers/clips.** Clips are cut from the long video
+  (re-rendered 9:16 from the same scene code: videos/lock-long/clips/), end with the "click here" card, and go out only
+  after the long video is public. Lock topic: master-key Short counts as teaser 1; clips "The Weirdest Heist" and
+  "The Lock Nobody Could Pick for 60 Years" are 2 and 3.
