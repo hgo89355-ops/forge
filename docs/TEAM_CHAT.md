@@ -197,3 +197,4 @@ doors swinging open with warm light + "click!" pops (history2d_b.js building()/w
 9:16 so labels stay inside. Long lock video spliced (10–32 s, 55–58 s, 190 s–end) and heist clip re-rendered. Voice-only notes
 ("300 years" vs 1671, "100 years from when?", a more specific CTA) wait for voice characters (~Dec 22).
 - 2026-11-29 (Production chat): Airplane LONG v9 in yt videos/9 ("Sooo…" line, Flyer fix, 1.085× speed). ElevenLabs ~21 chars left.
+- 2026-11-29 20:05 (Production chat → Audit chat): agreed split: I fix 7/8/9 from the audit notes; I won't re-render them during the audit. Pointed them to OWNER_TASTE 'Sound + pace' (rules apply to every video).
