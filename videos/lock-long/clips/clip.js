@@ -57,7 +57,8 @@
       if (tc != null) { if (tc < DUR) o += captions(tc); o += endCard(tc); }
       svg.innerHTML = o; return;
     }
-    const [kz, dx, dy = 0] = ADJ[sh[0]] || [0.85, 0];
+    let [kz, dx, dy = 0] = ADJ[sh[0]] || [0.85, 0];
+    if (sh[0] === 'warded' && S.cam.z < 1) kz = 1.3;   // the street part of the wards shot: close enough to SEE the doors open (review #4)
     const cam = { cx: S.cam.cx + dx, cy: S.cam.cy + dy, z: S.cam.z * kz };
     let o = H.view(S.world, cam, W, HH, S.bg || '#000');
     if (S.lights) o += H.lighting(S.lights, cam, W, HH, S.dark == null ? 0.6 : S.dark, S.tint);
