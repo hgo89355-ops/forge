@@ -77,7 +77,7 @@ def ending(): return ting(1600) * 0.6
 S_ = lambda k: T[k][0]
 # room: quiet night hum; tower: wind, flaps, fall + thud
 add(hum(at('p1', 'built'), 50, 0.5), 0.0)
-add(wind(S_('p3') - at('p1', 'built') + 0.3, 1.2), at('p1', 'built') - 0.1)
+add(wind(S_('p3') - at('p1', 'built') + 0.3, 1.2), at('p1', 'built') - 0.1); add(thud(90, 0.4), S_('p2b') - 0.1, 1.0); add(metal_tick(1200, 0.12), at('p2b', 'leg'), 0.7)
 for k in range(8): add(flapS(), S_('p2') + 0.15 + k * 0.1, 0.8)
 add(whoosh(0.6), S_('p2') + 0.5, 1.0); add(thud(70, 0.5), S_('p2') + 1.3, 1.1)
 # monk: wind on the tower, glide whoosh, landing thud + crack
@@ -85,21 +85,24 @@ add(wind(S_('p7') - S_('p4'), 1.0), S_('p4')); add(whoosh(1.2), S_('p5'), 0.8); 
 # map + ship
 add(waves(S_('t1') - at('p7', 'without') + 0.2), at('p7', 'without') - 0.1); add(stamp(), at('p7', 'weeks'), 0.4)
 # inventors' table: murmur, paper, X-stamps
-add(crowd(S_('g1') - S_('t1'), 0.6), S_('t1')); add(wood(0.4), S_('t2'), 0.6)
-for k in range(4): add(stamp(), S_('t3') + k * 0.18, 0.5)
+add(crowd(S_('t2') - S_('t1'), 0.6), S_('t1')); add(wood(0.4), S_('t2'), 0.6)
+for k in range(10): add(flapS(), S_('t2') + 0.2 + k * 0.22, 0.6)
+add(wind(S_('t3') - S_('t2b'), 1.2), S_('t2b')); add(whoosh(0.6), S_('t3') + 0.6, 0.8); add(thud(70, 0.6), at('t3', 'smashed'), 1.0); add(metal_tick(900, 0.2), at('t3', 'smashed') + 0.05, 0.8)
+for w_ in [('t2', 'weak'), ('t2b', 'wind'), ('t3', 'smashed')]: add(stamp(), at(*w_) + 0.1, 0.5)
+
 # Lilienthal: wind on the hill, the stall, the fall, the WHY sting
 add(wind(S_('l1') - S_('g1'), 1.3), S_('g1')); add(pop(), S_('g3'), 0.5); add(pop(), at('g4', 'two'), 0.5)
-add(whoosh(0.8), S_('g6') - 0.1, 1.0); add(thud(60, 0.6), S_('g7') - 0.2, 1.0); add(ting(900), S_('g8'), 0.5)
+add(whoosh(0.8), S_('g6') - 0.1, 1.0); add(thud(60, 0.6), S_('g7') - 0.2, 1.0); add(ting(900), S_('g8'), 0.5); add(pop(), S_('g8b'), 0.4)
 # Langley: river, catapult twang, splashes, newspaper slam
 add(waves(S_('w1') - S_('l1')), S_('l1')); add(stamp(), at('l1', 'fifty'), 0.7)
 for t0 in (S_('l2') + 0.5, S_('l5') + 0.3): add(buzz(0.25, 220), t0, 0.6); add(whoosh(0.5), t0, 0.7)
 add(splashS(), S_('l3') - 0.05, 1.0); add(splashS(), S_('l6') - 0.1, 1.0); add(stamp(), S_('l4') - 0.05, 0.8)
 # Wrights: sand wind, engine putter, shop clinks, wind-tunnel fan
-add(wind(S_('w2') - S_('w1'), 1.0), S_('w1'))
+
 def putter(d): t = t_(d); return np.sign(np.sin(2*np.pi*14*t)) * lp(rng.standard_normal(len(t)), 4) * 0.25 * np.minimum(1, (d-t)/0.3)
-add(putter(S_('w2') - S_('w1')), S_('w1'), 0.5); add(putter(S_('w9') - S_('w8')), S_('w8'), 0.5)
+add(putter(S_('f1') - S_('w8')), S_('w8'), 0.5)
 add(pop(), at('w4', 'lift'), 0.5); add(buzz(0.3, 110), at('w4', 'control'), 0.5)
-add(hum(S_('w8') - S_('w7'), 90, 0.8), S_('w7')); add(ting(2000), at('w8', 'twelve'), 0.5); add(pop(), S_('w9') + 0.2, 0.5)
+add(hum(S_('w8') - S_('w7'), 90, 0.8), S_('w7')); add(ting(2000), at('w8', 'twelve'), 0.5); 
 # 3D wing: airflow hiss, pops on labels, the stall rumble
 def air(d, k=1.0): t = t_(d); n = rng.standard_normal(len(t)); n = lp(n, 3) - lp(n, 40); return n * np.minimum(1, t/0.4) * np.minimum(1, (d-t)/0.4) * 0.16 * k
 add(air(S_('j1') - S_('f3'), 1.0), S_('f3') - 0.1)
