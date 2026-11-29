@@ -69,3 +69,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-11-28: Long lock video v3 rendered (2:46) and sent to owner; not uploaded. Chapters ready in yt videos/2 - lock long/chapters.txt.
 - 2026-11-28: Long lock video v4 rendered (3:54, Liam voice, no music), reviewed and sent to owner; not uploaded. Chapters updated in yt videos/2 - lock long/chapters.txt.
 - 2026-11-28: Long lock video v5 (3:18, faster, narration-only) + 3 thumbnails made; not uploaded, waiting for owner ✓.
+- 2026-11-29: next video = master-key Short (plan wk1 ②, teases the lock long). Script v1 written; vidIQ check due after the Nov 30 refill.

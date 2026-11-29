@@ -134,3 +134,8 @@
 - v5 final (2026-11-28, late): emotional "Sixteen DAYS!!" (take 6 of 6), Colonel Blood carries the crown in his hands.
   Owner: video approved → saved in "yt videos/2 - lock long/" next to the lock Short; post later once monetization
   features are eligible.
+
+## 2026-11-29 — next video started: master-key Short (teaser for the lock long)
+- videos/master-key-short/SCRIPT.md (v1, ~32 s, 13 shots, Otto finds the janitor's key → 3D master wafer → building
+  re-keyed, Otto locked out) + SOURCES.md. Waiting for owner ✓ on the script + vidIQ outlier check (credits refill
+  2026-11-30 00:15 UTC). Then: Liam voice (ViewMax) → 9:16 build reusing v3 2D rig/sets + lock 3D with a master wafer.
