@@ -201,3 +201,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   take by each line's first word (whisper writes numbers as digits: "300", "16").
 - 1851 hall: "CHUBB"/"BRAMAH" tags at head height read as name tags (Bramah died 1814) → now "CHUBB'S LOCK"/"BRAMAH'S LOCK"
   placards on the table front (history2d_b.js). Long spliced: frames 3288–3745 only (19 s).
+- 2026-11-29: escalator long render ≈ 680 s for 4,191 frames (3D chapters ~250 ms/frame, 2D ~50 ms). Fixing one chapter = delete its
+  frame range and re-run render.cjs (it skips existing frames) → ~30 s, then re-encode.
+- 2026-11-29: big on-screen titles at y < 200 collide with the chapter tag (top-left) in 16:9 → keep titles at y ≥ 250.

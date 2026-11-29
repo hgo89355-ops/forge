@@ -5,6 +5,9 @@
   + "The Lock Nobody Could Pick for 60 Years" (0:50); fresh-eyes review #1 fixes in; calm CTA (cta2); review #2 running.
   Long lock video: 1851 lock placards fixed (spliced). Next for this chat: airplane LONG (videos/airplane-long/, Kokoro
   scratch voice until the owner picks the voice). Team chat: docs/TEAM_CHAT.md.
+- **2026-11-29: Escalator LONG v1 RENDERED (2:20, 8 chapters, loops to the hook) → "yt videos/8 - escalator long/" + chapters.txt; waiting
+  for owner ✓.** Build: videos/escalator-long/v1 (film.js, sfx_long.py; node tools/render.cjs DIR 0 139.691 4 → ./make_video.sh DIR renders/…,
+  ≈ 11 min). Next: thumbnail + title test (vidIQ refill Nov 30), clips/teasers after it's public. Airplane Short v2 (legs + pause fix) done.
 - **2026-11-29: Airplane Short v1 RENDERED (0:33, true loop) → "yt videos/7 - airplane short/", waiting for owner ✓.** Script
   SCRIPT_SHORT_v5.md (owner: open on turbulence). Build: videos/airplane-short/v1 (split_take.py → assemble.py → tools/linewords.py →
   align.py → sfx_air.py → node tools/render.cjs DIR 0 33.391 4 → ./make_video.sh DIR renders/…). Voice = ElevenLabs Liam, one take

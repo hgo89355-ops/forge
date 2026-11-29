@@ -80,3 +80,5 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-11-29: lock clips v3 (re-told stories: "The Thief the King Rewarded" 0:53, "The Lock Nobody Could Pick for 60 Years" 0:46) and the
   master-key teaser now carry the small "FULL VIDEO DOWN HERE ↓" label instead of an end card. Still: post only after the lock long is public.
   Airplane Short script v3 (Otto + pyramids postcard opening) waiting for owner ✓.
+- 2026-11-29: escalator long v1 (2:20) and airplane Short v2 (0:34) finished, waiting for owner ✓ (folders 8 and 7). Airplane long:
+  Clips chat builds it on a Kokoro scratch voice until the owner picks the final voice (ElevenLabs has ~2,970 chars left).

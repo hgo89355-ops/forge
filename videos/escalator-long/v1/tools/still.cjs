@@ -9,8 +9,8 @@ const { chromium } = require('playwright'); const path = require('path');
   const shots = [];
   for (const t of ts) { await p.evaluate((t) => window.renderAt(t), +t); shots.push(await p.screenshot({ type: 'png' })); }
   if (shots.length === 1) require('fs').writeFileSync(out, shots[0]);
-  else { const cols = 2, rows = Math.ceil(shots.length / 2); const q = await b.newPage({ viewport: { width: 1920, height: rows * 540 } });
-    await q.setContent(`<body style="margin:0;display:grid;grid-template-columns:960px 960px">${shots.map((s, i) => `<div style="position:relative"><img width=960 height=540 src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:8px;top:4px;color:#0f0;font:24px monospace">${ts[i]}</span></div>`).join('')}</body>`);
+  else { const cols = 4, rows = Math.ceil(shots.length / 4); const q = await b.newPage({ viewport: { width: 1920, height: rows * 270 } });
+    await q.setContent(`<body style="margin:0;display:grid;grid-template-columns:480px 480px 480px 480px">${shots.map((s, i) => `<div style="position:relative"><img width=480 height=270 src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:8px;top:4px;color:#0f0;font:24px monospace">${ts[i]}</span></div>`).join('')}</body>`);
     await q.screenshot({ path: out }); }
   await b.close();
 })();
