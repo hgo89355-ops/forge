@@ -1,0 +1,100 @@
+[
+ {
+  "id": "k1",
+  "say": "This one key opens every door in Otto's building.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k2",
+  "say": "His door.",
+  "gap": 0.15,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k2b",
+  "say": "His neighbor's.",
+  "gap": 0.15,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k2c",
+  "say": "Even the janitor's closet.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k3",
+  "say": "But his own key only opens one.",
+  "gap": 0.2,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k3b",
+  "say": "So how?",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k4",
+  "say": "Inside every lock, pins sit in pairs.",
+  "gap": 0.2,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k5",
+  "say": "The right key lifts every gap to one line, and it turns.",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k6",
+  "say": "But in these locks, some pins hide a tiny extra piece.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k7",
+  "say": "That makes TWO gaps, so TWO different keys work.",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k8",
+  "say": "His key uses one.",
+  "gap": 0.15,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k8b",
+  "say": "The master key uses the other, and every door in the building shares it.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k9",
+  "say": "So when a master key goes missing, the whole building gets new locks.",
+  "gap": 0.45,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "k9b",
+  "say": "Including Otto's.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ }
+]

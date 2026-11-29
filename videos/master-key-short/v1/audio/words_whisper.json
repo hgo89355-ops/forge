@@ -1,0 +1,602 @@
+[
+{
+"text": "This",
+"start": 0.08,
+"end": 0.26,
+"line": "k1"
+},
+{
+"text": "one",
+"start": 0.26,
+"end": 0.48,
+"line": "k1"
+},
+{
+"text": "key",
+"start": 0.48,
+"end": 0.7,
+"line": "k1"
+},
+{
+"text": "opens",
+"start": 0.7,
+"end": 0.98,
+"line": "k1"
+},
+{
+"text": "every",
+"start": 0.98,
+"end": 1.3,
+"line": "k1"
+},
+{
+"text": "door",
+"start": 1.3,
+"end": 1.48,
+"line": "k1"
+},
+{
+"text": "in",
+"start": 1.48,
+"end": 1.64,
+"line": "k1"
+},
+{
+"text": "Otto's",
+"start": 1.64,
+"end": 1.94,
+"line": "k1"
+},
+{
+"text": "building.",
+"start": 1.94,
+"end": 2.1,
+"line": "k1"
+},
+{
+"text": "His",
+"start": 2.59,
+"end": 2.77,
+"line": "k2"
+},
+{
+"text": "door.",
+"start": 2.77,
+"end": 2.95,
+"line": "k2"
+},
+{
+"text": "his",
+"start": 3.242,
+"end": 3.382,
+"line": "k2b"
+},
+{
+"text": "neighbors.",
+"start": 3.382,
+"end": 3.582,
+"line": "k2b"
+},
+{
+"text": "even",
+"start": 3.896,
+"end": 4.076,
+"line": "k2c"
+},
+{
+"text": "the",
+"start": 4.076,
+"end": 4.196,
+"line": "k2c"
+},
+{
+"text": "janitor's",
+"start": 4.196,
+"end": 4.616,
+"line": "k2c"
+},
+{
+"text": "closet.",
+"start": 4.616,
+"end": 4.796,
+"line": "k2c"
+},
+{
+"text": "but",
+"start": 5.216,
+"end": 5.336,
+"line": "k3"
+},
+{
+"text": "his",
+"start": 5.336,
+"end": 5.456,
+"line": "k3"
+},
+{
+"text": "own",
+"start": 5.456,
+"end": 5.616,
+"line": "k3"
+},
+{
+"text": "key",
+"start": 5.616,
+"end": 5.816,
+"line": "k3"
+},
+{
+"text": "only",
+"start": 5.816,
+"end": 6.016,
+"line": "k3"
+},
+{
+"text": "opens",
+"start": 6.016,
+"end": 6.296,
+"line": "k3"
+},
+{
+"text": "one.",
+"start": 6.296,
+"end": 6.536,
+"line": "k3"
+},
+{
+"text": "So",
+"start": 6.854,
+"end": 7.054,
+"line": "k3b"
+},
+{
+"text": "how?",
+"start": 7.054,
+"end": 7.274,
+"line": "k3b"
+},
+{
+"text": "Inside",
+"start": 7.745,
+"end": 8.085,
+"line": "k4"
+},
+{
+"text": "every",
+"start": 8.085,
+"end": 8.385,
+"line": "k4"
+},
+{
+"text": "lock,",
+"start": 8.385,
+"end": 8.705,
+"line": "k4"
+},
+{
+"text": "pins",
+"start": 9.125,
+"end": 9.225,
+"line": "k4"
+},
+{
+"text": "sit",
+"start": 9.225,
+"end": 9.485,
+"line": "k4"
+},
+{
+"text": "in",
+"start": 9.485,
+"end": 9.585,
+"line": "k4"
+},
+{
+"text": "pairs.",
+"start": 9.585,
+"end": 9.805,
+"line": "k4"
+},
+{
+"text": "The",
+"start": 10.167,
+"end": 10.287,
+"line": "k5"
+},
+{
+"text": "right",
+"start": 10.287,
+"end": 10.447,
+"line": "k5"
+},
+{
+"text": "key",
+"start": 10.447,
+"end": 10.667,
+"line": "k5"
+},
+{
+"text": "lifts",
+"start": 10.667,
+"end": 10.947,
+"line": "k5"
+},
+{
+"text": "every",
+"start": 10.947,
+"end": 11.227,
+"line": "k5"
+},
+{
+"text": "gap",
+"start": 11.227,
+"end": 11.427,
+"line": "k5"
+},
+{
+"text": "to",
+"start": 11.427,
+"end": 11.607,
+"line": "k5"
+},
+{
+"text": "one",
+"start": 11.607,
+"end": 11.767,
+"line": "k5"
+},
+{
+"text": "line,",
+"start": 11.767,
+"end": 12.027,
+"line": "k5"
+},
+{
+"text": "and",
+"start": 12.287,
+"end": 12.407,
+"line": "k5"
+},
+{
+"text": "it",
+"start": 12.407,
+"end": 12.527,
+"line": "k5"
+},
+{
+"text": "turns.",
+"start": 12.527,
+"end": 12.727,
+"line": "k5"
+},
+{
+"text": "But",
+"start": 13.238,
+"end": 13.358,
+"line": "k6"
+},
+{
+"text": "in",
+"start": 13.358,
+"end": 13.478,
+"line": "k6"
+},
+{
+"text": "these",
+"start": 13.478,
+"end": 13.678,
+"line": "k6"
+},
+{
+"text": "locks,",
+"start": 13.678,
+"end": 13.958,
+"line": "k6"
+},
+{
+"text": "some",
+"start": 14.278,
+"end": 14.478,
+"line": "k6"
+},
+{
+"text": "pins",
+"start": 14.478,
+"end": 14.698,
+"line": "k6"
+},
+{
+"text": "hide",
+"start": 14.698,
+"end": 14.918,
+"line": "k6"
+},
+{
+"text": "a",
+"start": 14.918,
+"end": 15.058,
+"line": "k6"
+},
+{
+"text": "tiny",
+"start": 15.058,
+"end": 15.278,
+"line": "k6"
+},
+{
+"text": "extra",
+"start": 15.278,
+"end": 15.558,
+"line": "k6"
+},
+{
+"text": "piece.",
+"start": 15.558,
+"end": 15.838,
+"line": "k6"
+},
+{
+"text": "That",
+"start": 16.264,
+"end": 16.424,
+"line": "k7"
+},
+{
+"text": "makes",
+"start": 16.424,
+"end": 16.584,
+"line": "k7"
+},
+{
+"text": "two",
+"start": 16.584,
+"end": 16.904,
+"line": "k7"
+},
+{
+"text": "gaps,",
+"start": 16.904,
+"end": 17.144,
+"line": "k7"
+},
+{
+"text": "so",
+"start": 17.424,
+"end": 17.604,
+"line": "k7"
+},
+{
+"text": "two",
+"start": 17.604,
+"end": 17.824,
+"line": "k7"
+},
+{
+"text": "different",
+"start": 17.824,
+"end": 18.084,
+"line": "k7"
+},
+{
+"text": "keys",
+"start": 18.084,
+"end": 18.304,
+"line": "k7"
+},
+{
+"text": "work.",
+"start": 18.304,
+"end": 18.544,
+"line": "k7"
+},
+{
+"text": "His",
+"start": 19.012,
+"end": 19.192,
+"line": "k8"
+},
+{
+"text": "key",
+"start": 19.192,
+"end": 19.372,
+"line": "k8"
+},
+{
+"text": "use",
+"start": 19.372,
+"end": 19.592,
+"line": "k8"
+},
+{
+"text": "is",
+"start": 19.592,
+"end": 19.712,
+"line": "k8"
+},
+{
+"text": "1.",
+"start": 19.712,
+"end": 19.892,
+"line": "k8"
+},
+{
+"text": "one.",
+"start": 20.078,
+"end": 20.238,
+"line": "k8b"
+},
+{
+"text": "The",
+"start": 20.658,
+"end": 20.918,
+"line": "k8b"
+},
+{
+"text": "master",
+"start": 20.918,
+"end": 21.158,
+"line": "k8b"
+},
+{
+"text": "key",
+"start": 21.158,
+"end": 21.378,
+"line": "k8b"
+},
+{
+"text": "uses",
+"start": 21.378,
+"end": 21.618,
+"line": "k8b"
+},
+{
+"text": "the",
+"start": 21.618,
+"end": 21.798,
+"line": "k8b"
+},
+{
+"text": "other,",
+"start": 21.798,
+"end": 21.958,
+"line": "k8b"
+},
+{
+"text": "and",
+"start": 22.278,
+"end": 22.418,
+"line": "k8b"
+},
+{
+"text": "every",
+"start": 22.418,
+"end": 22.698,
+"line": "k8b"
+},
+{
+"text": "door",
+"start": 22.698,
+"end": 22.858,
+"line": "k8b"
+},
+{
+"text": "in",
+"start": 22.858,
+"end": 23.018,
+"line": "k8b"
+},
+{
+"text": "the",
+"start": 23.018,
+"end": 23.058,
+"line": "k8b"
+},
+{
+"text": "building",
+"start": 23.058,
+"end": 23.238,
+"line": "k8b"
+},
+{
+"text": "shares",
+"start": 23.238,
+"end": 23.538,
+"line": "k8b"
+},
+{
+"text": "it.",
+"start": 23.538,
+"end": 23.758,
+"line": "k8b"
+},
+{
+"text": "So",
+"start": 24.218,
+"end": 24.398,
+"line": "k9"
+},
+{
+"text": "when",
+"start": 24.398,
+"end": 24.538,
+"line": "k9"
+},
+{
+"text": "a",
+"start": 24.538,
+"end": 24.618,
+"line": "k9"
+},
+{
+"text": "master",
+"start": 24.618,
+"end": 24.898,
+"line": "k9"
+},
+{
+"text": "key",
+"start": 24.898,
+"end": 25.098,
+"line": "k9"
+},
+{
+"text": "goes",
+"start": 25.098,
+"end": 25.298,
+"line": "k9"
+},
+{
+"text": "missing,",
+"start": 25.298,
+"end": 25.618,
+"line": "k9"
+},
+{
+"text": "the",
+"start": 25.938,
+"end": 26.038,
+"line": "k9"
+},
+{
+"text": "whole",
+"start": 26.038,
+"end": 26.238,
+"line": "k9"
+},
+{
+"text": "building",
+"start": 26.238,
+"end": 26.518,
+"line": "k9"
+},
+{
+"text": "gets",
+"start": 26.518,
+"end": 26.698,
+"line": "k9"
+},
+{
+"text": "new",
+"start": 26.698,
+"end": 26.918,
+"line": "k9"
+},
+{
+"text": "locks.",
+"start": 26.918,
+"end": 27.158,
+"line": "k9"
+},
+{
+"text": "including",
+"start": 27.783,
+"end": 28.143,
+"line": "k9b"
+},
+{
+"text": "autos.",
+"start": 28.143,
+"end": 28.423,
+"line": "k9b"
+}
+]
