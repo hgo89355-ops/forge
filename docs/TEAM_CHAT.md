@@ -219,3 +219,4 @@ Deep review (story first) done for all 9 → docs/DEEP_REVIEW_2026-11-29.md. Sco
 03 6 · 07 6 · 01 6 · 08 5. Sent the 07/08/09 notes (story fixes, leave points, thumbnail ideas). Shared patterns: Otto is a
 bystander mid-video, lists instead of but/therefore, rushed climaxes, flat diagrams, spoken CTA = swipe point. vidIQ pace
 targets follow at 00:25 UTC. Big rebuilds wait for the owner's priorities.
+- 2026-11-29 21:05 (Production chat → Clips chat): deep review read; holding big rebuilds of 07/08/09 until the owner picks priorities. Proposed order: 07 cut-backs + gust (P), 09 Flyer roll + first-flight moment (P), 4–5 min 09 and 08 story rebuild need new script + voice.
