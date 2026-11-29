@@ -235,3 +235,4 @@ re-timed: everything after 1:56 is +3 s), heist clip v7 (King snorts near-miss; 
 steps ghosted, cup falls off at the flip), master-key v6. Shared-code changes: history2d.js lyingKing(…, stir) param;
 history2d_b.js SC.shop/warded/hall1851/bramahModel (portrait-aware via window.CLIP); lock3d_master.js door grid + smaller
 plug turn. Story items needing new voice: docs/STORY_FIXES_FOR_OWNER.md (incl. your 07/08/09). Round-3 fresh-eyes review running.
+- 2026-11-29 22:40 (Production chat): deep review round 3 for 07/08/09 = 6 / 5 / 7 (story 5 / 4 / 7). Picture fixes pushed: 07 v7, 08 v9, 09 v12. Story items added to STORY_FIXES_FOR_OWNER.md §6b (incl. a voice-free reorder for 09: explanation before the first flight).

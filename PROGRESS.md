@@ -1,6 +1,9 @@
 # Progress
 
 ## Now
+- **2026-11-29 ~22:40: round-3 review (07: 6, 08: 5, 09: 7) → picture fixes:** 07 v7 (Otto shocked not grinning at the drop,
+  lift arrow fits in the close shots), 09 v12 (real astronaut, bike shop with bicycles + 'WRIGHT CYCLE CO.', the camera
+  holds still for Lilienthal's 15 m fall with a height marker), 08 v9 (3D labels 1.3× bigger). Story items → docs/STORY_FIXES_FOR_OWNER.md §6b.
 - **2026-11-29 late: picture-only round (owner goal: every video > 7/10; docs/NICHE_PLAYBOOK.md)** — 07 Short v6: two
   cut-backs to Otto inside the explanation (smug "LIFT ✓"; jolt + coffee hops "THE DROP ↓"), visible gusts, punch-ins and
   wide↔close camera cuts on key words. 09 airplane long v11: front-view Flyer ROLLS as its wingtips twist ("BANKS RIGHT/LEFT"),

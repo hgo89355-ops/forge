@@ -66,7 +66,7 @@
     const amp = shakeAmp(tr);
     let expr = 'smug', face = 0.45, look = [0.3, 0], headTilt = 0;
     if (tr >= 0) {
-      if (tr < 2.6) { expr = 'panic'; look = [0.1, -0.5]; }
+      if (tr < 2.6) { expr = 'shocked'; look = [0.1, -0.5]; }   // reviewers read 'panic' as a grin
       else if (tr < S('a3') - 0.1) { expr = 'shocked'; look = [0.6, 0]; }
       else { expr = 'suspicious'; face = 0.75; look = [0.9, -0.4]; headTilt = -0.06; }
     } else if (tr > S('a10b') - END) { expr = 'worried'; look = [0.2, -0.5]; face = 0.5; }
@@ -235,7 +235,7 @@
       // hard camera cuts (wide ↔ close) on key words, so no framing is held > 3 s
       const CT = [['a4b', 'curved'], ['a5', 'racing'], ['a5b', 'throws'], ['a6', 'pushes'], ['a7', 'top'], ['a7', 'pressure'], ['a8', 'turbulence'], ['a8b', 'jumps'], ['a9', 'never'], ['a9', 'built']].map(([l, w]) => wordT(l, w) - 0.05);
       const n = CT.filter((x) => t >= x).length;
-      if (n % 2 === 1) { c[3] *= 0.82; c[0] -= 60; c[1] += 25; c[4] += 8; } }
+      if (n % 2 === 1) { c[3] *= 0.9; c[0] -= 50; c[1] += 40; c[4] += 8; } }
     const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180;
     cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); cam.lookAt(c[0], c[1], c[2]);
     r.render(s, cam);

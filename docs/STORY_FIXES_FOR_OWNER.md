@@ -68,6 +68,17 @@ Promise the answer early: "That drop? **It's not what you think.**" (≈ 5 s in)
   Grow it to 4–5 min.
 Both need a new script and voice. The Production chat has a plan; it waits for your "go".
 
+## 6b. Round-3 review of 07/08/09 (21:40): airplane long 7, airplane Short 6, escalator long 5
+- **Airplane long: move the wing explanation BEFORE the first flight** (inside the wind-tunnel scene): "here's why Lilienthal
+  fell → here's how they fixed it → the flight", ending on the flight + Otto's payoff, not on a lecture. The reviewer's leave
+  point is 1:30 ("Here's what they figured out" after the plane has already flown). **This needs NO new voice**: the same
+  recorded lines, re-ordered (≈ 2–3 h of re-timing scenes). Say "go" and the Production chat does it.
+- Airplane long: say Lilienthal's death honestly but gently ("…and he didn't survive.", ~30 chars, new voice).
+- Airplane Short: replace the "Until…" ending with a real last beat (e.g. "Until… [the next jolt; coffee in his face]").
+  The ending picture can be done now; the line change needs voice. (Otto now looks shocked, not grinning, at the drop.)
+- Escalator long: unchanged — the story rebuild (Otto's coin/shoelace + the comb saves him; one trivia fact) needs a new
+  script + voice.
+
 ## 7. Two choices only you can make
 - **Spoken "click here" at the end of the teasers.** You asked for it. All three reviewers called it the moment people
   swipe away, and it breaks the loop. Option: keep the silent "FULL VIDEO: CLICK HERE" tag and end on Otto's deadpan stare.

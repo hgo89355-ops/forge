@@ -172,7 +172,7 @@
   let CUR_T = 0;
   function camSet0(c) { const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180; E.cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); E.cam.lookAt(c[0], c[1], c[2]); }
   const pr = (x, y, z) => { E.v.set(x, y, z).project(E.cam); return [(E.v.x * 0.5 + 0.5) * W, (-E.v.y * 0.5 + 0.5) * HH]; };
-  const lab = (text, p3, bx, by, a, col) => { if (a <= 0.01) return ''; const p = pr(...p3), fs = 44, w = text.length * fs * 0.62 + 46, h = fs + 30, k = 0.75 + 0.25 * sp(a, 0.8);
+  const lab = (text, p3, bx, by, a, col) => { if (a <= 0.01) return ''; const p = pr(...p3), fs = 58, w = text.length * fs * 0.62 + 46, h = fs + 30, k = 0.75 + 0.25 * sp(a, 0.8);
     return `<g opacity="${f(clamp01(a * 2))}"><path d="M${f(bx)},${f(by)} L${f(p[0])},${f(p[1])}" stroke="${INK}" stroke-width="4"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="10" fill="${col || INK}" stroke="${INK}" stroke-width="3"/><g transform="translate(${f(bx)} ${f(by)}) scale(${f(k)})"><rect x="${f(-w / 2)}" y="${f(-h / 2)}" width="${f(w)}" height="${f(h)}" rx="14" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/><text x="0" y="${f(fs * 0.36)}" font-family="Inter" font-weight="900" font-size="${fs}" fill="${col || INK}" text-anchor="middle">${text}</text></g></g>`; };
   const big = (text, x, y, a, col, size = 110) => a <= 0.01 ? '' : `<g transform="translate(${x} ${y}) scale(${f(0.7 + 0.3 * sp(a, 0.8))})" opacity="${f(clamp01(a * 2))}"><text x="0" y="0" font-family="Inter" font-weight="900" font-size="${size}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="18" paint-order="stroke">${text}</text></g>`;
   const show = (t, a, b, fi = 0.25) => win(t, a - fi, a) * (1 - win(t, b - fi, b));

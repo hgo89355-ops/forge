@@ -268,7 +268,10 @@
     const oa = show(t, tO - 0.1, tHill + 0.5);
     let ov = '';
     const after = io(win(t, tFell + 0.3, tFell + 1.0));
-    const cam = t < tTip ? { cx: 420, cy: -920, z: 0.55 } : { cx: lerp(gx, 700, after), cy: lerp(Math.min(gy, 100) - 150, -350, after), z: lerp(0.6, 0.5, after) };
+    let cam = t < tTip ? { cx: 420, cy: -920, z: 0.55 } : { cx: lerp(gx, 700, after), cy: lerp(Math.min(gy, 100) - 150, -350, after), z: lerp(0.6, 0.5, after) };
+    if (t >= tTip) { const hold = io(win(t, tLet - 0.35, tLet + 0.05)), gxL = 600 + 200 * Math.min(tLet - tTip, 2);
+      cam = { cx: lerp(cam.cx, gxL + 250, hold), cy: lerp(cam.cy, -330, hold), z: lerp(cam.z, 0.5, hold) };
+      const ma = win(t, tLet, tLet + 0.3) * (1 - win(t, tFell + 1.5, tFell + 2)); if (ma > 0) w += `<g opacity="${f(ma)}"><path d="M${f(gxL - 250)},-720 L${f(gxL - 250)},200" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="40 24"/><path d="M${f(gxL - 290)},-720 L${f(gxL - 210)},-720 M${f(gxL - 290)},200 L${f(gxL - 210)},200" stroke="#FFFFFF" stroke-width="10"/></g>`; }
     if (gy >= 199 && t < tFell + 1.2) w += dust(gx, 200, win(t, tLet + Math.sqrt(920 / 1100) - 0.05, tLet + Math.sqrt(920 / 1100) + 0.6), 3);
     if (oa > 0) { const po = { x: -1150, y: -790, s: 1, dir: 1, face: 0.6, expr: 'smug', outfit: OTTO, blink: blinkAt(t, 2.5), ...standLegs(24) }; po.armR = G.reach(po, 'R', [po.x + 40, -260]); po.handR = 'point'; w += `<g opacity="${f(oa)}">` + G.draw(po) + G.drawHands(po) + '</g>'; }
     ov += big('OTTO LILIENTHAL', 720, 680, show(t, S('g3') - 0.1, tHill), '#FFFFFF', 90) + big('(ALSO OTTO)', 720, 780, show(t, S('g3'), tHill), '#FFD21F', 70);
@@ -368,6 +371,8 @@
     }
     // the bicycle shop (Dayton, Ohio): the brothers act every beat; Otto watches from the door
     w = R(-2000, -1600, 4000, 1600, '#7A5A3C', 0) + R(-2000, 0, 4000, 600, '#4A3428', 0);
+    { const bike = (bx) => Circ(bx, -95, 88, 'none', 10) + Circ(bx + 210, -95, 88, 'none', 10) + `<path d="M${bx},-95 L${bx + 80},-230 L${bx + 180},-230 L${bx + 210},-95 M${bx + 80},-230 L${bx + 110},-95 L${bx},-95 M${bx + 180},-230 L${bx + 190},-290 M${bx + 160},-290 L${bx + 230},-290 M${bx + 80},-230 L${bx + 70},-270" stroke="#2A2C31" stroke-width="10" fill="none" stroke-linecap="round"/>` + R(bx + 45, -282, 60, 16, INK, 0, 6);
+      w += bike(-1180) + bike(-900) + Txt(-1000, -700, 'WRIGHT CYCLE CO.', 54, '#F4EEDF', 'text-anchor="middle" font-weight="900" letter-spacing="4"'); }   // the bike shop
     w += R(-500, -200, 1000, 30, '#8A6A4A', 6) + R(-470, -170, 24, 170, '#5A4030', 5) + R(446, -170, 24, 170, '#5A4030', 5);   // workbench
     const reading = t < tCtl - 0.2, shocked = t > wordT('w1', 'watching') - 0.2 && t < tCtl;
     const pw = { x: -420, y: 0, s: 1, dir: 1, face: 0.45, expr: reading ? (shocked ? 'shocked' : 'curious') : t > tCtl ? 'determined' : 'curious', outfit: WIL, blink: blinkAt(t, 2.4), ...standLegs(24) };
@@ -520,7 +525,14 @@
     w += Pth('M-4000,0 C-2000,-120 0,40 2000,-60 L5000,0 L5000,1000 L-4000,1000Z', '#9A9AA0', 10);
     const a = win(t, tM + 0.3, tM + 0.8);
     w += `<g opacity="${f(a)}">` + `<path d="M-700,-60 L-700,-700" stroke="#C9CED4" stroke-width="14"/>` + R(-700, -700, 300, 180, '#FFFFFF', 6) + R(-700, -700, 120, 90, '#1E5BFF', 0) + [0, 1, 2, 3].map((k) => R(-580, -700 + k * 45, 180, 22, '#E0393E', 0)).join('') + '</g>';
-    { const pa = { x: -350, y: -40, s: 1, dir: 1, face: 0.4, expr: 'proud', outfit: { tee: '#F4F6F8', teeD: '#C9CED4', gear: false, phones: false, hair: 'bald', hatCol: '#F4F6F8', hat: 'bonnet' }, blink: 0, ...standLegs(28) }; w += `<g opacity="${f(a)}">` + G.draw(pa) + Circ(-350, -330, 95, '#E8C66A', 6, 'opacity="0.85"') + '</g>'; }
+    {   // astronaut: white suit, backpack, helmet with a gold visor
+      const ax = -350, ay = -40, sw = '#F4F6F8';
+      let as = R(ax - 150, ay - 420, 90, 200, '#C9CED4', 7, 16);   // backpack
+      as += R(ax - 80, ay - 190, 60, 190, sw, 7, 22) + R(ax + 10, ay - 190, 60, 190, sw, 7, 22) + R(ax - 92, ay - 30, 84, 40, '#9A9AA0', 6, 12) + R(ax - 2, ay - 30, 84, 40, '#9A9AA0', 6, 12);   // legs + boots
+      as += R(ax - 100, ay - 430, 200, 260, sw, 8, 50) + R(ax - 40, ay - 360, 80, 50, '#C9CED4', 5, 8) + Circ(ax - 22, ay - 335, 7, '#E0393E', 0) + Circ(ax + 2, ay - 335, 7, '#1E5BFF', 0);   // body + chest box
+      as += R(ax - 150, ay - 410, 56, 170, sw, 7, 26) + R(ax + 94, ay - 440, 56, 150, sw, 7, 26);   // arms (right arm waving up)
+      as += Circ(ax, ay - 520, 110, sw, 8) + `<ellipse cx="${ax + 20}" cy="${ay - 515}" rx="78" ry="62" fill="#E8B84A" stroke="${INK}" stroke-width="6"/><ellipse cx="${ax + 0}" cy="${ay - 540}" rx="30" ry="14" fill="#FFF2C0" opacity="0.8"/>`;   // helmet + gold visor
+      w += `<g opacity="${f(a)}">` + as + '</g>'; }
     w += `<g opacity="${f(a)}" transform="translate(250 -120) scale(1.3)">` + `<ellipse cx="0" cy="0" rx="200" ry="70" fill="#7A7A82" stroke="${INK}" stroke-width="6"/>`; for (let k = 0; k < 8; k++) w += R(-170 + k * 44, -40, 26, 80, '#5A5A62', 0); w += '</g>';
     return { world: w, cam: { cx: 300, cy: -500, z: 0.62 }, lights: [[1400, -1600, 3000, 0.6, '#FFFFFF']], bg: '#05070D', dark: 0.1, tint: '#05070D', ov: big('1969', 960, 400, show(t, wordT('j4', 'moon') - 0.3, S('j5') - 0.2), '#FFFFFF', 130) + big('66 YEARS LATER', 960, 230, show(t, tM, S('j5') - 0.2), '#FFD21F', 80) };
   }
