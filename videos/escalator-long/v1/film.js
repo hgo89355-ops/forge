@@ -147,9 +147,11 @@
     const seg = (x1, y1, x2, y2, z) => { const L = Math.hypot(x2 - x1, y2 - y1), m = new THREE.Mesh(new THREE.BoxGeometry(L, 6, 5), brushM); m.position.set((x1 + x2) / 2, (y1 + y2) / 2, z); m.rotation.z = Math.atan2(y2 - y1, x2 - x1); brushes.add(m); };
     for (const z of [-52, 52]) { seg(-60, 30, 20, 30, z); seg(20, 30, esc.run - 20, esc.rise + 30 - 40 * Math.tan(Math.PI / 6), z); seg(esc.run - 20, esc.rise + 30 - 40 * Math.tan(Math.PI / 6) + 20, esc.XT - 20, esc.rise + 30, z); }
     // a little toy car that rides up and jams at the comb (chapter 4)
-    const toy = new THREE.Group(); { const b = new THREE.Mesh(new THREE.BoxGeometry(14, 6, 8), new THREE.MeshStandardMaterial({ color: 0xd7262b, roughness: 0.4 })); b.position.y = 5; toy.add(b);
-      const top = new THREE.Mesh(new THREE.BoxGeometry(7, 4, 7), new THREE.MeshStandardMaterial({ color: 0xd7262b, roughness: 0.4 })); top.position.set(-1, 10, 0); toy.add(top);
-      for (const [dx, dz] of [[-4, -4], [4, -4], [-4, 4], [4, 4]]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 1.6, 12), new THREE.MeshStandardMaterial({ color: 0x222222 })); wh.rotation.x = Math.PI / 2; wh.position.set(dx, 2.2, dz); toy.add(wh); }
+    const toy = new THREE.Group(); {   // Otto's white sneaker (the thing that gets caught at the comb)
+      const sole = new THREE.Mesh(new THREE.BoxGeometry(26, 3, 10), new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.6 })); sole.position.y = 1.5; toy.add(sole);
+      const up = new THREE.Mesh(new THREE.BoxGeometry(18, 8, 9), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })); up.position.set(-3, 7, 0); toy.add(up);
+      const toe = new THREE.Mesh(new THREE.SphereGeometry(5.5, 16, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })); toe.scale.set(1.2, 0.8, 0.9); toe.position.set(8, 4, 0); toy.add(toe);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(12, 1.6, 9.4), new THREE.MeshStandardMaterial({ color: 0x1e5bff, roughness: 0.5 })); stripe.position.set(-2, 6, 0); toy.add(stripe);
       toy.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
     s.add(toy);
     const L = esc.LOOP, P = esc.PITCH;
@@ -220,6 +222,8 @@
     esc.update(sPos / 50, { speed: 50 });
     E.toy.visible = false;
     setStepMats((i) => (i === 0 ? E.hl : null));
+    const solo = t > S('t2') - 0.2 && t < S('t6') - 0.1;   // hide every other step so the one step + its two tracks read clearly
+    esc.steps.forEach((st, i) => { st.visible = !solo || i === 0; });
     const pose = esc.at(((sPos % E.L) + E.L) % E.L);
     E.cupG.visible = false;
     const gb = 0.6 * bump(t, S('t2'), S('t3') + 0.6), gl = 0.6 * bump(t, S('t3') - 0.1, S('t4') + 1.5);
@@ -228,8 +232,7 @@
     const fol = (dx, dy, dz, d, az, el) => [pose.x + dx, pose.y + dy, dz, d, az, el];
     let c;
     if (t < S('t2')) c = lerpC(fol(-30, 10, 0, 700, 10, 10), fol(-20, 5, -10, 420, 32, 14), io(win(t, S('t0') - 0.25, S('t2'))));
-    else if (t < S('t4') - 0.2) c = lerpC(fol(-20, 5, -10, 420, 32, 14), fol(-20, -5, -20, 330, 18, 8), io(win(t, S('t2'), S('t3') + 0.5)));
-    else if (t < t6 - 0.2) c = lerpC(fol(-20, -5, -20, 330, 18, 8), fol(-40, 0, -10, 520, 4, 4), io(win(t, S('t4') - 0.2, S('t4') + 1.2)));
+    else if (t < t6 - 0.2) c = lerpC(fol(-20, 5, -10, 420, 32, 14), fol(-30, -10, -60, 300, 2, 2), io(win(t, S('t2'), S('t2') + 1.0)));   // side-on
     else c = lerpC([esc.XT - 120, esc.rise - 20, 0, 560, 14, 12], [esc.XT - 50, esc.rise - 10, 0, 420, 24, 18], io(win(t, t6 - 0.2, t6 + 3)));
     camSet(c); E.r.render(E.s, E.cam);
     const rot = (v, ang) => [v[0] * Math.cos(ang) - v[1] * Math.sin(ang), v[0] * Math.sin(ang) + v[1] * Math.cos(ang)];
@@ -240,6 +243,8 @@
     o += lab('FRONT WHEELS', [pose.x, pose.y, -52], 520, 230, lw, '#1F4FE0') + lab('BACK WHEELS', [pose.x + tw[0], pose.y + tw[1], -44], 1400, 860, lw, '#E07A10');
     const lt = show(t, wordT('t3', 'track') - 0.1, S('t4') + 0.6);
     o += lab('FRONT TRACK', [pose.x - 60, pose.y - 60 * 0.577 - 6.5, -52], 420, 820, lt, '#1F4FE0') + lab('BACK TRACK', [pose.x - 90, pose.y - 90 * 0.577 - 15.5, -44], 1480, 300, lt, '#E07A10');
+    const lv = show(t, wordT('t4', 'flat') - 0.3, S('t6'));
+    if (lv > 0) { const a = pr(pose.x - 90, pose.y + 12, 0), b = pr(pose.x + 50, pose.y + 12, 0); o += `<g opacity="${f(lv)}"><path d="M${f(a[0] - 120)},${f(a[1])} L${f(b[0] + 120)},${f(a[1])}" stroke="#1E9E57" stroke-width="10" stroke-dasharray="30 16"/></g>`; }
     o += lab('STAYS LEVEL', [pose.x - 22, pose.y + 26, 10], 560, 260, show(t, wordT('t4', 'flat') - 0.1, S('t6')), '#1E9E57');
     o += lab('TRACKS MEET', [esc.XT - 70, esc.rise - 14, -48], 560, 220, show(t, wordT('t6', 'together') - 0.1, tEnd), '#1F4FE0');
     o += lab('FLAT FLOOR', [esc.XT - 90, esc.rise + 14, 0], 1380, 860, show(t, wordT('t6', 'floor') - 0.1, tEnd), INK);
@@ -278,14 +283,14 @@
     o += lab('COMB TEETH', esc.points.comb.toArray(), 1300, 230, show(t, wordT('g3', 'comb') - 0.1, S('g4')), '#C9A21A');
     const st = show(t, tStop - 0.05, tGo);
     o += lab('SAFETY SWITCH', [esc.XT - 20, esc.rise + 10, -48], 560, 240, show(t, tJam, S('g5') - 0.1), '#D7262B');
-    if (E.toy.visible) o += lab('STUCK TOY', E.toy.position.toArray(), 1400, 300, show(t, S('g4') - 0.2, S('g5') - 0.1), '#D7262B');
+    if (E.toy.visible) o += lab("OTTO'S SHOE", E.toy.position.toArray(), 1400, 300, show(t, S('g4') - 0.2, S('g5') - 0.1), '#D7262B');
     if (st > 0) o += `<rect x="20" y="20" width="${W - 40}" height="${HH - 40}" fill="none" stroke="#E0393E" stroke-width="18" opacity="${f(st * (0.6 + 0.4 * Math.sin(t * 14)))}"/>` + big('STOP', 960, 520, st, '#E0393E', 170);
     o += lab('SKIRT BRUSHES', [esc.run * 0.75, esc.rise * 0.75 + 32, 52], 640, 220, show(t, wordT('g5', 'brushes') - 0.1, S('g6')), INK);
     o += lab('YELLOW EDGES', [esc.run * 0.7, esc.rise * 0.7 + 12, 0], 1320, 240, yel, '#C9A21A');
     o += lab('HANDRAIL', esc.points.handrail.toArray(), 600, 220, show(t, wordT('g7', 'handrail') - 0.1, S('s1') - 0.25), INK);
     o += lab('SPEED SENSOR', esc.points.driveGear.toArray(), 1400, 260, show(t, wordT('g8', 'slips') - 0.1, S('s1') - 0.25), '#D7262B');
     const hs = show(t, wordT('g8', 'stops') - 0.05, S('s1') - 0.25);
-    if (hs > 0) o += `<rect x="20" y="20" width="${W - 40}" height="${HH - 40}" fill="none" stroke="#E0393E" stroke-width="18" opacity="${f(hs * (0.6 + 0.4 * Math.sin(t * 14)))}"/>` + big('HANDRAIL TOO SLOW → STOP', 960, 300, hs, '#E0393E', 80);
+    if (hs > 0) o += `<rect x="20" y="20" width="${W - 40}" height="${HH - 40}" fill="none" stroke="#E0393E" stroke-width="18" opacity="${f(hs * (0.6 + 0.4 * Math.sin(t * 14)))}"/>` + big('HANDRAIL TOO SLOW → STOP', 960, 840, hs, '#E0393E', 80);
     return o;
   }
 
@@ -331,8 +336,8 @@
     w += lane(t + 3.3, 1350, 'stand', 'RIGHT SIDE: STAND', 0, '#1E9E57');
     const cam = { cx: 0, cy: lerp(-150, -200, win(t, S('s1'), S('r1'))), z: lerp(0.36, 0.38, win(t, S('s1'), S('r1'))) };
     let ov = '';
-    ov += big('ONE ESCALATOR, TWO SIDES', 960, 850, show(t, S('s2') - 0.1, S('s3') - 0.1), '#FFFFFF', 70);
-    ov += big('HOLBORN · 2015', 960, 850, show(t, tH, tRes), '#FFFFFF', 90);
+    ov += big('ONE ESCALATOR, TWO SIDES', 960, 520, show(t, S('s2') - 0.1, S('s3') - 0.1), '#FFFFFF', 70);
+    ov += big('LONDON UNDERGROUND · HOLBORN · 2015', 960, 850, show(t, tH, tRes), '#FFFFFF', 90);
     ov += big('+30% MORE PEOPLE', 960, 560, show(t, wordT('s6', '30') - 0.1, tGap), '#FFD21F', 120);
     ov += big('EVERY STEP', 960, 560, show(t, wordT('s8', 'every') - 0.05, S('r1') - 0.25), '#1E9E57', 110);
     return { world: w, cam, lights: [[0, -1800, 4200, 0.85, '#FFF2D0']], bg: '#2A2A30', dark: 0.14, tint: '#140E08', ov };
@@ -350,7 +355,9 @@
       for (let i = 0; i < 12; i++) w += R(-5000 + i * 2400, -2200 - (i % 3) * 600, 1600, 2200 + (i % 3) * 600, ['#C9C0AA', '#B9B19E', '#D9D2C0'][i % 3], 10);
       // the tunnel + escalator
       w += Pth(`M-200,-200 L${f(dx + 200)},${f(dy - 200)} L${f(dx + 200)},${f(dy + 500)} L-200,500Z`, '#2E2A30', 10);
-      w += `<path d="M0,0 L${f(dx)},${f(dy)}" stroke="#B4BAC2" stroke-width="90"/>`;
+      w += `<path d="M0,0 L${f(dx)},${f(dy)}" stroke="#8A8F98" stroke-width="120"/>`;
+      const tan = Math.tan(ang); for (let k = 0; k < 330; k++) { const x = (k / 330) * dx + ((t * 60) % (dx / 330)); const y = x * tan; w += `<path d="M${f(x)},${f(y - 2)} L${f(x + dx / 330)},${f(y - 2)} L${f(x + dx / 330)},${f(y + 36)}" stroke="#5A5F68" stroke-width="5" fill="none"/>`; }
+      w += `<path d="M-200,-240 L${f(dx + 200)},${f(dy - 240)}" stroke="${INK}" stroke-width="26"/><path d="M-200,-240 L${f(dx + 200)},${f(dy - 240)}" stroke="#2A2C31" stroke-width="14"/>`;
       for (let k = 0; k < 120; k++) { const x = (k / 120) * dx, y = x * Math.tan(ang); w += `<circle cx="${f(x + 40)}" cy="${f(y - 330)}" r="22" fill="#FFE9B0" opacity="0.8"/>`; }
       w += R(dx - 400, dy, 4000, 600, '#5A5560', 10) + Txt(dx + 600, dy + 380, 'PLATFORM', 260, '#FFFFFF');
       const p = { x: ox, y: oyy, s: 1, dir: 1, face: 0.6, expr: t > wordT('r2', '740') ? 'shocked' : 'unimpressed', outfit: OTTO, ...standLegs(22), blink: blinkAt(t, 2.6) };
@@ -362,6 +369,7 @@
       let ov = big('MOSCOW · PARK POBEDY', 960, 250, show(t, wordT('r2', 'moscow') - 0.1, tHK - 0.2), '#FFFFFF', 80);
       ov += big('126 m', 1250, 470, show(t, wordT('r2', '126') - 0.1, tHK - 0.2), '#FFD21F', 120) + big('740 STEPS', 1300, 620, show(t, wordT('r2', '740') - 0.1, tHK - 0.2), '#FFD21F', 110);
       ov += big('≈ 3 MINUTES', 1300, 770, show(t, wordT('r3', 'three') - 0.1, tHK - 0.2), '#FFFFFF', 100);
+      const ca = show(t, wordT('r3', 'three') - 0.1, tHK - 0.2); if (ca > 0) { const hand = (t - wordT('r3', 'three')) * 4; ov += `<g transform="translate(1680 520) scale(${f(0.7 + 0.3 * sp(ca, 0.8))})" opacity="${f(ca)}"><circle r="90" fill="#FFFFFF" stroke="${INK}" stroke-width="10"/><path d="M0,0 L${f(70 * Math.sin(hand))},${f(-70 * Math.cos(hand))}" stroke="#E0393E" stroke-width="10" stroke-linecap="round"/><circle r="10" fill="${INK}"/></g>`; }
       if (out > 0.6) { const sx = (ox - cam.cx) * z + W / 2, sy = (oyy - 150 - cam.cy) * z + HH / 2; ov += label('OTTO', sx, sy - 70, win(out, 0.6, 0.9), { size: 36, dot: [sx, sy], color: '#1E5BFF' }); }
       return { world: w, cam, lights: [[dx / 2, -6000, 30000, 0.9, '#FFF2D0']], bg: '#9CC3E8', dark: 0.08, tint: '#140E08', ov };
     }
@@ -371,10 +379,10 @@
     w += Pth('M-3000,900 C-1500,700 -200,-200 800,-600 C1800,-1000 2600,-1500 4000,-1700 L6000,-1700 L6000,1200 L-3000,1200Z', '#5F8A4E', 10);
     for (let i = 0; i < 16; i++) { const x = -2600 + i * 420, y = -600 - i * 70 + (i % 2) * 60; w += R(x, y - 1300 - (i % 4) * 300, 300, 1400 + (i % 4) * 300, ['#E6E0D2', '#CFC8BA', '#D9D2C0', '#BDB6A8'][i % 4], 7); for (let k = 0; k < 6; k++) w += R(x + 40, y - 1220 - (i % 4) * 300 + k * 180, 220, 70, '#9FC3E6', 3); }
     const pts = [[-2400, 700], [-1500, 420], [-700, 60], [100, -330], [900, -640], [1700, -960], [2500, -1290], [3300, -1560]];
-    for (let i = 0; i + 1 < pts.length; i++) { const [a, b] = [pts[i], pts[i + 1]]; w += `<path d="M${a[0]},${a[1]} L${b[0] - 120},${b[1] + 40}" stroke="${INK}" stroke-width="70" stroke-linecap="round"/><path d="M${a[0]},${a[1]} L${b[0] - 120},${b[1] + 40}" stroke="#B4BAC2" stroke-width="54" stroke-linecap="round"/>` + Pth(`M${a[0] - 20},${a[1] - 120} L${b[0] - 100},${b[1] - 80} L${b[0] - 100},${b[1] - 40} L${a[0] - 20},${a[1] - 80}Z`, '#2E8B57', 5); }
+    for (let i = 0; i + 1 < pts.length; i++) { const [a, b] = [pts[i], pts[i + 1]]; w += `<path d="M${a[0]},${a[1]} L${b[0] - 120},${b[1] + 40}" stroke="${INK}" stroke-width="150" stroke-linecap="round"/><path d="M${a[0]},${a[1]} L${b[0] - 120},${b[1] + 40}" stroke="#C9CED4" stroke-width="126" stroke-linecap="round"/>` + Pth(`M${a[0] - 20},${a[1] - 120} L${b[0] - 100},${b[1] - 80} L${b[0] - 100},${b[1] - 40} L${a[0] - 20},${a[1] - 80}Z`, '#2E8B57', 5); }
     const dirUp = t > tUp - 0.15, a = win(t, tHK, tHK + 0.4);
     for (let i = 0; i < 12; i++) { const u = ((t * 0.25 + i / 12) % 1), uu = dirUp ? u : 1 - u, k = Math.min(pts.length - 2, Math.floor(uu * (pts.length - 1))), fr = uu * (pts.length - 1) - k, x = lerp(pts[k][0], pts[k + 1][0], fr), y = lerp(pts[k][1], pts[k + 1][1], fr) - 120;
-      w += `<g transform="translate(${f(x)} ${f(y)}) rotate(${dirUp ? -20 : 160})" opacity="${f(a)}">` + Pth('M-50,-22 L20,-22 L20,-50 L70,0 L20,50 L20,22 L-50,22Z', dirUp ? '#1E9E57' : '#E0A030', 6) + '</g>'; }
+      w += `<g transform="translate(${f(x)} ${f(y)}) rotate(${dirUp ? -20 : 160}) scale(2.2)" opacity="${f(a)}">` + Pth('M-50,-22 L20,-22 L20,-50 L70,0 L20,50 L20,22 L-50,22Z', dirUp ? '#1E9E57' : '#E0A030', 6) + '</g>'; }
     // the sun moves: morning (low, left) → day (high)
     const sunU = win(t, tUp - 0.4, tUp + 0.6);
     w += Circ(lerp(-2600, 600, sunU), lerp(-900, -2600, sunU), 180, '#FFD21F', 8);
@@ -407,7 +415,7 @@
         p.armL = G.reach(p, 'L', [x + 80, ly(x + 80) - 215]); p.handL = 'grip'; w += G.draw(p); });
       // the crowd waiting at the bottom
       for (let i = 0; i < 6; i++) { const p = { x: -1500 + i * 160, y: 0, s: 1, dir: 1, face: 0.45, expr: ['curious', 'neutral', 'surprised'][i % 3], outfit: [VIC, LADY][i % 2], ...standLegs(24), blink: blinkAt(t, 2 + i * 0.3, i) }; w += G.draw(p); }
-      const cam = { cx: lerp(600, 800, win(t, S('x1'), tH)), cy: -700, z: lerp(0.62, 0.5, win(t, S('x2'), tH)) };
+      const cam = { cx: lerp(600, 800, win(t, S('x1'), tH)), cy: -900, z: lerp(0.5, 0.44, win(t, S('x2'), tH)) };
       let ov = big('CONEY ISLAND · 1896', 960, 250, show(t, wordT('x2', '1896') - 0.1, tH - 0.2), '#FFFFFF', 80) + big("JESSE RENO'S MOVING RAMP", 960, 370, show(t, wordT('x2', 'jesse') - 0.1, S('x4')), '#FFD21F', 64);
       ov += label('SLATS, NOT STEPS', 1500, 520, show(t, S('x3') - 0.1, S('x4')), { size: 44 });
       return { world: w, cam, lights: [[800, -2400, 4000, 0.9, '#FFE2B0']], bg: '#F2C9A0', dark: 0.06, tint: '#140E08', ov };
@@ -423,7 +431,7 @@
     w += G.draw(pz);
     if (t > tParis - 0.1) { const a = sp(win(t, tParis, tParis + 0.6), 0.8); w += `<g transform="translate(${-560 + 30} -240) scale(${f(a)})">` + Pth('M-30,0 L-50,90 L-20,70 L0,100 L10,0Z', '#1E5BFF', 4) + Pth('M30,0 L50,90 L20,70 L0,100 L-10,0Z', '#B0262B', 4) + Circ(0, 0, 50, '#FFD21F', 6) + Txt(0, 16, '1st', 40, INK, 'text-anchor="middle"') + '</g>'; }
     const cam = { cx: 300, cy: -420, z: 0.95 };
-    const a1 = win(t, wordT('x8', 'scala') - 0.1, wordT('x8', 'scala') + 0.2), a2 = win(t, wordT('x8', 'elevator') - 0.1, wordT('x8', 'elevator') + 0.2), merge = io(win(t, S('x9') - 0.5, S('x9') + 0.1));
+    const a1 = win(t, wordT('x8', 'scala') - 0.1, wordT('x8', 'scala') + 0.2), a2 = win(t, wordT('x8', 'elevator') - 0.1, wordT('x8', 'elevator') + 0.2), merge = io(win(t, S('x9') + 0.5, S('x9') + 1.1 + 0.1));
     let ov = label('CHARLES SEEBERGER', 520, 240, show(t, wordT('x7', 'charles') - 0.1, S('p1') - 0.3), { size: 44 });
     ov += big('FLAT STEPS', 1300, 300, show(t, wordT('x7', 'flat') - 0.1, tName + 0.3), '#FFFFFF', 90);
     if (merge < 0.5) ov += `<g opacity="${f(1 - 2 * merge)}">` + big('SCALA', 960, 600, a1, '#FFD21F', 120) + big('+', 1250, 600, a1 * a2, '#FFFFFF', 120) + big('ELEVATOR', 1590, 600, a2, '#FFFFFF', 120) + '</g>';

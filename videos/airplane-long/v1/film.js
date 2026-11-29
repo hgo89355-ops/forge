@@ -104,8 +104,9 @@
     // Malmesbury Abbey, ~1010 AD
     const tG = S('p5'), tB = S('p6'), M = 250;
     let w = R(-3000, -4000, 60000, 4000, '#B9CCE6', 0) + R(-3000, 0, 60000, 1000, '#7A9A5A', 0);
-    w += stoneWall(-1000, -200, -5200, 0, '#B7AD9E', '#8A8174', 140, 60) + Pth('M-1100,-5200 L-600,-5900 L-100,-5200Z', '#6E5A4A', 8);   // abbey tower ~21 m
-    const gl = clamp01((t - tG + 0.3) / (tB - tG + 0.3)), gx = lerp(-300, 200 * M * 0.25, gl), gy = lerp(-5200, 0, Math.pow(gl, 1.4));
+    w += stoneWall(-1000, -200, -5200, 0, '#B7AD9E', '#8A8174', 140, 60); for (let k = 0; k < 4; k++) w += R(-1000 + k * 230, -5290, 120, 90, '#B7AD9E', 6);   // abbey tower ~21 m, flat top with battlements
+    for (let i = 0; i < 14; i++) w += `<ellipse cx="${-600 + i * 1100}" cy="${-4300 + (i % 4) * 900}" rx="420" ry="90" fill="#FFFFFF" opacity="0.75"/>`;   // clouds show the glide
+    const gl = clamp01((t - tG + 0.6) / (tB - tG + 0.6)), gx = lerp(-300, 200 * M * 0.25, gl), gy = lerp(-5200, 0, Math.pow(gl, 1.4));
     const landed = t > tB - 0.1;
     const monk = { tee: '#6B4A2E', teeD: '#553A24', gear: false, phones: false, hair: 'bald', hairCol: '#5A3E2B', gown: '#6B4A2E' };
     const pm = { x: landed ? 200 * M * 0.25 : gx, y: landed ? 0 : gy, s: 1, dir: 1, face: 0.5, expr: landed ? 'embarrassed' : (gl > 0.7 ? 'panic' : 'determined'), outfit: monk, blink: 0, ...standLegs(24) };
@@ -114,10 +115,8 @@
     if (!landed) { const hl = G.handPos(pm, 'L'), hr = G.handPos(pm, 'R'); w += featherWing(pm.x - 20, pm.y - 330, hl[0], hl[1], -1, 0) + featherWing(pm.x + 20, pm.y - 330, hr[0], hr[1], 1, 0); }
     w += G.draw(pm);
     if (landed) { const a = win(t, tB, tB + 0.3); w += `<g opacity="${f(a)}">` + R(pm.x + 60, -60, 140, 34, '#F4EEDF', 4, 8) + R(pm.x + 100, -40, 140, 34, '#F4EEDF', 4, 8) + '</g>'; }   // splints
-    // the camera follows the glide, then holds on the landing
-    const z = lerp(0.42, 0.9, win(t, tB - 0.3, tB + 0.3));
-    const cam = { cx: lerp(-500, pm.x + 100, win(t, tM, tG)), cy: lerp(-3300, landed ? -250 : pm.y - 200, win(t, tM + 0.5, tG + 0.4)), z: t < tG ? 0.42 : z };
-    if (t < tM + 0.8) Object.assign(cam, { cx: -500, cy: -4600, z: 0.6 });
+    // the camera follows the monk: on the tower top, down the glide, then holds on the landing
+    const cam = { cx: lerp(-500, pm.x + 120, win(t, tG - 0.4, tG + 0.4)), cy: (landed ? -260 : pm.y - 260), z: lerp(0.6, 0.85, win(t, tB - 0.3, tB + 0.3)) };
     let ov = big('1010 AD · EILMER THE MONK', 960, 230, show(t, tM, tG + 0.3), '#FFFFFF', 76) + big('≈ 200 m', 960, 360, show(t, tG, tB), '#FFD21F', 110) + big('BOTH LEGS BROKEN', 960, 300, show(t, tB, S('p7') - 0.2), '#FFFFFF', 90);
     return { world: w, cam, lights: [[0, -6000, 30000, 0.9, '#FFF2D0']], bg: '#B9CCE6', dark: 0.05, tint: '#140E08', ov };
   }
@@ -261,7 +260,9 @@
       w = R(-4000, -3000, 9000, 3000, '#C9D9EA', 0) + Pth('M-4000,0 C-2000,-160 0,60 2000,-80 C3000,-140 4000,-40 5000,0 L5000,800 L-4000,800Z', '#E9D9AE', 10);
       w += `<path d="M-1200,-5 L2400,-5" stroke="#8A6A4A" stroke-width="10" stroke-dasharray="40 20"/>`;   // launch rail
       w += flyer(fx, fy, -2, 0.7);
-      const pw = { x: fx - 200, y: 0, s: 1, dir: 1, face: 0.5, expr: 'surprised', outfit: WIL, blink: 0, ...gait(u * 300, 'run', t, { dir: 1 }) }; w += G.draw(pw);
+      const lo = { x: fx - 40, y: fy + 40, s: 0.8, dir: 1, face: 0.6, expr: 'determined', outfit: ORV, blink: 0, ...standLegs(10) };
+      w += `<g transform="rotate(-84 ${f(fx - 40)} ${f(fy + 40)})">` + G.draw(lo) + '</g>';   // Orville lying on the lower wing, flying it
+      const pw = { x: fx + 420, y: 0, s: 1, dir: 1, face: 0.5, expr: 'surprised', outfit: WIL, blink: 0, ...gait(u * 300, 'run', t, { dir: 1 }) }; w += G.draw(pw);
       if (t > tFly) { const pa = win(t, tFly + 1.2, tFly + 1.6); w += `<g opacity="${f(pa)}"><path d="M-600,60 L${f(-600 + 1200 * 0.7)},60" stroke="${INK}" stroke-width="8"/>` + Txt(-600 + 420, 140, '120 ft', 90, INK, 'text-anchor="middle"') + '</g>'; }
       cam = { cx: fx + 150, cy: -350, z: 0.62 }; lights = [[0, -2000, 5000, 0.9, '#FFF2D0']]; bg = '#C9D9EA';
       ov = big('9 DAYS LATER', 960, 240, show(t, S('w1'), wordT('w1', 'bicycle')), '#FFD21F', 110) + big('KITTY HAWK · 1903', 960, 240, show(t, wordT('w1', 'bicycle'), tShop), '#FFFFFF', 80);
