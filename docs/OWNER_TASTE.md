@@ -126,3 +126,7 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 **Process**
 - Before sending: watch the render (watch-video skill), then go through this list point by point, and fix what fails.
 - The app's speed buttons can't be changed by us. Make the video itself the right speed instead.
+
+## Teasers (owner 2026-11-29)
+- Teaser Shorts end with on-screen "WATCH THE WHOLE VIDEO HERE" + an arrow pointing at the Related-video link (bottom-left
+  of the Shorts player). Only teasers — never the main Shorts. Teasers are extra posts (2nd post of the day / streak keepers).

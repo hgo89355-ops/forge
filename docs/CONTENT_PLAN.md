@@ -33,10 +33,14 @@ of numbers) and fact-checked; the IQ Short must use real, dated, sourced scores 
 8. **Learn:** 48 h + 7 days after each upload, run channel/POST_LAUNCH_ANALYSIS_PROMPT.md (or vidIQ analytics), log
    what worked in LESSONS.md, and push the next plan toward the winners.
 
-## What a teaser Short looks like
-A complete 25–45 s Short on its own (hook in 1 s, loops), made from ONE striking moment of the coming long video —
-same characters, sets and look, so it costs little extra to build. It never says "watch the full video"; instead
-the long video is attached as the Short's Related video (link shown under it) once it's out.
+## What a teaser Short looks like (owner 2026-11-29: teasers are EXTRA posts)
+A complete 25–45 s Short on its own (hook in 1 s), made from ONE striking moment of a long video — same characters,
+sets and look, so it costs little extra to build (≈ half a day each, ~15 voice credits).
+- **Teasers are filler, not the main Shorts:** post them as a 2nd post on a day (twice-a-day schedule) or when we have
+  no strong new idea, to keep the posting streak. The main Shorts are stand-alone ideas from the formula.
+- **Teasers only:** the last ~1.5 s shows big text **"WATCH THE WHOLE VIDEO HERE"** with an animated arrow pointing
+  down-left at the spot where YouTube shows the Related-video link (just above the title/channel name in the Shorts
+  player). The long video is set as the Short's Related video. Real (non-teaser) Shorts never get this card.
 Example "The Lock Nobody Could Pick for 60 Years": 1790 shop window, sign "200 guineas to whoever picks it" → our thief
 tries… seasons change, his beard grows, still nothing → 1851: a stranger in a top hat walks up… and it clicks open →
 deadpan stare. The long video explains the rest.

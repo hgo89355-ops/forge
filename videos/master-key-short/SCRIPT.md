@@ -4,7 +4,7 @@
 "How One Key Opens Every Door" · "Why the Janitor's Key Opens Your Door"
 **Rules applied (docs/OWNER_TASTE.md):** story hook in the 1st second · narrator only (characters act, never talk) ·
 Liam at ~1.1× · tight pauses (≤ 0.8 s) · one-breath emphasis · faces always show a feeling · props in hands ·
-ends ≤ 1 s after the last line, light "heh" · loops back to the start.
+light "heh" · teaser end card (see CONTENT_PLAN).
 
 | # | Narration (Liam) | Picture | Face |
 |---|---|---|---|
@@ -20,7 +20,8 @@ ends ≤ 1 s after the last line, light "heh" · loops back to the start.
 | 10 | His key uses one. The master key uses the other, and every door in the building shares it. | Split: his key → gaps at line 1; master key → gaps at line 2; zoom out to a wall of doors all lighting up. | — |
 | 11 | So when a master key goes missing, the whole building gets new locks. | Back in the hallway: a locksmith swaps every cylinder, door by door; Otto hides the ring behind his back. | worried |
 | 12 | Including Otto's. | Otto tries his own key on his door: it won't turn. Deadpan → annoyed stare at camera. | annoyed |
-| 13 | Heh. | Locksmith walks off whistling; Otto slumps against his door (loops to the key glint of shot 1). | embarrassed |
+| 13 | Heh. | Locksmith walks off whistling; Otto slumps against his door. | embarrassed |
+| end | — (no voice) | **Teaser end card (last ~1.5 s):** big "WATCH THE WHOLE VIDEO HERE" + an arrow bouncing toward the bottom-left, where YouTube shows the Related-video link (the long lock video). | — |
 
 ~95 words ≈ 32 s at Liam ×1.1.
 
