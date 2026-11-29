@@ -229,6 +229,13 @@
     else if (t < tLift) c = lerpC(c1, c2, io(win(t, tFlow - 0.1, tLift)));
     else if (t < tTurb) c = lerpC(c2, c3, io(win(t, tLift, tTurb)));
     else c = lerpC(c3, c4, io(win(t, tTurb, T3E)));
+    { const KW = [['a5', 'racing'], ['a5b', 'downward'], ['a6', 'pushes'], ['a7', 'top'], ['a7', 'pressure'], ['a8', 'rough'], ['a8b', 'jumps'], ['a9', 'never'], ['a9', 'built']];
+      let kk = 0; KW.forEach(([l, w]) => { const tk = wordT(l, w); kk = Math.max(kk, win(t, tk - 0.05, tk + 0.12) * (1 - io(win(t, tk + 0.12, tk + 0.9)))); });
+      c = c.slice(); c[3] *= 1 - 0.08 * kk;
+      // hard camera cuts (wide ↔ close) on key words, so no framing is held > 3 s
+      const CT = [['a4b', 'curved'], ['a5', 'racing'], ['a5b', 'throws'], ['a6', 'pushes'], ['a7', 'top'], ['a7', 'pressure'], ['a8', 'turbulence'], ['a8b', 'jumps'], ['a9', 'never'], ['a9', 'built']].map(([l, w]) => wordT(l, w) - 0.05);
+      const n = CT.filter((x) => t >= x).length;
+      if (n % 2 === 1) { c[3] *= 0.82; c[0] -= 60; c[1] += 25; c[4] += 8; } }
     const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180;
     cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); cam.lookAt(c[0], c[1], c[2]);
     r.render(s, cam);
@@ -253,6 +260,9 @@
     o += lab('AIR PUSHED DOWN', [700, streamY(700, 105, turb, t), SPAN], 640, 1460, dA, '#1E5BFF');
     if (lA > 0.02) { const base = pr(-60, 40 + wy, SPAN + 30); o += big('LIFT', Math.min(900, base[0] + 190), Math.max(260, base[1] - 260), win(t, wordT('a6b', 'lift') - 0.2, wordT('a6b', 'lift') + 0.2) + 0.6 * win(t, tP, tP + 0.3), '#FFD21F', 110); }
     o += lab('LOW PRESSURE', [UP[28][0], UP[28][1] + 30 + wy, SPAN], 780, 560, pA, '#1E6BFF', 42) + lab('HIGH PRESSURE', [LO[40][0], LO[40][1] - 20 + wy, SPAN], 740, 1450, pA * win(t, wordT('a7', 'pressure'), wordT('a7', 'pressure') + 0.3), '#E06A10', 42);
+    // gusts you can SEE: white swooshes slam into the wing on "rough" and "jumps"
+    [wordT('a8', 'rough') - 0.25, wordT('a8b', 'jumps') - 0.2].forEach((g0) => { const u = (t - g0) / 0.7; if (u > 0 && u < 1) for (let k = 0; k < 5; k++) {
+      const x = -300 + 1500 * u - k * 60, y = 560 + k * 70 + 30 * Math.sin(k * 2.1); o += `<path d="M${f(x - 260)},${f(y)} q130,-50 260,0" stroke="#FFFFFF" stroke-width="${14 - k}" fill="none" stroke-linecap="round" opacity="${f(0.9 * (1 - u))}"/>`; } });
     // (no 'ROUGH AIR' headline: the caption already says it)
     const aB = win(t, wordT('a9', 'built') - 0.15, wordT('a9', 'built') + 0.25);
     o += big('WINGS HOLD 2.5×', 540, 1430, aB, '#FFFFFF', 86) + big("THE PLANE'S WEIGHT", 540, 1545, aB, '#FFD21F', 86);
@@ -277,7 +287,17 @@
   window.renderAt = function (t) {
     const sh = SHOTS.find((x) => t >= x[1] && t < x[2]) || SHOTS[SHOTS.length - 1];
     let o = '';
-    if (sh[0] === 'wing') {
+    const CUTS = [[S('a6b') - 0.1, S('a6b', 1) + 0.3, 'lift'], [S('a8c') - 0.12, S('a8c', 1) + 0.2, 'drop']];
+    const cut = sh[0] === 'wing' ? CUTS.find((c) => t >= c[0] && t < c[1]) : null;
+    if (cut) {
+      cv.style.display = 'none';
+      const Cx = cut[2] === 'drop' ? cabin(t - cut[0], 'open') : cabin(-6, 'end');
+      Cx.cam = { cx: Cx.cam.cx - 30, cy: Cx.cam.cy - 40, z: cut[2] === 'drop' ? 2.25 : 2.1 };
+      o += view(Cx.world, Cx.cam, W, HH, '#1A1822') + lighting(cabinLights, Cx.cam, W, HH, 0.35, '#140E08');
+      const k = sp(win(t, cut[0], cut[0] + 0.25), 0.7);
+      if (cut[2] === 'lift') o += `<g transform="translate(540 330) rotate(-6) scale(${f(0.7 + 0.3 * k)})" opacity="${f(clamp01(k * 2))}"><text x="0" y="0" font-family="Inter" font-weight="900" font-size="130" text-anchor="middle" fill="#FFD21F" stroke="#121317" stroke-width="16" paint-order="stroke">LIFT ✓</text></g>`;
+      else o += `<g transform="translate(540 330) rotate(4) scale(${f(0.7 + 0.3 * k)})" opacity="${f(clamp01(k * 2))}"><text x="0" y="0" font-family="Inter" font-weight="900" font-size="120" text-anchor="middle" fill="#FFFFFF" stroke="#121317" stroke-width="16" paint-order="stroke">THE DROP ↓</text></g>`;
+    } else if (sh[0] === 'wing') {
       if (!E) E = mount3d(cv);
       cv.style.display = 'block'; o += render3d(t);
       const fin = 1 - win(t, sh[1], sh[1] + 0.18); if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fin)}"/>`;

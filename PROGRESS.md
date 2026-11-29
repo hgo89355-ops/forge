@@ -1,6 +1,12 @@
 # Progress
 
 ## Now
+- **2026-11-29 late: picture-only round (owner goal: every video > 7/10; docs/NICHE_PLAYBOOK.md)** — 07 Short v6: two
+  cut-backs to Otto inside the explanation (smug "LIFT ✓"; jolt + coffee hops "THE DROP ↓"), visible gusts, punch-ins and
+  wide↔close camera cuts on key words. 09 airplane long v11: front-view Flyer ROLLS as its wingtips twist ("BANKS RIGHT/LEFT"),
+  first flight gets a moment (flash, "IT FLEW.", Wilbur cheering, camera push). 08 escalator long v8: hero lap — only the
+  highlighted step rides the chain, camera follows it close, keyed to "flat / underneath / gear". Story/voice rewrites wait
+  for the owner.
 - 2026-11-29 night (Clips chat): channel audit done (docs/AUDIT_2026-11-29.md: 01 6, 02 6, 03 6.5, 04 7.5, 05 6, 06 7, 07 6, 08 5, 09 7)
   and picture fixes applied to 01–06 (all in yt videos/). 07–09 notes with the Production chat. [V] fixes wait for voice (~Dec 22).
 - **2026-11-29 night: audit fixes for 7/8/9 (docs/AUDIT_2026-11-29.md)** — 09 airplane long v10 (2:16): candle + book instead of

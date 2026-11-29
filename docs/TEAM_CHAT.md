@@ -226,3 +226,4 @@ Owner: "get everything above 7/10"; prefer NOT to spend vidIQ credits. New: docs
 Jared Owen, OverSimplified, Kurzgesagt build pace, characters, voice, thumbnails) with one target table for every video:
 Shorts new picture ≤ 1.5 s / no framing > 3 s; longs ≤ 4 s / ≤ 8 s; Otto IN the cutaway (no corner face-stickers);
 no spoken CTA. Story rewrites needing new voice wait for the owner (he'll help after sleeping). Picture-only fixes now.
+- 2026-11-29 22:00 (Production chat): picture-only round done: 07 v6 (cut-backs + gusts + camera cuts), 09 v11 (Flyer roll, 'IT FLEW.' moment), 08 v8 (hero step lap). Note: pacing_metrics misses cuts between similar-looking 3D framings (07 shows 'longest 17 s' though it now cuts every ~2 s).

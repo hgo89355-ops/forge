@@ -347,11 +347,15 @@
       w += `<path d="M-1200,-5 L2400,-5" stroke="#8A6A4A" stroke-width="10" stroke-dasharray="40 20"/>`;   // launch rail
       w += `<ellipse cx="${f(fx)}" cy="10" rx="${f(380 - 80 * lift)}" ry="22" fill="#000" opacity="${f(0.25 - 0.1 * lift)}"/>`;   // shadow on the sand
       w += flyer(fx, fy, -2 - 3 * lift, 0.7, 0, true);
-      const pw = { x: fx + 420, y: 0, s: 1, dir: 1, face: 0.5, expr: 'surprised', outfit: WIL, blink: 0, ...gait(u * 300, 'run', t, { dir: 1 }) }; w += G.draw(pw);
-      cam = { cx: lerp(-200, fx + 100, 0.45), cy: -380, z: 0.72 };
+      const tF = wordT('w8', 'flew'), cheer = t > tF;
+      const pw = { x: fx + 420, y: 0, s: 1, dir: 1, face: cheer ? 0.3 : 0.5, expr: cheer ? 'joy' : 'surprised', outfit: WIL, blink: 0, ...gait(u * 300, 'run', t, { dir: 1 }) };
+      if (cheer) { pw.armL = G.reach(pw, 'L', [pw.x - 120, -560]); pw.armR = G.reach(pw, 'R', [pw.x + 120, -560]); pw.handL = 'open'; pw.handR = 'open'; }
+      w += G.draw(pw) + (cheer ? G.drawHands(pw) : '');
+      cam = { cx: lerp(-200, fx + 100, 0.45), cy: -380 - 60 * io(win(t, wordT('w8', 'flew') - 0.3, wordT('w8', 'flew') + 0.6)), z: 0.72 + 0.12 * io(win(t, wordT('w8', 'flew') - 0.3, wordT('w8', 'flew') + 0.6)) };
       for (let k = 0; k < 8; k++) { const sx = fx - 300 - ((t * 500 + k * 90) % 700); w += `<ellipse cx="${f(sx)}" cy="${f(-20 - (k % 3) * 18)}" rx="40" ry="10" fill="#E9D9AE" opacity="${f(0.6 * lift)}"/>`; }   /* sand blowing back */
       lights = [[0, -2000, 5000, 0.9, '#FFF2D0']]; bg = '#C9D9EA';
-      ov = big('9 DAYS AFTER LANGLEY', 960, 230, show(t, tFly, wordT('w8', 'december')), '#FFD21F', 100) + big('DEC 17, 1903 · KITTY HAWK', 960, 230, show(t, wordT('w8', 'december'), wordT('w8', 'twelve')), '#FFFFFF', 80);
+      ov = big('9 DAYS AFTER LANGLEY', 960, 230, show(t, tFly, wordT('w8', 'december')), '#FFD21F', 100) + big('DEC 17, 1903 · KITTY HAWK', 960, 230, show(t, wordT('w8', 'december'), wordT('w8', 'twelve') - 0.3), '#FFFFFF', 80);
+      { const fa = win(t, wordT('w8', 'flew') - 0.05, wordT('w8', 'flew') + 0.12) * (1 - win(t, wordT('w8', 'twelve') - 0.2, wordT('w8', 'twelve'))); if (fa > 0) ov += `<rect width="1920" height="1080" fill="#FFFFFF" opacity="${f(0.5 * (1 - win(t, wordT('w8', 'flew'), wordT('w8', 'flew') + 0.25)))}"/>` + big('IT FLEW.', 620, 640, fa, '#FFD21F', 150, -4); }
       ov += big('12 SECONDS', 960, 240, show(t, wordT('w8', 'twelve'), tJ), '#FFD21F', 110) + big('STEERED, NOT JUST LIFTED ✓', 960, 360, show(t, wordT('w8', 'twelve') + 0.3, tJ), '#1E9E57', 64);
       return { world: w, cam, lights, bg, dark: 0.05, tint: '#140E08', ov };
     }
@@ -377,9 +381,16 @@
     cam = { cx: lerp(-420, -170, win(t, tShop, tTw)) + 40 * Math.sin(t * 0.7), cy: -420, z: lerp(1.15, 1.0, win(t, tShop, tTw)) };
     if (t > tTw - 0.1 && t < tBk) {   // the wing twist: a big wing warping, next to a bird's wingtip doing the same
       const tw = 2 * Math.sin((t - tTw) * 2.6), a = show(t, tTw, tBk);
-      w += `<g opacity="${f(a)}" transform="translate(150 -900)">` + Pth(`M-560,${f(-60 - 70 * tw)} L560,${f(-60 + 70 * tw)} L520,${f(60 + 70 * tw)} L-520,${f(60 - 70 * tw)}Z`, '#EDE2C6', 10)
-        + `<path d="M-560,${f(-60 - 70 * tw)} L-520,${f(60 - 70 * tw)} M560,${f(-60 + 70 * tw)} L520,${f(60 + 70 * tw)}" stroke="#E0393E" stroke-width="14"/>`
-        + Pth(`M-600,${f(-140 - 90 * tw)} l0,-60 l-40,30Z`, '#E0393E', 5) + Pth(`M600,${f(-140 + 90 * tw)} l0,60 l40,-30Z`, '#E0393E', 5) + '</g>';
+      {   // the Flyer seen from the FRONT: the wingtips twist opposite ways and the whole plane ROLLS into a turn
+        const roll = 11 * tw, CR = '#EDE2C6', WD = '#8A6A4A';
+        const wingF = (y) => Pth(`M-640,${f(y - 14 - 34 * tw)} L-380,${y - 14} L380,${y - 14} L640,${f(y - 14 + 34 * tw)} L640,${f(y + 14 + 34 * tw)} L380,${y + 14} L-380,${y + 14} L-640,${f(y + 14 - 34 * tw)}Z`, CR, 8);
+        let fl = wingF(-120) + wingF(80);
+        for (const sx of [-560, -340, -120, 120, 340, 560]) fl += `<path d="M${sx},-106 L${sx},66" stroke="${WD}" stroke-width="8"/>`;
+        fl += Circ(0, 40, 34, '#F4F4F2', 6) + R(-40, 70, 80, 40, '#4A4A50', 5, 10) + `<path d="M-200,94 L-220,200 M200,94 L220,200 M-260,200 L-160,200 M160,200 L260,200" stroke="${WD}" stroke-width="8"/>`;   // Orville's head + skids
+        fl += Pth(`M-660,${f(-170 - 60 * tw)} l0,-50 l-36,26Z`, '#E0393E', 5) + Pth(`M660,${f(-170 + 60 * tw)} l0,50 l36,-26Z`, '#E0393E', 5);   // tip-twist arrows
+        w += `<g opacity="${f(a)}" transform="translate(150 -900) rotate(${f(roll)})">` + fl + '</g>';
+        w += `<g opacity="${f(a)}">` + Txt(150, -560, tw > 0.3 ? 'BANKS RIGHT →' : tw < -0.3 ? '← BANKS LEFT' : 'LEVEL', 64, '#FFFFFF', `text-anchor="middle" stroke="${INK}" stroke-width="8" paint-order="stroke"`) + '</g>';
+      }
       // a gull in a sky circle: its wingtips twist the same way
       w += `<g opacity="${f(a)}" transform="translate(-850 -950)"><clipPath id="birdc"><circle r="300"/></clipPath><circle r="300" fill="#9CC3E8"/><g clip-path="url(#birdc)" transform="rotate(${f(-12 * tw)})">`
         + `<ellipse cx="0" cy="0" rx="120" ry="45" fill="#F4F4F2" stroke="${INK}" stroke-width="7"/>` + Circ(115, -25, 38, '#F4F4F2', 7) + Pth('M148,-28 l44,10 l-44,8Z', '#F2C230', 4) + Circ(124, -34, 6, INK, 0)

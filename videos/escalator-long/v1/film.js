@@ -185,12 +185,19 @@
     // followed step (index 0): waits at the bottom, then one fast lap (up, across, back underneath, round the bottom gear)
     let sPos;
     if (t < tLoop) sPos = E.sBottomStart - 50 * (tLoop - t);
-    else if (t < tLoopE) sPos = E.sBottomStart + E.L * io(win(t, tLoop, tLoopE));
+    else if (t < tLoopE) {   // the lap is keyed to the words: up the front → across the top → underneath → round the bottom gear
+      const K = [[tLoop, 0], [wordT('m5', 'flat'), 0.4], [wordT('m5', 'underneath'), 0.53], [S('m6'), 0.88], [wordT('m6', 'gear') + 0.3, 0.97], [tLoopE, 1]];
+      let fr = 1; for (let k = 0; k < K.length - 1; k++) if (t < K[k + 1][0]) { fr = lerp(K[k][1], K[k + 1][1], (t - K[k][0]) / Math.max(0.01, K[k + 1][0] - K[k][0])); break; }
+      sPos = E.sBottomStart + E.L * fr; }
     else sPos = E.sBottomStart + E.L + 50 * (t - tLoopE);
     esc.update(sPos / 50, { speed: 50 });
     E.cupG.visible = false; E.toy.visible = false; E.brushes.visible = true;
     const hidA = win(t, tHalf, tHalf + 0.3);
+    // hero lap (audit): during the lap every other step turns to glass, so ONE bright step is followed all the way round
+    if (!E.ghost) E.ghost = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, transparent: true, opacity: 0.16, depthWrite: false, roughness: 0.6 });
+    const lap = win(t, tLoop - 0.3, tLoop) * (1 - win(t, tLoopE, tLoopE + 0.3));
     setStepMats((i, st) => (i === 0 && t > tStep - 0.1 && t < tHalf ? E.hl : (hidA > 0.5 && Math.cos(st.rotation.z) < 0.2 ? E.hid : null)));
+    esc.steps.forEach((st, i) => { st.visible = lap < 0.5 || i === 0; });   // only the hero step rides the chain during the lap
     E.mats.blue.emissiveIntensity = 0; E.mats.light.emissiveIntensity = 0;
     const cWide = [esc.run / 2, esc.rise / 2 - 30, 0, 980, 8, 10], cTop = [esc.XT - 20, esc.rise - 40, -30, 620, 16, 8], cBot = [esc.XB + 40, -10, -30, 560, 10, 6];
     let c;
@@ -199,6 +206,8 @@
     else if (t < S('m6')) c = lerpC(cTop, cWide, io(win(t, S('m4'), S('m4') + 1.0)));
     else if (t < S('m7')) c = lerpC(cWide, cBot, io(win(t, S('m6'), S('m6') + 0.9)));
     else c = lerpC(cBot, [esc.run / 2, esc.rise / 2 - 60, 0, 1300, 6, 2], io(win(t, S('m7') - 0.1, S('m7') + 1.0)));
+    { const pz = esc.at(((sPos % E.L) + E.L) % E.L), fw = io(lap);   // the camera leans toward the hero step as it travels
+      c = c.slice(); c[0] = lerp(c[0], pz.x, 0.8 * fw); c[1] = lerp(c[1], pz.y, 0.8 * fw); c[3] = lerp(c[3], 460, 0.85 * fw); }
     camSet(c); E.r.render(E.s, E.cam);
     let o = '';
     o += lab('TRUSS', [esc.run * 0.35, esc.rise * 0.35 - 60, -80], 520, 820, show(t, wordT('m1', 'truss'), S('m2')), INK);
@@ -254,6 +263,7 @@
   // ---- chapter 4: grooves, comb, jam switch, brushes, yellow edges, handrail
   function render3dSafety(t) {
     const { esc } = E;
+    esc.steps.forEach((st) => { st.visible = true; });
     const tJam = wordT('g4', 'jam'), tStop = wordT('g4', 'stops'), tGo = S('g5') + 0.3;
     // steps move except for the stop (comb switch trips)
     const v = 50, base = E.sTopFlat - 50 * 4;

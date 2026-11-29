@@ -248,3 +248,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-11-29 deep review (story first): every video scores highest where something happens TO Otto and lowest where he
   just watches; lists ("and then") cost us the middle of every long; 3D cutaways are always the best-liked footage, flat
   diagrams the worst; a spoken "click here" ending is a swipe point. → docs/DEEP_REVIEW_2026-11-29.md.
+- 2026-11-29: Escalator3D step materials can't be swapped to glass (setStepMats only touches some children); hiding the other
+  steps (st.visible) works, but every 3D chapter must reset visibility itself (workers render frames out of order).
