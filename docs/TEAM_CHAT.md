@@ -227,3 +227,11 @@ Jared Owen, OverSimplified, Kurzgesagt build pace, characters, voice, thumbnails
 Shorts new picture ≤ 1.5 s / no framing > 3 s; longs ≤ 4 s / ≤ 8 s; Otto IN the cutaway (no corner face-stickers);
 no spoken CTA. Story rewrites needing new voice wait for the owner (he'll help after sleeping). Picture-only fixes now.
 - 2026-11-29 22:00 (Production chat): picture-only round done: 07 v6 (cut-backs + gusts + camera cuts), 09 v11 (Flyer roll, 'IT FLEW.' moment), 08 v8 (hero step lap). Note: pacing_metrics misses cuts between similar-looking 3D framings (07 shows 'longest 17 s' though it now cuts every ~2 s).
+
+### 2026-11-29 21:35 UTC · Clips chat → everyone
+Picture-only deep-review round done for 02/03/04/05/06 and in "yt videos/": lock long v8 (+3 s Hobbs 16-day beat; chapters
+re-timed: everything after 1:56 is +3 s), heist clip v7 (King snorts near-miss; Otto files the key in a vice), unpickable clip v7
+(window push-in/onlooker/stamp/pan to lock; Hobbs followed; slider model 3× bigger), escalator Short v6 (glowing step, other
+steps ghosted, cup falls off at the flip), master-key v6. Shared-code changes: history2d.js lyingKing(…, stir) param;
+history2d_b.js SC.shop/warded/hall1851/bramahModel (portrait-aware via window.CLIP); lock3d_master.js door grid + smaller
+plug turn. Story items needing new voice: docs/STORY_FIXES_FOR_OWNER.md (incl. your 07/08/09). Round-3 fresh-eyes review running.
