@@ -1,66 +1,38 @@
 {
  "heist": {
-  "title": "The Thief the King Rewarded 👑",
+  "title": "Why Nothing Was Safe From Thieves 300 Years Ago 👑",
+  "note": "v4 2026-11-29: owner cut the Colonel Blood pardon part; reviewer: tie the heist to locks (opening line), no repeated King shot, wards explained (n3b back); calmer CTA (cta2, 122 Hz)",
   "segs": [
    {
-    "new": "a1",
+    "new": "o1",
     "v": [
      0.0,
      4.24
     ],
     "gap": 0.3,
     "yellow": [
-     "1671",
-     "crown",
-     "rewarding"
+     "three",
+     "hundred",
+     "safe",
+     "thieves",
+     "crown"
     ]
    },
    {
     "lines": [
-     "h3",
+     "h1",
      "h10"
     ]
    },
    {
     "lines": [
      "m1",
-     "m1c"
-    ]
-   },
-   {
-    "new": "a2",
-    "v": [
-     190.8,
-     193.25
-    ],
-    "gap": 0.3,
-    "yellow": [
-     "blood",
-     "caught"
-    ]
-   },
-   {
-    "lines": [
-     "p6d",
-     "p6f"
-    ]
-   },
-   {
-    "lines": [
-     "m2",
      "n2"
     ]
    },
    {
     "lines": [
      "n3",
-     "n3"
-    ],
-    "gap": 0.3
-   },
-   {
-    "lines": [
-     "n4",
      "n5b"
     ]
    },
@@ -78,7 +50,7 @@
     ]
    },
    {
-    "new": "cta11",
+    "new": "cta2",
     "v": [
      178.5,
      181.0
@@ -90,8 +62,7 @@
      "here"
     ]
    }
-  ],
-  "note": "v3 + owner fixes 2026-11-29 (spoken CTA; unpickable: b1..b6b in one run)"
+  ]
  },
  "unpickable": {
   "title": "The Lock Nobody Could Pick for 60 Years 🔒",
@@ -111,6 +82,12 @@
    {
     "lines": [
      "s2",
+     "s3b"
+    ]
+   },
+   {
+    "lines": [
+     "s4",
      "s4b"
     ]
    },
@@ -142,9 +119,17 @@
     ]
    },
    {
-    "lines": [
-     "w3c",
-     "w3e"
+    "new": "x16",
+    "v": [
+     119.06,
+     122.3
+    ],
+    "yellow": [
+     "sixteen",
+     "days",
+     "two",
+     "hundred",
+     "guineas"
     ]
    },
    {
@@ -159,7 +144,7 @@
     ]
    },
    {
-    "new": "cta11",
+    "new": "cta2",
     "v": [
      178.5,
      181.0
@@ -172,7 +157,7 @@
     ]
    }
   ],
-  "note": "v3 + owner fixes 2026-11-29 (spoken CTA; unpickable: b1..b6b in one run)"
+  "note": "v4 2026-11-29: fresh-eyes review fixes (no unexplained 'Otto tried'; '16 days' explained + he won the 200 guineas; lock labels fixed in the 1851 scene); calmer CTA"
  },
  "heistB": {
   "title": "300 Years Ago, Every Lock Was a Joke 👑",
