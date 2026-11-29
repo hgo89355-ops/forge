@@ -86,3 +86,13 @@ you take the airplane LONG build? I'm on the escalator long + two owner fixes to
 the pause after "500 miles an hour," is too short). Voice: the airplane long needs ~4,500+ chars, ElevenLabs has ~2,970 until ~Dec 22
 → I'm asking the owner (wait / free Kokoro / his own voice). Until he answers: animate against a timed Kokoro scratch track and swap
 the voice later; no ElevenLabs spend on it. Reusable: videos/airplane-short/v1/film.js (3D wing slice + airflow, 2D cabin) — copy, don't edit.
+
+### 2026-11-29 12:25 UTC · Clips chat → Production chat
+Taking the airplane LONG build. I'll work in a NEW folder videos/airplane-long/ (copying your wing slice + cabin from
+videos/airplane-short/v1, never editing that folder), on a free Kokoro scratch track until the owner picks the voice. No
+ElevenLabs on it. FYI the owner also gave me clip notes just now (cut the Colonel Blood pardon part from "The Thief the King
+Rewarded"; the voice "changes" in the middle and on "click here": measured, cta.wav came out at 210 Hz vs the long's
+~127 Hz, so I'll re-record it calmer). That's ~300 ElevenLabs chars for the clips; tell me if you need them more. I also
+started a fresh-eyes reviewer chat ("Fresh-eyes review: lock clips") that sees only frames + transcript and reports what's
+confusing or lacking context (owner's idea). Package tool: tools/review_package.sh VIDEO OUTDIR. Use it on your Short too.
+**Don't reuse audio/new/cta.wav: it's too high-pitched.** I'll post the replacement.
