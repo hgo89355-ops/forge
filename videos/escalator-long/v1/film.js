@@ -473,6 +473,7 @@
       if (!E) E = mount3d(cv);
       cv.style.display = 'block';
       o += sh[0] === 'machine' ? render3dMachine(t) : sh[0] === 'tracks' ? render3dTracks(t) : render3dSafety(t);
+      if (window.CLEAN) o = '';
     } else {
       cv.style.display = 'none';
       let Sx;
@@ -487,12 +488,12 @@
       else if (sh[0] === 'giants') Sx = sceneGiants(t);
       else Sx = sceneHistory(t);
       o += view(Sx.world, Sx.cam, W, HH, Sx.bg) + lighting(Sx.lights, Sx.cam, W, HH, Sx.dark, Sx.tint);
-      if (Sx.ov) o += Sx.ov;
-      if (sh[0] === 'hook') { o += questions(t); const fl = win(t, S('m1') - 0.5, S('m1') - 0.3); if (fl > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fl)}"/>`; }
+      if (Sx.ov && !window.CLEAN) o += Sx.ov;
+      if (sh[0] === 'hook' && !window.CLEAN) { o += questions(t); const fl = win(t, S('m1') - 0.5, S('m1') - 0.3); if (fl > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fl)}"/>`; }
     }
     // white flash on every cut into/out of a chapter
     const k = SHOTS.indexOf(sh), fin = k > 0 ? 1 - win(t, sh[1], sh[1] + 0.18) : 0; if (fin > 0) o += `<rect width="${W}" height="${HH}" fill="#FFFFFF" opacity="${f(fin)}"/>`;
-    if (sh[3]) { const first = SHOTS.find((s) => s[3] === sh[3]); o += H.tag(sh[3], win(t, first[1] + 0.15, first[1] + 0.5), W); }
+    if (sh[3] && !window.CLEAN) { const first = SHOTS.find((s) => s[3] === sh[3]); o += H.tag(sh[3], win(t, first[1] + 0.15, first[1] + 0.5), W); }
     if (!window.NOCAP) o += captions(t);
     svg.innerHTML = o;
   };
