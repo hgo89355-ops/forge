@@ -148,6 +148,13 @@
     if (sh[0] === 'lock3d') {
       if (!L3) L3 = window.Lock3DMaster.mount(cv, { w: W, h: HH });
       cv.style.display = 'block'; o += L3.renderAt(t, T, sh[1], sh[2]);
+      // deep review 2026-11-29 ("keep Otto in the 3D part so the story never pauses"): Otto leans in from the bottom-right,
+      // peering into the cutaway and reacting to each beat
+      { const ex = t < T.k6[0] ? 'curious' : t < T.k8[0] ? 'surprised' : t < T.k8b[0] ? 'smug' : t < T.k8b[0] + 1.6 ? 'suspicious' : 'worried';
+        const inA = io(win(t, sh[1], sh[1] + 0.5)), dy = lerp(420, 0, inA) + 6 * Math.sin(t * 2.2);
+        const p = { x: 0, y: 0, s: 1, dir: -1, face: -0.35, look: [-0.6, -0.8], lean: 0.12, ...standLegs(26), expr: ex, outfit: OTTO, blink: blinkAt(t, 2.4) };
+        if (t > T.k8[0] && t < T.k8b[0]) { p.armR = { x: -40, y: -60, bend: 0.2 }; p.handR = 'point'; }
+        o += `<g transform="translate(860 ${f(1910 + dy)}) scale(1.35)">${G.draw(p)}</g>`; }
     } else {
       cv.style.display = 'none';
       const Sx = sh[0] === 'hall' ? sceneHall(t) : sceneRekey(t);

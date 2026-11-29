@@ -124,7 +124,7 @@
   }
   function sceneEnding(t) {   // the step comes back up right under Otto (x-ray on), then we push into his sneakers = frame 1
     const tr = t - END, xr = 1 - io(win(t, END - 1.5, END - 0.5));
-    const R = sceneRide(tr, xr, 0); R.flash = 1 - win(t, tBack(), tBack() + 0.15); return R;
+    const R = sceneRide(tr, xr, 0); R.flash = 0; return R;
   }
 
   // ---------------- 3D: the cutaway ----------------
@@ -150,31 +150,46 @@
       const lid = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.4, 1.6, 24), new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: 0.6 })); lid.position.y = 12.6; cupG.add(lid);
       const band = new THREE.Mesh(new THREE.CylinderGeometry(4.8, 4.6, 4, 24), new THREE.MeshStandardMaterial({ color: 0xc86b2a, roughness: 0.6 })); band.position.y = 6; cupG.add(band); cupG.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
     s.add(cupG);
+    // deep review 2026-11-29 ("I can't actually see a step upside down"): the followed step keeps its own materials; every other
+    // step's body gets ghost copies that fade back while it goes over the gear, so ONE glowing step reads clearly
+    const ghosts = new Map();
+    esc.steps.forEach((st, i) => st.children.forEach((ch, k) => { if (!ch.isMesh) return;
+      if (i === 0) { ch.material = ch.material.clone(); return; }
+      if (k >= 25 && k <= 28) return;   // wheels stay solid (they share colour with the tracks)
+      let g = ghosts.get(ch.material); if (!g) { g = ch.material.clone(); g.transparent = true; ghosts.set(ch.material, g); } ch.material = g; }));
     // loop length / where things are: find loop positions by sampling
     const L = esc.LOOP, P = esc.PITCH;
     const findS = (pred) => { for (let q = 0; q < L; q += 0.5) if (pred(esc.at(q))) return q; return 0; };
     const sTopFlat = findS((p) => p.x > esc.XT - 70 && p.flip === 0);
     const sBottomRet = findS((p) => p.flip > 3 && p.x < esc.XB + 90);
-    return { r, s, esc, cam, mats, hl, cupG, L, P, sTopFlat, sBottomRet, v: new THREE.Vector3() };
+    return { r, s, esc, cam, mats, hl, cupG, L, P, sTopFlat, sBottomRet, ghosts: [...ghosts.values()], v: new THREE.Vector3() };
   }
   const HI = 0;   // the followed step is step 0; all steps move together, so we drive the whole loop by its position s
   function render3d(t) {
     const { r, s, esc, cam, mats, hl, cupG, sTopFlat, sBottomRet } = E;
     // where the followed step is along the loop (cm). Continuous within a shot; cuts may jump.
     const tA = S('e3') - 0.2, t6 = S('e6'), t7 = S('e7'), t8 = S('e8') - 0.2;
-    let sPos;
-    if (t < t6) sPos = sTopFlat - 50 * (t6 - t);                    // 0.5 m/s, arrives at the top as "gear" is said
-    else if (t < t7) sPos = sTopFlat + 50 * (t - t6);
-    else if (t < t8) sPos = sTopFlat + 50 * (t7 - t6) + 120 * (t - t7);   // fast-forward around the gear and under
-    else sPos = sBottomRet + 45 * (t - t8);                           // cut: arriving at the bottom gear, flips back up
+    const sAt = (t) => t < t6 ? sTopFlat - 50 * (t6 - t)              // 0.5 m/s, arrives at the top as "gear" is said
+      : t < t7 ? sTopFlat + 50 * (t - t6)
+      : t < t8 ? sTopFlat + 50 * (t7 - t6) + 90 * (t - t7)          // around the gear and under (slower than before, so the flip reads)
+      : sBottomRet + 45 * (t - t8);                                  // cut: arriving at the bottom gear, flips back up
+    const poseAt = (t) => esc.at(((sAt(t) % E.L) + E.L) % E.L);
+    const sPos = sAt(t);
+    if (E.tD == null) { E.tD = t8; for (let q = t6; q < t8; q += 0.01) if (poseAt(q).flip > 0.45) { E.tD = q; break; } }
     const D = sPos - HI * E.P;
     esc.update(D / 50, { speed: 50 });
     // highlight the followed step's tread
-    const st = esc.steps[HI]; for (let k = 0; k <= 18; k++) st.children[k].material = hl;   // tread + cleats glow yellow
+    const st = esc.steps[HI]; for (const k of [...Array(19).keys(), 22]) st.children[k].material = hl;   // tread + cleats + riser glow yellow
+    const gh = 1 - 0.72 * io(win(t, t6 - 0.3, t6 + 0.4)); E.ghosts.forEach((m) => { m.opacity = gh; m.depthWrite = gh > 0.95; });
     const pose = esc.at(((sPos % E.L) + E.L) % E.L);
     // coffee cup on the followed step during "stays flat" only
-    const cupOn = t > S('e4') - 0.3 && t < S('e5') + 0.4;
-    cupG.visible = cupOn; if (cupOn) { cupG.position.set(pose.x - 22, pose.y + 12, 10); cupG.rotation.set(0, 0, 0); }
+    // the coffee cup rides the step from "stays flat" over the top… and falls off when the step tips over the gear (proof: upside down)
+    const cupPos = (q) => { const p = poseAt(q), c = Math.cos(-p.flip), sn = Math.sin(-p.flip); return [p.x + (-22 * c - 12 * sn), p.y + (-22 * sn + 12 * c), -p.flip]; };
+    const cupOn = t > S('e4') - 0.3 && t < E.tD + 1.1;
+    cupG.visible = cupOn;
+    if (cupOn) { if (t < E.tD) { const [x, y, a] = cupPos(t); cupG.position.set(x, y, 10); cupG.rotation.set(0, 0, a); }
+      else { const dt = t - E.tD, [x0, y0, a0] = cupPos(E.tD), [x1, y1] = cupPos(E.tD - 0.05), vx = (x0 - x1) / 0.05, vy = (y0 - y1) / 0.05;
+        cupG.position.set(x0 + vx * dt, y0 + vy * dt - 490 * dt * dt, 10 + 30 * dt); cupG.rotation.set(0.8 * dt, 0, a0 - 7 * dt); } }
     // glow: blue pair on "step wheels / track", light-blue pair on "each pair… own track"
     const gb = t > S('e3') && t < S('e3b') + 0.6 ? 0.6 * bump(t, S('e3'), S('e3b') + 0.6) : 0;
     const gl = t > S('e3b') - 0.1 && t < S('e4') + 1.5 ? 0.6 * bump(t, S('e3b') - 0.1, S('e4') + 1.5) : 0;
@@ -188,7 +203,7 @@
     else if (t < S('e5') - 0.2) { const u = io(win(t, S('e4') - 0.2, S('e4') + 1.2)); c = lerpC(fol(-20, -5, -20, 330, 18, 8), fol(-40, 0, -10, 520, 4, 4), u); }
     else if (t < t6) { const u = io(win(t, S('e5') - 0.2, S('e5') + 1.6)); c = lerpC([esc.XT - 120, esc.rise - 20, 0, 560, 14, 12], [esc.XT - 60, esc.rise - 20, 0, 460, 22, 18], u); }
     else if (t < t7) { const u = io(win(t, t6, t7)); c = lerpC([esc.XT + 20, esc.rise - 40, -40, 520, 8, 4], [esc.XT + 10, esc.rise - 50, -40, 460, 4, 2], u); }
-    else if (t < t8) c = fol(-10, -10, -30, 460, 4, 2);
+    else if (t < t8) c = fol(-10, -20, 0, 400, 0, 0);   // side-on: the glowing step's profile goes over the gear, tread facing DOWN
     else { const u = io(win(t, t8, tBack())); c = lerpC([esc.XB + 20, -30, -30, 460, 8, 4], [esc.XB + 60, -10, -30, 520, 12, 8], u); }
     const a = (c[4] * Math.PI) / 180, e = (c[5] * Math.PI) / 180;
     cam.position.set(c[0] + c[3] * Math.sin(a) * Math.cos(e), c[1] + c[3] * Math.sin(e), c[2] + c[3] * Math.cos(a) * Math.cos(e)); cam.lookAt(c[0], c[1], c[2]);
@@ -211,7 +226,7 @@
     const lg = win(t, wordT('e6', 'gear') - 0.3, wordT('e6', 'gear')) * (1 - win(t, t7 + 0.6, t7 + 0.9));
     o += lab('DRIVE GEAR', esc.points.driveGear.toArray(), 300, 520, lg, '#D7262B') + lab('MOTOR', esc.points.motor.toArray(), 800, 1450, lg, '#F08A24');
     const lu = win(t, wordT('e7', 'upside') - 0.3, wordT('e7', 'upside')) * (1 - win(t, t8 - 0.1, t8));
-    o += lab('UPSIDE DOWN', [pose.x - 20, pose.y - 10, 0], 540, 480, lu, '#E0393E');
+    { const q = rot([-20, 12], -pose.flip); o += lab('UPSIDE DOWN', [pose.x + q[0], pose.y + q[1], 0], 540, 480, lu, '#E0393E'); }
     const lf = win(t, wordT('e8', 'flips') - 0.3, wordT('e8', 'flips'));
     o += lab('FLIPS BACK', [pose.x - 20, pose.y + 5, 0], 540, 480, lf, '#1E9E57');
     return o;

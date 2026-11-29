@@ -525,11 +525,12 @@
   "id": "w3d",
   "show": "Sixteen DAYS!",
   "say": "Sixteen DAYS!!",
-  "gap": 0.45,
+  "gap": 3.45,
   "voice": "liam",
   "speed": 1.05,
   "tempo": 1.0,
-  "clip": "w3d6"
+  "clip": "w3d6",
+  "note": "deep review 2026-11-29: +3 s silent beat — Hobbs picks for 16 days (calendar runs, day/night), then it opens"
  },
  {
   "id": "w3e",

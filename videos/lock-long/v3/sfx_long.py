@@ -129,6 +129,10 @@ for k in range(int((T['w3b'][0] + 0.7 - T['w3'][0]) / 0.09)): add(metal_tick(420
 add(click_big(), T['w3b'][0] + 0.35, 0.8)
 for k in range(10): add(wood(0.08), T['w3d'][0] - 0.1 + k * 0.06, 0.4)
 add(thud(55, 0.6, 1.4), at('w3d', 'days'), 1.0)   # 16 DAYS! slam
+# deep review 2026-11-29: the 3 s days-pass beat — a tick on every calendar flip, a tiny pick scrape under it
+tD0, tD1 = at('w3d', 'days') + 0.5, T['w3e'][0] - 0.3
+for k in range(1, 16): add(metal_tick(2400, 0.05), tD0 + (tD1 - tD0) * k / 16, 0.35)
+for k in range(int((tD1 - tD0) / 0.11)): add(metal_tick(5200 + rng.uniform(-600, 600), 0.03), tD0 + k * 0.11, 0.15)
 add(click_big(), T['w3e'][0] + 0.1, 1.0); add(crowd(1.6, 3.0), T['w3e'][0] + 0.2, 1.0)
 add(stamp(), at('y0', 'expensive'), 0.5)
 
