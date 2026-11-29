@@ -75,6 +75,11 @@ def jet(d): t = t_(d); n = lp(rng.standard_normal(len(t)), 25) * 4; return (n + 
 def beep(d=0.9): t = t_(d); return np.sign(np.sin(2*np.pi*900*t)) * (np.sin(2*np.pi*7*t) > 0) * 0.1
 def ending(): return ting(1600) * 0.6
 S_ = lambda k: T[k][0]
+# owner 2026-11-29: the wind / air / water / crowd / hum beds and flutter loops were distracting: keep ONLY short hits
+# (thuds, splashes, stamps, pops, the stall beep, the ending ting) so nothing competes with the voice.
+_quiet = lambda d, *a, **k: np.zeros(int(SR * max(0.01, d)))
+wind = waves = crowd = hum = jet = _quiet
+flapS = lambda: np.zeros(10)
 # room: quiet night hum; tower: wind, flaps, fall + thud
 add(hum(at('p1', 'built'), 50, 0.5), 0.0)
 add(wind(S_('p3') - at('p1', 'built') + 0.3, 1.2), at('p1', 'built') - 0.1); add(thud(90, 0.4), S_('p2b') - 0.1, 1.0); add(metal_tick(1200, 0.12), at('p2b', 'leg'), 0.7)
@@ -99,12 +104,14 @@ for t0 in (S_('l2') + 0.5, S_('l5') + 0.3): add(buzz(0.25, 220), t0, 0.6); add(w
 add(splashS(), S_('l3') - 0.05, 1.0); add(splashS(), S_('l6') - 0.1, 1.0); add(stamp(), S_('l4') - 0.05, 0.8)
 # Wrights: sand wind, engine putter, shop clinks, wind-tunnel fan
 
-def putter(d): t = t_(d); return np.sign(np.sin(2*np.pi*14*t)) * lp(rng.standard_normal(len(t)), 4) * 0.25 * np.minimum(1, (d-t)/0.3)
+def putter(d): return np.zeros(int(SR * d))
+def _putter_unused(d): t = t_(d); return np.sign(np.sin(2*np.pi*14*t)) * lp(rng.standard_normal(len(t)), 4) * 0.25 * np.minimum(1, (d-t)/0.3)
 add(putter(S_('f1') - S_('w8')), S_('w8'), 0.5)
 add(pop(), at('w4', 'lift'), 0.5); add(buzz(0.3, 110), at('w4', 'control'), 0.5)
 add(hum(S_('w8') - S_('w7'), 90, 0.8), S_('w7')); add(ting(2000), at('w8', 'twelve'), 0.5); 
 # 3D wing: airflow hiss, pops on labels, the stall rumble
-def air(d, k=1.0): t = t_(d); n = rng.standard_normal(len(t)); n = lp(n, 3) - lp(n, 40); return n * np.minimum(1, t/0.4) * np.minimum(1, (d-t)/0.4) * 0.16 * k
+def air(d, k=1.0): return np.zeros(int(SR * d))
+def _air_unused(d, k=1.0): t = t_(d); n = rng.standard_normal(len(t)); n = lp(n, 3) - lp(n, 40); return n * np.minimum(1, t/0.4) * np.minimum(1, (d-t)/0.4) * 0.16 * k
 add(air(S_('j1') - S_('f3'), 1.0), S_('f3') - 0.1)
 for w_ in [('f2', 'angle'), ('f2', 'curved'), ('f3', 'downward'), ('f4', 'up'), ('f6', 'pressure'), ('f7', 'more')]: add(pop(), at(*w_), 0.45)
 add(thud(55, 0.7), S_('f9') - 0.1, 0.9); add(buzz(0.6, 80), S_('f10'), 0.6)

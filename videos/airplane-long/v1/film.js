@@ -515,13 +515,14 @@
     w += `<defs><clipPath id="wc"><rect x="${WX - 60}" y="${WY - 90}" width="120" height="180" rx="54"/></clipPath></defs><g clip-path="url(#wc)">` + R(WX - 80, WY - 110, 160, 220, '#9CC3E8', 0) + R(WX - 80, WY + 10, 160, 120, '#E9C98A', 0)
       + Pth(`M${WX - 40},${WY + 40} L${WX - 25},${WY + 18} L${WX - 10},${WY + 40}Z`, '#C98A30', 2) + Pth(`M${WX - 5},${WY + 44} L${WX + 15},${WY + 14} L${WX + 35},${WY + 44}Z`, '#D89A3A', 2) + Pth(`M${WX - 80},${WY - 5} L${WX + 80},${WY - 40} L${WX + 80},${WY - 25} L${WX - 80},${WY + 15}Z`, '#9AA3B0', 3) + '</g>'
       + `<rect x="${WX - 60}" y="${WY - 90}" width="120" height="180" rx="54" fill="none" stroke="#C9CDD3" stroke-width="14"/><rect x="${WX - 60}" y="${WY - 90}" width="120" height="180" rx="54" fill="none" stroke="${INK}" stroke-width="5"/>`;
-    w += Pth('M-150,-470 C-150,-505 -66,-505 -66,-470 L-46,-150 L-170,-150Z', '#2B3F73', 6) + R(-146, -478, 86, 62, '#EDEDED', 5, 18) + R(-180, -135, 270, 46, '#2B3F73', 6, 14);
+    w += Pth('M-170,-470 C-170,-520 -60,-520 -60,-470 L-38,-120 L-196,-120Z', '#2B3F73', 7) + R(-162, -480, 96, 70, '#EDEDED', 5, 18) + R(-210, -128, 300, 52, '#2B3F73', 7, 16) + R(-150, -76, 34, 76, '#555A66', 5, 0) + R(40, -76, 34, 76, '#555A66', 5, 0);
+    w += Pth('M560,-430 C560,-470 650,-470 650,-430 L670,-120 L540,-120Z', '#2B3F73', 7) + R(540, -128, 200, 52, '#2B3F73', 7, 16) + R(580, -76, 34, 76, '#555A66', 5, 0) + R(690, -76, 34, 76, '#555A66', 5, 0);   // the seat in front
     const nervous = t > tK + 0.4;
     const p = { x: -15, y: 0, s: 1, dir: 1, face: nervous ? 0.75 : 0.45, expr: nervous ? 'worried' : 'joy', look: nervous ? [0.9, -0.3] : [0.2, -0.1], outfit: OTTO, blink: blinkAt(t, 2.6), sit: 0.45, legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 }, bob: nervous ? 3 * Math.sin(t * 30) : 0 };
-    p.armL = G.reach(p, 'L', [90, -226]); p.handL = 'grip';
+    p.armL = G.reach(p, 'L', [110, -192]); p.handL = 'grip';
     if (!nervous) { p.armR = G.reach(p, 'R', [150, -320]); p.handR = 'grip'; }
-    w += G.draw(p) + (nervous ? '' : postcard(160, -350, 0.5, -8)) + R(-60, -232, 190, 34, '#22335E', 7, 14) + R(90, -232, 26, 110, '#22335E', 6, 6) + G.drawHands(p);
-    const cam = { cx: 150, cy: -280, z: lerp(1.6, 1.9, win(t, S('j5'), END)) };
+    w += G.draw(p) + (nervous ? '' : postcard(160, -350, 0.5, -8)) + R(-40, -196, 180, 30, '#22335E', 7, 14) + R(108, -196, 24, 80, '#22335E', 6, 6) + G.drawHands(p);
+    const cam = { cx: 200, cy: -300, z: lerp(1.25, 1.42, win(t, S('j5'), END)) };
     return { world: w, cam, lights: [[300, -900, 1100, 0.75, '#FFE2A0'], [WX, WY, 260, 0.4, '#FFF2D0']], bg: '#1A1822', dark: 0.25, tint: '#140E08', ov: big('5 HOURS TO EGYPT', 960, 230, show(t, wordT('j5', 'booked') - 0.1, tK), '#FFFFFF', 76) };
   }
 

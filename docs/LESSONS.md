@@ -227,3 +227,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   ("river"), never between frames. Not-yet-spoken caption words at 30% opacity are unreadable on phones: use ~60% + full stroke.
 - 2026-11-29: fresh-eyes reviewers keep finding new things each round (5 rounds on airplane long). Stop after the clear bugs are
   gone and hand the owner the script-level notes; repeated reviews of the same cut give diminishing returns.
+- 2026-11-29: speeding a finished long 1.1× in ffmpeg (setpts + atempo) keeps captions/animation in sync for free and the Liam
+  voice still transcribes word-perfect; ambient SFX beds hurt more than they help in narration videos.

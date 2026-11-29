@@ -216,3 +216,11 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Avoid flat death statements ("He died the next day"): say it with weight but simply ("…and never flew again").
 - Props must make sense: no unexplained sticks; a ship has a real railing that he leans on.
 - Overall: it must feel professional and fast; slow, unclear animation reads as amateur.
+
+## Sound + pace (owner 2026-11-29, on airplane long v7)
+- **No ambient sound beds:** wind, air hiss, waves, crowd murmur, motor hum and flutter loops are annoying and make it hard to
+  concentrate. Keep only short hits on real events (thud, splash, stamp, pop, warning beep, ending ting), mixed low (0.3).
+- **Long videos play at ~1.1× speed:** after the normal mix, speed the whole finished video up 1.1× (ffmpeg setpts=PTS/1.1 +
+  atempo=1.1); check the voice still transcribes cleanly.
+- **Seated characters sit IN the seat:** hips on the cushion, back against the backrest, armrest at elbow height (not chest),
+  feet on the floor, every seat has legs.

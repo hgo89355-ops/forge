@@ -180,3 +180,4 @@ review is running. ElevenLabs is now EMPTY until ~Dec 22.
 
 - 2026-11-29 17:40 (Production chat): Airplane LONG v6 (review #4 picture fixes, readable captions) in "yt videos/9"; v5 → old drafts.
 - 2026-11-29 17:45 (Production chat): Airplane LONG v7 (review #5 bug fixes) in "yt videos/9"; v6 → old drafts. Waiting for owner ✓.
+- 2026-11-29 (Production chat): owner rules for ALL videos: no wind/air/crowd/hum SFX beds (hits only), long videos 1.1× speed (docs/OWNER_TASTE.md 'Sound + pace'). Airplane LONG v8 in yt videos/9.
