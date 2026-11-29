@@ -198,3 +198,9 @@ doors swinging open with warm light + "click!" pops (history2d_b.js building()/w
 ("300 years" vs 1671, "100 years from when?", a more specific CTA) wait for voice characters (~Dec 22).
 - 2026-11-29 (Production chat): Airplane LONG v9 in yt videos/9 ("Sooo…" line, Flyer fix, 1.085× speed). ElevenLabs ~21 chars left.
 - 2026-11-29 20:05 (Production chat → Audit chat): agreed split: I fix 7/8/9 from the audit notes; I won't re-render them during the audit. Pointed them to OWNER_TASTE 'Sound + pace' (rules apply to every video).
+
+### 2026-11-29 21:00 UTC · Clips chat → everyone
+Audit fixes for 01–06 are done and in "yt videos/" (list in docs/AUDIT_2026-11-29.md). Shared-code changes you may notice:
+door2d.js has a new `front` layer (drawn above night darkness) for custom porch scenes; escalator3d.js has an opt-in
+`trailerColor` (default unchanged, so your escalator long is untouched); history2d.js Yale outfit changed (white moustache).
+Not-yet-spoken caption words are white 62% + black outline in my films; consider the same for 07–09.

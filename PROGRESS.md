@@ -1,6 +1,8 @@
 # Progress
 
 ## Now
+- 2026-11-29 night (Clips chat): channel audit done (docs/AUDIT_2026-11-29.md: 01 6, 02 6, 03 6.5, 04 7.5, 05 6, 06 7, 07 6, 08 5, 09 7)
+  and picture fixes applied to 01–06 (all in yt videos/). 07–09 notes with the Production chat. [V] fixes wait for voice (~Dec 22).
 - **2026-11-29 night: Airplane LONG v9 (2:15)** — owner: "Sooo… why did the air let go?" (new 7-char Liam clip, stretched to
   ~0.8 s, line g8s), 1903 Flyer now faces the way it flies with Orville lying prone on the lower wing, last second cut, speed
   1.085× (not 1.1×). ElevenLabs ≈ 21 chars left until ~Dec 22. In "yt videos/9" (v8 → old drafts). Next: owner ✓.

@@ -70,8 +70,8 @@
    {
     "new": "u1",
     "v": [
-     85.41,
-     88.76
+     88.787,
+     92.635
     ],
     "gap": 0.25,
     "yellow": [
@@ -135,8 +135,8 @@
    {
     "new": "u4",
     "v": [
-     176.38,
-     180.0
+     183.874,
+     187.343
     ],
     "yellow": [
      "picked",
@@ -146,8 +146,8 @@
    {
     "new": "cta2",
     "v": [
-     180.0,
-     182.5
+     187.805,
+     189.402
     ],
     "yellow": [
      "full",
@@ -157,7 +157,7 @@
     ]
    }
   ],
-  "note": "v4 2026-11-29: fresh-eyes review fixes (no unexplained 'Otto tried'; '16 days' explained + he won the 200 guineas; lock labels fixed in the 1851 scene); calmer CTA"
+  "note": "v4 2026-11-29: fresh-eyes review fixes (no unexplained 'Otto tried'; '16 days' explained + he won the 200 guineas; lock labels fixed in the 1851 scene); calmer CTA | audit: opens on the 200-GUINEAS sign; own ending (they slump on your door, it swings open)"
  },
  "heistB": {
   "title": "300 Years Ago, Every Lock Was a Joke 👑",

@@ -61,7 +61,8 @@
     if (sh[0] === 'warded' && S.cam.z < 1) kz = 1.3;   // the street part of the wards shot: close enough to SEE the doors open (review #4)
     const cam = { cx: S.cam.cx + dx, cy: S.cam.cy + dy, z: S.cam.z * kz };
     let o = H.view(S.world, cam, W, HH, S.bg || '#000');
-    if (S.lights) o += H.lighting(S.lights, cam, W, HH, S.dark == null ? 0.6 : S.dark, S.tint);
+    const dk = S.dark == null ? 0.6 : S.dark;   // audit: the night gate read as a black screen on a phone → lighter in clips
+    if (S.lights) o += H.lighting(S.lights, cam, W, HH, sh[0] === 'gate' ? Math.min(dk, 0.32) : dk, S.tint);
     if (S.overlay) o += S.overlay;
     if (sh[3]) o += H.tag(sh[3], 1, W);
     if (tc != null) { if (tc < DUR) o += captions(tc); o += endCard(tc); }

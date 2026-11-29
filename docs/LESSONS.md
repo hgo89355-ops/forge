@@ -231,3 +231,15 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   voice still transcribes word-perfect; ambient SFX beds hurt more than they help in narration videos.
 - 2026-11-29: a one-word ElevenLabs take ("Sooo...", 7 chars) + ffmpeg atempo=0.6 + RMS-matched to its neighbour line slots into
   the one-take Liam voice without a seam; everything after it shifts by a constant (check old vs new words.js).
+
+## 2026-11-29 (channel audit)
+- One audit round = 4 fresh reviewer chats on all videos with ONE scoring sheet (review/audit/README.md): consistent scores in ~3 min.
+  Machine transcripts mishear names ("Chubb's" → "Brahma's"): verify a "fact error" by transcribing the line with a names hint.
+- Never insert code with a trailing `// comment` into the MIDDLE of a long line: it commented out the rest (Otto vanished from the
+  master-key ending). Use /* */ or put the insert on its own line.
+- Door2D night scenes darken everything outside the lamp pools: labels in the dark corners go black. Use the custom `front` layer
+  (drawn above the darkness). Check label positions vs the camera: a label above the frame or under a title tag is invisible.
+- A 3D component's colour can be looked up by hex elsewhere (escalator Short `mats.light` by 0x4fa3e8): when adding a colour
+  option, update those lookups.
+- Fixing a finished HyperFrames-era video without its toolchain: ffmpeg trim/concat + a drawtext caption in Inter Black over a
+  blurred strip (lock Short v22).
