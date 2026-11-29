@@ -1,0 +1,2690 @@
+[
+{
+"text": "Otto",
+"start": 0.3,
+"end": 0.58,
+"line": "p1"
+},
+{
+"text": "wants",
+"start": 0.58,
+"end": 0.84,
+"line": "p1"
+},
+{
+"text": "to",
+"start": 0.84,
+"end": 1.04,
+"line": "p1"
+},
+{
+"text": "see",
+"start": 1.04,
+"end": 1.18,
+"line": "p1"
+},
+{
+"text": "the",
+"start": 1.18,
+"end": 1.34,
+"line": "p1"
+},
+{
+"text": "pyramids",
+"start": 1.34,
+"end": 1.72,
+"line": "p1"
+},
+{
+"text": "so",
+"start": 1.72,
+"end": 2.08,
+"line": "p1"
+},
+{
+"text": "badly,",
+"start": 2.08,
+"end": 2.5,
+"line": "p1"
+},
+{
+"text": "he",
+"start": 2.84,
+"end": 2.94,
+"line": "p1"
+},
+{
+"text": "built",
+"start": 2.94,
+"end": 3.1,
+"line": "p1"
+},
+{
+"text": "his",
+"start": 3.1,
+"end": 3.3,
+"line": "p1"
+},
+{
+"text": "own",
+"start": 3.3,
+"end": 3.52,
+"line": "p1"
+},
+{
+"text": "wings.",
+"start": 3.52,
+"end": 3.8,
+"line": "p1"
+},
+{
+"text": "He",
+"start": 4.572,
+"end": 4.712,
+"line": "p2"
+},
+{
+"text": "jumped.",
+"start": 4.712,
+"end": 4.972,
+"line": "p2"
+},
+{
+"text": "People",
+"start": 5.957,
+"end": 6.237,
+"line": "p3"
+},
+{
+"text": "tried",
+"start": 6.237,
+"end": 6.497,
+"line": "p3"
+},
+{
+"text": "this",
+"start": 6.497,
+"end": 6.697,
+"line": "p3"
+},
+{
+"text": "for",
+"start": 6.697,
+"end": 6.877,
+"line": "p3"
+},
+{
+"text": "a",
+"start": 6.877,
+"end": 6.997,
+"line": "p3"
+},
+{
+"text": "thousand",
+"start": 6.997,
+"end": 7.277,
+"line": "p3"
+},
+{
+"text": "years.",
+"start": 7.277,
+"end": 7.617,
+"line": "p3"
+},
+{
+"text": "Around",
+"start": 8.162,
+"end": 8.442,
+"line": "p4"
+},
+{
+"text": "the",
+"start": 8.442,
+"end": 8.582,
+"line": "p4"
+},
+{
+"text": "year",
+"start": 8.582,
+"end": 8.742,
+"line": "p4"
+},
+{
+"text": "1010,",
+"start": 8.742,
+"end": 9.762,
+"line": "p4"
+},
+{
+"text": "a",
+"start": 9.982,
+"end": 10.162,
+"line": "p4"
+},
+{
+"text": "monk",
+"start": 10.162,
+"end": 10.402,
+"line": "p4"
+},
+{
+"text": "named",
+"start": 10.402,
+"end": 10.782,
+"line": "p4"
+},
+{
+"text": "Eilmer",
+"start": 10.782,
+"end": 11.222,
+"line": "p4"
+},
+{
+"text": "jumped",
+"start": 11.222,
+"end": 11.602,
+"line": "p4"
+},
+{
+"text": "off",
+"start": 11.602,
+"end": 11.862,
+"line": "p4"
+},
+{
+"text": "his",
+"start": 11.862,
+"end": 12.062,
+"line": "p4"
+},
+{
+"text": "abbey's",
+"start": 12.062,
+"end": 12.462,
+"line": "p4"
+},
+{
+"text": "tower.",
+"start": 12.462,
+"end": 12.742,
+"line": "p4"
+},
+{
+"text": "Glide",
+"start": 13.159,
+"end": 13.399,
+"line": "p5"
+},
+{
+"text": "at",
+"start": 13.399,
+"end": 13.479,
+"line": "p5"
+},
+{
+"text": "about",
+"start": 13.479,
+"end": 13.699,
+"line": "p5"
+},
+{
+"text": "200",
+"start": 13.699,
+"end": 14.199,
+"line": "p5"
+},
+{
+"text": "meters.",
+"start": 14.199,
+"end": 14.579,
+"line": "p5"
+},
+{
+"text": "and",
+"start": 15.124,
+"end": 15.244,
+"line": "p6"
+},
+{
+"text": "broke",
+"start": 15.244,
+"end": 15.404,
+"line": "p6"
+},
+{
+"text": "both",
+"start": 15.404,
+"end": 15.684,
+"line": "p6"
+},
+{
+"text": "his",
+"start": 15.684,
+"end": 15.884,
+"line": "p6"
+},
+{
+"text": "legs.",
+"start": 15.884,
+"end": 16.164,
+"line": "p6"
+},
+{
+"text": "But",
+"start": 16.871,
+"end": 17.011,
+"line": "p7"
+},
+{
+"text": "without",
+"start": 17.011,
+"end": 17.231,
+"line": "p7"
+},
+{
+"text": "wings,",
+"start": 17.231,
+"end": 17.551,
+"line": "p7"
+},
+{
+"text": "the",
+"start": 17.771,
+"end": 17.811,
+"line": "p7"
+},
+{
+"text": "world",
+"start": 17.811,
+"end": 17.971,
+"line": "p7"
+},
+{
+"text": "was",
+"start": 17.971,
+"end": 18.211,
+"line": "p7"
+},
+{
+"text": "huge.",
+"start": 18.211,
+"end": 18.471,
+"line": "p7"
+},
+{
+"text": "Getting",
+"start": 19.1,
+"end": 19.32,
+"line": "p8"
+},
+{
+"text": "to",
+"start": 19.32,
+"end": 19.52,
+"line": "p8"
+},
+{
+"text": "Egypt",
+"start": 19.52,
+"end": 19.88,
+"line": "p8"
+},
+{
+"text": "meant",
+"start": 19.88,
+"end": 20.12,
+"line": "p8"
+},
+{
+"text": "weeks",
+"start": 20.12,
+"end": 20.42,
+"line": "p8"
+},
+{
+"text": "on",
+"start": 20.42,
+"end": 20.64,
+"line": "p8"
+},
+{
+"text": "a",
+"start": 20.64,
+"end": 20.78,
+"line": "p8"
+},
+{
+"text": "rolling",
+"start": 20.78,
+"end": 21.0,
+"line": "p8"
+},
+{
+"text": "ship.",
+"start": 21.0,
+"end": 21.34,
+"line": "p8"
+},
+{
+"text": "Otto",
+"start": 22.008,
+"end": 22.228,
+"line": "t1"
+},
+{
+"text": "was",
+"start": 22.228,
+"end": 22.468,
+"line": "t1"
+},
+{
+"text": "the",
+"start": 22.468,
+"end": 22.668,
+"line": "t1"
+},
+{
+"text": "only",
+"start": 22.668,
+"end": 22.928,
+"line": "t1"
+},
+{
+"text": "one",
+"start": 22.928,
+"end": 23.128,
+"line": "t1"
+},
+{
+"text": "trying.",
+"start": 23.128,
+"end": 23.388,
+"line": "t1"
+},
+{
+"text": "Everyone",
+"start": 23.973,
+"end": 24.253,
+"line": "t2"
+},
+{
+"text": "had",
+"start": 24.253,
+"end": 24.473,
+"line": "t2"
+},
+{
+"text": "a",
+"start": 24.473,
+"end": 24.593,
+"line": "t2"
+},
+{
+"text": "plan.",
+"start": 24.593,
+"end": 24.813,
+"line": "t2"
+},
+{
+"text": "and",
+"start": 25.279,
+"end": 25.419,
+"line": "t3"
+},
+{
+"text": "every",
+"start": 25.419,
+"end": 25.639,
+"line": "t3"
+},
+{
+"text": "plan",
+"start": 25.639,
+"end": 25.939,
+"line": "t3"
+},
+{
+"text": "ended",
+"start": 25.939,
+"end": 26.199,
+"line": "t3"
+},
+{
+"text": "in",
+"start": 26.199,
+"end": 26.359,
+"line": "t3"
+},
+{
+"text": "a",
+"start": 26.359,
+"end": 26.459,
+"line": "t3"
+},
+{
+"text": "crash.",
+"start": 26.459,
+"end": 26.679,
+"line": "t3"
+},
+{
+"text": "until",
+"start": 27.489,
+"end": 27.769,
+"line": "g1"
+},
+{
+"text": "one",
+"start": 27.769,
+"end": 28.049,
+"line": "g1"
+},
+{
+"text": "day",
+"start": 28.049,
+"end": 28.269,
+"line": "g1"
+},
+{
+"text": "a",
+"start": 28.269,
+"end": 28.529,
+"line": "g1"
+},
+{
+"text": "German",
+"start": 28.529,
+"end": 28.849,
+"line": "g1"
+},
+{
+"text": "engineer",
+"start": 28.849,
+"end": 29.389,
+"line": "g1"
+},
+{
+"text": "actually",
+"start": 29.389,
+"end": 29.889,
+"line": "g1"
+},
+{
+"text": "flew.",
+"start": 29.889,
+"end": 30.209,
+"line": "g1"
+},
+{
+"text": "and",
+"start": 30.81,
+"end": 30.93,
+"line": "g2"
+},
+{
+"text": "his",
+"start": 30.93,
+"end": 31.03,
+"line": "g2"
+},
+{
+"text": "name",
+"start": 31.03,
+"end": 31.29,
+"line": "g2"
+},
+{
+"text": "was",
+"start": 31.29,
+"end": 31.51,
+"line": "g2"
+},
+{
+"text": "also",
+"start": 31.51,
+"end": 31.89,
+"line": "g2"
+},
+{
+"text": "Otto.",
+"start": 31.89,
+"end": 32.23,
+"line": "g2"
+},
+{
+"text": "Otto",
+"start": 32.655,
+"end": 32.895,
+"line": "g3"
+},
+{
+"text": "Lilienthal",
+"start": 32.895,
+"end": 33.495,
+"line": "g3"
+},
+{
+"text": "He",
+"start": 34.018,
+"end": 34.138,
+"line": "g4"
+},
+{
+"text": "built",
+"start": 34.138,
+"end": 34.298,
+"line": "g4"
+},
+{
+"text": "his",
+"start": 34.298,
+"end": 34.478,
+"line": "g4"
+},
+{
+"text": "own",
+"start": 34.478,
+"end": 34.698,
+"line": "g4"
+},
+{
+"text": "hill",
+"start": 34.698,
+"end": 34.998,
+"line": "g4"
+},
+{
+"text": "and",
+"start": 34.998,
+"end": 35.358,
+"line": "g4"
+},
+{
+"text": "glided",
+"start": 35.358,
+"end": 35.758,
+"line": "g4"
+},
+{
+"text": "off",
+"start": 35.758,
+"end": 35.998,
+"line": "g4"
+},
+{
+"text": "it",
+"start": 35.998,
+"end": 36.158,
+"line": "g4"
+},
+{
+"text": "more",
+"start": 36.158,
+"end": 36.378,
+"line": "g4"
+},
+{
+"text": "than",
+"start": 36.378,
+"end": 36.578,
+"line": "g4"
+},
+{
+"text": "2",
+"start": 36.578,
+"end": 36.838,
+"line": "g4"
+},
+{
+"text": ",000",
+"start": 36.838,
+"end": 37.298,
+"line": "g4"
+},
+{
+"text": "times.",
+"start": 37.298,
+"end": 37.618,
+"line": "g4"
+},
+{
+"text": "But",
+"start": 38.305,
+"end": 38.425,
+"line": "g5"
+},
+{
+"text": "in",
+"start": 38.425,
+"end": 38.585,
+"line": "g5"
+},
+{
+"text": "1896,",
+"start": 38.585,
+"end": 39.565,
+"line": "g5"
+},
+{
+"text": "his",
+"start": 40.605,
+"end": 40.725,
+"line": "g5"
+},
+{
+"text": "glider",
+"start": 40.725,
+"end": 41.105,
+"line": "g5"
+},
+{
+"text": "tipped",
+"start": 41.105,
+"end": 41.365,
+"line": "g5"
+},
+{
+"text": "up",
+"start": 41.365,
+"end": 41.685,
+"line": "g5"
+},
+{
+"text": "too",
+"start": 41.685,
+"end": 42.025,
+"line": "g5"
+},
+{
+"text": "steep.",
+"start": 42.025,
+"end": 42.385,
+"line": "g5"
+},
+{
+"text": "and",
+"start": 42.754,
+"end": 42.854,
+"line": "g6"
+},
+{
+"text": "the",
+"start": 42.854,
+"end": 42.954,
+"line": "g6"
+},
+{
+"text": "air",
+"start": 42.954,
+"end": 43.174,
+"line": "g6"
+},
+{
+"text": "simply",
+"start": 43.174,
+"end": 43.474,
+"line": "g6"
+},
+{
+"text": "let",
+"start": 43.474,
+"end": 43.774,
+"line": "g6"
+},
+{
+"text": "go",
+"start": 43.774,
+"end": 43.974,
+"line": "g6"
+},
+{
+"text": "of",
+"start": 43.974,
+"end": 44.114,
+"line": "g6"
+},
+{
+"text": "the",
+"start": 44.114,
+"end": 44.214,
+"line": "g6"
+},
+{
+"text": "wing.",
+"start": 44.214,
+"end": 44.414,
+"line": "g6"
+},
+{
+"text": "He",
+"start": 45.046,
+"end": 45.186,
+"line": "g7"
+},
+{
+"text": "fell",
+"start": 45.186,
+"end": 45.326,
+"line": "g7"
+},
+{
+"text": "15",
+"start": 45.326,
+"end": 45.786,
+"line": "g7"
+},
+{
+"text": "meters,",
+"start": 45.786,
+"end": 46.166,
+"line": "g7"
+},
+{
+"text": "he",
+"start": 46.446,
+"end": 46.546,
+"line": "g7"
+},
+{
+"text": "died",
+"start": 46.546,
+"end": 46.786,
+"line": "g7"
+},
+{
+"text": "the",
+"start": 46.786,
+"end": 46.986,
+"line": "g7"
+},
+{
+"text": "next",
+"start": 46.986,
+"end": 47.166,
+"line": "g7"
+},
+{
+"text": "day.",
+"start": 47.166,
+"end": 47.446,
+"line": "g7"
+},
+{
+"text": "Why",
+"start": 48.191,
+"end": 48.351,
+"line": "g8"
+},
+{
+"text": "did",
+"start": 48.351,
+"end": 48.471,
+"line": "g8"
+},
+{
+"text": "the",
+"start": 48.471,
+"end": 48.591,
+"line": "g8"
+},
+{
+"text": "air",
+"start": 48.591,
+"end": 48.771,
+"line": "g8"
+},
+{
+"text": "let",
+"start": 48.771,
+"end": 48.951,
+"line": "g8"
+},
+{
+"text": "go",
+"start": 48.951,
+"end": 49.231,
+"line": "g8"
+},
+{
+"text": "hold",
+"start": 49.231,
+"end": 49.571,
+"line": "g8"
+},
+{
+"text": "that",
+"start": 49.571,
+"end": 49.751,
+"line": "g8"
+},
+{
+"text": "thought?",
+"start": 49.751,
+"end": 50.051,
+"line": "g8"
+},
+{
+"text": "So",
+"start": 50.78,
+"end": 50.94,
+"line": "l1"
+},
+{
+"text": "America's",
+"start": 50.94,
+"end": 51.56,
+"line": "l1"
+},
+{
+"text": "government",
+"start": 51.56,
+"end": 51.86,
+"line": "l1"
+},
+{
+"text": "paid",
+"start": 51.86,
+"end": 52.24,
+"line": "l1"
+},
+{
+"text": "a",
+"start": 52.24,
+"end": 52.42,
+"line": "l1"
+},
+{
+"text": "top",
+"start": 52.42,
+"end": 52.7,
+"line": "l1"
+},
+{
+"text": "scientist,",
+"start": 52.7,
+"end": 53.32,
+"line": "l1"
+},
+{
+"text": "Samuel",
+"start": 53.76,
+"end": 54.02,
+"line": "l1"
+},
+{
+"text": "Langley,",
+"start": 54.02,
+"end": 54.52,
+"line": "l1"
+},
+{
+"text": "$50",
+"start": 54.68,
+"end": 54.98,
+"line": "l1"
+},
+{
+"text": ",000.",
+"start": 54.98,
+"end": 55.46,
+"line": "l1"
+},
+{
+"text": "His",
+"start": 56.378,
+"end": 56.518,
+"line": "l2"
+},
+{
+"text": "machine",
+"start": 56.518,
+"end": 56.818,
+"line": "l2"
+},
+{
+"text": "launched",
+"start": 56.818,
+"end": 57.138,
+"line": "l2"
+},
+{
+"text": "off",
+"start": 57.138,
+"end": 57.318,
+"line": "l2"
+},
+{
+"text": "a",
+"start": 57.318,
+"end": 57.418,
+"line": "l2"
+},
+{
+"text": "houseboat.",
+"start": 57.418,
+"end": 57.898,
+"line": "l2"
+},
+{
+"text": "and",
+"start": 58.233,
+"end": 58.353,
+"line": "l3"
+},
+{
+"text": "drop",
+"start": 58.353,
+"end": 58.573,
+"line": "l3"
+},
+{
+"text": "straight",
+"start": 58.573,
+"end": 58.913,
+"line": "l3"
+},
+{
+"text": "into",
+"start": 58.913,
+"end": 59.133,
+"line": "l3"
+},
+{
+"text": "the",
+"start": 59.133,
+"end": 59.273,
+"line": "l3"
+},
+{
+"text": "river.",
+"start": 59.273,
+"end": 59.453,
+"line": "l3"
+},
+{
+"text": "A",
+"start": 60.165,
+"end": 60.305,
+"line": "l4"
+},
+{
+"text": "newspaper",
+"start": 60.305,
+"end": 60.665,
+"line": "l4"
+},
+{
+"text": "said",
+"start": 60.665,
+"end": 61.025,
+"line": "l4"
+},
+{
+"text": "human",
+"start": 61.025,
+"end": 61.325,
+"line": "l4"
+},
+{
+"text": "flight",
+"start": 61.325,
+"end": 61.745,
+"line": "l4"
+},
+{
+"text": "might",
+"start": 61.745,
+"end": 62.045,
+"line": "l4"
+},
+{
+"text": "take",
+"start": 62.045,
+"end": 62.365,
+"line": "l4"
+},
+{
+"text": "a",
+"start": 62.365,
+"end": 62.525,
+"line": "l4"
+},
+{
+"text": "million",
+"start": 62.525,
+"end": 62.765,
+"line": "l4"
+},
+{
+"text": "years.",
+"start": 62.765,
+"end": 63.185,
+"line": "l4"
+},
+{
+"text": "Langley",
+"start": 63.844,
+"end": 64.204,
+"line": "l5"
+},
+{
+"text": "Tried",
+"start": 64.204,
+"end": 64.444,
+"line": "l5"
+},
+{
+"text": "Again",
+"start": 64.444,
+"end": 64.704,
+"line": "l5"
+},
+{
+"text": "into",
+"start": 65.21,
+"end": 65.37,
+"line": "l6"
+},
+{
+"text": "the",
+"start": 65.37,
+"end": 65.57,
+"line": "l6"
+},
+{
+"text": "river.",
+"start": 65.57,
+"end": 65.77,
+"line": "l6"
+},
+{
+"text": "Nine",
+"start": 66.636,
+"end": 66.896,
+"line": "w1"
+},
+{
+"text": "days",
+"start": 66.896,
+"end": 67.096,
+"line": "w1"
+},
+{
+"text": "later,",
+"start": 67.096,
+"end": 67.476,
+"line": "w1"
+},
+{
+"text": "two",
+"start": 67.696,
+"end": 67.836,
+"line": "w1"
+},
+{
+"text": "bicycle",
+"start": 67.836,
+"end": 68.276,
+"line": "w1"
+},
+{
+"text": "makers",
+"start": 68.276,
+"end": 68.716,
+"line": "w1"
+},
+{
+"text": "from",
+"start": 68.716,
+"end": 69.036,
+"line": "w1"
+},
+{
+"text": "Ohio",
+"start": 69.036,
+"end": 69.456,
+"line": "w1"
+},
+{
+"text": "flew.",
+"start": 69.456,
+"end": 69.756,
+"line": "w1"
+},
+{
+"text": "They've",
+"start": 70.354,
+"end": 70.554,
+"line": "w2"
+},
+{
+"text": "been",
+"start": 70.554,
+"end": 70.654,
+"line": "w2"
+},
+{
+"text": "obsessed",
+"start": 70.654,
+"end": 70.994,
+"line": "w2"
+},
+{
+"text": "ever",
+"start": 70.994,
+"end": 71.414,
+"line": "w2"
+},
+{
+"text": "since",
+"start": 71.414,
+"end": 71.694,
+"line": "w2"
+},
+{
+"text": "Lilienthal's",
+"start": 71.694,
+"end": 72.274,
+"line": "w2"
+},
+{
+"text": "crash.",
+"start": 72.274,
+"end": 72.534,
+"line": "w2"
+},
+{
+"text": "Wilbur",
+"start": 73.121,
+"end": 73.521,
+"line": "w3"
+},
+{
+"text": "and",
+"start": 73.521,
+"end": 73.701,
+"line": "w3"
+},
+{
+"text": "Orville",
+"start": 73.701,
+"end": 74.081,
+"line": "w3"
+},
+{
+"text": "right",
+"start": 74.081,
+"end": 74.461,
+"line": "w3"
+},
+{
+"text": "noticed",
+"start": 74.461,
+"end": 74.881,
+"line": "w3"
+},
+{
+"text": "what",
+"start": 74.881,
+"end": 75.121,
+"line": "w3"
+},
+{
+"text": "everyone",
+"start": 75.121,
+"end": 75.541,
+"line": "w3"
+},
+{
+"text": "else",
+"start": 75.541,
+"end": 75.761,
+"line": "w3"
+},
+{
+"text": "had",
+"start": 75.761,
+"end": 75.961,
+"line": "w3"
+},
+{
+"text": "missed.",
+"start": 75.961,
+"end": 76.221,
+"line": "w3"
+},
+{
+"text": "The",
+"start": 76.761,
+"end": 76.881,
+"line": "w4"
+},
+{
+"text": "real",
+"start": 76.881,
+"end": 77.121,
+"line": "w4"
+},
+{
+"text": "problem",
+"start": 77.121,
+"end": 77.561,
+"line": "w4"
+},
+{
+"text": "wasn't",
+"start": 77.561,
+"end": 78.021,
+"line": "w4"
+},
+{
+"text": "lift,",
+"start": 78.021,
+"end": 78.241,
+"line": "w4"
+},
+{
+"text": "it",
+"start": 78.521,
+"end": 78.601,
+"line": "w4"
+},
+{
+"text": "was",
+"start": 78.601,
+"end": 78.761,
+"line": "w4"
+},
+{
+"text": "control.",
+"start": 78.761,
+"end": 79.181,
+"line": "w4"
+},
+{
+"text": "So",
+"start": 79.84,
+"end": 79.98,
+"line": "w5"
+},
+{
+"text": "they",
+"start": 79.98,
+"end": 80.12,
+"line": "w5"
+},
+{
+"text": "made",
+"start": 80.12,
+"end": 80.34,
+"line": "w5"
+},
+{
+"text": "the",
+"start": 80.34,
+"end": 80.5,
+"line": "w5"
+},
+{
+"text": "wings",
+"start": 80.5,
+"end": 80.76,
+"line": "w5"
+},
+{
+"text": "twist,",
+"start": 80.76,
+"end": 81.18,
+"line": "w5"
+},
+{
+"text": "the",
+"start": 81.5,
+"end": 81.56,
+"line": "w5"
+},
+{
+"text": "way",
+"start": 81.56,
+"end": 81.72,
+"line": "w5"
+},
+{
+"text": "a",
+"start": 81.72,
+"end": 81.9,
+"line": "w5"
+},
+{
+"text": "bird",
+"start": 81.9,
+"end": 82.18,
+"line": "w5"
+},
+{
+"text": "twists",
+"start": 82.18,
+"end": 82.56,
+"line": "w5"
+},
+{
+"text": "its",
+"start": 82.56,
+"end": 82.76,
+"line": "w5"
+},
+{
+"text": "feathers",
+"start": 82.76,
+"end": 83.06,
+"line": "w5"
+},
+{
+"text": "to",
+"start": 83.06,
+"end": 83.32,
+"line": "w5"
+},
+{
+"text": "turn.",
+"start": 83.32,
+"end": 83.62,
+"line": "w5"
+},
+{
+"text": "But",
+"start": 84.199,
+"end": 84.319,
+"line": "w6"
+},
+{
+"text": "the",
+"start": 84.319,
+"end": 84.419,
+"line": "w6"
+},
+{
+"text": "numbers",
+"start": 84.419,
+"end": 84.639,
+"line": "w6"
+},
+{
+"text": "in",
+"start": 84.639,
+"end": 84.879,
+"line": "w6"
+},
+{
+"text": "the",
+"start": 84.879,
+"end": 84.959,
+"line": "w6"
+},
+{
+"text": "books",
+"start": 84.959,
+"end": 85.179,
+"line": "w6"
+},
+{
+"text": "were",
+"start": 85.179,
+"end": 85.379,
+"line": "w6"
+},
+{
+"text": "wrong.",
+"start": 85.379,
+"end": 85.619,
+"line": "w6"
+},
+{
+"text": "So",
+"start": 86.12,
+"end": 86.28,
+"line": "w7"
+},
+{
+"text": "they",
+"start": 86.28,
+"end": 86.44,
+"line": "w7"
+},
+{
+"text": "built",
+"start": 86.44,
+"end": 86.64,
+"line": "w7"
+},
+{
+"text": "their",
+"start": 86.64,
+"end": 86.86,
+"line": "w7"
+},
+{
+"text": "own",
+"start": 86.86,
+"end": 87.16,
+"line": "w7"
+},
+{
+"text": "wind",
+"start": 87.16,
+"end": 87.46,
+"line": "w7"
+},
+{
+"text": "tunnel",
+"start": 87.46,
+"end": 87.84,
+"line": "w7"
+},
+{
+"text": "and",
+"start": 87.84,
+"end": 88.24,
+"line": "w7"
+},
+{
+"text": "tested",
+"start": 88.24,
+"end": 88.52,
+"line": "w7"
+},
+{
+"text": "200",
+"start": 88.52,
+"end": 89.16,
+"line": "w7"
+},
+{
+"text": "tiny",
+"start": 89.16,
+"end": 89.6,
+"line": "w7"
+},
+{
+"text": "wings.",
+"start": 89.6,
+"end": 89.96,
+"line": "w7"
+},
+{
+"text": "On",
+"start": 90.682,
+"end": 90.882,
+"line": "w8"
+},
+{
+"text": "December",
+"start": 90.882,
+"end": 91.142,
+"line": "w8"
+},
+{
+"text": "17,",
+"start": 91.142,
+"end": 91.882,
+"line": "w8"
+},
+{
+"text": "1903,",
+"start": 92.182,
+"end": 92.982,
+"line": "w8"
+},
+{
+"text": "their",
+"start": 93.402,
+"end": 93.482,
+"line": "w8"
+},
+{
+"text": "plane",
+"start": 93.482,
+"end": 93.782,
+"line": "w8"
+},
+{
+"text": "flew",
+"start": 93.782,
+"end": 94.122,
+"line": "w8"
+},
+{
+"text": "for",
+"start": 94.122,
+"end": 94.362,
+"line": "w8"
+},
+{
+"text": "12",
+"start": 94.362,
+"end": 94.662,
+"line": "w8"
+},
+{
+"text": "seconds",
+"start": 94.662,
+"end": 95.142,
+"line": "w8"
+},
+{
+"text": "and",
+"start": 95.142,
+"end": 95.422,
+"line": "w8"
+},
+{
+"text": "120",
+"start": 95.422,
+"end": 96.222,
+"line": "w8"
+},
+{
+"text": "feet.",
+"start": 96.222,
+"end": 96.622,
+"line": "w8"
+},
+{
+"text": "shorter",
+"start": 97.158,
+"end": 97.398,
+"line": "w9"
+},
+{
+"text": "than",
+"start": 97.398,
+"end": 97.618,
+"line": "w9"
+},
+{
+"text": "the",
+"start": 97.618,
+"end": 97.698,
+"line": "w9"
+},
+{
+"text": "wings",
+"start": 97.698,
+"end": 97.918,
+"line": "w9"
+},
+{
+"text": "of",
+"start": 97.918,
+"end": 98.118,
+"line": "w9"
+},
+{
+"text": "a",
+"start": 98.118,
+"end": 98.238,
+"line": "w9"
+},
+{
+"text": "jumbo",
+"start": 98.238,
+"end": 98.598,
+"line": "w9"
+},
+{
+"text": "jet.",
+"start": 98.598,
+"end": 98.878,
+"line": "w9"
+},
+{
+"text": "Here's",
+"start": 99.7,
+"end": 99.96,
+"line": "f1"
+},
+{
+"text": "what",
+"start": 99.96,
+"end": 100.06,
+"line": "f1"
+},
+{
+"text": "they",
+"start": 100.06,
+"end": 100.24,
+"line": "f1"
+},
+{
+"text": "figured",
+"start": 100.24,
+"end": 100.46,
+"line": "f1"
+},
+{
+"text": "out.",
+"start": 100.46,
+"end": 100.8,
+"line": "f1"
+},
+{
+"text": "A",
+"start": 101.26,
+"end": 101.38,
+"line": "f2"
+},
+{
+"text": "wing",
+"start": 101.38,
+"end": 101.5,
+"line": "f2"
+},
+{
+"text": "meets",
+"start": 101.5,
+"end": 101.76,
+"line": "f2"
+},
+{
+"text": "the",
+"start": 101.76,
+"end": 101.92,
+"line": "f2"
+},
+{
+"text": "air",
+"start": 101.92,
+"end": 102.12,
+"line": "f2"
+},
+{
+"text": "at",
+"start": 102.12,
+"end": 102.28,
+"line": "f2"
+},
+{
+"text": "a",
+"start": 102.28,
+"end": 102.4,
+"line": "f2"
+},
+{
+"text": "slight",
+"start": 102.4,
+"end": 102.66,
+"line": "f2"
+},
+{
+"text": "upward",
+"start": 102.66,
+"end": 103.02,
+"line": "f2"
+},
+{
+"text": "angle",
+"start": 103.02,
+"end": 103.46,
+"line": "f2"
+},
+{
+"text": "and",
+"start": 103.46,
+"end": 103.74,
+"line": "f2"
+},
+{
+"text": "it's",
+"start": 103.74,
+"end": 103.94,
+"line": "f2"
+},
+{
+"text": "curved.",
+"start": 103.94,
+"end": 104.28,
+"line": "f2"
+},
+{
+"text": "As",
+"start": 104.788,
+"end": 104.968,
+"line": "f3"
+},
+{
+"text": "it",
+"start": 104.968,
+"end": 105.068,
+"line": "f3"
+},
+{
+"text": "races",
+"start": 105.068,
+"end": 105.388,
+"line": "f3"
+},
+{
+"text": "forward,",
+"start": 105.388,
+"end": 105.788,
+"line": "f3"
+},
+{
+"text": "it",
+"start": 106.128,
+"end": 106.208,
+"line": "f3"
+},
+{
+"text": "turns",
+"start": 106.208,
+"end": 106.448,
+"line": "f3"
+},
+{
+"text": "a",
+"start": 106.448,
+"end": 106.668,
+"line": "f3"
+},
+{
+"text": "huge",
+"start": 106.668,
+"end": 106.968,
+"line": "f3"
+},
+{
+"text": "stream",
+"start": 106.968,
+"end": 107.308,
+"line": "f3"
+},
+{
+"text": "of",
+"start": 107.308,
+"end": 107.468,
+"line": "f3"
+},
+{
+"text": "air",
+"start": 107.468,
+"end": 107.688,
+"line": "f3"
+},
+{
+"text": "downward.",
+"start": 107.688,
+"end": 108.088,
+"line": "f3"
+},
+{
+"text": "Push",
+"start": 108.605,
+"end": 108.805,
+"line": "f4"
+},
+{
+"text": "air",
+"start": 108.805,
+"end": 108.985,
+"line": "f4"
+},
+{
+"text": "down",
+"start": 108.985,
+"end": 109.305,
+"line": "f4"
+},
+{
+"text": "and",
+"start": 109.305,
+"end": 109.525,
+"line": "f4"
+},
+{
+"text": "the",
+"start": 109.525,
+"end": 109.625,
+"line": "f4"
+},
+{
+"text": "air",
+"start": 109.625,
+"end": 109.825,
+"line": "f4"
+},
+{
+"text": "pushes",
+"start": 109.825,
+"end": 110.205,
+"line": "f4"
+},
+{
+"text": "the",
+"start": 110.205,
+"end": 110.385,
+"line": "f4"
+},
+{
+"text": "wing",
+"start": 110.385,
+"end": 110.545,
+"line": "f4"
+},
+{
+"text": "up.",
+"start": 110.545,
+"end": 110.785,
+"line": "f4"
+},
+{
+"text": "Same",
+"start": 111.147,
+"end": 111.387,
+"line": "f5"
+},
+{
+"text": "as",
+"start": 111.387,
+"end": 111.527,
+"line": "f5"
+},
+{
+"text": "your",
+"start": 111.527,
+"end": 111.647,
+"line": "f5"
+},
+{
+"text": "hand",
+"start": 111.647,
+"end": 111.927,
+"line": "f5"
+},
+{
+"text": "out",
+"start": 111.927,
+"end": 112.107,
+"line": "f5"
+},
+{
+"text": "of",
+"start": 112.107,
+"end": 112.227,
+"line": "f5"
+},
+{
+"text": "a",
+"start": 112.227,
+"end": 112.267,
+"line": "f5"
+},
+{
+"text": "car",
+"start": 112.267,
+"end": 112.467,
+"line": "f5"
+},
+{
+"text": "window.",
+"start": 112.467,
+"end": 112.827,
+"line": "f5"
+},
+{
+"text": "Both",
+"start": 113.418,
+"end": 113.638,
+"line": "f6"
+},
+{
+"text": "sides",
+"start": 113.638,
+"end": 113.978,
+"line": "f6"
+},
+{
+"text": "help.",
+"start": 113.978,
+"end": 114.358,
+"line": "f6"
+},
+{
+"text": "The",
+"start": 114.698,
+"end": 114.738,
+"line": "f6"
+},
+{
+"text": "air",
+"start": 114.738,
+"end": 114.998,
+"line": "f6"
+},
+{
+"text": "over",
+"start": 114.998,
+"end": 115.218,
+"line": "f6"
+},
+{
+"text": "the",
+"start": 115.218,
+"end": 115.398,
+"line": "f6"
+},
+{
+"text": "top",
+"start": 115.398,
+"end": 115.658,
+"line": "f6"
+},
+{
+"text": "follows",
+"start": 115.658,
+"end": 116.098,
+"line": "f6"
+},
+{
+"text": "the",
+"start": 116.098,
+"end": 116.358,
+"line": "f6"
+},
+{
+"text": "curve",
+"start": 116.358,
+"end": 116.638,
+"line": "f6"
+},
+{
+"text": "down",
+"start": 116.638,
+"end": 117.038,
+"line": "f6"
+},
+{
+"text": "and",
+"start": 117.038,
+"end": 117.318,
+"line": "f6"
+},
+{
+"text": "the",
+"start": 117.318,
+"end": 117.458,
+"line": "f6"
+},
+{
+"text": "pressure",
+"start": 117.458,
+"end": 117.698,
+"line": "f6"
+},
+{
+"text": "up",
+"start": 117.698,
+"end": 117.978,
+"line": "f6"
+},
+{
+"text": "their",
+"start": 117.978,
+"end": 118.178,
+"line": "f6"
+},
+{
+"text": "drops.",
+"start": 118.178,
+"end": 118.538,
+"line": "f6"
+},
+{
+"text": "Tilt",
+"start": 119.203,
+"end": 119.443,
+"line": "f7"
+},
+{
+"text": "the",
+"start": 119.443,
+"end": 119.563,
+"line": "f7"
+},
+{
+"text": "wing",
+"start": 119.563,
+"end": 119.703,
+"line": "f7"
+},
+{
+"text": "up",
+"start": 119.703,
+"end": 119.863,
+"line": "f7"
+},
+{
+"text": "more",
+"start": 119.863,
+"end": 120.143,
+"line": "f7"
+},
+{
+"text": "and",
+"start": 120.143,
+"end": 120.403,
+"line": "f7"
+},
+{
+"text": "you",
+"start": 120.403,
+"end": 120.523,
+"line": "f7"
+},
+{
+"text": "get",
+"start": 120.523,
+"end": 120.683,
+"line": "f7"
+},
+{
+"text": "more",
+"start": 120.683,
+"end": 120.903,
+"line": "f7"
+},
+{
+"text": "lift.",
+"start": 120.903,
+"end": 121.163,
+"line": "f7"
+},
+{
+"text": "but",
+"start": 121.719,
+"end": 121.859,
+"line": "f8"
+},
+{
+"text": "tilt",
+"start": 121.859,
+"end": 122.079,
+"line": "f8"
+},
+{
+"text": "it",
+"start": 122.079,
+"end": 122.259,
+"line": "f8"
+},
+{
+"text": "too",
+"start": 122.259,
+"end": 122.439,
+"line": "f8"
+},
+{
+"text": "far",
+"start": 122.439,
+"end": 122.839,
+"line": "f8"
+},
+{
+"text": "and",
+"start": 122.839,
+"end": 123.139,
+"line": "f8"
+},
+{
+"text": "the",
+"start": 123.139,
+"end": 123.239,
+"line": "f8"
+},
+{
+"text": "air",
+"start": 123.239,
+"end": 123.479,
+"line": "f8"
+},
+{
+"text": "can't",
+"start": 123.479,
+"end": 123.879,
+"line": "f8"
+},
+{
+"text": "follow",
+"start": 123.879,
+"end": 124.219,
+"line": "f8"
+},
+{
+"text": "the",
+"start": 124.219,
+"end": 124.399,
+"line": "f8"
+},
+{
+"text": "top",
+"start": 124.399,
+"end": 124.639,
+"line": "f8"
+},
+{
+"text": "anymore.",
+"start": 124.639,
+"end": 124.999,
+"line": "f8"
+},
+{
+"text": "It",
+"start": 125.464,
+"end": 125.604,
+"line": "f9"
+},
+{
+"text": "peels",
+"start": 125.604,
+"end": 125.864,
+"line": "f9"
+},
+{
+"text": "away",
+"start": 125.864,
+"end": 126.104,
+"line": "f9"
+},
+{
+"text": "and",
+"start": 126.104,
+"end": 126.344,
+"line": "f9"
+},
+{
+"text": "the",
+"start": 126.344,
+"end": 126.444,
+"line": "f9"
+},
+{
+"text": "lift",
+"start": 126.444,
+"end": 126.644,
+"line": "f9"
+},
+{
+"text": "collapses.",
+"start": 126.644,
+"end": 127.104,
+"line": "f9"
+},
+{
+"text": "That's",
+"start": 127.829,
+"end": 128.109,
+"line": "f10"
+},
+{
+"text": "called",
+"start": 128.109,
+"end": 128.309,
+"line": "f10"
+},
+{
+"text": "a",
+"start": 128.309,
+"end": 128.469,
+"line": "f10"
+},
+{
+"text": "stall,",
+"start": 128.469,
+"end": 128.749,
+"line": "f10"
+},
+{
+"text": "it's",
+"start": 129.009,
+"end": 129.169,
+"line": "f10"
+},
+{
+"text": "exactly",
+"start": 129.169,
+"end": 129.529,
+"line": "f10"
+},
+{
+"text": "what",
+"start": 129.529,
+"end": 129.869,
+"line": "f10"
+},
+{
+"text": "happened",
+"start": 129.869,
+"end": 130.149,
+"line": "f10"
+},
+{
+"text": "to",
+"start": 130.149,
+"end": 130.369,
+"line": "f10"
+},
+{
+"text": "Lilienthal.",
+"start": 130.369,
+"end": 130.849,
+"line": "f10"
+},
+{
+"text": "Today,",
+"start": 131.583,
+"end": 131.903,
+"line": "j1"
+},
+{
+"text": "a",
+"start": 132.223,
+"end": 132.263,
+"line": "j1"
+},
+{
+"text": "jumbo",
+"start": 132.263,
+"end": 132.663,
+"line": "j1"
+},
+{
+"text": "jet",
+"start": 132.663,
+"end": 132.923,
+"line": "j1"
+},
+{
+"text": "weighing",
+"start": 132.923,
+"end": 133.303,
+"line": "j1"
+},
+{
+"text": "nearly",
+"start": 133.303,
+"end": 133.663,
+"line": "j1"
+},
+{
+"text": "400",
+"start": 133.663,
+"end": 134.223,
+"line": "j1"
+},
+{
+"text": "tons",
+"start": 134.223,
+"end": 134.663,
+"line": "j1"
+},
+{
+"text": "flies",
+"start": 134.663,
+"end": 135.203,
+"line": "j1"
+},
+{
+"text": "on",
+"start": 135.203,
+"end": 135.583,
+"line": "j1"
+},
+{
+"text": "that",
+"start": 135.583,
+"end": 135.763,
+"line": "j1"
+},
+{
+"text": "exact",
+"start": 135.763,
+"end": 136.163,
+"line": "j1"
+},
+{
+"text": "same",
+"start": 136.163,
+"end": 136.543,
+"line": "j1"
+},
+{
+"text": "idea.",
+"start": 136.543,
+"end": 136.943,
+"line": "j1"
+},
+{
+"text": "and",
+"start": 137.427,
+"end": 137.567,
+"line": "j2"
+},
+{
+"text": "pilots",
+"start": 137.567,
+"end": 137.887,
+"line": "j2"
+},
+{
+"text": "train",
+"start": 137.887,
+"end": 138.207,
+"line": "j2"
+},
+{
+"text": "for",
+"start": 138.207,
+"end": 138.447,
+"line": "j2"
+},
+{
+"text": "hours",
+"start": 138.447,
+"end": 138.787,
+"line": "j2"
+},
+{
+"text": "to",
+"start": 138.787,
+"end": 139.047,
+"line": "j2"
+},
+{
+"text": "stay",
+"start": 139.047,
+"end": 139.287,
+"line": "j2"
+},
+{
+"text": "away",
+"start": 139.287,
+"end": 139.527,
+"line": "j2"
+},
+{
+"text": "from",
+"start": 139.527,
+"end": 139.747,
+"line": "j2"
+},
+{
+"text": "one",
+"start": 139.747,
+"end": 139.987,
+"line": "j2"
+},
+{
+"text": "thing,",
+"start": 139.987,
+"end": 140.327,
+"line": "j2"
+},
+{
+"text": "a",
+"start": 140.687,
+"end": 140.767,
+"line": "j2"
+},
+{
+"text": "stall.",
+"start": 140.767,
+"end": 141.047,
+"line": "j2"
+},
+{
+"text": "12",
+"start": 141.832,
+"end": 142.132,
+"line": "j3"
+},
+{
+"text": "seconds",
+"start": 142.132,
+"end": 142.552,
+"line": "j3"
+},
+{
+"text": "in",
+"start": 142.552,
+"end": 142.852,
+"line": "j3"
+},
+{
+"text": "1903.",
+"start": 142.852,
+"end": 143.632,
+"line": "j3"
+},
+{
+"text": "Sixty",
+"start": 144.338,
+"end": 144.698,
+"line": "j4"
+},
+{
+"text": "-five",
+"start": 144.698,
+"end": 144.998,
+"line": "j4"
+},
+{
+"text": "years",
+"start": 144.998,
+"end": 145.138,
+"line": "j4"
+},
+{
+"text": "later,",
+"start": 145.138,
+"end": 145.558,
+"line": "j4"
+},
+{
+"text": "people",
+"start": 145.778,
+"end": 145.978,
+"line": "j4"
+},
+{
+"text": "walked",
+"start": 145.978,
+"end": 146.278,
+"line": "j4"
+},
+{
+"text": "on",
+"start": 146.278,
+"end": 146.478,
+"line": "j4"
+},
+{
+"text": "the",
+"start": 146.478,
+"end": 146.598,
+"line": "j4"
+},
+{
+"text": "moon.",
+"start": 146.598,
+"end": 146.778,
+"line": "j4"
+},
+{
+"text": "As",
+"start": 147.577,
+"end": 147.757,
+"line": "j5"
+},
+{
+"text": "for",
+"start": 147.757,
+"end": 147.957,
+"line": "j5"
+},
+{
+"text": "Otto,",
+"start": 147.957,
+"end": 148.317,
+"line": "j5"
+},
+{
+"text": "he",
+"start": 148.577,
+"end": 148.657,
+"line": "j5"
+},
+{
+"text": "finally",
+"start": 148.657,
+"end": 149.017,
+"line": "j5"
+},
+{
+"text": "booked",
+"start": 149.017,
+"end": 149.297,
+"line": "j5"
+},
+{
+"text": "a",
+"start": 149.297,
+"end": 149.437,
+"line": "j5"
+},
+{
+"text": "flight",
+"start": 149.437,
+"end": 149.677,
+"line": "j5"
+},
+{
+"text": "to",
+"start": 149.677,
+"end": 149.857,
+"line": "j5"
+},
+{
+"text": "the",
+"start": 149.857,
+"end": 149.957,
+"line": "j5"
+},
+{
+"text": "pyramids.",
+"start": 149.957,
+"end": 150.337,
+"line": "j5"
+},
+{
+"text": "And",
+"start": 150.921,
+"end": 151.061,
+"line": "j6"
+},
+{
+"text": "now",
+"start": 151.061,
+"end": 151.321,
+"line": "j6"
+},
+{
+"text": "that",
+"start": 151.321,
+"end": 151.501,
+"line": "j6"
+},
+{
+"text": "he",
+"start": 151.501,
+"end": 151.621,
+"line": "j6"
+},
+{
+"text": "knows",
+"start": 151.621,
+"end": 151.821,
+"line": "j6"
+},
+{
+"text": "what",
+"start": 151.821,
+"end": 152.081,
+"line": "j6"
+},
+{
+"text": "a",
+"start": 152.081,
+"end": 152.181,
+"line": "j6"
+},
+{
+"text": "stall",
+"start": 152.181,
+"end": 152.421,
+"line": "j6"
+},
+{
+"text": "is,",
+"start": 152.421,
+"end": 152.841,
+"line": "j6"
+},
+{
+"text": "he",
+"start": 153.041,
+"end": 153.261,
+"line": "j6"
+},
+{
+"text": "spent",
+"start": 153.261,
+"end": 153.521,
+"line": "j6"
+},
+{
+"text": "the",
+"start": 153.521,
+"end": 153.681,
+"line": "j6"
+},
+{
+"text": "whole",
+"start": 153.681,
+"end": 153.961,
+"line": "j6"
+},
+{
+"text": "trip",
+"start": 153.961,
+"end": 154.261,
+"line": "j6"
+},
+{
+"text": "holding",
+"start": 154.261,
+"end": 154.621,
+"line": "j6"
+},
+{
+"text": "the",
+"start": 154.621,
+"end": 154.841,
+"line": "j6"
+},
+{
+"text": "armrest.",
+"start": 154.841,
+"end": 155.281,
+"line": "j6"
+}
+]
