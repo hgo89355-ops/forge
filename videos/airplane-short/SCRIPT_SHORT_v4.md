@@ -1,3 +1,5 @@
+> **Superseded:** see SCRIPT_SHORT_v5.md (owner: open on turbulence).
+
 # Airplane SHORT — script v4 (2026-11-29) · 9:16 · ~35 s · main Short (no "full video" label) · waiting for owner ✓
 
 **Owner (2026-11-29):** the history story (postcard → feather wings → inventors → the brothers) belongs in the LONG video.

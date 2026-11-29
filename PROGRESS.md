@@ -1,6 +1,11 @@
 # Progress
 
 ## Now
+- **2026-11-29: Airplane Short v1 RENDERED (0:33, true loop) → "yt videos/7 - airplane short/", waiting for owner ✓.** Script
+  SCRIPT_SHORT_v5.md (owner: open on turbulence). Build: videos/airplane-short/v1 (split_take.py → assemble.py → tools/linewords.py →
+  align.py → sfx_air.py → node tools/render.cjs DIR 0 33.391 4 → ./make_video.sh DIR renders/…). Voice = ElevenLabs Liam, one take
+  (732 chars), ×1.2 atempo. Team split (docs/TEAM_CHAT.md): Clips chat = lock clips + airplane LONG (after owner ✓); this chat =
+  airplane Short + escalator long. ElevenLabs ≈ 2,970 chars left until ~Dec 22: ask owner before voicing any long.
 - **2026-11-29 (owner: clips must be re-told stories):** Lock clips v3 — each clip = pieces of the long + NEW Liam lines (ElevenLabs
   take C, 504 chars) that add context and a true twist, ending on the big idea. "heist" → "The Thief the King Rewarded" (1671 gang →
   heist → furious King → Colonel Blood caught, pardoned, given land → locks were a joke → "the fix is on your front door right now"),

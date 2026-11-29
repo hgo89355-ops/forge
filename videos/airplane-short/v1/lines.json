@@ -1,0 +1,124 @@
+[
+ {
+  "id": "a1",
+  "say": "Thirty-five thousand feet up, the plane suddenly drops.",
+  "gap": 0.45,
+  "voice": "liam",
+  "tempo": 1.2,
+  "show": "35,000 feet up, the plane suddenly drops."
+ },
+ {
+  "id": "a2",
+  "say": "And then, just like that, it's smooth again.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a3",
+  "say": "But wait.",
+  "gap": 0.22,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a3b",
+  "say": "This plane weighs almost four hundred tons.",
+  "gap": 0.2,
+  "voice": "liam",
+  "tempo": 1.2,
+  "show": "This plane weighs almost 400 tons."
+ },
+ {
+  "id": "a3c",
+  "say": "How is it even staying up?",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a4",
+  "say": "Look at the wing.",
+  "gap": 0.2,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a4b",
+  "say": "It's tilted up a little, and it's curved.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a5",
+  "say": "Racing forward at over five hundred miles an hour, it throws a huge river of air downward.",
+  "gap": 0.3,
+  "voice": "liam",
+  "tempo": 1.2,
+  "show": "Racing forward at over 500 miles an hour, it throws a huge river of air downward."
+ },
+ {
+  "id": "a6",
+  "say": "Push air down, and the air pushes the wing up.",
+  "gap": 0.2,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a6b",
+  "say": "That's lift.",
+  "gap": 0.38,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a7",
+  "say": "On top, the air speeds up and the pressure drops, so the wing gets pulled up too.",
+  "gap": 0.38,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a8",
+  "say": "Turbulence is just rough air.",
+  "gap": 0.22,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a8b",
+  "say": "For a moment, the lift jumps up and down.",
+  "gap": 0.2,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a8c",
+  "say": "That's the drop you feel.",
+  "gap": 0.35,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a9",
+  "say": "But the wing never stops throwing air down, and it's built to take far bigger hits than that.",
+  "gap": 0.4,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a10",
+  "say": "Now Otto knows all of this, so he's totally calm.",
+  "gap": 0.18,
+  "voice": "liam",
+  "tempo": 1.2
+ },
+ {
+  "id": "a10b",
+  "say": "Until,",
+  "gap": 0.0,
+  "voice": "liam",
+  "tempo": 1.2
+ }
+]

@@ -189,3 +189,8 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   wav, read it with soundfile and pass the numpy array to model.transcribe instead.
 - 2026-11-29: clips = re-told stories (new context lines + long pieces), built from spec.json segments; a new line plays over a
   picture range whose end meets the next run's start, so the picture never jumps. 9:16 clip render ≈ 45 ms/frame with 4 workers.
+- 2026-11-29: whisper word starts can be ~0.3 s late on a soft first syllable ("Until" lost its "Un"): cut voice lines by the
+  loudness envelope, not only by whisper's word times. Also: `git stash -u` takes untracked folders (our renders/) with it —
+  recreate output dirs before encoding.
+- 2026-11-29: 3D airflow that reads well in 9:16: a THIN wing slice (span ±110), ONE layer of thick stream tubes in front of the
+  cut face, camera nearly side-on (el ≈ 3–6°) so the downwash bend is visible; 3 depth layers looked like a tangle.
