@@ -3,80 +3,77 @@
   "id": "q1",
   "say": "What if the best AIs in the world took an IQ test?",
   "show": "What if the best AIs in the world took an IQ test?",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q2",
   "say": "Otto set one up. First up: Grok.",
   "show": "Otto set one up. First up: Grok.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q3",
   "say": "Grok scored one forty-two. The average person? A hundred.",
   "show": "Grok scored 142. The average person? 100.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q4",
   "say": "ChatGPT: one forty-four.",
   "show": "ChatGPT: 144.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q5",
   "say": "Gemini: one forty-five.",
   "show": "Gemini: 145.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q6",
   "say": "And Claude: one forty-eight. Almost perfect.",
   "show": "And Claude: 148. Almost perfect.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q7",
   "say": "But Otto smelled a cheat. That test is online, and AIs read the whole internet.",
   "show": "But Otto smelled a cheat. That test is online, and AIs read the whole internet.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q8",
   "say": "So he gave them brand-new puzzles. Every score dropped by around fifteen.",
   "show": "So he gave them brand-new puzzles. Every score dropped by around fifteen.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q8b",
   "say": "Grok: one twenty-five. ChatGPT: one thirty-one. Gemini: one thirty. Claude: one twenty-eight.",
   "show": "Grok: 125. ChatGPT: 131. Gemini: 130. Claude: 128.",
-  "gap": 0.15,
-  "voice": "am_michael",
-  "speed": 1.2
+  "gap": 0.12,
+  "voice": "liam"
  },
  {
   "id": "q9",
-  "say": "Still smarter than most people. And Otto? Twelve.",
-  "show": "Still smarter than most people. And Otto? 12.",
+  "say": "Still smarter than most people.",
+  "show": "Still smarter than most people.",
+  "gap": 0.15,
+  "voice": "liam"
+ },
+ {
+  "id": "q10",
+  "say": "And Otto?",
+  "show": "And Otto?",
   "gap": 0.0,
-  "voice": "am_michael",
-  "speed": 1.2
+  "voice": "liam"
  }
 ]

@@ -7,7 +7,7 @@ def at(line, pre):
     for w in W:
         if w['line'] == line and re.sub(r'[^a-z0-9]', '', w['t'].lower()).startswith(pre): return w['s']
     return T[line][0]
-END = T['q9'][1] + 0.25
+END = T['q10'][1] + 2.9
 out = np.zeros(int(SR * (END + 0.5))); rng = np.random.default_rng(3)
 def t_(d): return np.arange(int(SR * d)) / SR
 def env(d, a=0.002, dec=8.0): t = t_(d); return np.minimum(1, t / a) * np.exp(-t * dec)
@@ -34,7 +34,14 @@ for la, ka, lb, kb in AIS:
 add(whoosh(0.5), at('q7', 'and') - 0.15, 0.8)                             # into the internet
 add(whoosh(0.3), at('q7', 'answers') - 0.6, 0.5); add(thud(110, 0.25), at('q7', 'answers'), 0.8)
 add(tear(), at('q8', 'brand') - 0.05, 0.9)
-add(slide_down(), at('q8', 'every') + 0.1, 0.8); add(thud(55, 0.6), at('q9', '12'), 1.0)
+add(slide_down(), at('q8', 'every') + 0.1, 0.8)
 pass
+# ending (owner 2026-11-30): Otto frantically takes the test → 12 slams → rage
+tT = T['q10'][1] + 0.05; tc = tT + 1.35
+k = tT
+while k < tc - 0.05: add(click(3000), k, 0.5); k += 0.07 + rng.uniform(0, 0.03)
+def buzzer(d=0.45): t = t_(d); return np.sign(np.sin(2 * np.pi * 140 * t)) * 0.35 * env(d, 0.005, 3)
+def rumble(d=1.1): t = t_(d); return (np.sin(2 * np.pi * 55 * t) * 0.6 + rng.normal(0, 0.4, len(t)) * 0.4) * np.minimum(1, t / 0.05) * np.exp(-t * 1.5)
+add(thud(60, 0.6), tc, 1.0); add(buzzer(), tc + 0.05, 0.7); add(rumble(), tc + 0.2, 0.7)
 out = out / max(1e-6, np.abs(out).max()) * 0.8
 sf.write('audio/sfx.wav', out.astype(np.float32), SR); print('sfx', round(len(out) / SR, 2), 's')

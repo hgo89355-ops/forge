@@ -268,3 +268,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   audio and shifts every later time (words.js LL_WORDS/LL_LINES, lines_timing.json, clip spec `v`, CTA words) so the animation
   stays in sync; regenerate SFX from timings afterwards (don't cut SFX files if a script can rebuild them). Lock long lost 16 s
   of pauses (88 cuts); the key beat (8.76) and the Hobbs days beat (122.18) were kept on purpose. Clip tails are now 0.3 s.
+- 2026-11-30: the owner's Liam voice is available through vidIQ's voiceover tool (voiceId TX3LPaxmHKxFdv7VOQHJ, ≤ 28 credits per
+  1,000 characters; a 515-character Short cost 14). Use scriptLines (one file per line) and download from assets.vidiq.com (now
+  allowed in the Default environment). Never write "A.I.s" for TTS (spelled A-I-S); plain "AIs" phonemizes as "A-eyes".

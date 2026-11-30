@@ -11,7 +11,7 @@
   const INK = '#121317', W = 1080, HH = 1920;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
-  const END = S('q9', 1) + 0.25;   // owner rule: end ≤ 0.3 s after the last word (loops into the first line)
+  const END = S('q10', 1) + 2.9;   // owner 2026-11-30: "And Otto?" → Otto takes the test himself → 12 → enraged (SFX-filled beat he asked for)
   // the four AIs, LOWEST → HIGHEST (provisional scores, ../SCRIPT.md)
   const AIS = [
     { iq2: 125, t2: wordT('q8b', 'grok') - 0.1, tScore2: wordT('q8b', '125'), key: 'grok', name: 'GROK', iq: 142, col: '#121317', t0: wordT('q2', 'grok') - 0.15, tScore: wordT('q3', '142') },
@@ -20,7 +20,7 @@
     { iq2: 128, t2: wordT('q8b', 'claude') - 0.1, tScore2: wordT('q8b', '128'), key: 'claude', name: 'CLAUDE', iq: 148, col: '#D97757', t0: wordT('q6', 'claude') - 0.2, tScore: wordT('q6', '148') },
   ];
   const tSit = S('q2'), tAvg = wordT('q3', 'average'), tTheory = S('q7'), tOnline = wordT('q7', 'online'), tNet = wordT('q7', 'and') - 0.05,
-    tAnswers = wordT('q7', 'whole'), tNew = S('q8'), tDrop = wordT('q8', 'every'), tList = S('q8b'), tStill = S('q9'), tQ1 = wordT('q9', 'and');
+    tAnswers = wordT('q7', 'whole'), tNew = S('q8'), tDrop = wordT('q8', 'every'), tList = S('q8b'), tStill = S('q9'), tQ1 = S('q10');
   const SHOTS = [['room', 0, tSit], ['desk', tSit, tNet], ['net', tNet, tNew - 0.05], ['desk2', tNew - 0.05, tQ1 - 0.1], ['paper', tQ1 - 0.1, END]];
   window.FILM = { SHOTS, END, T };
   const OTTO = { gear: true };
@@ -80,7 +80,7 @@
     o += Pth(`M${f(cx)},${f(cy)} l0,30 l8,-8 l10,18 l6,-3 l-10,-18 l12,0Z`, '#FFFFFF', 3);
     if (ph > 0.55 && ph < 0.8) o += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(10 + 40 * (ph - 0.55))}" fill="none" stroke="${ai.col}" stroke-width="4" opacity="${f(1 - (ph - 0.55) * 4)}"/>`;
     o += R(x + 20, y + h - 26, w - 40, 12, '#DDE1E7', 0, 6) + R(x + 20, y + h - 26, (w - 40) * u, 12, ai.col, 0, 6);
-    return o + badge(ai.key, x + w - 46, y + h - 70, 56, 1);
+    return o + (ai.name === 'OTTO' ? '' : badge(ai.key, x + w - 46, y + h - 70, 56, 1));
   }
   function gradeCard(ai, k, x, y, s) {   // the grade that slams onto the screen (k = 0..1 spring)
     const sc = s * (1 + 0.5 * (1 - k)), a = clamp01(k * 3);
@@ -193,18 +193,31 @@
     return { world: internet(t), cam, bg: '#0E1633', lights: [[0, -100, 1400, 0.8, '#8FB2FF']], dark: 0.15, over };
   }
 
-  function scenePaper(t) {   // "And Otto? Twelve." (owner 2026-11-30): his own grade lands on his screen — 12 — deadpan stare at the camera
+  function scenePaper(t) {   // "And Otto?" (owner 2026-11-30): Otto takes the test himself, frantic; then 12 slams; he's ENRAGED
     let w = room(t);
-    const tc = wordT('q9', '12') - 0.05, k = sp(win(t, tc, tc + 0.35), 0.6), stare = io(win(t, tc + 0.4, tc + 0.8));
-    const p = seat(-10, { expr: t < tc ? 'smug' : 'deadpan', blink: blinkAt(t, 2.6), look: t < tc ? [1, -0.2] : [0, 0], face: lerp(0.35, 0, stare) });
-    p.armR = G.reach(p, 'R', [220, DESK.top - 30]); p.handR = 'grip'; p.armL = G.reach(p, 'L', [170, DESK.top - 26]); p.handL = 'grip';
-    const scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + R(SCR.x, SCR.y, SCR.w, 34, '#3B5BA8', 0) + Txt(SCR.x + 70, SCR.y + 25, 'OTTO', 20, '#FFFFFF') + Txt(SCR.x + SCR.w / 2, SCR.y + 160, 'RESULTS…', 40, '#5A606C');
+    const tTest = S('q10', 1) + 0.05, tc = tTest + 1.35, k = sp(win(t, tc, tc + 0.35), 0.6), rage = t > tc + 0.15;
+    const otto = { key: 'chatgpt', name: 'OTTO', col: '#E0393E', iq: 12 };
+    const p = seat(-10, { expr: t < tTest ? 'confident' : !rage ? 'maxEffort' : 'furious', blink: rage ? 0 : blinkAt(t, 2.6), look: [1, -0.2], face: rage ? 0.1 : 0.4,
+      bob: !rage && t > tTest ? noise(t * 30, 2) * 4 : rage ? noise(t * 45, 5) * 6 : 0 });
+    if (!rage) { p.armR = G.reach(p, 'R', [220 + 22 * Math.sin(t * 38), DESK.top - 30]); p.armL = G.reach(p, 'L', [170 + 18 * Math.cos(t * 33), DESK.top - 26]); p.handR = p.handL = 'grip'; }
+    else { const sh = 14 * Math.sin(t * 40); p.armR = { x: 70 + sh, y: -150, bend: 0.2 }; p.armL = { x: -60 - sh, y: -150, bend: -0.2 }; p.handR = p.handL = 'fist'; }
+    // his screen: the same test (he struggles: the progress bar barely moves), then the result
+    const u = clamp01((t - tTest) / 1.35) * 0.06;
+    let scr = t < tTest ? R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + R(SCR.x, SCR.y, SCR.w, 34, otto.col, 0) + Txt(SCR.x + 70, SCR.y + 25, 'OTTO', 20, '#FFFFFF') + Txt(SCR.x + SCR.w / 2, SCR.y + 170, 'START', 60, otto.col)
+      : puzzle(t, otto, u);
     w += chair(-30) + scr + G.draw(p);
     if (G.drawHands) w += G.drawHands(p);
-    const otto = { iq: 12, col: '#E0393E' };
-    const over = t > tc - 0.05 ? gradeCard(otto, k, 540, 700, 1.25).replace('IQ SCORE', 'OTTO') : '';
-    const zk = io(win(t, tc + 0.4, END));
-    return { world: w, cam: { cx: lerp(160, 10, zk), cy: lerp(-380, -470, zk), z: lerp(1.5, 2.3, zk) }, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, '#9DB4FF']], dark: 0.22, over };
+    // sweat while he works; steam + red flash when the 12 lands
+    let fx = '';
+    if (t > tTest && !rage) for (let i = 0; i < 3; i++) { const ph = ((t - tTest) * 2.2 + i / 3) % 1; fx += `<g opacity="${f(1 - ph)}">` + Pth(`M${f(60 + 34 * i)},${f(-520 + 120 * ph)} q14,24 0,34 q-14,-10 0,-34Z`, '#7EC8FF', 4) + '</g>'; }
+    if (rage) for (let i = 0; i < 4; i++) { const ph = ((t - tc) * 1.8 + i / 4) % 1; fx += `<circle cx="${f(-40 + 50 * i + 20 * Math.sin(t * 6 + i))}" cy="${f(-620 - 160 * ph)}" r="${f(18 + 30 * ph)}" fill="#E4E7EC" stroke="${INK}" stroke-width="4" opacity="${f(0.9 * (1 - ph))}"/>`; }
+    w += fx;
+    let over = t > tc - 0.05 ? gradeCard(otto, k, 560, 640, 1.35).replace('IQ SCORE', 'OTTO') : '';
+    if (rage) over += `<rect width="${W}" height="${HH}" fill="#E0393E" opacity="${f(0.22 * bump(t, tc, tc + 0.5))}"/>`;
+    const zk = io(win(t, tTest, tc)), zr = io(win(t, tc + 0.2, tc + 0.7));
+    const cam = { cx: lerp(lerp(160, SCR.x + SCR.w / 2 - 60, zk), 20, zr), cy: lerp(lerp(-380, -480, zk), -480, zr), z: lerp(lerp(1.5, 2.0, zk), 2.5, zr) };
+    if (rage) { cam.cx += noise(t * 50, 3) * 8; cam.cy += noise(t * 50, 9) * 8; }
+    return { world: w, cam, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, '#9DB4FF']], dark: 0.22, over };
   }
 
   // ---------------- captions: 1–2 words, lower third (measured leaders, docs/NICHE_PLAYBOOK.md) ----------------
