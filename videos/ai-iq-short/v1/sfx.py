@@ -7,7 +7,7 @@ def at(line, pre):
     for w in W:
         if w['line'] == line and re.sub(r'[^a-z0-9]', '', w['t'].lower()).startswith(pre): return w['s']
     return T[line][0]
-T_TEST = T['q10'][1] + 0.02; T_12 = T_TEST + 0.9; END = T_12 + 0.6
+T_TEST = T['q10'][1] + 0.02; T_12 = T_TEST + 0.9; T_PUNCH = T_12 + 0.6; END = T_PUNCH + 1.0
 out = np.zeros(int(SR * (END + 0.5))); rng = np.random.default_rng(3)
 def t_(d): return np.arange(int(SR * d)) / SR
 def env(d, a=0.002, dec=8.0): t = t_(d); return np.minimum(1, t / a) * np.exp(-t * dec)
@@ -41,6 +41,8 @@ k = T_TEST
 while k < T_12 - 0.05: add(click(3000), k, 0.5); k += 0.07 + rng.uniform(0, 0.03)
 def buzzer(d=0.3): t = t_(d); return np.sign(np.sin(2 * np.pi * 140 * t)) * 0.35 * env(d, 0.005, 5)
 add(thud(60, 0.5), T_12, 1.0); add(buzzer(), T_12 + 0.03, 0.6)
+def crack(d=0.6): n = rng.normal(0, 1, int(SR * d)); t = t_(d); return n * np.exp(-t * 9) * (0.6 + 0.4 * (np.sin(t * 700) > 0))
+add(thud(48, 0.7), T_PUNCH, 1.0); add(crack(), T_PUNCH + 0.01, 0.9); add(tear(0.4), T_PUNCH + 0.05, 0.5)   # the desk smash
 # whooshes on every scene cut (other chat's research: whooshes on cuts + quiet music bed)
 add(whoosh(0.35), T['q8'][0] - 0.2, 0.6); add(whoosh(0.3), T['q10'][0] - 0.15, 0.5)
 out = out / max(1e-6, np.abs(out).max()) * 0.8

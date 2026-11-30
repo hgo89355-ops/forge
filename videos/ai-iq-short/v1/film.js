@@ -11,8 +11,9 @@
   const INK = '#121317', W = 1080, HH = 1920;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
-  const T_TEST = S('q10', 1) + 0.02, T_12 = T_TEST + 0.9;
-  const END = T_12 + 0.6;   // owner 2026-11-30: "And Otto?" → he takes it himself → 12 IQ on his screen, raging → cut right away
+  const T_TEST = S('q10', 1) + 0.02, T_12 = T_TEST + 0.9, T_PUNCH = T_12 + 0.6;
+  const END = T_PUNCH + 1.0;   // owner 2026-11-30: 12 IQ on his screen → he SMASHES the desk on the music's beat drop → hold ~1 s → cut
+  window.FILM_PUNCH = T_PUNCH;
   // the four AIs, LOWEST → HIGHEST (provisional scores, ../SCRIPT.md)
   const AIS = [
     { iq2: 125, t2: wordT('q8b', 'grok') - 0.1, tScore2: wordT('q8b', '125'), key: 'grok', name: 'GROK', iq: 142, col: '#121317', t0: wordT('q2', 'grok') - 0.15, tScore: wordT('q3', '142') },
@@ -36,7 +37,7 @@
 
   // ---------------- Otto's room (side wall-on view) ----------------
   const DESK = { x0: 60, x1: 700, top: -190 }, SCR = { x: 210, y: -600, w: 400, h: 290 };   // monitor screen (world)
-  function room(t, night = 0) {
+  function room(t, night = 0, brk = null, scrIn = '') {   // brk (0..1) + scrIn: the desk smash at the end (owner 2026-11-30)
     let o = R(-1600, -1700, 3600, 1700, '#B9C7D8', 0);                                       // wall
     for (let x = -1600; x < 2000; x += 160) o += `<path d="M${x},-1700 L${x},0" stroke="#AEBCCE" stroke-width="4"/>`;
     o += R(-1600, -90, 3600, 90, '#9AA8BA', 0) + `<path d="M-1600,-90 L2000,-90" stroke="#7E8BA0" stroke-width="6"/>`;   // skirting
@@ -53,12 +54,24 @@
     for (let x = -1600; x < 2000; x += 210) o += `<path d="M${x},2 L${x - 150},900" stroke="#87664A" stroke-width="5"/>`;
     // bed (left)
     o += R(-1500, -230, 760, 120, '#6B4423', 7, 8) + R(-1480, -310, 720, 90, '#3B7BF6', 7, 14) + R(-1470, -360, 220, 70, '#F4F1EA', 6, 20) + R(-1520, -520, 60, 520, '#6B4423', 7, 8);
-    // desk + lamp + monitor + keyboard
-    o += R(DESK.x0, DESK.top, DESK.x1 - DESK.x0, 40, '#8C6A45', 7, 6) + R(DESK.x0 + 20, DESK.top + 40, 30, -DESK.top - 40, '#6B4423', 6) + R(DESK.x1 - 50, DESK.top + 40, 30, -DESK.top - 40, '#6B4423', 6);
-    o += R(SCR.x + SCR.w / 2 - 20, SCR.y + SCR.h, 40, DESK.top - SCR.y - SCR.h, '#3A3E48', 6) + R(SCR.x + SCR.w / 2 - 90, DESK.top - 18, 180, 18, '#3A3E48', 6, 6);
-    o += R(SCR.x - 18, SCR.y - 18, SCR.w + 36, SCR.h + 36, '#2A2C31', 8, 14);
-    o += R(140, DESK.top - 22, 240, 22, '#E4E7EC', 6, 6) + R(420, DESK.top - 16, 46, 16, '#E4E7EC', 5, 8);
-    o += `<path d="M640,${DESK.top} L640,-420 L560,-470" stroke="${INK}" stroke-width="14" fill="none"/><path d="M640,${DESK.top} L640,-420 L560,-470" stroke="#F2C230" stroke-width="6" fill="none"/>` + Pth('M520,-500 L600,-500 L580,-450 L540,-450Z', '#F2C230', 6);
+    // desk + lamp + monitor + keyboard (when brk != null: the desk top splits where Otto's fists land and both halves cave in)
+    const legs = R(DESK.x0 + 20, DESK.top + 40, 30, -DESK.top - 40, '#6B4423', 6) + R(DESK.x1 - 50, DESK.top + 40, 30, -DESK.top - 40, '#6B4423', 6);
+    const XS = 290, b = brk || 0, a1 = 30 * b, a2 = -24 * b;
+    const leftTop = R(DESK.x0, DESK.top, XS - DESK.x0, 40, '#8C6A45', 7, 6) + R(140, DESK.top - 22, 240, 22, '#E4E7EC', 6, 6);
+    const rightTop = R(XS, DESK.top, DESK.x1 - XS, 40, '#8C6A45', 7, 6) + R(420, DESK.top - 16, 46, 16, '#E4E7EC', 5, 8)
+      + R(SCR.x + SCR.w / 2 - 20, SCR.y + SCR.h, 40, DESK.top - SCR.y - SCR.h, '#3A3E48', 6) + R(SCR.x + SCR.w / 2 - 90, DESK.top - 18, 180, 18, '#3A3E48', 6, 6)
+      + R(SCR.x - 18, SCR.y - 18, SCR.w + 36, SCR.h + 36, '#2A2C31', 8, 14) + scrIn
+      + `<path d="M640,${DESK.top} L640,-420 L560,-470" stroke="${INK}" stroke-width="14" fill="none"/><path d="M640,${DESK.top} L640,-420 L560,-470" stroke="#F2C230" stroke-width="6" fill="none"/>` + Pth('M520,-500 L600,-500 L580,-450 L540,-450Z', '#F2C230', 6);
+    if (brk == null) o += legs + leftTop + rightTop;
+    else {
+      o += legs + `<g transform="rotate(${f(a1)} ${DESK.x0 + 35} ${DESK.top + 40})">${leftTop}</g>` + `<g transform="rotate(${f(a2)} ${DESK.x1 - 35} ${DESK.top + 40})">${rightTop}</g>`;
+      if (b > 0.02) for (let i = 0; i < 9; i++) {   // splinters + dust from the break
+        const ang = -Math.PI * (0.15 + 0.7 * ((i * 37) % 9) / 9), d = 40 + 260 * Math.min(1, b * 1.3) * (0.5 + ((i * 53) % 7) / 10);
+        const x = XS + Math.cos(ang) * d, y = DESK.top + 20 + Math.sin(ang) * d + 220 * b * b;
+        o += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(i * 47 + b * 400)})" opacity="${f(1 - 0.6 * b)}">` + Pth('M-22,-5 L22,-8 L18,6 L-20,4Z', '#C8A472', 4) + '</g>';
+        o += `<circle cx="${f(XS + (i - 4) * 40)}" cy="${f(DESK.top + 30 - 60 * b)}" r="${f(20 + 50 * b)}" fill="#D9D2C5" opacity="${f(0.5 * (1 - b))}"/>`;
+      }
+    }
     return o;
   }
   // chair (behind Otto)
@@ -195,13 +208,15 @@
   }
 
   function scenePaper(t) {   // "And Otto?": he takes the test himself (frantic) → "12 IQ · DANGEROUSLY LOW" on HIS screen → raging → cut
+    const brkK = (tt) => tt < T_PUNCH ? 0 : Math.min(1.08, sp(win(tt, T_PUNCH, T_PUNCH + 0.18), 0.55));
     let w = room(t);
     const tTest = T_TEST, tc = T_12, k = sp(win(t, tc, tc + 0.25), 0.6), rage = t > tc + 0.05;
     const otto = { name: 'OTTO', col: '#E0393E', iq: 12 };
     const p = seat(-10, { expr: t < tTest ? 'confident' : !rage ? 'maxEffort' : 'furious', blink: rage ? 0 : blinkAt(t, 2.6), look: rage ? [1, -0.3] : [1, -0.2], face: rage ? 0.25 : 0.4,
       bob: !rage && t > tTest ? noise(t * 30, 2) * 4 : rage ? noise(t * 45, 5) * 6 : 0 });
     if (!rage) { p.armR = G.reach(p, 'R', [220 + 22 * Math.sin(t * 38), DESK.top - 30]); p.armL = G.reach(p, 'L', [170 + 18 * Math.cos(t * 33), DESK.top - 26]); p.handR = p.handL = 'grip'; }
-    else { const sh = 14 * Math.sin(t * 40); p.armR = { x: 70 + sh, y: -150, bend: 0.2 }; p.armL = { x: -60 - sh, y: -150, bend: -0.2 }; p.handR = p.handL = 'fist'; }
+    else if (t < T_PUNCH - 0.12) { const up = io(win(t, tc, tc + 0.25)), sh = 10 * Math.sin(t * 40); p.armR = { x: 70 + sh, y: lerp(40, -170, up), bend: 0.2 }; p.armL = { x: -60 - sh, y: lerp(60, -170, up), bend: -0.2 }; p.handR = p.handL = 'fist'; }
+    else { const dn = io(win(t, T_PUNCH - 0.12, T_PUNCH)); p.armR = G.reach(p, 'R', [lerp(150, 250, dn), lerp(-650, DESK.top - 6 + 60 * brkK(t), dn)]); p.armL = G.reach(p, 'L', [lerp(40, 180, dn), lerp(-650, DESK.top - 6 + 60 * brkK(t), dn)]); p.handR = p.handL = 'fist'; p.lean = 0.25 * dn; }
     let scr;
     if (t < tTest) scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + R(SCR.x, SCR.y, SCR.w, 34, '#3B5BA8', 0) + Txt(SCR.x + 70, SCR.y + 25, 'OTTO', 20, '#FFFFFF') + Txt(SCR.x + SCR.w / 2, SCR.y + 170, 'START', 60, '#3B5BA8');
     else if (t < tc) scr = puzzle(t, otto, clamp01((t - tTest) / 0.9) * 0.06);
@@ -209,7 +224,7 @@
       scr = R(SCR.x, SCR.y, SCR.w, SCR.h, bl ? '#FFE3E3' : '#FFFFFF', 0) + `<g transform="translate(${SCR.x + SCR.w / 2} ${SCR.y + 150}) scale(${f(0.6 + 0.4 * k)})">`
         + Txt(-40, 50, '12', 190, '#E0393E', `stroke="${INK}" stroke-width="6" paint-order="stroke"`) + Txt(120, 40, 'IQ', 70, INK) + '</g>'
         + R(SCR.x + 30, SCR.y + SCR.h - 74, SCR.w - 60, 50, '#E0393E', 0, 8) + Txt(SCR.x + SCR.w / 2, SCR.y + SCR.h - 38, '⚠ DANGEROUSLY LOW', 30, '#FFFFFF'); }
-    w += chair(-30) + scr + G.draw(p);
+    w = room(t, 0, brkK(t), scr) + chair(-30) + G.draw(p);   // the screen content rides inside the monitor (it tilts when the desk breaks)
     if (G.drawHands) w += G.drawHands(p);
     let fx = '';
     if (t > tTest && !rage) for (let i = 0; i < 3; i++) { const ph = ((t - tTest) * 2.6 + i / 3) % 1; fx += `<g opacity="${f(1 - ph)}">` + Pth(`M${f(60 + 34 * i)},${f(-520 + 120 * ph)} q14,24 0,34 q-14,-10 0,-34Z`, '#7EC8FF', 4) + '</g>'; }
@@ -218,7 +233,7 @@
     // camera: Otto and his screen together, a quick push as the 12 lands
     const zk = io(win(t, tTest - 0.2, tc + 0.3));
     const cam = { cx: lerp(160, 290, zk), cy: lerp(-380, -430, zk), z: lerp(1.5, 1.6, zk) };
-    if (rage) { cam.cx += noise(t * 50, 3) * 7; cam.cy += noise(t * 50, 9) * 7; }
+    if (rage) { const kk = t > T_PUNCH ? 34 * Math.exp(-(t - T_PUNCH) * 6) : 7; cam.cx += noise(t * 50, 3) * kk; cam.cy += noise(t * 50, 9) * kk; }
     return { world: w, cam, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, rage ? '#FF8A8A' : '#9DB4FF']], dark: 0.22, over: '' };
   }
 

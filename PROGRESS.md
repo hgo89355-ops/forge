@@ -250,3 +250,7 @@
   lies on the desk (not through the screen), ending: "And Otto?" → frantic test 0.9 s → "12 IQ · DANGEROUSLY LOW" ON his screen,
   raging → cut 0.6 s later; whooshes on scene cuts + quiet music bed (other chat's research: videos/lock-short/RESEARCH.md).
   vidIQ credits left ≈ 28. Scores still to confirm on trackingai.org.
+- 2026-11-30 AI IQ Short v7 (final in yt videos/10): after "12 IQ · DANGEROUSLY LOW" Otto double-fist SMASHES the desk (top splits
+  and caves in, monitor tips with the 12 still on it, splinters, camera shake) exactly on the music's beat drop (track drop at
+  16.08 s; bed1_long.wav offset so the 2nd drop hits T_PUNCH), then ~1 s of the beat before the cut. Fresh review of v6: 6/10
+  (story 5): fixes proposed (round-2 twist line, set up Otto's bet early) wait for owner OK (voice lines).
