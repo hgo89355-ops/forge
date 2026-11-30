@@ -1,0 +1,18 @@
+[0:00.0] What if the best AI models in the world took an IQ test?
+[0:03.7] Otto set one up.
+[0:05.0] First up, Grok.
+[0:06.4] Grok scored 142.
+[0:08.2] The average person, 100.
+[0:09.8] Chat GPT, 144.
+[0:12.0] Gemini, 145.
+[0:13.9] And Claude, 148.
+[0:15.6] Almost perfect, but Otto smelled a cheat.
+[0:18.4] That test is online, and AI reads the whole internet,
+[0:21.6] so he gave them brand new puzzles.
+[0:23.4] Every score dropped by around 15.
+[0:25.6] Grok, 125.
+[0:27.2] Chat GPT, 131.
+[0:29.1] Gemini, 130.
+[0:30.4] Claude, 128.
+[0:32.0] Still smarter than most people.
+[0:33.6] And Otto?

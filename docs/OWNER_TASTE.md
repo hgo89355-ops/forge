@@ -238,3 +238,8 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Never "hold" a picture with silent voice (the 1.5 s after "120 feet" felt like the video stopped).
 - The video ends ≤ 0.3–0.4 s after the last word. No extra second at the end.
 - Check before sending: measure every silence > 0.4 s in the final file and remove the ones nobody asked for.
+
+## Upload folder (owner 2026-11-30)
+- "yt videos/" holds ONLY the final version of each video (one .mp4 per folder) + what's needed to post it (thumbnails,
+  chapters). Every draft, older version and alternative goes to archive/yt-old-drafts/<folder>/ — never "old drafts" inside
+  the upload folder. Replace the final file in place when a new version is approved.

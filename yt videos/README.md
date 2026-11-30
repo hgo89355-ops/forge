@@ -1,3 +1,5 @@
+**Rule (owner 2026-11-30): this folder holds only FINAL versions, one per video. Drafts live in archive/yt-old-drafts/.**
+
 # yt videos — the upload folder (newest version of every video, ready to upload)
 
 One folder per video, holding only the newest version (older ones stay in videos/<slug>/renders/ or "old drafts/").
