@@ -80,6 +80,9 @@ Both need a new script and voice. The Production chat has a plan; it waits for y
   script + voice.
 
 ## 7. Two choices only you can make
+- **Speed vs. word count (measured 2026-11-30):** the top channels talk 142–156 words/min; ours run 183–239. Your 1.085×
+  speed-up on the long videos pushes that higher. Options: (a) keep 1.085× and cut ~15% of the words in the next scripts,
+  or (b) go back to 1.0× for longs. The Production chat recommends (a): fewer words, same snappy delivery.
 - **Spoken "click here" at the end of the teasers.** You asked for it. All three reviewers called it the moment people
   swipe away, and it breaks the loop. Option: keep the silent "FULL VIDEO: CLICK HERE" tag and end on Otto's deadpan stare.
 - **One short character line per video** (OverSimplified-style, e.g. Otto's "Seriously."). Reviewers loved the moments
