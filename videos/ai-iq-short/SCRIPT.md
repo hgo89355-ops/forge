@@ -1,21 +1,23 @@
-# "4 AIs Took an IQ Test" — Short script v1 (2026-11-30) · 9:16 · ≈ 36 s · 92 words
+# "What If 4 AIs Took an IQ Test?" — Short script v2 (2026-11-30) · 9:16 · ≈ 36 s · ≈ 93 words
 
 **Framework:** Story Short (docs/SCRIPT_FRAMEWORKS.md §1) shaped by the measured niche data (docs/NICHE_PLAYBOOK.md):
 the situation is already happening on screen from frame 1, Otto WANTS something (to beat the AIs), a "But…" turn, the reveal
 is shown not told, a dry-irony loop ending. Narrator only (characters don't speak). ~150 words/min (measured leaders: 142–156).
-**Titles to test:** A "4 AIs Took an IQ Test. Then Someone Hid the Answers 🤖" · B "Is AI Smarter Than You? We Checked 🤖"
+**Titles to test:** A "What If 4 AIs Took an IQ Test? 🤖" (owner) · B "4 AIs Took an IQ Test. Then Someone Hid the Answers 🤖"
+**Competition (vidIQ search 2026-11-30, 5 credits):** AI-vs-AI Shorts are proven (FatherPhi "ChatGPT convinced it's rude by Claude" 6.8 M views, 55× outlier; Grok trolley-problem Short 7 M; "Which AI Is SMARTEST?" 603 K); no animated story Short about AIs taking an IQ test found → the angle is open.
 
+## v2 (owner 2026-11-30): opens on "What if four AIs took an IQ test?" so the topic is clear in 2 s and the end loops into it
 | # | t (s) | Narration (Liam, calm, deadpan) | Picture (something new every ~2 s, camera always moving) |
 |---|---|---|---|
-| 1 | 0–4 | Otto thinks he's smarter than AI, so he took the same IQ test as four of them. | Frame 1 = an exam hall mid-test: Otto at the end desk, smug, cracking his knuckles; four robots beside him with big name cards CHATGPT · CLAUDE · GEMINI · GROK. Push in along the row. |
-| 2 | 4–8 | The AIs went first. All four scored over 140. | Robots' pencils blur; four score cards SLAM onto the board one by one (each ≥ 140, big). Stamp + thud per card. |
-| 3 | 8–10 | The average person? 100. | A plain person cut-out slides in at 100 on a tall IQ ruler; the robots' marks are way above. Otto's smile fades. |
-| 4 | 10–15 | **But** Otto had a theory: that test is online, and AIs learn by reading the internet. They'd seen the answers. | Otto squints (suspicious). Whip-pan into "the internet": a giant library of glowing pages; a robot hand pulls out a page labelled THE TEST — ANSWERS. Red "SEEN IT?" stamp. |
-| 5 | 15–21 | And he was half right. On brand-new puzzles that were never posted anywhere, their scores dropped about fifteen points. | Back in the hall: a sealed envelope "NEW PUZZLES — OFFLINE" is torn open; the four score cards tick DOWN together (≈ –15), little sweat drops on the robots. Otto points: "HA" face (no speech). |
-| 6 | 21–28 | The best one, [WINNER], still hit about [SCORE]. Smarter than 98 out of 100 people. | The winner's card glows; zoom to a crowd of 100 tiny people, 98 grey out, 2 stay lit. Otto's pointing finger slowly lowers. |
-| 7 | 28–36 | Otto's score? He's still on question one. | Slow push onto Otto's desk: question 1, pencil tapping, eraser worn down, deadpan stare at camera, the clock on the wall spinning. Hard cut back to frame 1 (loop). |
+| 1 | 0–2 | What if four AIs took an IQ test? | Frame 1: an exam hall, four robots at desks with big name cards CHATGPT · CLAUDE · GEMINI · GROK, one empty desk at the end. Push in. |
+| 2 | 2–6 | Otto had to find out, so he sat the test right next to them. | Otto slides into the empty desk, smug, cracks his knuckles. Small tag in the corner for the rest of the video: "REAL SCORES · TrackingAI · Nov 2026". |
+| 3 | 6–10 | ChatGPT, Claude, Gemini and Grok all scored over 140. The average person? 100. | Four score cards SLAM onto the board (each ≥ 140); a plain person slides in at 100 on a tall IQ ruler, far below. Otto's smile fades. |
+| 4 | 10–15 | **But** Otto had a theory: that test is online, and AIs learn from the internet. They'd seen the answers. | Otto squints (suspicious). Whip-pan into "the internet": a giant glowing library; a robot hand pulls out a page marked THE TEST — ANSWERS. |
+| 5 | 15–21 | He was half right. On brand-new puzzles that were never posted, their scores dropped about fifteen points. | A sealed envelope "NEW PUZZLES — OFFLINE" is torn open; all four cards tick DOWN together; sweat on the robots; Otto points, triumphant (no speech). |
+| 6 | 21–28 | The best one, [WINNER], still hit about [SCORE], smarter than 98 out of 100 people. | The winner's card glows; a crowd of 100 tiny people, 98 grey out. Otto's finger slowly lowers. |
+| 7 | 28–33 | And Otto? He's still on question one, wondering… | Otto's desk: question 1, eraser worn down, clock spinning, deadpan stare at camera → hard cut to frame 1 as the voice loops into "What if four AIs took an IQ test?" |
 
-Words: 92 (≈ 36 s at 150 wpm, inside the 25–45 s Short range).
+Words: ≈ 93 (≈ 36 s at 150 wpm). "But" now lands at ~10 s, the topic at 0 s.
 Checklist (SCRIPT_FRAMEWORKS): hook is a situation, not a fact ✓ · Otto wants something ✓ · "But" turn by ~10 s (a little late,
 the leaders hit ~6 s; option: cut line 3 → "But" at ~8 s) · each line opens or answers a question ✓ · every name introduced ✓ ·
 a number every ≤ 10 s ✓ (140, 100, 15, 130, 98) · dry-irony loop ending, no slapstick ✓ · facts sourced below (VERIFY on
