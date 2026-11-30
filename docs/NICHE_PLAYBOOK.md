@@ -151,3 +151,9 @@ long voice-over median via [OverseerOS](https://www.overseeros.com/blog/youtube-
 253 M Short via [Rusnok](https://danielrusnok.substack.com/p/how-a-faceless-channel-engineered); Jared Owen via
 [BlenderNation](https://www.blendernation.com/2018/11/19/meet-the-artist-jared-owen/) and
 [Born to Engineer](https://borntoengineer.com/?p=25383). The rest is first-hand familiarity with the channels (marked ≈).
+
+## Competitor money check (owner asked, 2026-11-30 · 10 more vidIQ credits, 50 of 150 used this cycle)
+Jared Owen: 4.45 M subscribers, 549 M lifetime views, 122 videos, **6.68 M views in the last 30 days** with only 1 new video
+(old videos keep earning). vidIQ ad-revenue estimate (Education, US, long-form): **≈ $14k–$37k a month, middle ≈ $23k**
+(≈ $270k a year), ads only; sponsors and his Patreon come on top. Lesson: evergreen "how does X work" 3D videos keep
+paying for years.
