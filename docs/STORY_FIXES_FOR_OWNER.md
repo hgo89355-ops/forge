@@ -84,3 +84,6 @@ Both need a new script and voice. The Production chat has a plan; it waits for y
   swipe away, and it breaks the loop. Option: keep the silent "FULL VIDEO: CLICK HERE" tag and end on Otto's deadpan stare.
 - **One short character line per video** (OverSimplified-style, e.g. Otto's "Seriously."). Reviewers loved the moments
   where something happens TO Otto. Your current rule is "characters don't speak".
+- **Speed-ups (1.085× longs, 1.12× lock Short) vs the measured data (2026-11-30):** the top channels talk at 142–156 words/min;
+  ours are 183–239 (the airplane long is ≈ 200 after its speed-up). Options: keep your speed-ups, or drop them and write fewer
+  words instead (the next scripts will be written to ~75–90 words per 30 s Short and ~150–165/min for longs either way).
