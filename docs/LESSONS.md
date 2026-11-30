@@ -262,3 +262,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-11-30 vidIQ measured (40 credits): Zack D. Films top Shorts = 142–150 words/min, Jared Owen = 156; ours 183–239. Cut
   words, don't speed up. Top Short had only 3 hard cuts in 30 s but constant camera motion (a change every 1.5–2.5 s);
   captions 1–2 words in the lower third. vidIQ costs: channel_videos 5, transcript 5, watch_shortform 10, balance/job_poll 0.
+- 2026-11-30: measure silences in the FINAL file (RMS < 0.01 over 10 ms, runs > 0.4 s) before sending; the owner hears
+  every 0.5–1 s gap. A squeeze() in assemble.py fixes in-line pauses without re-recording.

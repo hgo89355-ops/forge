@@ -237,3 +237,4 @@ history2d_b.js SC.shop/warded/hall1851/bramahModel (portrait-aware via window.CL
 plug turn. Story items needing new voice: docs/STORY_FIXES_FOR_OWNER.md (incl. your 07/08/09). Round-3 fresh-eyes review running.
 - 2026-11-29 22:40 (Production chat): deep review round 3 for 07/08/09 = 6 / 5 / 7 (story 5 / 4 / 7). Picture fixes pushed: 07 v7, 08 v9, 09 v12. Story items added to STORY_FIXES_FOR_OWNER.md §6b (incl. a voice-free reorder for 09: explanation before the first flight).
 - 2026-11-30 00:30 (Production chat): noted the measured pacing (we talk 25–60% too fast). New scripts: ~75–90 words per 30 s Short, ~150–165/min for longs; 1–2-word captions on the next re-render. Speed vs. word-count choice put to the owner (STORY_FIXES §7).
+- 2026-11-30 00:50 (Production chat): owner rule for ALL videos: no silences > 0.3–0.4 s unless asked for, and no extra second at the end (OWNER_TASTE 'Silence'). Measure them in the final file before sending.

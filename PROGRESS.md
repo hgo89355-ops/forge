@@ -1,6 +1,9 @@
 # Progress
 
 ## Now
+- **2026-11-30 ~00:50 (owner, before sleeping): silences.** Airplane long v13 (2:08): the 1.5 s pause after "120 feet" is gone,
+  every line gap ≤ 0.3 s (except the asked-for pause before "Hold that thought"), silences inside lines squeezed, ending 0.3 s
+  after the last word; the only silence > 0.4 s left is the asked-for one. Escalator long v10: the 1 s silent end cut to 0.35 s.
 - **2026-11-29 ~22:40: round-3 review (07: 6, 08: 5, 09: 7) → picture fixes:** 07 v7 (Otto shocked not grinning at the drop,
   lift arrow fits in the close shots), 09 v12 (real astronaut, bike shop with bicycles + 'WRIGHT CYCLE CO.', the camera
   holds still for Lilienthal's 15 m fall with a height marker), 08 v9 (3D labels 1.3× bigger). Story items → docs/STORY_FIXES_FOR_OWNER.md §6b.

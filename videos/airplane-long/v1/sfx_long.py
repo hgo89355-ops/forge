@@ -5,7 +5,7 @@ import json, re, numpy as np, soundfile as sf
 SR = 48000
 T = json.load(open('audio/lines_timing.json'))
 W = json.loads(re.search(r'window\.LL_WORDS=(\[.*?\]);', open('words.js').read(), re.S).group(1))
-END = T['j6'][1] + 1.0
+END = T['j6'][1] + 0.3
 out = np.zeros(int(SR * (END + 1))); bed = np.zeros_like(out); rng = np.random.default_rng(7)
 def at(line, word):
     ws = [w for w in W if w['line'] == line]

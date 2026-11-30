@@ -17,7 +17,7 @@
     const say = (window.LL_SAY || {})[id]; if (!say) return T[id][0];
     const i = say.toLowerCase().indexOf(txt); return i < 0 ? T[id][0] : lerp(T[id][0], T[id][1], i / say.length);
   }
-  const END = S('j6', 1) + 1.0;
+  const END = S('j6', 1) + 0.3;   // owner 2026-11-30: no second left hanging at the end
   const SHOTS = [
     ['room', 0, wordT('p1', 'built') - 0.1, ''],
     ['tower', wordT('p1', 'built') - 0.1, S('p3') - 0.1, 'THEY FELL'],
@@ -548,7 +548,7 @@
     const nervous = t > tK + 0.4;
     const p = { x: -15, y: 0, s: 1, dir: 1, face: nervous ? 0.75 : 0.45, expr: nervous ? 'worried' : 'joy', look: nervous ? [0.9, -0.3] : [0.2, -0.1], outfit: OTTO, blink: blinkAt(t, 2.6), sit: 0.45, legL: { x: 100, y: 150, bend: -0.35 }, legR: { x: 135, y: 150, bend: -0.35 }, bob: nervous ? 3 * Math.sin(t * 30) : 0 };
     p.armL = G.reach(p, 'L', [110, -192]); p.handL = 'grip';
-    if (t > S('j6', 1) - 0.05) { p.face = 0.05; p.look = [0, 0]; p.expr = 'unimpressed'; p.blink = 0; }   // deadpan stare at the camera to end
+    if (t > S('j6', 1) - 0.35) { p.face = 0.05; p.look = [0, 0]; p.expr = 'unimpressed'; p.blink = 0; }   // deadpan stare at the camera to end
     if (!nervous) { p.armR = G.reach(p, 'R', [150, -320]); p.handR = 'grip'; }
     w += G.draw(p) + (nervous ? '' : postcard(160, -350, 0.5, -8)) + R(-40, -196, 180, 30, '#22335E', 7, 14) + R(108, -196, 24, 80, '#22335E', 6, 6) + G.drawHands(p);
     const cam = { cx: 200, cy: -300, z: lerp(1.25, 1.42, win(t, S('j5'), END)) };

@@ -231,3 +231,10 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
   filed-down skeleton key (label "SKELETON KEY", CLICK!, doors swing open). Story beats must SHOW the problem the video is about.
 - The King: short dark hair, trimmed beard + moustache, crown (asleep), red royal coat/robe with ermine; same head asleep
   and awake. No long curly wig / nightgown on male characters (read as a queen to 2 reviewers).
+
+## Silence (owner 2026-11-30: "matters more than you think")
+- No pause between lines longer than 0.3 s, except a beat the owner asked for (e.g. "Why did the air let go?" ‖ 0.5 s ‖
+  "Hold that thought."). Squeeze any silence INSIDE a line longer than 0.4 s down to ~0.3 s (assemble.py `squeeze`).
+- Never "hold" a picture with silent voice (the 1.5 s after "120 feet" felt like the video stopped).
+- The video ends ≤ 0.3–0.4 s after the last word. No extra second at the end.
+- Check before sending: measure every silence > 0.4 s in the final file and remove the ones nobody asked for.

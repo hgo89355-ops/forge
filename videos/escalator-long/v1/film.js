@@ -9,7 +9,7 @@
   const INK = '#121317', W = 1920, HH = 1080;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
-  const ELOOP = S('p1', 1) + 0.06, END = ELOOP + 1.1;   // owner/audit: a long video doesn't loop: hold 1 s on Otto's deadpan stare
+  const ELOOP = S('p1', 1) + 0.06, END = ELOOP + 0.35;   // owner/audit: a long video doesn't loop: hold 1 s on Otto's deadpan stare
   const SHOTS = [
     ['hook', 0, S('m1') - 0.3, ''],
     ['machine', S('m1') - 0.3, S('t0') - 0.25, 'THE MACHINE UNDER THE FLOOR'],

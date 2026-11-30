@@ -2,7 +2,7 @@
  {
   "id": "p1",
   "say": "Otto wants to see the pyramids so badly, he built his own wings.",
-  "gap": 0.45,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -16,7 +16,7 @@
  {
   "id": "p2b",
   "say": "And broke his leg.",
-  "gap": 0.45,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -44,14 +44,14 @@
  {
   "id": "p6",
   "say": "and broke both his legs.",
-  "gap": 0.45,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "p7",
   "say": "And Otto still had to get to Egypt. Without wings, that meant weeks on a rolling ship.",
-  "gap": 0.5,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -79,14 +79,14 @@
  {
   "id": "t3",
   "say": "Hiram Maxim's steam plane lifted off, then smashed into its own guard rail.",
-  "gap": 0.45,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "g1",
   "say": "Until one day, a German engineer actually flew.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -100,14 +100,14 @@
  {
   "id": "g3",
   "say": "Otto Lilienthal.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "g4",
   "say": "He glided off his own hill more than two thousand times.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -121,42 +121,42 @@
  {
   "id": "g6",
   "say": "and the air simply let go of the wing.",
-  "gap": 0.45,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "g7",
   "say": "He crashed from fifteen meters up, and never flew again.",
-  "gap": 0.5,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "g8s",
   "say": "Sooo...",
-  "gap": 0.12,
+  "gap": 0.0,
   "voice": "liam",
   "tempo": 1.0
  },
  {
   "id": "g8",
   "say": "Why did the air let go?",
-  "gap": 0.65,
+  "gap": 0.5,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "g8b",
   "say": "Hold that thought.",
-  "gap": 0.5,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "l1",
   "say": "Meanwhile, America's government paid a scientist, Samuel Langley, fifty thousand dollars.",
-  "gap": 0.35,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -170,14 +170,14 @@
  {
   "id": "l3",
   "say": "and dropped straight into the river.",
-  "gap": 0.45,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "l4",
   "say": "A newspaper said human flight might take a million years.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -191,14 +191,14 @@
  {
   "id": "l6",
   "say": "Into the river.",
-  "gap": 0.6,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "w1",
   "say": "Two bicycle makers from Ohio had been watching all of it.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -212,14 +212,14 @@
  {
   "id": "w4",
   "say": "The real problem wasn't lift. It was control.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "w5",
   "say": "So they made the wings twist, the way a bird twists its feathers to turn.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -233,14 +233,14 @@
  {
   "id": "w7",
   "say": "So they built a wind tunnel and tested two hundred tiny wings.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "w8",
   "say": "Nine days after Langley's second crash, on December 17th, 1903, their plane flew for twelve seconds, and a hundred and twenty feet.",
-  "gap": 1.5,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -275,14 +275,14 @@
  {
   "id": "f5",
   "say": "Same as your hand out of a car window.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "f6",
   "say": "The air over the top follows the curve, and the pressure up there drops.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -303,14 +303,14 @@
  {
   "id": "f9",
   "say": "It peels away, and the lift collapses.",
-  "gap": 0.4,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
  {
   "id": "f10",
   "say": "That's called a stall. It's exactly what happened to Lilienthal.",
-  "gap": 0.6,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -324,7 +324,7 @@
  {
   "id": "j2",
   "say": "Pilots train for hours to avoid one thing. A stall.",
-  "gap": 0.5,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
@@ -338,7 +338,7 @@
  {
   "id": "j4",
   "say": "Sixty-six years later, people walked on the Moon.",
-  "gap": 0.6,
+  "gap": 0.3,
   "voice": "liam",
   "tempo": 1.1
  },
