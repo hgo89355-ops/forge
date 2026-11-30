@@ -599,7 +599,7 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-04,xyz:TSLA,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",382.36,368.57928571428573,520.1671428571428,not traded (shadow),1.0,0.25,-3.6,stop hit,-1.0
 2026-11-04,xyz:AAPL,shadow (Liquid market),Pullback in trend,349.79,341.50642857142856,432.62571428571437,not traded (shadow),2.0,1.54,-2.37,stop hit,-1.0
 2026-11-04,xyz:MSFT,shadow (Liquid market),Pullback in trend,554.14,536.9585714285714,725.9542857142858,not traded (shadow),1.0,1.04,-3.1,stop hit,-1.0
-2026-11-04,xyz:COST,shadow (Liquid market),Turtle breakout,1056.5,1036.962857142857,1251.8714285714286,not traded (shadow),24.0,6.43,3.97,open,2.14
+2026-11-04,xyz:COST,shadow (Liquid market),Turtle breakout,1056.5,1036.962857142857,1251.8714285714286,not traded (shadow),25.0,6.43,3.82,open,2.07
 2026-11-04,xyz:BRENTOIL,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",94.862,90.95857142857142,133.89628571428568,not traded (shadow),5.0,5.97,-4.11,stop hit,-1.0
 2026-11-04,xyz:MRNA,shadow (Liquid market),Turtle breakout,256.89,236.7992857142857,457.7971428571429,not traded (shadow),1.0,4.45,-7.82,stop hit,-1.0
 2026-11-04,para:BTCD,shadow (Liquid market),Pullback in trend,60.51,60.07742857142857,64.83571428571427,not traded (shadow),6.0,1.97,-0.71,stop hit,-1.0
@@ -645,7 +645,7 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-06,TLT,bot,X MA cross 20/60,81.91999816894531,79.59359610381206,105.18401882027783,skipped (no free slot/cash or rule limit),5.0,0.44,-3.19,stop hit,-1.12
 2026-11-06,ZEC,shadow (Liquid market),Pullback in trend,1322.7,1208.2428571428572,2467.2714285714283,not traded (shadow),2.0,3.24,-8.65,stop hit,-1.0
 2026-11-06,xyz:MSFT,shadow (Liquid market),Pullback in trend,531.46,512.34,722.6600000000001,not traded (shadow),7.0,3.16,-3.6,stop hit,-1.0
-2026-11-06,xyz:LLY,shadow (Liquid market),Pullback in trend,1359.1,1314.7571428571428,1802.5285714285715,not traded (shadow),22.0,9.57,2.7,open,0.83
+2026-11-06,xyz:LLY,shadow (Liquid market),Pullback in trend,1359.1,1314.7571428571428,1802.5285714285715,not traded (shadow),23.0,9.57,3.14,open,0.96
 2026-11-07,DE,bot,Pullback in trend,671.6500244140625,652.2874031383515,865.2762371711729,skipped (no free slot/cash or rule limit),7.0,4.06,-2.88,stop hit,-1.0
 2026-11-07,ADBE,bot,X Hammer tech,239.3000030517578,236.83999633789062,263.9000701904297,skipped (no free slot/cash or rule limit),1.0,0.5,-1.03,stop hit,-1.0
 2026-11-07,AMD,bot,X Hammer tech,449.0400085449219,433.29998779296875,606.4402160644531,skipped (no free slot/cash or rule limit),10.0,32.28,-3.51,stop hit,-1.0
@@ -671,7 +671,7 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-07,EEM,bot,X Stochastic reversal,59.33000183105469,57.340201170350774,79.22800843809382,skipped (no free slot/cash or rule limit),9.0,5.23,-3.35,stop hit,-1.0
 2026-11-07,NQ=F,bot,X Stochastic reversal,27085.25,25897.1356702476,38966.393297523995,skipped (no free slot/cash or rule limit),10.0,5.95,-4.39,stop hit,-1.0
 2026-11-07,MERL,shadow (Liquid market),Pullback in trend,0.029888,0.027161285714285714,0.05715514285714286,not traded (shadow),9.0,30.74,-9.12,stop hit,-1.0
-2026-11-07,xyz:LLY,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",1356.9,1312.7857142857144,1798.0428571428574,not traded (shadow),21.0,9.74,2.87,open,0.88
+2026-11-07,xyz:LLY,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",1356.9,1312.7857142857144,1798.0428571428574,not traded (shadow),22.0,9.74,3.31,open,1.02
 2026-11-07,para:BTCD,shadow (Liquid market),Pullback in trend,60.444,59.99914285714286,64.89257142857142,not traded (shadow),3.0,2.08,-0.74,stop hit,-1.0
 2026-11-08,JNJ,bot,Breakout-retest,276.2200012207031,268.8057927261811,350.3620861659234,bought,9.0,5.08,-2.68,stop hit,-1.0
 2026-11-08,DE,bot,PB rest,671.6500244140625,652.2874031227198,865.27623732749,skipped (no free slot/cash or rule limit),7.0,4.06,-2.88,stop hit,-1.0
@@ -708,7 +708,7 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-08,PUMP,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.003526,0.0031172857142857144,0.007613142857142858,not traded (shadow),6.0,5.76,-11.59,stop hit,-1.0
 2026-11-08,LIT,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",3.0575,2.703521428571429,6.597285714285714,not traded (shadow),6.0,15.56,-11.58,stop hit,-1.0
 2026-11-08,xyz:MSFT,shadow (Liquid market),Pullback in trend,529.71,510.36857142857144,723.1242857142859,not traded (shadow),5.0,3.5,-3.65,stop hit,-1.0
-2026-11-08,xyz:LLY,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",1355.8,1311.6714285714286,1797.0857142857144,not traded (shadow),20.0,9.83,2.95,open,0.91
+2026-11-08,xyz:LLY,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",1355.8,1311.6714285714286,1797.0857142857144,not traded (shadow),21.0,9.83,3.39,open,1.04
 2026-11-08,para:BTCD,shadow (Liquid market),Pullback in trend,60.647,60.179,65.32699999999998,not traded (shadow),2.0,1.74,-0.77,stop hit,-1.0
 2026-11-09,JNJ,bot,52-week high,282.1099853515625,274.75894341315234,355.6204047356641,bought,7.0,2.89,-2.61,stop hit,-1.0
 2026-11-09,MSFT,bot,X Hammer tech,545.1799926757812,538.6995849609375,609.9840698242188,skipped (no free slot/cash or rule limit),1.0,-0.19,-1.19,stop hit,-1.0
@@ -895,11 +895,11 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-14,WMT,bot,Triple MA,128.08999633789062,119.7181504180079,211.80845553671793,skipped (no free slot/cash or rule limit),9.0,3.98,3.93,open,0.6
 2026-11-14,XLU,bot,Triple MA,44.040000915527344,42.247707304334824,61.96293702745254,skipped (no free slot/cash or rule limit),9.0,0.82,-0.7,open,-0.17
 2026-11-14,ETH-USD,bot,X Stochastic reversal,1768.0,1607.882178692073,3369.17821307927,bought,6.0,5.55,-9.06,stop hit,-1.0
-2026-11-14,SOL-USD,bot,X Stochastic reversal,70.231,63.023471053890134,142.3062894610986,bought,14.0,11.68,0.39,open,0.04
+2026-11-14,SOL-USD,bot,X Stochastic reversal,70.231,63.023471053890134,142.3062894610986,bought,15.0,11.68,1.6,open,0.16
 2026-11-14,AVAX-USD,bot,X Stochastic reversal,7.0935,6.165701344903283,16.371486550967166,skipped (no free slot/cash or rule limit),7.0,3.47,-13.08,stop hit,-1.0
 2026-11-14,ARB,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.12793,0.11374785714285714,0.26975142857142853,not traded (shadow),6.0,7.43,-11.09,stop hit,-1.0
 2026-11-14,STX,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.26238,0.23597500000000002,0.52643,not traded (shadow),6.0,7.52,-10.06,stop hit,-1.0
-2026-11-14,RUNE,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.50723,0.45396,1.0399299999999998,not traded (shadow),14.0,18.48,12.89,open,1.23
+2026-11-14,RUNE,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.50723,0.45396,1.0399299999999998,not traded (shadow),15.0,18.48,12.25,open,1.17
 2026-11-14,NEAR,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",3.0279,2.690085714285714,6.4060428571428565,not traded (shadow),7.0,14.78,-11.16,stop hit,-1.0
 2026-11-14,PYTH,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.054738,0.048840857142857144,0.11370942857142857,not traded (shadow),6.0,5.68,-10.77,stop hit,-1.0
 2026-11-14,SUPER,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.13267,0.1196307142857143,0.26306285714285715,not traded (shadow),6.0,4.38,-9.83,stop hit,-1.0
@@ -938,7 +938,7 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-16,AMZN,bot,Breakout-retest,257.75,248.60399337336233,349.2100662663767,skipped (no free slot/cash or rule limit),4.0,6.3,-3.55,stop hit,-1.0
 2026-11-16,BLK,bot,Breakout-retest,1197.969970703125,1167.5526221087168,1502.1434566472067,skipped (no free slot/cash or rule limit),3.0,0.75,-2.54,stop hit,-1.0
 2026-11-16,PEP,bot,Turtle breakout,146.42999267578125,143.214011064811,178.58980878548385,skipped (no free slot/cash or rule limit),1.0,-1.72,-2.29,stop hit,-1.04
-2026-11-16,MERL,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.026934,0.02336342857142857,0.06263971428571428,not traded (shadow),12.0,10.28,1.06,open,0.08
+2026-11-16,MERL,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",0.026934,0.02336342857142857,0.06263971428571428,not traded (shadow),13.0,10.28,1.46,open,0.11
 2026-11-16,xyz:COST,shadow (Liquid market),Turtle breakout,1114.5,1092.5785714285714,1333.7142857142858,not traded (shadow),3.0,0.89,-1.97,stop hit,-1.0
 2026-11-16,xyz:SHEIN,shadow (Liquid market),Turtle breakout,5.3239,5.121957142857143,7.343328571428572,not traded (shadow),4.0,4.82,-3.79,stop hit,-1.0
 2026-11-16,xyz:SHEIN,shadow (Liquid market),Bull flag,5.3239,5.121957142857143,7.343328571428572,not traded (shadow),4.0,4.82,-3.79,stop hit,-1.0
@@ -959,8 +959,8 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-17,HD,bot,"Dip after bull flag, quick exit",339.010009765625,316.71269781767666,561.9831292451084,skipped (no free slot/cash or rule limit),7.0,7.27,6.83,open,1.04
 2026-11-17,xyz:AMZN,shadow (Liquid market),Pullback in trend,259.94,249.54928571428573,363.8471428571428,not traded (shadow),3.0,5.68,-4.0,stop hit,-1.0
 2026-11-17,xyz:LLY,shadow (Liquid market),"Dip (RSI2 < 10, uptrend)",1403.4,1363.7357142857145,1800.042857142857,not traded (shadow),2.0,1.4,-2.83,stop hit,-1.0
-2026-11-18,SOL-USD,bot,X Heikin Ashi reversal,73.604,64.31305193281568,166.51348067184318,skipped (no free slot/cash or rule limit),10.0,6.56,-4.21,open,-0.33
-2026-11-18,XRP-USD,bot,X Heikin Ashi reversal,0.9672,0.8499360918095374,2.139839081904625,skipped (no free slot/cash or rule limit),10.0,6.03,-2.87,open,-0.24
+2026-11-18,SOL-USD,bot,X Heikin Ashi reversal,73.604,64.31305193281568,166.51348067184318,skipped (no free slot/cash or rule limit),11.0,6.56,-3.06,open,-0.24
+2026-11-18,XRP-USD,bot,X Heikin Ashi reversal,0.9672,0.8499360918095374,2.139839081904625,skipped (no free slot/cash or rule limit),11.0,6.03,-2.91,open,-0.24
 2026-11-18,MA,bot,Pullback in trend,643.3699951171875,629.5138375034426,781.9315712546368,bought,1.0,-0.37,-2.15,stop hit,-1.0
 2026-11-18,LLY,bot,"Dip after bull flag, quick exit",1382.75,1274.0543139788897,2469.706860211103,skipped (no free slot/cash or rule limit),6.0,2.33,0.7,open,0.09
 2026-11-18,COP,bot,"Dip after bull flag, quick exit",134.39999389648438,124.39169548231772,234.48297803815097,skipped (no free slot/cash or rule limit),6.0,3.01,1.79,open,0.24
@@ -1016,8 +1016,8 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-20,DIA,bot,X Stochastic reversal,481.0799865722656,468.7080861179233,604.7989911156889,skipped (no free slot/cash or rule limit),4.0,5.56,5.51,open,2.14
 2026-11-20,XLI,bot,X Stochastic reversal,156.3699951171875,151.1306904460986,208.76304182807638,skipped (no free slot/cash or rule limit),4.0,5.96,5.88,open,1.75
 2026-11-20,XLB,bot,X Stochastic reversal,48.34000015258789,46.842707531961246,63.31292635885434,skipped (no free slot/cash or rule limit),4.0,7.96,7.88,open,2.54
-2026-11-20,XRP-USD,bot,X Stochastic reversal,0.91022,0.8204295724622445,1.8081242753775557,bought,8.0,12.67,3.21,open,0.32
-2026-11-20,ES=F,bot,X Stochastic reversal,6966.75,6730.724411280907,9327.005887190933,skipped (no free slot/cash or rule limit),4.0,5.4,4.9,open,1.45
+2026-11-20,XRP-USD,bot,X Stochastic reversal,0.91022,0.8204295724622445,1.8081242753775557,bought,9.0,12.67,3.17,open,0.32
+2026-11-20,ES=F,bot,X Stochastic reversal,6966.75,6730.724411280907,9327.005887190933,skipped (no free slot/cash or rule limit),5.0,5.49,5.29,open,1.56
 2026-11-20,IBM,bot,X Hammer tech,224.44000244140625,223.38999938964844,234.94003295898438,bought,1.0,4.75,4.68,target hit,10.0
 2026-11-20,TLT,bot,X RSI2 momentum,81.44999694824219,79.08314757604663,105.11849067019779,skipped (no free slot/cash or rule limit),4.0,1.67,-0.22,open,-0.08
 2026-11-20,IEF,bot,X RSI2 momentum,91.6500015258789,90.16003816212938,106.54963516337415,skipped (no free slot/cash or rule limit),4.0,0.92,0.01,open,0.01
@@ -1037,7 +1037,7 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-21,DIA,bot,X Stochastic reversal,481.0799865722656,468.71834710111074,604.6963812838145,skipped (no free slot/cash or rule limit),4.0,5.56,5.51,open,2.15
 2026-11-21,XLI,bot,X Stochastic reversal,156.3699951171875,151.13069044560908,208.76304183297174,skipped (no free slot/cash or rule limit),4.0,5.96,5.88,open,1.75
 2026-11-21,XLB,bot,X Stochastic reversal,48.34000015258789,46.84217211192575,63.31828055920931,skipped (no free slot/cash or rule limit),4.0,7.96,7.88,open,2.54
-2026-11-21,ES=F,bot,X Stochastic reversal,6935.0,6698.974411280907,9295.255887190933,skipped (no free slot/cash or rule limit),4.0,5.88,5.38,open,1.58
+2026-11-21,ES=F,bot,X Stochastic reversal,6935.0,6698.974411280907,9295.255887190933,skipped (no free slot/cash or rule limit),5.0,5.98,5.78,open,1.7
 2026-11-21,TLT,bot,X RSI2 momentum,81.44999694824219,79.08314725175173,105.1184939131468,skipped (no free slot/cash or rule limit),4.0,1.67,-0.22,open,-0.08
 2026-11-21,IEF,bot,X RSI2 momentum,91.6500015258789,90.15965224007404,106.55349438392759,skipped (no free slot/cash or rule limit),4.0,0.92,0.01,open,0.01
 2026-11-21,IBM,bot,X Hammer tech,224.44000244140625,223.38999938964844,234.94003295898438,bought,1.0,4.75,4.68,target hit,10.0
@@ -1060,9 +1060,9 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-22,XLB,bot,X Stochastic reversal,48.34000015258789,46.84217211195271,63.31828055893966,skipped (no free slot/cash or rule limit),4.0,7.96,7.88,open,2.54
 2026-11-22,TLT,bot,X RSI2 momentum,81.44999694824219,79.08314761767751,105.11849025388895,skipped (no free slot/cash or rule limit),4.0,1.67,-0.22,open,-0.08
 2026-11-22,IEF,bot,X RSI2 momentum,91.6500015258789,90.15965230978415,106.55349368682647,skipped (no free slot/cash or rule limit),4.0,0.92,0.01,open,0.01
-2026-11-23,BTC-USD,bot,X Heikin Ashi reversal,61251.0,55035.069389062024,123410.30610937976,skipped (no free slot/cash or rule limit),5.0,1.56,-3.13,open,-0.31
-2026-11-23,ETH-USD,bot,X Heikin Ashi reversal,1709.8,1480.6277439016194,4001.5225609838053,skipped (no free slot/cash or rule limit),5.0,3.08,-3.7,open,-0.28
-2026-11-23,LINK-USD,bot,X Heikin Ashi reversal,9.0102,7.71734014972352,21.938798502764794,skipped (no free slot/cash or rule limit),5.0,7.85,0.37,open,0.03
+2026-11-23,BTC-USD,bot,X Heikin Ashi reversal,61251.0,55035.069389062024,123410.30610937976,skipped (no free slot/cash or rule limit),6.0,1.56,-2.04,open,-0.2
+2026-11-23,ETH-USD,bot,X Heikin Ashi reversal,1709.8,1480.6277439016194,4001.5225609838053,skipped (no free slot/cash or rule limit),6.0,3.08,-3.18,open,-0.24
+2026-11-23,LINK-USD,bot,X Heikin Ashi reversal,9.0102,7.71734014972352,21.938798502764794,skipped (no free slot/cash or rule limit),6.0,7.85,1.57,open,0.11
 2026-11-23,MDT,bot,PB rest,100.72000122070312,98.33862726010271,124.53374082670726,bought,1.0,0.2,-3.3,stop hit,-1.39
 2026-11-23,XLP,bot,PB rest,90.37999725341797,88.88566314614064,105.32333832619122,skipped (no free slot/cash or rule limit),3.0,2.76,2.54,open,1.54
 2026-11-23,NVDA,bot,X Hammer tech,165.0500030517578,156.92999267578125,246.25010681152344,bought,1.0,-3.11,-4.92,stop hit,-1.0
@@ -1098,7 +1098,7 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-24,IBM,bot,X Heikin Ashi reversal,235.6199951171875,221.43032523620394,377.5166939270231,skipped (no free slot/cash or rule limit),2.0,5.65,5.29,open,0.88
 2026-11-24,F,bot,X Heikin Ashi reversal,11.949999809265137,11.229335067346785,19.156647228448655,skipped (no free slot/cash or rule limit),2.0,3.6,3.18,open,0.53
 2026-11-24,IWM,bot,X Heikin Ashi reversal,267.1400146484375,255.87204592736123,379.8197018592002,skipped (no free slot/cash or rule limit),2.0,2.55,2.49,open,0.59
-2026-11-24,ADA-USD,bot,X Heikin Ashi reversal,0.14448,0.12263048479720892,0.36297515202791075,skipped (no free slot/cash or rule limit),4.0,6.45,0.83,open,0.05
+2026-11-24,ADA-USD,bot,X Heikin Ashi reversal,0.14448,0.12263048479720892,0.36297515202791075,skipped (no free slot/cash or rule limit),5.0,6.45,-0.17,open,-0.01
 2026-11-24,COST,bot,PB rest,1091.7099609375,1071.9676217600554,1289.133352711946,skipped (no free slot/cash or rule limit),2.0,0.88,0.56,open,0.31
 2026-11-24,LIN,bot,PB rest,516.8300170898438,507.3396672774002,611.733515214279,skipped (no free slot/cash or rule limit),2.0,3.1,3.05,open,1.66
 2026-11-24,LLY,bot,PB rest,1407.5899658203125,1364.9412420595586,1834.0772034278516,skipped (no free slot/cash or rule limit),2.0,0.38,-1.08,open,-0.36
@@ -1155,10 +1155,10 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-25,XLF,bot,X Heikin Ashi reversal,56.5099983215332,54.444063903569585,77.16934250116938,skipped (no free slot/cash or rule limit),1.0,1.47,1.15,open,0.31
 2026-11-25,XLV,bot,X Heikin Ashi reversal,183.67999267578125,176.39999634197324,256.4799560138614,skipped (no free slot/cash or rule limit),1.0,0.4,0.28,open,0.07
 2026-11-25,XLB,bot,X Heikin Ashi reversal,51.209999084472656,49.00451891087469,73.26480082045235,skipped (no free slot/cash or rule limit),1.0,1.91,1.84,open,0.43
-2026-11-25,ES=F,bot,X Heikin Ashi reversal,7230.25,6904.900100381026,10483.748996189737,skipped (no free slot/cash or rule limit),1.0,1.56,1.08,open,0.24
+2026-11-25,ES=F,bot,X Heikin Ashi reversal,7230.25,6904.900100381026,10483.748996189737,skipped (no free slot/cash or rule limit),2.0,1.65,1.46,open,0.32
 2026-11-25,PYPL,bot,PB rest,57.810001373291016,56.08523581088833,75.05765699731789,skipped (no free slot/cash or rule limit),1.0,2.85,2.3,open,0.77
 2026-11-25,MA,bot,X Swing contraction,659.969970703125,624.1099853515625,1018.56982421875,skipped (no free slot/cash or rule limit),1.0,1.41,1.06,open,0.19
-2026-11-25,xyz:AAPL,shadow (Liquid market),Pullback in trend,355.23,347.6907142857143,430.62285714285736,not traded (shadow),3.0,1.2,0.89,open,0.42
+2026-11-25,xyz:AAPL,shadow (Liquid market),Pullback in trend,355.23,347.6907142857143,430.62285714285736,not traded (shadow),4.0,1.4,1.15,open,0.54
 2026-11-26,V,bot,X Heikin Ashi reversal,424.3900146484375,405.7691686448516,610.5984746842963,skipped (no free slot/cash or rule limit),1.0,1.8,1.22,open,0.28
 2026-11-26,MA,bot,X Heikin Ashi reversal,659.969970703125,630.1862257480852,957.8074202535227,skipped (no free slot/cash or rule limit),1.0,1.41,1.06,open,0.23
 2026-11-26,CVX,bot,X Heikin Ashi reversal,210.9499969482422,201.45447760061342,305.9051904245299,skipped (no free slot/cash or rule limit),1.0,1.88,0.71,open,0.16
@@ -1235,12 +1235,12 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-27,XLB,bot,X RSI2 momentum,52.150001525878906,48.8692301976859,84.95771480780896,skipped (no free slot/cash or rule limit),,,,,
 2026-11-27,XLC,bot,X RSI2 momentum,107.4800033569336,99.89560011096079,183.32403581666168,skipped (no free slot/cash or rule limit),,,,,
 2026-11-27,XLRE,bot,X RSI2 momentum,44.13999938964844,42.09300055273561,64.60998775877671,skipped (no free slot/cash or rule limit),,,,,
-2026-11-27,LINK-USD,bot,X RSI2 momentum,9.369,7.520758627806,27.85141372194,bought,1.0,0.48,-3.47,open,-0.18
+2026-11-27,LINK-USD,bot,X RSI2 momentum,9.369,7.520758627806,27.85141372194,bought,2.0,0.48,-2.32,open,-0.12
 2026-11-27,AAPL,bot,X Swing contraction,358.5400085449219,340.55999755859375,538.3401184082031,skipped (no free slot/cash or rule limit),,,,,
 2026-11-27,QCOM,bot,X Swing contraction,179.27000427246094,149.1300048828125,480.6699981689453,skipped (no free slot/cash or rule limit),,,,,
 2026-11-27,GM,bot,X Swing contraction,85.19999694824219,78.30999755859375,154.09999084472656,skipped (no free slot/cash or rule limit),,,,,
-2026-11-27,xyz:COST,shadow (Liquid market),Pullback in trend,1100.8,1080.5857142857142,1302.9428571428573,not traded (shadow),1.0,0.34,-0.22,open,-0.12
-2026-11-27,xyz:LLY,shadow (Liquid market),Pullback in trend,1400.4,1368.0928571428572,1723.4714285714285,not traded (shadow),1.0,0.16,-0.33,open,-0.14
+2026-11-27,xyz:COST,shadow (Liquid market),Pullback in trend,1100.8,1080.5857142857142,1302.9428571428573,not traded (shadow),2.0,0.34,-0.35,open,-0.19
+2026-11-27,xyz:LLY,shadow (Liquid market),Pullback in trend,1400.4,1368.0928571428572,1723.4714285714285,not traded (shadow),2.0,0.6,0.1,open,0.04
 2026-11-28,VZ,bot,X MA cross 20/60,47.540000915527344,44.419453999916676,78.74547007163402,skipped (no free slot/cash or rule limit),,,,,
 2026-11-28,PEP,bot,Triple MA,144.60000610351562,135.00323820230156,240.56768511565627,bought,,,,,
 2026-11-28,AAPL,bot,X Swing contraction,358.5400085449219,340.55999755859375,538.3401184082031,skipped (no free slot/cash or rule limit),,,,,
@@ -1281,3 +1281,44 @@ date,market,source,strategy,ref_price,stop,target,status,days_followed,best_gain
 2026-11-28,XLB,bot,X RSI2 momentum,52.150001525878906,48.86708770020706,84.97913978259739,skipped (no free slot/cash or rule limit),,,,,
 2026-11-28,XLC,bot,X RSI2 momentum,107.4800033569336,99.89131348193396,183.3669021069299,skipped (no free slot/cash or rule limit),,,,,
 2026-11-28,XLRE,bot,X RSI2 momentum,44.13999938964844,42.093000552654836,64.60998775958446,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,UNH,bot,X Heikin Ashi reversal,351.4100036621094,321.29870914865546,652.5229487966485,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,COP,bot,X Heikin Ashi reversal,136.8000030517578,129.17442026141657,213.05583095517022,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,SLB,bot,X Heikin Ashi reversal,49.619998931884766,46.12035762550544,84.616411995678,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,UBER,bot,X Heikin Ashi reversal,66.62999725341797,61.81463217247041,114.78364806289355,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,XLRE,bot,X Heikin Ashi reversal,44.13999938964844,42.77533349831937,57.78665830293912,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,PEP,bot,Triple MA,144.60000610351562,135.00323820230147,240.56768511565713,bought,,,,,
+2026-11-29,AAPL,bot,X Hammer tech,358.5400085449219,355.6400146484375,387.5399475097656,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,NVDA,bot,X Hammer tech,150.49000549316406,145.38999938964844,201.4900665283203,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,META,bot,X Hammer tech,628.9600219726562,620.7999877929688,710.5603637695312,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,AMD,bot,X Hammer tech,424.5400085449219,398.5899963378906,684.0401306152344,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,INTC,bot,X Hammer tech,57.400001525878906,54.54999923706055,85.9000244140625,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,CSCO,bot,X Hammer tech,97.04000091552734,95.30000305175781,114.43997955322266,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,ADI,bot,X Hammer tech,346.0,333.6099853515625,469.900146484375,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,AMAT,bot,X Hammer tech,322.0400085449219,307.6199951171875,466.2401428222656,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,KLAC,bot,X Hammer tech,140.86000061035156,133.7100067138672,212.3599395751953,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,CDNS,bot,X Hammer tech,303.9100036621094,294.9800109863281,393.2099304199219,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,AAPL,bot,X Swing contraction,358.5400085449219,340.55999755859375,538.3401184082031,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,QCOM,bot,X Swing contraction,179.27000427246094,149.1300048828125,480.6699981689453,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,GM,bot,X Swing contraction,85.19999694824219,78.30999755859375,154.09999084472656,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,VZ,bot,X MA cross 20/60,47.540000915527344,44.41945399990881,78.74547007171267,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,AAPL,bot,X RSI2 momentum,358.5400085449219,333.85323060133084,605.4077879808323,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,BRK-B,bot,X RSI2 momentum,580.7899780273438,553.88705134682,849.8192448325808,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,PEP,bot,X RSI2 momentum,144.60000610351562,135.00323820230147,240.56768511565713,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,QCOM,bot,X RSI2 momentum,179.27000427246094,149.27511527353784,479.21889426169196,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,NFLX,bot,X RSI2 momentum,60.93000030517578,54.93257155001681,120.90428785676549,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,NKE,bot,X RSI2 momentum,37.31999969482422,32.68974182358267,83.62257840723969,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,BA,bot,X RSI2 momentum,167.24000549316406,150.99623870568286,329.6776733679761,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,HON,bot,X RSI2 momentum,228.47999572753906,208.5530060063443,427.74989293948664,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,UPS,bot,X RSI2 momentum,112.62999725341797,104.87309903054364,190.19897948216123,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,PFE,bot,X RSI2 momentum,28.520000457763672,26.60234873408172,47.6965176945832,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,SLB,bot,X RSI2 momentum,49.619998931884766,44.37053697231578,102.11461852757459,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,LIN,bot,X RSI2 momentum,532.6099853515625,503.1719424825705,826.9904140414825,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,PYPL,bot,X RSI2 momentum,59.13999938964844,53.981703890578416,110.72295438034865,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,GM,bot,X RSI2 momentum,85.19999694824219,76.59124532674798,171.28751316318426,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,IWM,bot,X RSI2 momentum,273.7900085449219,256.35306929469743,448.1594010471663,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,DIA,bot,X RSI2 momentum,507.6000061035156,480.59331889766696,777.6668781620023,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,XLF,bot,X RSI2 momentum,57.15999984741211,54.10260209904583,87.73397733107488,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,XLB,bot,X RSI2 momentum,52.150001525878906,48.86708770021449,84.97913978252306,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,XLC,bot,X RSI2 momentum,107.4800033569336,99.89131348116757,183.3669021145938,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,XLRE,bot,X RSI2 momentum,44.13999938964844,42.093000552654836,64.60998775958446,skipped (no free slot/cash or rule limit),,,,,
+2026-11-29,xyz:AMZN,shadow (Liquid market),Pullback in trend,257.08,247.61785714285713,351.7014285714285,not traded (shadow),,,,,
