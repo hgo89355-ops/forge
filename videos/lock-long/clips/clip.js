@@ -7,7 +7,7 @@
   const T = window.LL_LINES, H = window.History2D, B = window.History2DB, F = window.FILM;
   const { f, win, sp } = H.util;
   const INK = '#121317', W = 1080, HH = 1920, D = window.CLIP_DATA;
-  const DUR = D.dur, END = DUR + 0.4;
+  const DUR = D.dur, END = DUR + 0.3;
   window.CLIP = { DUR, END };
   // clip time → long-video time
   const starts = []; { let acc = 0; D.segs.forEach((s) => { starts.push(acc); acc += s.d; }); }

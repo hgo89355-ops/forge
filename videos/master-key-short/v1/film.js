@@ -7,7 +7,7 @@
   const { f, clamp01, win, lerp, io, o3, sp, bump, noise, blinkAt } = H.util;
   const { R, Pth, Circ, Txt, standLegs, label, view, lighting } = H;
   const INK = '#121317', W = 1080, HH = 1920;
-  const tEnd = (CARD && window.CTA ? window.CTA.e : T.k9b[1]) + 0.15, END = tEnd + 0.4;
+  const tEnd = (CARD && window.CTA ? window.CTA.e : T.k9b[1]) + 0.1, END = tEnd + 0.2;   // owner 2026-11-30: end ≤ 0.3 s after the last word
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
   const SHOTS = [['hall', 0, S('k4') - 0.2], ['lock3d', S('k4') - 0.2, S('k9') - 0.12], ['rekey', S('k9') - 0.12, END]];

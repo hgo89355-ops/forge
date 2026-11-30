@@ -1,0 +1,367 @@
+{
+ "heist": {
+  "title": "Why Nothing Was Safe From Thieves 300 Years Ago 👑",
+  "note": "v5 2026-11-29 deep review: near-miss (King snorts), Otto files the key at his bench (no dark diagram), big lock diagram, cut the unanswered 'day job' tease and the 'right key' line (shorter), first frame = crown lift with both thieves | v8 round-3 review: opening over the thieves-everywhere street (the crown grab was shown twice); n1 cut ('FURIOUS. Because locks back then were a joke.')",
+  "segs": [
+   {
+    "new": "o1",
+    "v": [
+     31.27,
+     34.89
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "three",
+     "hundred",
+     "safe",
+     "thieves",
+     "crown"
+    ]
+   },
+   {
+    "lines": [
+     "h1",
+     "h10"
+    ]
+   },
+   {
+    "lines": [
+     "m1",
+     "m1c"
+    ]
+   },
+   {
+    "lines": [
+     "n2",
+     "n2"
+    ]
+   },
+   {
+    "lines": [
+     "n3",
+     "n3"
+    ]
+   },
+   {
+    "lines": [
+     "n4",
+     "n5b"
+    ]
+   },
+   {
+    "new": "a4",
+    "v": [
+     179.38,
+     183.0
+    ],
+    "yellow": [
+     "hundred",
+     "years",
+     "front",
+     "door"
+    ]
+   },
+   {
+    "new": "cta2",
+    "v": [
+     183.0,
+     185.5
+    ],
+    "yellow": [
+     "full",
+     "video",
+     "click",
+     "here"
+    ]
+   }
+  ]
+ },
+ "unpickable": {
+  "title": "The Lock Nobody Could Pick for 60 Years 🔒",
+  "segs": [
+   {
+    "new": "u1",
+    "v": [
+     85.5,
+     88.75
+    ],
+    "gap": 0.25,
+    "yellow": [
+     "lock",
+     "challenge"
+    ]
+   },
+   {
+    "lines": [
+     "s2",
+     "s3b"
+    ]
+   },
+   {
+    "lines": [
+     "s4",
+     "s4b"
+    ]
+   },
+   {
+    "new": "c4",
+    "v": [
+     63.52,
+     63.56
+    ],
+    "gap": 0.22
+   },
+   {
+    "lines": [
+     "b1",
+     "b6b"
+    ]
+   },
+   {
+    "new": "u3",
+    "v": [
+     111.12,
+     117.76
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "1851",
+     "alfred",
+     "hobbs"
+    ]
+   },
+   {
+    "new": "x16",
+    "v": [
+     120.56,
+     126.8
+    ],
+    "yellow": [
+     "sixteen",
+     "days",
+     "two",
+     "hundred",
+     "guineas"
+    ]
+   },
+   {
+    "new": "u4",
+    "v": [
+     186.874,
+     190.343
+    ],
+    "yellow": [
+     "picked",
+     "house"
+    ]
+   },
+   {
+    "new": "cta2",
+    "v": [
+     190.805,
+     192.402
+    ],
+    "yellow": [
+     "full",
+     "video",
+     "click",
+     "here"
+    ]
+   }
+  ],
+  "note": "v4 2026-11-29: fresh-eyes review fixes (no unexplained 'Otto tried'; '16 days' explained + he won the 200 guineas; lock labels fixed in the 1851 scene); calmer CTA | audit: opens on the 200-GUINEAS sign; own ending (they slump on your door, it swings open) | v5 2026-11-29 deep review: u1 over the wide shop shot (no double sign), sign stamps in, onlooker points, pan to the lock"
+ },
+ "heistB": {
+  "title": "300 Years Ago, Every Lock Was a Joke 👑",
+  "note": "owner fix 2026-11-29: bridge after 'Seriously.' (b3b + b4), spoken CTA at the end",
+  "segs": [
+   {
+    "new": "c1",
+    "v": [
+     154.0,
+     156.6
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "lock",
+     "door",
+     "robbery"
+    ]
+   },
+   {
+    "lines": [
+     "h1",
+     "h10"
+    ]
+   },
+   {
+    "lines": [
+     "h11",
+     "h11"
+    ],
+    "end": 19.15,
+    "words": [
+     [
+      "A",
+      16.07,
+      16.2
+     ],
+     [
+      "real",
+      16.2,
+      16.46,
+      1
+     ],
+     [
+      "thief",
+      16.46,
+      16.72
+     ],
+     [
+      "tried",
+      16.72,
+      16.96
+     ],
+     [
+      "to",
+      16.96,
+      17.08
+     ],
+     [
+      "steal",
+      17.08,
+      17.24
+     ],
+     [
+      "the",
+      17.24,
+      17.4
+     ],
+     [
+      "crown",
+      17.4,
+      17.58,
+      1
+     ],
+     [
+      "jewels",
+      17.58,
+      17.84,
+      1
+     ],
+     [
+      "in",
+      17.84,
+      18.04
+     ],
+     [
+      "1671.",
+      18.04,
+      19.02
+     ]
+    ]
+   },
+   {
+    "lines": [
+     "m2",
+     "n2"
+    ]
+   },
+   {
+    "lines": [
+     "n3",
+     "n3"
+    ],
+    "gap": 0.3
+   },
+   {
+    "lines": [
+     "n4",
+     "n5b"
+    ]
+   },
+   {
+    "lines": [
+     "n7",
+     "b4"
+    ]
+   },
+   {
+    "new": "c2",
+    "shot": [
+     "s3c",
+     "s4b"
+    ],
+    "yellow": [
+     "sixty",
+     "years"
+    ]
+   },
+   {
+    "new": "cta",
+    "v": [
+     85.5,
+     88.4
+    ],
+    "yellow": [
+     "full",
+     "video",
+     "click",
+     "here"
+    ]
+   }
+  ]
+ },
+ "unpickableB": {
+  "title": "The Lock Nobody Could Pick for 60 Years 🔒",
+  "note": "owner fix 2026-11-29: b1..b6b in one run (no jump after 'Seriously.'), spoken CTA",
+  "segs": [
+   {
+    "new": "c3",
+    "shot": [
+     "s2",
+     "s2c"
+    ],
+    "gap": 0.3,
+    "yellow": [
+     "sixty",
+     "years",
+     "lock"
+    ]
+   },
+   {
+    "new": "c4",
+    "v": [
+     63.52,
+     63.56
+    ],
+    "gap": 0.22
+   },
+   {
+    "lines": [
+     "b1",
+     "b6b"
+    ]
+   },
+   {
+    "lines": [
+     "s1",
+     "s5"
+    ]
+   },
+   {
+    "new": "cta",
+    "v": [
+     100.1,
+     101.95
+    ],
+    "yellow": [
+     "full",
+     "video",
+     "click",
+     "here"
+    ]
+   }
+  ]
+ }
+}

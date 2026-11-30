@@ -264,3 +264,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   captions 1–2 words in the lower third. vidIQ costs: channel_videos 5, transcript 5, watch_shortform 10, balance/job_poll 0.
 - 2026-11-30: measure silences in the FINAL file (RMS < 0.01 over 10 ms, runs > 0.4 s) before sending; the owner hears
   every 0.5–1 s gap. A squeeze() in assemble.py fixes in-line pauses without re-recording.
+- 2026-11-30 Silence rule: tools/squeeze_gaps.py cuts the quiet middle of every voice gap > target (default 0.32 s) out of the
+  audio and shifts every later time (words.js LL_WORDS/LL_LINES, lines_timing.json, clip spec `v`, CTA words) so the animation
+  stays in sync; regenerate SFX from timings afterwards (don't cut SFX files if a script can rebuild them). Lock long lost 16 s
+  of pauses (88 cuts); the key beat (8.76) and the Hobbs days beat (122.18) were kept on purpose. Clip tails are now 0.3 s.

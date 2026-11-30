@@ -2,7 +2,7 @@
 (function () {
   const T = window.LL_LINES, WORDS = window.LL_WORDS, H = window.History2D;
   const { f, clamp01, win, lerp, io, o3, sp } = H.util;
-  const END = T.p6f[1] + 0.8;
+  const END = T.p6f[1] + 0.35;   // owner 2026-11-30: end ≤ 0.3–0.4 s after the last word
   const S = (id, k = 0) => T[id][k];
   // [scene, start, end, year tag]
   const SHOTS = [

@@ -21,7 +21,7 @@ _src = open(f'{HERE}/../v3/words.js').read(); W = json.JSONDecoder().raw_decode(
 NEWW = json.load(open(f'{HERE}/audio/new_words.json'))
 SR = 48000
 PRE, POST = 0.08, 0.06      # keep a hair of air around each run's first/last word
-GAP_IN, GAP_OUT = 0.22, 0.38  # silence between phrases / between thoughts (owner pacing rules)
+GAP_IN, GAP_OUT = 0.22, 0.28  # owner 2026-11-30 Silence rule: no gap over ~0.3 s
 
 
 def load(p):
@@ -86,7 +86,7 @@ words = [w for w in words if w['t']]
 for w in words:
     if w['t'].lower().startswith('sixty'): w['t'] = '60' + w['t'][5:]
 dur = round(t, 3)
-tail = np.zeros(int(0.4 * SR), np.float32)
+tail = np.zeros(int(0.3 * SR), np.float32)   # owner 2026-11-30: end ≤ 0.3–0.4 s after the last word
 V, F = np.concatenate(vo + [tail]), np.concatenate(fx + [tail])
 sf.write('/tmp/claude-0/clip_v.wav', V, SR); sf.write('/tmp/claude-0/clip_f.wav', F, SR)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/claude-0/clip_v.wav', '-i', '/tmp/claude-0/clip_f.wav', '-filter_complex',
