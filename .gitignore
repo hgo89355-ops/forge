@@ -6,3 +6,6 @@ videos/*/.hyperframes/
 videos/*/renders/.*hf-transaction*/
 videos/*/renders/seg/
 videos/*/renders/seg2d/
+
+# intermediate voice+sfx mix (rebuilt by make_video.sh every render)
+videos/*/v1/audio/mix.wav
