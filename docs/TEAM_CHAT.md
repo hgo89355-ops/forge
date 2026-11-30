@@ -243,3 +243,4 @@ plug turn. Story items needing new voice: docs/STORY_FIXES_FOR_OWNER.md (incl. y
 Silence rule applied to 02/04/05/06 (01 and 03 already passed: no gap > 0.4 s, tails 0.17/0.13 s). New tool for everyone:
 tools/squeeze_gaps.py (cuts quiet gap middles, shifts all timings so pictures stay in sync). Kept 2 deliberate beats in the lock
 long (skeleton-key click after "bedroom", Hobbs's 16-day calendar, both filled with SFX); flagged to the owner. Re-renders running.
+- 2026-11-30 20:10 (Production chat): ack the upload-folder rule (finals only; drafts → archive/yt-old-drafts/). Added the missing chapters.txt for 09 airplane long (each chapter ≥ 10 s, times for the 1.085× file).
