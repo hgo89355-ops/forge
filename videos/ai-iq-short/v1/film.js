@@ -20,7 +20,7 @@
     { key: 'claude', name: 'CLAUDE', iq: 148, col: '#D97757', t0: wordT('q6', 'claude') - 0.2, tScore: wordT('q6', '148') },
   ];
   const tSit = S('q2'), tAvg = wordT('q3', 'average'), tTheory = S('q7'), tOnline = wordT('q7', 'online'), tNet = wordT('q7', 'and') - 0.05,
-    tAnswers = wordT('q7', 'answers'), tNew = S('q8'), tDrop = wordT('q8', 'every'), tStill = S('q9'), tQ1 = wordT('q9', 'otto');
+    tAnswers = wordT('q7', 'whole'), tNew = S('q8'), tDrop = wordT('q8', 'every'), tStill = S('q9'), tQ1 = wordT('q9', 'including');
   const SHOTS = [['room', 0, tSit], ['desk', tSit, tNet], ['net', tNet, tNew - 0.05], ['desk2', tNew - 0.05, tQ1 - 0.1], ['paper', tQ1 - 0.1, END]];
   window.FILM = { SHOTS, END, T };
   const OTTO = { gear: true };
@@ -157,7 +157,7 @@
         const zin = io(win(t, cur.t0, cur.t0 + 0.4)) * (1 - io(win(t, cur.tScore + 0.2, cur.tScore + 0.6)));
         cam = { cx: lerp(160, SCR.x + SCR.w / 2, zin), cy: lerp(-380, SCR.y + SCR.h / 2, zin), z: lerp(1.5, 2.3, zin) + 0.05 * i };
         if (t > cur.tScore - 0.05) over += gradeCard(cur, k, 540, 760, 1.25) ;
-        if (i === 3 && t > cur.tScore) over += Txt(540, 1010, 'NEAR-PERFECT', 72, '#F2C230', `stroke="${INK}" stroke-width="12" paint-order="stroke" opacity="${f(win(t, wordT('q6', 'near') - 0.1, wordT('q6', 'near') + 0.2))}"`);
+        if (i === 3 && t > cur.tScore) over += Txt(540, 1010, 'ALMOST PERFECT', 72, '#F2C230', `stroke="${INK}" stroke-width="12" paint-order="stroke" opacity="${f(win(t, wordT('q6', 'almost') - 0.1, wordT('q6', 'almost') + 0.2))}"`);
         if (t > tEndAI - 0.15) over = '';
       } else { cam = { cx: lerp(-120, 160, io(win(t, tSit, tSit + 0.6))), cy: -380, z: lerp(1.85, 1.5, io(win(t, tSit, tSit + 0.6))) }; }
       // "But Otto had a theory": squint, close on his face
@@ -172,7 +172,7 @@
       if (t > tStill) { p.expr = 'annoyed'; p.armR = G.reach(p, 'R', [220, DESK.top - 30]); p.handR = 'grip'; }
       cam = { cx: lerp(330, 160, io(win(t, tNew, tNew + 1.2))), cy: lerp(-300, -380, io(win(t, tNew, tNew + 1.2))), z: lerp(2.2, 1.5, io(win(t, tNew, tNew + 1.2))) };
       if (t > tDrop - 0.1 && t < tStill + 0.3) over += Txt(560, lerp(380, 440, io(win(t, tDrop, tDrop + 0.8))), 'ABOUT −15', 110, '#E0393E', `stroke="${INK}" stroke-width="14" paint-order="stroke" opacity="${f(win(t, tDrop, tDrop + 0.2) * (1 - win(t, tStill, tStill + 0.3)))}"`);
-      if (t > tStill + 0.2) over += Txt(540, 420, 'STILL ABOVE MOST PEOPLE', 56, '#1E9E57', `stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${f(win(t, tStill + 0.2, tStill + 0.5))}"`);
+      if (t > tStill + 0.2 && t < tQ1) over += Txt(540, 420, 'STILL ABOVE MOST PEOPLE', 56, '#1E9E57', `stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${f(win(t, tStill + 0.2, tStill + 0.5))}"`);
     }
     w += chair(p.x - 20) + `<g>${scr.replace(/<g>/, '<g>')}</g>` + G.draw(p) + near;
     if (G.drawHands) w += G.drawHands(p);
@@ -188,19 +188,18 @@
     return { world: internet(t), cam, bg: '#0E1633', lights: [[0, -100, 1400, 0.8, '#8FB2FF']], dark: 0.15, over };
   }
 
-  function scenePaper(t) {   // Otto's own test: still on question one; clock spinning; deadpan stare at the camera
-    let w = room(t, 1);
-    const p = seat(-10, { expr: 'deadpan', blink: blinkAt(t, 2.6), look: [0, 0], face: lerp(0.35, 0, io(win(t, wordT('q9', 'wondering') - 0.3, wordT('q9', 'wondering')))) });
-    p.armR = G.reach(p, 'R', [200 + 6 * Math.sin(t * 16), DESK.top - 30]); p.handR = 'grip'; p.armL = { x: 10, y: -40, bend: 0.4 }; p.handL = 'fist';
-    w += `<g transform="translate(250 ${DESK.top - 4})">` + Pth('M-150,0 L150,0 L130,-40 L-130,-40Z', '#F7F8FA', 5) + '</g>';
-    let scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + Txt(SCR.x + SCR.w / 2, SCR.y + 70, 'QUESTION 1 / 35', 34, INK) + Txt(SCR.x + SCR.w / 2, SCR.y + 190, '?', 140, '#E0393E');
-    // wall clock spinning
-    const hand = t * 14;
-    w += Circ(-140, -1020, 110, '#F7F8FA', 8) + `<path d="M-140,-1020 L${f(-140 + 80 * Math.sin(hand))},${f(-1020 - 80 * Math.cos(hand))}" stroke="${INK}" stroke-width="8"/><path d="M-140,-1020 L${f(-140 + 50 * Math.sin(hand / 12))},${f(-1020 - 50 * Math.cos(hand / 12))}" stroke="${INK}" stroke-width="12"/>`;
+  function scenePaper(t) {   // "Including Otto.": Otto's own grade lands on his screen — 99 — deadpan stare at the camera
+    let w = room(t);
+    const tc = tQ1 + 0.35, k = sp(win(t, tc, tc + 0.35), 0.6), stare = io(win(t, tc + 0.4, tc + 0.8));
+    const p = seat(-10, { expr: t < tc ? 'smug' : 'deadpan', blink: blinkAt(t, 2.6), look: t < tc ? [1, -0.2] : [0, 0], face: lerp(0.35, 0, stare) });
+    p.armR = G.reach(p, 'R', [220, DESK.top - 30]); p.handR = 'grip'; p.armL = G.reach(p, 'L', [170, DESK.top - 26]); p.handL = 'grip';
+    const scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + R(SCR.x, SCR.y, SCR.w, 34, '#3B5BA8', 0) + Txt(SCR.x + 70, SCR.y + 25, 'OTTO', 20, '#FFFFFF') + Txt(SCR.x + SCR.w / 2, SCR.y + 160, 'RESULTS…', 40, '#5A606C');
     w += chair(-30) + scr + G.draw(p);
     if (G.drawHands) w += G.drawHands(p);
-    const k = io(win(t, tQ1 - 0.1, END));
-    return { world: w, cam: { cx: lerp(160, 10, k), cy: lerp(-380, -470, k), z: lerp(1.5, 2.4, k) }, bg: '#B9C7D8', lights: [[160, -700, 900, 0.7], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, '#9DB4FF']], dark: 0.3, over: '' };
+    const otto = { iq: 99, col: '#3B5BA8' };
+    const over = t > tc - 0.05 ? gradeCard(otto, k, 540, 700, 1.25).replace('IQ SCORE', 'OTTO') : '';
+    const zk = io(win(t, tc + 0.4, END));
+    return { world: w, cam: { cx: lerp(160, 10, zk), cy: lerp(-380, -470, zk), z: lerp(1.5, 2.3, zk) }, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, '#9DB4FF']], dark: 0.22, over };
   }
 
   // ---------------- captions: 1–2 words, lower third (measured leaders, docs/NICHE_PLAYBOOK.md) ----------------

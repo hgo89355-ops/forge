@@ -4,7 +4,7 @@ line: that caused the lock video's h11 caption bug). Output words.js: window.LL_
 window.LL_LINES = {id: [start, end]}."""
 import json, re, difflib
 L = json.load(open('lines.json')); T = json.load(open('audio/lines_timing.json')); W = json.load(open('audio/words_whisper.json'))
-YEL = set('grok chatgpt gemini claude 142 144 145 148 100 theory online internet answers brand-new fifteen question one iq best'.split())
+YEL = set('grok chatgpt gemini claude 142 144 145 148 100 cheat online internet brand-new dropped otto iq best perfect'.split())
 norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
 out, bad = [], []
 for l in L:
