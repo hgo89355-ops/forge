@@ -1,0 +1,38 @@
+"""SFX for the AI IQ Short (owner: SFX only, no music; mixed at 0.3). Times come from words.js, so a re-voice re-times them."""
+import json, re, numpy as np, soundfile as sf
+SR = 48000
+src = open('words.js').read()
+W = json.loads(re.search(r'window\.LL_WORDS=(\[.*?\]);', src, re.S).group(1)); T = json.loads(re.search(r'window\.LL_LINES=(\{.*?\});', src, re.S).group(1))
+def at(line, pre):
+    for w in W:
+        if w['line'] == line and re.sub(r'[^a-z0-9]', '', w['t'].lower()).startswith(pre): return w['s']
+    return T[line][0]
+END = T['q9'][1] + 0.25
+out = np.zeros(int(SR * (END + 0.5))); rng = np.random.default_rng(3)
+def t_(d): return np.arange(int(SR * d)) / SR
+def env(d, a=0.002, dec=8.0): t = t_(d); return np.minimum(1, t / a) * np.exp(-t * dec)
+def add(sig, t, g=1.0):
+    i = int(t * SR); j = min(len(out), i + len(sig)); out[i:j] += sig[:j - i] * g
+def click(f=2600): return np.sin(2 * np.pi * f * t_(0.03)) * env(0.03, 0.0005, 160) * 0.6 + rng.normal(0, 0.15, int(SR * 0.03)) * env(0.03, 0.0005, 200)
+def thud(f=70, d=0.45): t = t_(d); return (np.sin(2 * np.pi * f * t) + 0.5 * rng.normal(0, 1, len(t)) * np.exp(-t * 40)) * env(d, 0.002, 7)
+def pop(): t = t_(0.09); return np.sin(2 * np.pi * (700 + 2600 * t) * t) * env(0.09, 0.001, 40) * 0.6
+def whoosh(d=0.4): n = rng.normal(0, 1, int(SR * d)); k = np.hanning(len(n)); return np.convolve(n, np.ones(40) / 40, 'same') * k * 0.7
+def tear(d=0.5): n = rng.normal(0, 1, int(SR * d)); return n * (0.5 + 0.5 * np.abs(np.sin(t_(d) * 90))) * env(d, 0.01, 3) * 0.5
+def slide_down(d=0.8): t = t_(d); return np.sin(2 * np.pi * (520 - 300 * t / d) * t) * env(d, 0.01, 2.5) * 0.4
+def tick(): return click(4200) * 0.5
+AIS = [('q2', 'grok', 'q3', '142'), ('q4', 'chatgpt', 'q4', '144'), ('q5', 'gemini', 'q5', '145'), ('q6', 'claude', 'q6', '148')]
+for i in range(4): add(pop(), 0.9 + i * 0.25, 0.5)                       # the logos bounce on frame 1
+add(whoosh(0.35), T['q2'][0] - 0.05, 0.6)                                  # sits down
+for la, ka, lb, kb in AIS:
+    t0, t1 = at(la, ka) - 0.15, at(lb, kb)
+    add(pop(), t0, 0.7)
+    k = t0 + 0.2
+    while k < t1 - 0.1: add(click(), k, 0.55); k += 0.11 + rng.uniform(0, 0.05)
+    add(thud(), t1 - 0.02, 1.0)
+add(whoosh(0.5), at('q7', 'and') - 0.15, 0.8)                             # into the internet
+add(whoosh(0.3), at('q7', 'answers') - 0.6, 0.5); add(thud(110, 0.25), at('q7', 'answers'), 0.8)
+add(tear(), at('q8', 'brand') - 0.05, 0.9)
+add(slide_down(), at('q8', 'every') + 0.1, 0.8)
+for k in range(12): add(tick(), at('q9', 'otto') + k * 0.25, 0.45)
+out = out / max(1e-6, np.abs(out).max()) * 0.8
+sf.write('audio/sfx.wav', out.astype(np.float32), SR); print('sfx', round(len(out) / SR, 2), 's')

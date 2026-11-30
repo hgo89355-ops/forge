@@ -241,3 +241,8 @@
   in the 3D part). Story fixes needing new voice → docs/STORY_FIXES_FOR_OWNER.md. Next: fresh-eyes re-review of the new files.
   Round-3 fresh review after those fixes: 02 = 5, 03 = 6.5, 04 = 6, 05 = 5, 06 = 6.5. Story is the ceiling. Next: owner session on
   docs/STORY_FIXES_FOR_OWNER.md (lock Short turn, lock long spine or retitle, master-key 'Otto lost it', teaser CTA choice).
+- 2026-11-30: AI IQ Short v1 DRAFT (owner "go, use the real logos"): videos/ai-iq-short/v1 (film.js 2D: Otto's room with the 4
+  real logos under him → his computer, each AI alone lowest→highest with puzzle screen + cursor + grade card + IQ ruler →
+  "internet" library + SEEN IT → new puzzles, −15 → Otto still on question 1 → loops). Logos: Wikimedia Commons SVGs
+  (assets/logos, logos.js). Scratch Kokoro voice; scores PROVISIONAL (Grok 142, ChatGPT 144, Gemini 145, Claude 148 from
+  mixed reports) → confirm on trackingai.org, re-voice with Liam. 37.5 s, silence rule OK. Next: owner feedback + fresh review.

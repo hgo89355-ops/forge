@@ -1,0 +1,11 @@
+[
+ {"id": "q1", "say": "What if the best A.I.s in the world took an I.Q. test?", "show": "What if the best AIs in the world took an IQ test?", "gap": 0.25, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q2", "say": "Otto set one up on his computer. First up: Grok.", "show": "Otto set one up on his computer. First up: Grok.", "gap": 0.25, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q3", "say": "Grok scored a hundred and forty-two. The average person scores a hundred.", "show": "Grok scored 142. The average person scores 100.", "gap": 0.25, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q4", "say": "Next, ChatGPT: a hundred and forty-four.", "show": "Next, ChatGPT: 144.", "gap": 0.25, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q5", "say": "Gemini: a hundred and forty-five.", "show": "Gemini: 145.", "gap": 0.25, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q6", "say": "And Claude: a hundred and forty-eight. A near-perfect score.", "show": "And Claude: 148. A near-perfect score.", "gap": 0.3, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q7", "say": "But Otto had a theory. That test is online, and A.I.s learn from the internet. They'd seen the answers.", "show": "But Otto had a theory. That test is online, and AIs learn from the internet. They'd seen the answers.", "gap": 0.25, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q8", "say": "So he gave them brand-new puzzles that were never posted. Every score dropped about fifteen points,", "show": "So he gave them brand-new puzzles that were never posted. Every score dropped about fifteen points,", "gap": 0.2, "voice": "am_fenrir", "speed": 1.0},
+ {"id": "q9", "say": "and they still beat most people. Otto's still on question one, wondering:", "show": "and they still beat most people. Otto's still on question one, wondering:", "gap": 0.0, "voice": "am_fenrir", "speed": 1.0}
+]
