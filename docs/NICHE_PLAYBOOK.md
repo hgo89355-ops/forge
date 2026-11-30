@@ -102,17 +102,49 @@ the fold-flat step). Cut lists to one fact that causes the next scene.
 ## Targets in one place (use on every video before review)
 | | Shorts | Longs |
 |---|---|---|
-| Words/min | 190–215 | 165–185 |
+| Words/min (measured, 2026-11-30) | 145–175 | 150–170 |
 | Sentence length | ≤ 12 words | ≤ 18 words |
-| New picture every | ≤ 1.5 s | ≤ 4 s |
-| Longest held framing | ≤ 3 s | ≤ 8 s |
+| New picture every | ≤ 2 s (camera always moving) | ≤ 4 s |
+| Longest held framing | ≤ 3 s static / ≤ 8 s if the camera moves | ≤ 8 s |
 | Character on screen | ≥ 70% of runtime (in the cutaway too) | in every scene, wanting something |
 | Hook answered by | 10–15 s | first chapter (≤ 60 s), with a bigger question opened |
 | Length | 25–35 s | 5–6 min |
 | Ending | loop, no spoken CTA | callback to the opening + silent end tag |
 
-## Measured (filled in by the small vidIQ check, 2026-11-30)
-_pending_
+## Measured (small vidIQ check, 2026-11-30 · 40 of 150 credits)
+Videos: Zack D. Films "How Stitches Work" (256 M views, 32 s), "Saws That Stop For Fingers" (121 M, 30 s; also watched
+scene by scene); Jared Owen "How does a Pin Tumbler Lock work?" (5.1 M, 3:05) and "How does an Escalator work?" (20 M, 4:59;
+both are exactly our topics).
+
+| | Words/min | Words/s | Sentence | Notes |
+|---|---|---|---|---|
+| Zack D. "Stitches" (32 s) | **144** | 2.4 | ~8–10 words | 77 words in total |
+| Zack D. "Table saw" (30 s) | **142** (vidIQ: 145–150 while speaking) | 2.4 | 6–10 words | 71 words; micro-pauses 0.2–0.3 s before the "But" |
+| Jared Owen "Pin Tumbler Lock" | **156** | 2.6 | 11.7 words avg | it ALSO explains master keys (1:38–2:25) |
+| **Ours** | **183–239** | 3.0–4.0 | | 25–60 % faster than the leaders |
+
+**Table-saw Short, measured scene by scene:** only **3 hard cuts in 30 s** (6 cuts/min, average shot 7.4 s), but the picture
+visibly changes every **1.5–2.5 s** through camera pushes, swoops and new actions; the longest stretch without a new angle is
+8 s (a slow-motion macro). Beats: hook = the danger already happening (0–3 s) → common belief (3–6 s) → **"But…" turn at
+6 s** → cause (14–22 s) → payoff in a cutaway (23–29 s). Captions sit in the **lower third (10–15 % from the bottom)**, 1–2
+words per chunk, one word popping at a time, 30–45 % of frame width. Character: a realistic hand in POV, never a face; the
+cutaway shows only the mechanism. Sound: SFX on every action **plus a low, suspenseful synth bed** under the voice.
+
+### What changes because of the measurement
+1. **We talk too fast.** The leaders sit at 142–156 words/min; ours are 183–239. New targets: **Shorts 145–175 wpm, longs
+   150–170 wpm.** That means fewer words per Short (≈ 75–90 for 30 s), not faster talking. (The owner sped the lock Short up
+   1.12× for retention; the data says the words, not the speed, should be cut.)
+2. **Hard cuts are not what matters; constant motion is.** The leaders get away with a 7 s average shot because the camera
+   never stops and something new happens every ~2 s. Revised target: **something visibly new every ≤ 2 s; any single framing
+   ≤ 8 s only if the camera is moving.**
+3. **Captions lower and shorter:** 1–2 words per chunk, lower third (ours sit higher and show 3 words).
+4. **A "But…" turn by ~6 s** in every Short, after a hook where the danger is already on screen.
+5. **Music:** the #1 channel uses a quiet suspense bed. Owner rule is no music; worth asking whether a very low bed is OK.
+6. **The master-key teaser's CTA problem:** Jared Owen's lock video covers master keys inside the lock explainer, so our lock
+   long could add one short master-key beat, which would make the teaser's "full video" honest.
+7. **Jared Owen already owns "How does an Escalator work?" (20 M views, plain explainer).** Our escalator long only wins with
+   a story angle (Otto + the hidden flip), not as another walk-through.
+
 
 Sources: Inflow Network Shorts length study via [Piktochart](https://piktochart.com/blog/how-long-youtube-shorts.md);
 long voice-over median via [OverseerOS](https://www.overseeros.com/blog/youtube-script-length-word-count); Zack D. Films' 31 s /

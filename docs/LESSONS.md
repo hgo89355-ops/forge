@@ -259,3 +259,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-11-29: picture-only fixes did NOT raise scores above ~6.5 (a new, harsher reviewer scored 02/05 at 5). Story structure
   (one spine, Otto wanting something in every scene, payoff inside the Short) caps the score; fix the story before polishing.
   When a clip opens with a flash-forward line, don't reuse a shot that plays again 10 s later (reviewers call it "shown twice").
+- 2026-11-30 vidIQ measured (40 credits): Zack D. Films top Shorts = 142–150 words/min, Jared Owen = 156; ours 183–239. Cut
+  words, don't speed up. Top Short had only 3 hard cuts in 30 s but constant camera motion (a change every 1.5–2.5 s);
+  captions 1–2 words in the lower third. vidIQ costs: channel_videos 5, transcript 5, watch_shortform 10, balance/job_poll 0.
