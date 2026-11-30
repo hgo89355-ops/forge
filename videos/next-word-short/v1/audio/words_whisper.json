@@ -1,0 +1,506 @@
+[
+{
+"text": "Otto",
+"start": 0.25,
+"end": 0.47,
+"line": "b1"
+},
+{
+"text": "thinks",
+"start": 0.47,
+"end": 0.69,
+"line": "b1"
+},
+{
+"text": "a",
+"start": 0.69,
+"end": 0.93,
+"line": "b1"
+},
+{
+"text": "tiny",
+"start": 0.93,
+"end": 1.25,
+"line": "b1"
+},
+{
+"text": "person",
+"start": 1.25,
+"end": 1.61,
+"line": "b1"
+},
+{
+"text": "lives",
+"start": 1.61,
+"end": 1.87,
+"line": "b1"
+},
+{
+"text": "inside",
+"start": 1.87,
+"end": 2.25,
+"line": "b1"
+},
+{
+"text": "chat",
+"start": 2.25,
+"end": 2.49,
+"line": "b1"
+},
+{
+"text": "GPT,",
+"start": 2.49,
+"end": 2.99,
+"line": "b1"
+},
+{
+"text": "typing",
+"start": 3.39,
+"end": 3.65,
+"line": "b1"
+},
+{
+"text": "really",
+"start": 3.65,
+"end": 4.01,
+"line": "b1"
+},
+{
+"text": "fast.",
+"start": 4.01,
+"end": 4.33,
+"line": "b1"
+},
+{
+"text": "but",
+"start": 4.708,
+"end": 4.868,
+"line": "b2"
+},
+{
+"text": "there's",
+"start": 4.868,
+"end": 5.088,
+"line": "b2"
+},
+{
+"text": "nobody",
+"start": 5.088,
+"end": 5.268,
+"line": "b2"
+},
+{
+"text": "in",
+"start": 5.268,
+"end": 5.568,
+"line": "b2"
+},
+{
+"text": "there.",
+"start": 5.568,
+"end": 5.888,
+"line": "b2"
+},
+{
+"text": "Every",
+"start": 6.288,
+"end": 6.528,
+"line": "b2"
+},
+{
+"text": "reply",
+"start": 6.528,
+"end": 6.968,
+"line": "b2"
+},
+{
+"text": "is",
+"start": 6.968,
+"end": 7.268,
+"line": "b2"
+},
+{
+"text": "built",
+"start": 7.268,
+"end": 7.468,
+"line": "b2"
+},
+{
+"text": "one",
+"start": 7.468,
+"end": 7.848,
+"line": "b2"
+},
+{
+"text": "word",
+"start": 7.848,
+"end": 8.128,
+"line": "b2"
+},
+{
+"text": "at",
+"start": 8.128,
+"end": 8.348,
+"line": "b2"
+},
+{
+"text": "a",
+"start": 8.348,
+"end": 8.468,
+"line": "b2"
+},
+{
+"text": "time.",
+"start": 8.468,
+"end": 8.748,
+"line": "b2"
+},
+{
+"text": "It",
+"start": 9.045,
+"end": 9.185,
+"line": "b3"
+},
+{
+"text": "reads",
+"start": 9.185,
+"end": 9.485,
+"line": "b3"
+},
+{
+"text": "everything",
+"start": 9.485,
+"end": 9.925,
+"line": "b3"
+},
+{
+"text": "so",
+"start": 9.925,
+"end": 10.245,
+"line": "b3"
+},
+{
+"text": "far,",
+"start": 10.245,
+"end": 10.585,
+"line": "b3"
+},
+{
+"text": "then",
+"start": 10.845,
+"end": 11.005,
+"line": "b3"
+},
+{
+"text": "scores",
+"start": 11.005,
+"end": 11.325,
+"line": "b3"
+},
+{
+"text": "every",
+"start": 11.325,
+"end": 11.805,
+"line": "b3"
+},
+{
+"text": "word",
+"start": 11.805,
+"end": 12.085,
+"line": "b3"
+},
+{
+"text": "that",
+"start": 12.085,
+"end": 12.325,
+"line": "b3"
+},
+{
+"text": "could",
+"start": 12.325,
+"end": 12.505,
+"line": "b3"
+},
+{
+"text": "come",
+"start": 12.505,
+"end": 12.725,
+"line": "b3"
+},
+{
+"text": "next.",
+"start": 12.725,
+"end": 12.985,
+"line": "b3"
+},
+{
+"text": "Matt,",
+"start": 13.384,
+"end": 13.684,
+"line": "b4"
+},
+{
+"text": "very",
+"start": 14.164,
+"end": 14.404,
+"line": "b4"
+},
+{
+"text": "likely,",
+"start": 14.404,
+"end": 14.804,
+"line": "b4"
+},
+{
+"text": "rug,",
+"start": 15.444,
+"end": 15.484,
+"line": "b4"
+},
+{
+"text": "maybe,",
+"start": 16.304,
+"end": 16.304,
+"line": "b4"
+},
+{
+"text": "moon,",
+"start": 16.864,
+"end": 17.104,
+"line": "b4"
+},
+{
+"text": "almost",
+"start": 17.544,
+"end": 17.824,
+"line": "b4"
+},
+{
+"text": "never.",
+"start": 17.824,
+"end": 18.344,
+"line": "b4"
+},
+{
+"text": "It",
+"start": 18.738,
+"end": 18.878,
+"line": "b5"
+},
+{
+"text": "picks",
+"start": 18.878,
+"end": 19.058,
+"line": "b5"
+},
+{
+"text": "one,",
+"start": 19.058,
+"end": 19.438,
+"line": "b5"
+},
+{
+"text": "usually",
+"start": 19.838,
+"end": 20.038,
+"line": "b5"
+},
+{
+"text": "a",
+"start": 20.038,
+"end": 20.338,
+"line": "b5"
+},
+{
+"text": "top",
+"start": 20.338,
+"end": 20.558,
+"line": "b5"
+},
+{
+"text": "one,",
+"start": 20.558,
+"end": 20.858,
+"line": "b5"
+},
+{
+"text": "but",
+"start": 21.078,
+"end": 21.158,
+"line": "b5"
+},
+{
+"text": "not",
+"start": 21.158,
+"end": 21.378,
+"line": "b5"
+},
+{
+"text": "always.",
+"start": 21.378,
+"end": 21.738,
+"line": "b5"
+},
+{
+"text": "That's",
+"start": 22.198,
+"end": 22.398,
+"line": "b5"
+},
+{
+"text": "why",
+"start": 22.398,
+"end": 22.518,
+"line": "b5"
+},
+{
+"text": "the",
+"start": 22.518,
+"end": 22.658,
+"line": "b5"
+},
+{
+"text": "same",
+"start": 22.658,
+"end": 22.878,
+"line": "b5"
+},
+{
+"text": "question",
+"start": 22.878,
+"end": 23.238,
+"line": "b5"
+},
+{
+"text": "gets",
+"start": 23.238,
+"end": 23.558,
+"line": "b5"
+},
+{
+"text": "different",
+"start": 23.558,
+"end": 23.878,
+"line": "b5"
+},
+{
+"text": "answers.",
+"start": 23.878,
+"end": 24.218,
+"line": "b5"
+},
+{
+"text": "Then",
+"start": 24.612,
+"end": 24.832,
+"line": "b6"
+},
+{
+"text": "it",
+"start": 24.832,
+"end": 24.952,
+"line": "b6"
+},
+{
+"text": "adds",
+"start": 24.952,
+"end": 25.232,
+"line": "b6"
+},
+{
+"text": "that",
+"start": 25.232,
+"end": 25.432,
+"line": "b6"
+},
+{
+"text": "word",
+"start": 25.432,
+"end": 25.752,
+"line": "b6"
+},
+{
+"text": "and",
+"start": 25.752,
+"end": 26.132,
+"line": "b6"
+},
+{
+"text": "starts",
+"start": 26.132,
+"end": 26.372,
+"line": "b6"
+},
+{
+"text": "again,",
+"start": 26.372,
+"end": 26.792,
+"line": "b6"
+},
+{
+"text": "dozens",
+"start": 27.352,
+"end": 27.552,
+"line": "b6"
+},
+{
+"text": "of",
+"start": 27.552,
+"end": 27.812,
+"line": "b6"
+},
+{
+"text": "times",
+"start": 27.812,
+"end": 28.092,
+"line": "b6"
+},
+{
+"text": "a",
+"start": 28.092,
+"end": 28.272,
+"line": "b6"
+},
+{
+"text": "second.",
+"start": 28.272,
+"end": 28.672,
+"line": "b6"
+},
+{
+"text": "Auto",
+"start": 29.01,
+"end": 29.25,
+"line": "b7"
+},
+{
+"text": "still",
+"start": 29.25,
+"end": 29.65,
+"line": "b7"
+},
+{
+"text": "checked",
+"start": 29.65,
+"end": 29.95,
+"line": "b7"
+},
+{
+"text": "under",
+"start": 29.95,
+"end": 30.19,
+"line": "b7"
+},
+{
+"text": "the",
+"start": 30.19,
+"end": 30.33,
+"line": "b7"
+},
+{
+"text": "desk.",
+"start": 30.33,
+"end": 30.61,
+"line": "b7"
+}
+]

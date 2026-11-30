@@ -254,3 +254,7 @@
   and caves in, monitor tips with the 12 still on it, splinters, camera shake) exactly on the music's beat drop (track drop at
   16.08 s; bed1_long.wav offset so the 2nd drop hits T_PUNCH), then ~1 s of the beat before the cut. Fresh review of v6: 6/10
   (story 5): fixes proposed (round-2 twist line, set up Otto's bet early) wait for owner OK (voice lines).
+- 2026-11-30 late: built 2 new Shorts end-to-end (Liam voice, music drop on the payoff, 1.05× per owner): yt videos/11 "How AI
+  Actually Works in 30 Seconds" (0:32) and 12 "How ChatGPT Picks the Next Word" (0:28); AI IQ final re-made at 1.05× (0:35, old
+  1.0× in archive/). Each has SOURCES.md. Elevator Short script written, NOT voiced (needs a new 3D elevator + ~14 credits).
+  Next: owner ✓ on 10/11/12 → upload queue; confirm AI IQ scores on trackingai.org; fresh-eyes review of 11/12.

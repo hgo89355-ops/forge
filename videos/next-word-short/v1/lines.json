@@ -1,0 +1,51 @@
+[
+ {
+  "id": "b1",
+  "say": "Otto thinks a tiny person lives inside ChatGPT, typing really fast.",
+  "show": "Otto thinks a tiny person lives inside ChatGPT, typing really fast.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "b2",
+  "say": "But there's nobody in there. Every reply is built one word at a time.",
+  "show": "But there's nobody in there. Every reply is built one word at a time.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "b3",
+  "say": "It reads everything so far, then scores every word that could come next.",
+  "show": "It reads everything so far, then scores every word that could come next.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "b4",
+  "say": "Mat: very likely. Rug: maybe. Moon: almost never.",
+  "show": "Mat: very likely. Rug: maybe. Moon: almost never.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "b5",
+  "say": "It picks one, usually a top one, but not always. That's why the same question gets different answers.",
+  "show": "It picks one, usually a top one, but not always. That's why the same question gets different answers.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "b6",
+  "say": "Then it adds that word, and starts again. Dozens of times a second.",
+  "show": "Then it adds that word, and starts again. Dozens of times a second.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "b7",
+  "say": "Otto still checked under the desk.",
+  "show": "Otto still checked under the desk.",
+  "gap": 0.0,
+  "voice": "liam"
+ }
+]

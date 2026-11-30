@@ -1,0 +1,51 @@
+[
+ {
+  "id": "a1",
+  "say": "Otto asked an A.I. to write his homework. Two seconds later, it was done.",
+  "show": "Otto asked an AI to write his homework. Two seconds later, it was done.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "a2",
+  "say": "But how does a computer know what to write?",
+  "show": "But how does a computer know what to write?",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "a3",
+  "say": "First, it read more text than you could read in thousands of lifetimes. Books, websites, everything.",
+  "show": "First, it read more text than you could read in thousands of lifetimes. Books, websites, everything.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "a4",
+  "say": "Then it played one guessing game, billions of times: hide the next word, and guess it.",
+  "show": "Then it played one guessing game, billions of times: hide the next word, and guess it.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "a5",
+  "say": "Every wrong guess turned billions of tiny dials inside it, until the guesses got really good.",
+  "show": "Every wrong guess turned billions of tiny dials inside it, until the guesses got really good.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "a6",
+  "say": "So it doesn't look answers up. It predicts them, one word at a time.",
+  "show": "So it doesn't look answers up. It predicts them, one word at a time.",
+  "gap": 0.12,
+  "voice": "liam"
+ },
+ {
+  "id": "a7",
+  "say": "That's why it sometimes makes things up. Like Otto's homework, which says the Moon is made of cheese.",
+  "show": "That's why it sometimes makes things up. Like Otto's homework, which says the Moon is made of cheese.",
+  "gap": 0.0,
+  "voice": "liam"
+ }
+]

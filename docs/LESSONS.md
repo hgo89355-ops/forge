@@ -273,3 +273,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   allowed in the Default environment). Never write "A.I.s" for TTS (spelled A-I-S); plain "AIs" phonemizes as "A-eyes".
 - 2026-11-30: ElevenLabs/vidIQ Liam reads "Claude" and "AIs" oddly: write "Clawd" and "A.I. models" / "A.I. reads" in the voice
   line (captions keep the real spelling). A vidIQ voiceover job seems to cost 14 credits minimum; batch re-takes in one job.
+- 2026-11-30: new Otto-room Shorts are fast to build: videos/<slug>/v1/build_film.sh glues the shared room/seat/caption helpers
+  (from ai-iq-short film.js) to the video's own scenes.js. Full 30 s render ≈ 40 s. tools/mix_music.sh puts the bed's beat drop
+  on any second; tools/speed.sh trims + speeds a final (1.05× Shorts). Watch for wordT() prefix matches ("guess" hit "guessing").
+- Shorts RPM does not depend on length (pooled by views); percentage watched matters more → shorter/faster is free for Shorts.
