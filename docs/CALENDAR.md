@@ -84,3 +84,7 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
   Clips chat builds it on a Kokoro scratch voice until the owner picks the final voice (ElevenLabs has ~2,970 chars left).
 - 2026-11-29 night: picture-only deep-review round on 02–06 (lock long v8, clips v8, escalator Short v6, master-key v7). Nothing
   posted. Round-3 fresh review: 5–6.5. Story structure is the ceiling → docs/STORY_FIXES_FOR_OWNER.md waits for the owner.
+- 2026-11-30: proposed launch schedule (owner to confirm): post best-first, 3 Shorts/week to start (Mon/Wed/Fri), 10:30 pm Riyadh
+  (= 2:30 pm New York, inside the plan's 2–5 pm NY window). Week 1: AI IQ Short (after scores are checked on trackingai.org),
+  escalator Short, lock Short; week 2: airplane long (best long, 7/10) + airplane Short; lock long + its teasers after. 7 Shorts
+  ready = ~2½ weeks at 3/week; build 3 more (How AI works, falling elevator, ChatGPT next word) before going daily.
