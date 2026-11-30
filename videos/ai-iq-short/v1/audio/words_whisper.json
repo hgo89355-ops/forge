@@ -8,475 +8,475 @@
 {
 "text": "if",
 "start": 0.45,
-"end": 0.57,
+"end": 0.59,
 "line": "q1"
 },
 {
 "text": "the",
-"start": 0.57,
-"end": 0.69,
+"start": 0.59,
+"end": 0.71,
 "line": "q1"
 },
 {
 "text": "best",
-"start": 0.69,
-"end": 1.05,
+"start": 0.71,
+"end": 1.07,
 "line": "q1"
 },
 {
-"text": "AIs",
-"start": 1.05,
-"end": 1.59,
+"text": "AI",
+"start": 1.07,
+"end": 1.41,
+"line": "q1"
+},
+{
+"text": "models",
+"start": 1.41,
+"end": 1.73,
 "line": "q1"
 },
 {
 "text": "in",
-"start": 1.59,
-"end": 1.77,
-"line": "q1"
-},
-{
-"text": "the",
-"start": 1.77,
+"start": 1.73,
 "end": 1.89,
 "line": "q1"
 },
 {
-"text": "world",
+"text": "the",
 "start": 1.89,
-"end": 2.15,
+"end": 2.01,
+"line": "q1"
+},
+{
+"text": "world",
+"start": 2.01,
+"end": 2.33,
 "line": "q1"
 },
 {
 "text": "took",
-"start": 2.15,
-"end": 2.47,
+"start": 2.33,
+"end": 2.63,
 "line": "q1"
 },
 {
 "text": "an",
-"start": 2.47,
-"end": 2.59,
+"start": 2.63,
+"end": 2.77,
 "line": "q1"
 },
 {
 "text": "IQ",
-"start": 2.59,
-"end": 2.97,
+"start": 2.77,
+"end": 3.11,
 "line": "q1"
 },
 {
 "text": "test?",
-"start": 2.97,
-"end": 3.25,
+"start": 3.11,
+"end": 3.39,
 "line": "q1"
 },
 {
 "text": "Auto",
-"start": 3.631,
-"end": 3.891,
+"start": 3.776,
+"end": 4.036,
 "line": "q2"
 },
 {
 "text": "-set",
-"start": 3.891,
-"end": 4.091,
+"start": 4.036,
+"end": 4.236,
 "line": "q2"
 },
 {
 "text": "one",
-"start": 4.091,
-"end": 4.251,
+"start": 4.236,
+"end": 4.396,
 "line": "q2"
 },
 {
 "text": "up.",
-"start": 4.251,
-"end": 4.671,
+"start": 4.396,
+"end": 4.816,
 "line": "q2"
 },
 {
 "text": "First",
-"start": 4.971,
-"end": 5.091,
+"start": 5.116,
+"end": 5.236,
 "line": "q2"
 },
 {
 "text": "up,",
-"start": 5.091,
-"end": 5.351,
+"start": 5.236,
+"end": 5.496,
 "line": "q2"
 },
 {
 "text": "Grok.",
-"start": 5.771,
-"end": 6.171,
+"start": 5.916,
+"end": 6.316,
 "line": "q2"
 },
 {
 "text": "Grok",
-"start": 6.411,
-"end": 6.791,
+"start": 6.556,
+"end": 6.936,
 "line": "q3"
 },
 {
 "text": "scored",
-"start": 6.791,
-"end": 7.051,
+"start": 6.936,
+"end": 7.216,
 "line": "q3"
 },
 {
 "text": "142.",
-"start": 7.051,
-"end": 7.751,
+"start": 7.216,
+"end": 7.896,
 "line": "q3"
 },
 {
 "text": "The",
-"start": 8.511,
-"end": 8.691,
+"start": 8.656,
+"end": 8.836,
 "line": "q3"
 },
 {
 "text": "average",
-"start": 8.691,
-"end": 8.891,
+"start": 8.836,
+"end": 9.036,
 "line": "q3"
 },
 {
 "text": "person?",
-"start": 8.891,
-"end": 9.271,
+"start": 9.036,
+"end": 9.436,
 "line": "q3"
 },
 {
 "text": "100.",
-"start": 9.691,
-"end": 10.011,
+"start": 9.816,
+"end": 10.176,
 "line": "q3"
 },
 {
 "text": "Chat",
-"start": 10.421,
-"end": 10.661,
+"start": 10.567,
+"end": 10.807,
 "line": "q4"
 },
 {
 "text": "GPT",
-"start": 10.661,
-"end": 11.181,
+"start": 10.807,
+"end": 11.327,
 "line": "q4"
 },
 {
 "text": "144.",
-"start": 11.181,
-"end": 12.041,
+"start": 11.327,
+"end": 12.187,
 "line": "q4"
 },
 {
 "text": "Gemini",
-"start": 12.712,
-"end": 13.152,
+"start": 12.857,
+"end": 13.297,
 "line": "q5"
 },
 {
 "text": "145",
-"start": 13.152,
-"end": 14.252,
+"start": 13.297,
+"end": 14.397,
 "line": "q5"
 },
 {
 "text": "And",
-"start": 14.838,
-"end": 14.978,
+"start": 14.983,
+"end": 15.143,
 "line": "q6"
 },
 {
 "text": "Claude,",
-"start": 14.978,
-"end": 15.278,
+"start": 15.143,
+"end": 15.403,
 "line": "q6"
 },
 {
-"text": "148.",
-"start": 15.698,
-"end": 16.278,
+"text": "148,",
+"start": 15.803,
+"end": 16.423,
 "line": "q6"
 },
 {
-"text": "Almost",
-"start": 16.998,
-"end": 17.178,
+"text": "almost",
+"start": 17.143,
+"end": 17.323,
 "line": "q6"
 },
 {
-"text": "perfect!",
-"start": 17.178,
-"end": 17.658,
+"text": "perfect.",
+"start": 17.323,
+"end": 17.823,
 "line": "q6"
 },
 {
 "text": "but",
-"start": 18.119,
-"end": 18.279,
+"start": 18.232,
+"end": 18.432,
 "line": "q7"
 },
 {
-"text": "autos",
-"start": 18.279,
-"end": 18.599,
+"text": "Otto",
+"start": 18.432,
+"end": 18.772,
 "line": "q7"
 },
 {
-"text": "smell",
-"start": 18.599,
-"end": 18.939,
+"text": "smelled",
+"start": 18.772,
+"end": 19.132,
 "line": "q7"
 },
 {
-"text": "the",
-"start": 18.939,
-"end": 19.079,
+"text": "a",
+"start": 19.132,
+"end": 19.292,
 "line": "q7"
 },
 {
 "text": "cheat.",
-"start": 19.079,
-"end": 19.419,
+"start": 19.292,
+"end": 19.692,
 "line": "q7"
 },
 {
 "text": "That",
-"start": 19.919,
-"end": 20.119,
+"start": 20.172,
+"end": 20.332,
 "line": "q7"
 },
 {
 "text": "test",
-"start": 20.119,
-"end": 20.319,
+"start": 20.332,
+"end": 20.532,
 "line": "q7"
 },
 {
 "text": "is",
-"start": 20.319,
-"end": 20.499,
+"start": 20.532,
+"end": 20.712,
 "line": "q7"
 },
 {
 "text": "online,",
-"start": 20.499,
-"end": 20.959,
+"start": 20.712,
+"end": 21.212,
 "line": "q7"
 },
 {
 "text": "and",
-"start": 21.319,
-"end": 21.379,
+"start": 21.612,
+"end": 21.672,
 "line": "q7"
 },
 {
-"text": "A",
-"start": 21.379,
-"end": 21.699,
+"text": "AI",
+"start": 21.672,
+"end": 21.992,
 "line": "q7"
 },
 {
-"text": "is",
-"start": 21.699,
-"end": 21.919,
-"line": "q7"
-},
-{
-"text": "read",
-"start": 21.919,
-"end": 22.099,
+"text": "reads",
+"start": 21.992,
+"end": 22.332,
 "line": "q7"
 },
 {
 "text": "the",
-"start": 22.099,
-"end": 22.279,
+"start": 22.332,
+"end": 22.552,
 "line": "q7"
 },
 {
 "text": "whole",
-"start": 22.279,
-"end": 22.639,
+"start": 22.552,
+"end": 22.872,
 "line": "q7"
 },
 {
 "text": "internet.",
-"start": 22.639,
-"end": 22.939,
+"start": 22.872,
+"end": 23.132,
 "line": "q7"
 },
 {
 "text": "So",
-"start": 23.366,
-"end": 23.526,
+"start": 23.555,
+"end": 23.715,
 "line": "q8"
 },
 {
 "text": "he",
-"start": 23.526,
-"end": 23.666,
+"start": 23.715,
+"end": 23.855,
 "line": "q8"
 },
 {
 "text": "gave",
-"start": 23.666,
-"end": 23.806,
+"start": 23.855,
+"end": 23.995,
 "line": "q8"
 },
 {
 "text": "them",
-"start": 23.806,
-"end": 24.026,
+"start": 23.995,
+"end": 24.215,
 "line": "q8"
 },
 {
 "text": "brand",
-"start": 24.026,
-"end": 24.306,
+"start": 24.215,
+"end": 24.495,
 "line": "q8"
 },
 {
 "text": "new",
-"start": 24.306,
-"end": 24.626,
+"start": 24.495,
+"end": 24.815,
 "line": "q8"
 },
 {
 "text": "puzzles.",
-"start": 24.626,
-"end": 24.986,
+"start": 24.815,
+"end": 25.175,
 "line": "q8"
 },
 {
 "text": "Every",
-"start": 25.546,
-"end": 25.726,
+"start": 25.735,
+"end": 25.915,
 "line": "q8"
 },
 {
 "text": "score",
-"start": 25.726,
-"end": 26.006,
+"start": 25.915,
+"end": 26.195,
 "line": "q8"
 },
 {
 "text": "dropped",
-"start": 26.006,
-"end": 26.306,
+"start": 26.195,
+"end": 26.495,
 "line": "q8"
 },
 {
 "text": "by",
-"start": 26.306,
-"end": 26.566,
+"start": 26.495,
+"end": 26.755,
 "line": "q8"
 },
 {
 "text": "around",
-"start": 26.566,
-"end": 26.786,
+"start": 26.755,
+"end": 26.975,
 "line": "q8"
 },
 {
 "text": "15.",
-"start": 26.786,
-"end": 27.126,
+"start": 26.975,
+"end": 27.315,
 "line": "q8"
 },
 {
 "text": "Grok,",
-"start": 27.684,
-"end": 28.164,
+"start": 27.873,
+"end": 28.353,
 "line": "q8b"
 },
 {
-"text": "125.",
-"start": 28.364,
-"end": 29.004,
+"text": "125,",
+"start": 28.493,
+"end": 29.053,
 "line": "q8b"
 },
 {
 "text": "ChatGPT,",
-"start": 29.864,
-"end": 30.384,
+"start": 29.933,
+"end": 30.453,
 "line": "q8b"
 },
 {
-"text": "131.",
-"start": 30.784,
-"end": 31.384,
+"text": "131,",
+"start": 30.833,
+"end": 31.413,
 "line": "q8b"
 },
 {
 "text": "Gemini,",
-"start": 32.244,
-"end": 32.344,
+"start": 32.133,
+"end": 32.293,
 "line": "q8b"
 },
 {
-"text": "130.",
-"start": 32.804,
-"end": 33.344,
+"text": "130,",
+"start": 32.733,
+"end": 33.293,
 "line": "q8b"
 },
 {
 "text": "Claude,",
-"start": 34.184,
-"end": 34.224,
+"start": 34.053,
+"end": 34.173,
 "line": "q8b"
 },
 {
 "text": "128.",
-"start": 34.604,
-"end": 35.184,
+"start": 34.493,
+"end": 35.053,
 "line": "q8b"
 },
 {
 "text": "Still",
-"start": 35.642,
-"end": 35.942,
+"start": 35.486,
+"end": 35.786,
 "line": "q9"
 },
 {
 "text": "smarter",
-"start": 35.942,
-"end": 36.262,
+"start": 35.786,
+"end": 36.106,
 "line": "q9"
 },
 {
 "text": "than",
-"start": 36.262,
-"end": 36.462,
+"start": 36.106,
+"end": 36.306,
 "line": "q9"
 },
 {
 "text": "most",
-"start": 36.462,
-"end": 36.662,
+"start": 36.306,
+"end": 36.506,
 "line": "q9"
 },
 {
 "text": "people.",
-"start": 36.662,
-"end": 36.962,
+"start": 36.506,
+"end": 36.806,
 "line": "q9"
 },
 {
 "text": "and",
-"start": 37.338,
-"end": 37.578,
+"start": 37.182,
+"end": 37.422,
 "line": "q10"
 },
 {
 "text": "auto.",
-"start": 37.578,
-"end": 37.938,
+"start": 37.422,
+"end": 37.782,
 "line": "q10"
 }
 ]

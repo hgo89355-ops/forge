@@ -11,7 +11,8 @@
   const INK = '#121317', W = 1080, HH = 1920;
   const S = (id, k = 0) => T[id][k];
   const wordT = (id, txt) => { const w = WORDS.find((q) => q.line === id && q.t.toLowerCase().replace(/[^a-z0-9]/g, '').startsWith(txt)); return w ? w.s : T[id][0]; };
-  const END = S('q10', 1) + 2.9;   // owner 2026-11-30: "And Otto?" → Otto takes the test himself → 12 → enraged (SFX-filled beat he asked for)
+  const T_TEST = S('q10', 1) + 0.02, T_12 = T_TEST + 0.9;
+  const END = T_12 + 0.6;   // owner 2026-11-30: "And Otto?" → he takes it himself → 12 IQ on his screen, raging → cut right away
   // the four AIs, LOWEST → HIGHEST (provisional scores, ../SCRIPT.md)
   const AIS = [
     { iq2: 125, t2: wordT('q8b', 'grok') - 0.1, tScore2: wordT('q8b', '125'), key: 'grok', name: 'GROK', iq: 142, col: '#121317', t0: wordT('q2', 'grok') - 0.15, tScore: wordT('q3', '142') },
@@ -140,7 +141,7 @@
     const p = seat(lerp(-120, -10, sitK), { sit: sitK, y: SEATY * sitK, blink: blinkAt(t, 2.4), expr: 'smug', look: [1, -0.2] });
     if (sitK < 1) Object.assign(p, { legL: { x: lerp(-14, 95, sitK), y: 150 - SEATY * sitK, bend: 0.5 * sitK }, legR: { x: lerp(14, 125, sitK), y: 150 - SEATY * sitK, bend: 0.5 * sitK } });
     if (sitK > 0.85) { p.armR = G.reach(p, 'R', [220 + 14 * Math.sin(t * 20), DESK.top - 30]); p.armL = G.reach(p, 'L', [170, DESK.top - 26]); p.handR = p.handL = 'grip'; }
-    let scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#1B2030', 0) + Txt(SCR.x + SCR.w / 2, SCR.y + SCR.h / 2 + 14, 'IQ TEST', 46, '#8FB2FF');
+    let scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#1B2030', 0) + Txt(SCR.x + SCR.w / 2, SCR.y + SCR.h / 2 + 14, 'IQ TEST', 46, '#8FB2FF'), ENV = '';
     let cam = { cx: 160, cy: -380, z: 1.5 }, over = '', near = '';
     if (!second) {
       const cur = [...AIS].reverse().find((ai) => t >= ai.t0) || null;
@@ -166,12 +167,12 @@
       // brand-new puzzles: a sealed envelope on the desk, torn open; then the drop on the ruler, Otto points
       const tear = io(win(t, wordT('q8', 'brand') - 0.1, wordT('q8', 'brand') + 0.4));
       scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + Txt(SCR.x + SCR.w / 2, SCR.y + 120, 'NEW PUZZLES', 44, INK) + Txt(SCR.x + SCR.w / 2, SCR.y + 170, 'never posted online', 28, '#5A606C') + Txt(SCR.x + SCR.w / 2, SCR.y + 230, 'OFFLINE TEST', 30, '#E0393E');
-      w += `<g transform="translate(330 ${DESK.top - 70})">` + R(-150, -70, 300, 150, '#E9DDBE', 7, 8) + Pth(`M-150,-70 L0,${f(lerp(10, -150, tear))} L150,-70`, '#D8CBA6', 6) + Txt(0, 46, 'TOP SECRET', 30, '#B0262B') + '</g>';
+      ENV = `<g transform="translate(560 ${DESK.top - 46})">` + R(-110, -44, 220, 88, '#E9DDBE', 6, 6) + Pth(`M-110,-44 L0,${f(lerp(6, -96, tear))} L110,-44`, '#D8CBA6', 5) + Txt(0, 30, 'TOP SECRET', 24, '#B0262B') + '</g>';
       p.expr = t > tDrop + 0.6 ? 'smug' : 'determined';
       if (t > tDrop + 0.4 && t < tList) { p.armR = { x: 60, y: -110, bend: 0 }; p.handR = 'point'; }
       if (t > tList) { p.expr = 'surprised'; p.look = [1, -0.4]; }
       if (t > tStill) { p.expr = 'annoyed'; p.armR = G.reach(p, 'R', [220, DESK.top - 30]); p.handR = 'grip'; near = ''; }
-      cam = { cx: lerp(330, 160, io(win(t, tNew, tNew + 1.2))), cy: lerp(-300, -380, io(win(t, tNew, tNew + 1.2))), z: lerp(2.2, 1.5, io(win(t, tNew, tNew + 1.2))) };
+      cam = { cx: lerp(520, 160, io(win(t, tNew, tNew + 1.2))), cy: lerp(-330, -380, io(win(t, tNew, tNew + 1.2))), z: lerp(2.2, 1.5, io(win(t, tNew, tNew + 1.2))) };
       { const cur2 = [...AIS].reverse().find((ai) => t >= ai.t2 && t < tStill);
         if (cur2) { const k2 = sp(win(t, cur2.tScore2 - 0.05, cur2.tScore2 + 0.3), 0.6);
           near = badge(cur2.key, -20, -700 + 10 * Math.sin(t * 4), 130 * sp(win(t, cur2.t2, cur2.t2 + 0.25), 0.7), 1);
@@ -179,7 +180,7 @@
       if (t > tDrop - 0.1 && t < tList + 0.2) over += Txt(560, lerp(380, 440, io(win(t, tDrop, tDrop + 0.8))), 'AROUND −15', 110, '#E0393E', `stroke="${INK}" stroke-width="14" paint-order="stroke" opacity="${f(win(t, tDrop, tDrop + 0.2) * (1 - win(t, tList, tList + 0.2)))}"`);
       if (t > tStill + 0.2 && t < tQ1) over += Txt(540, 420, 'STILL ABOVE MOST PEOPLE', 56, '#1E9E57', `stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${f(win(t, tStill + 0.2, tStill + 0.5))}"`);
     }
-    w += chair(p.x - 20) + `<g>${scr.replace(/<g>/, '<g>')}</g>` + G.draw(p) + near;
+    w += chair(p.x - 20) + `<g>${scr.replace(/<g>/, '<g>')}</g>` + (second ? ENV : '') + G.draw(p) + near;
     if (G.drawHands) w += G.drawHands(p);
     const rulerA = second ? win(t, tDrop - 0.3, tDrop) : win(t, tAvg - 0.1, tAvg + 0.2) * (1 - win(t, tTheory - 0.1, tTheory + 0.2));
     over = ruler(t, rulerA, second ? 1 : 0) + over;
@@ -193,31 +194,32 @@
     return { world: internet(t), cam, bg: '#0E1633', lights: [[0, -100, 1400, 0.8, '#8FB2FF']], dark: 0.15, over };
   }
 
-  function scenePaper(t) {   // "And Otto?" (owner 2026-11-30): Otto takes the test himself, frantic; then 12 slams; he's ENRAGED
+  function scenePaper(t) {   // "And Otto?": he takes the test himself (frantic) → "12 IQ · DANGEROUSLY LOW" on HIS screen → raging → cut
     let w = room(t);
-    const tTest = S('q10', 1) + 0.05, tc = tTest + 1.35, k = sp(win(t, tc, tc + 0.35), 0.6), rage = t > tc + 0.15;
-    const otto = { key: 'chatgpt', name: 'OTTO', col: '#E0393E', iq: 12 };
-    const p = seat(-10, { expr: t < tTest ? 'confident' : !rage ? 'maxEffort' : 'furious', blink: rage ? 0 : blinkAt(t, 2.6), look: [1, -0.2], face: rage ? 0.1 : 0.4,
+    const tTest = T_TEST, tc = T_12, k = sp(win(t, tc, tc + 0.25), 0.6), rage = t > tc + 0.05;
+    const otto = { name: 'OTTO', col: '#E0393E', iq: 12 };
+    const p = seat(-10, { expr: t < tTest ? 'confident' : !rage ? 'maxEffort' : 'furious', blink: rage ? 0 : blinkAt(t, 2.6), look: rage ? [1, -0.3] : [1, -0.2], face: rage ? 0.25 : 0.4,
       bob: !rage && t > tTest ? noise(t * 30, 2) * 4 : rage ? noise(t * 45, 5) * 6 : 0 });
     if (!rage) { p.armR = G.reach(p, 'R', [220 + 22 * Math.sin(t * 38), DESK.top - 30]); p.armL = G.reach(p, 'L', [170 + 18 * Math.cos(t * 33), DESK.top - 26]); p.handR = p.handL = 'grip'; }
     else { const sh = 14 * Math.sin(t * 40); p.armR = { x: 70 + sh, y: -150, bend: 0.2 }; p.armL = { x: -60 - sh, y: -150, bend: -0.2 }; p.handR = p.handL = 'fist'; }
-    // his screen: the same test (he struggles: the progress bar barely moves), then the result
-    const u = clamp01((t - tTest) / 1.35) * 0.06;
-    let scr = t < tTest ? R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + R(SCR.x, SCR.y, SCR.w, 34, otto.col, 0) + Txt(SCR.x + 70, SCR.y + 25, 'OTTO', 20, '#FFFFFF') + Txt(SCR.x + SCR.w / 2, SCR.y + 170, 'START', 60, otto.col)
-      : puzzle(t, otto, u);
+    let scr;
+    if (t < tTest) scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + R(SCR.x, SCR.y, SCR.w, 34, '#3B5BA8', 0) + Txt(SCR.x + 70, SCR.y + 25, 'OTTO', 20, '#FFFFFF') + Txt(SCR.x + SCR.w / 2, SCR.y + 170, 'START', 60, '#3B5BA8');
+    else if (t < tc) scr = puzzle(t, otto, clamp01((t - tTest) / 0.9) * 0.06);
+    else { const bl = Math.floor((t - tc) * 8) % 2;   // the result fills HIS screen
+      scr = R(SCR.x, SCR.y, SCR.w, SCR.h, bl ? '#FFE3E3' : '#FFFFFF', 0) + `<g transform="translate(${SCR.x + SCR.w / 2} ${SCR.y + 150}) scale(${f(0.6 + 0.4 * k)})">`
+        + Txt(-40, 50, '12', 190, '#E0393E', `stroke="${INK}" stroke-width="6" paint-order="stroke"`) + Txt(120, 40, 'IQ', 70, INK) + '</g>'
+        + R(SCR.x + 30, SCR.y + SCR.h - 74, SCR.w - 60, 50, '#E0393E', 0, 8) + Txt(SCR.x + SCR.w / 2, SCR.y + SCR.h - 38, '⚠ DANGEROUSLY LOW', 30, '#FFFFFF'); }
     w += chair(-30) + scr + G.draw(p);
     if (G.drawHands) w += G.drawHands(p);
-    // sweat while he works; steam + red flash when the 12 lands
     let fx = '';
-    if (t > tTest && !rage) for (let i = 0; i < 3; i++) { const ph = ((t - tTest) * 2.2 + i / 3) % 1; fx += `<g opacity="${f(1 - ph)}">` + Pth(`M${f(60 + 34 * i)},${f(-520 + 120 * ph)} q14,24 0,34 q-14,-10 0,-34Z`, '#7EC8FF', 4) + '</g>'; }
-    if (rage) for (let i = 0; i < 4; i++) { const ph = ((t - tc) * 1.8 + i / 4) % 1; fx += `<circle cx="${f(-40 + 50 * i + 20 * Math.sin(t * 6 + i))}" cy="${f(-620 - 160 * ph)}" r="${f(18 + 30 * ph)}" fill="#E4E7EC" stroke="${INK}" stroke-width="4" opacity="${f(0.9 * (1 - ph))}"/>`; }
+    if (t > tTest && !rage) for (let i = 0; i < 3; i++) { const ph = ((t - tTest) * 2.6 + i / 3) % 1; fx += `<g opacity="${f(1 - ph)}">` + Pth(`M${f(60 + 34 * i)},${f(-520 + 120 * ph)} q14,24 0,34 q-14,-10 0,-34Z`, '#7EC8FF', 4) + '</g>'; }
+    if (rage) for (let i = 0; i < 3; i++) { const ph = ((t - tc) * 2.4 + i / 3) % 1; fx += `<circle cx="${f(-40 + 50 * i)}" cy="${f(-600 - 120 * ph)}" r="${f(16 + 24 * ph)}" fill="#E4E7EC" stroke="${INK}" stroke-width="4" opacity="${f(0.9 * (1 - ph))}"/>`; }
     w += fx;
-    let over = t > tc - 0.05 ? gradeCard(otto, k, 560, 640, 1.35).replace('IQ SCORE', 'OTTO') : '';
-    if (rage) over += `<rect width="${W}" height="${HH}" fill="#E0393E" opacity="${f(0.22 * bump(t, tc, tc + 0.5))}"/>`;
-    const zk = io(win(t, tTest, tc)), zr = io(win(t, tc + 0.2, tc + 0.7));
-    const cam = { cx: lerp(lerp(160, SCR.x + SCR.w / 2 - 60, zk), 20, zr), cy: lerp(lerp(-380, -480, zk), -480, zr), z: lerp(lerp(1.5, 2.0, zk), 2.5, zr) };
-    if (rage) { cam.cx += noise(t * 50, 3) * 8; cam.cy += noise(t * 50, 9) * 8; }
-    return { world: w, cam, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, '#9DB4FF']], dark: 0.22, over };
+    // camera: Otto and his screen together, a quick push as the 12 lands
+    const zk = io(win(t, tTest - 0.2, tc + 0.3));
+    const cam = { cx: lerp(160, 290, zk), cy: lerp(-380, -430, zk), z: lerp(1.5, 1.6, zk) };
+    if (rage) { cam.cx += noise(t * 50, 3) * 7; cam.cy += noise(t * 50, 9) * 7; }
+    return { world: w, cam, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, rage ? '#FF8A8A' : '#9DB4FF']], dark: 0.22, over: '' };
   }
 
   // ---------------- captions: 1–2 words, lower third (measured leaders, docs/NICHE_PLAYBOOK.md) ----------------

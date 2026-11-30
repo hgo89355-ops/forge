@@ -246,3 +246,7 @@
   "internet" library + SEEN IT → new puzzles, −15 → Otto still on question 1 → loops). Logos: Wikimedia Commons SVGs
   (assets/logos, logos.js). Scratch Kokoro voice; scores PROVISIONAL (Grok 142, ChatGPT 144, Gemini 145, Claude 148 from
   mixed reports) → confirm on trackingai.org, re-voice with Liam. 37.5 s, silence rule OK. Next: owner feedback + fresh review.
+- 2026-11-30 AI IQ Short v5 (owner notes): Liam voice (vidIQ voiceover; "Clawd"/"A.I." spellings fixed pronunciation), envelope
+  lies on the desk (not through the screen), ending: "And Otto?" → frantic test 0.9 s → "12 IQ · DANGEROUSLY LOW" ON his screen,
+  raging → cut 0.6 s later; whooshes on scene cuts + quiet music bed (other chat's research: videos/lock-short/RESEARCH.md).
+  vidIQ credits left ≈ 28. Scores still to confirm on trackingai.org.

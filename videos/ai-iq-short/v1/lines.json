@@ -1,8 +1,8 @@
 [
  {
   "id": "q1",
-  "say": "What if the best AIs in the world took an IQ test?",
-  "show": "What if the best AIs in the world took an IQ test?",
+  "say": "What if the best A.I. models in the world took an I.Q. test?",
+  "show": "What if the best AI models in the world took an IQ test?",
   "gap": 0.12,
   "voice": "liam"
  },
@@ -36,15 +36,15 @@
  },
  {
   "id": "q6",
-  "say": "And Claude: one forty-eight. Almost perfect.",
+  "say": "And Clawd: one forty-eight. Almost perfect.",
   "show": "And Claude: 148. Almost perfect.",
   "gap": 0.12,
   "voice": "liam"
  },
  {
   "id": "q7",
-  "say": "But Otto smelled a cheat. That test is online, and AIs read the whole internet.",
-  "show": "But Otto smelled a cheat. That test is online, and AIs read the whole internet.",
+  "say": "But Otto smelled a cheat. That test is online, and A.I. reads the whole internet.",
+  "show": "But Otto smelled a cheat. That test is online, and AI reads the whole internet.",
   "gap": 0.12,
   "voice": "liam"
  },
@@ -57,7 +57,7 @@
  },
  {
   "id": "q8b",
-  "say": "Grok: one twenty-five. ChatGPT: one thirty-one. Gemini: one thirty. Claude: one twenty-eight.",
+  "say": "Grok: one twenty-five. ChatGPT: one thirty-one. Gemini: one thirty. Clawd: one twenty-eight.",
   "show": "Grok: 125. ChatGPT: 131. Gemini: 130. Claude: 128.",
   "gap": 0.12,
   "voice": "liam"

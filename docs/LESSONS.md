@@ -271,3 +271,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-11-30: the owner's Liam voice is available through vidIQ's voiceover tool (voiceId TX3LPaxmHKxFdv7VOQHJ, ≤ 28 credits per
   1,000 characters; a 515-character Short cost 14). Use scriptLines (one file per line) and download from assets.vidiq.com (now
   allowed in the Default environment). Never write "A.I.s" for TTS (spelled A-I-S); plain "AIs" phonemizes as "A-eyes".
+- 2026-11-30: ElevenLabs/vidIQ Liam reads "Claude" and "AIs" oddly: write "Clawd" and "A.I. models" / "A.I. reads" in the voice
+  line (captions keep the real spelling). A vidIQ voiceover job seems to cost 14 credits minimum; batch re-takes in one job.
