@@ -1,10 +1,46 @@
-# "What If 4 AIs Took an IQ Test?" — Short script v2 (2026-11-30) · 9:16 · ≈ 36 s · ≈ 93 words
+# "What If the Best AIs in the World Took an IQ Test?" — Short script v3 (v2 kept below) (2026-11-30) · 9:16 · ≈ 36 s · ≈ 93 words
 
 **Framework:** Story Short (docs/SCRIPT_FRAMEWORKS.md §1) shaped by the measured niche data (docs/NICHE_PLAYBOOK.md):
 the situation is already happening on screen from frame 1, Otto WANTS something (to beat the AIs), a "But…" turn, the reveal
 is shown not told, a dry-irony loop ending. Narrator only (characters don't speak). ~150 words/min (measured leaders: 142–156).
 **Titles to test:** A "What If 4 AIs Took an IQ Test? 🤖" (owner) · B "4 AIs Took an IQ Test. Then Someone Hid the Answers 🤖"
 **Competition (vidIQ search 2026-11-30, 5 credits):** AI-vs-AI Shorts are proven (FatherPhi "ChatGPT convinced it's rude by Claude" 6.8 M views, 55× outlier; Grok trolley-problem Short 7 M; "Which AI Is SMARTEST?" 603 K); no animated story Short about AIs taking an IQ test found → the angle is open.
+
+## v3 (owner 2026-11-30): each AI takes the test on its own, LOWEST score first → HIGHEST, then Otto's theory
+First frame (owner): Otto STANDING in his room, the four AI logos in a row under him. Then he sits at his computer; each AI in
+turn: its logo pops up next to him, the logo is on the computer screen, a cursor clicks through the puzzles, the grade lands
+big on screen. Small tag for the whole video: "REAL SCORES · TrackingAI · <date>".
+
+| # | t (s) | Narration (Liam, calm, deadpan) | Picture |
+|---|---|---|---|
+| 1 | 0–3 | What if the best AIs in the world took an IQ test? | Otto standing in his room, looking down at four logos lined up under him (curious → sneaky). Push in. |
+| 2 | 3–6 | Otto set one up on his computer. First up: [AI-1]. | Otto drops into his desk chair; AI-1's logo pops up beside him and appears on the monitor. |
+| 3 | 6–10 | [AI-1] scored [S1]. The average person scores 100. | Cursor clicks through puzzle grids at speed (tick, tick, tick); grade card SLAMS: [S1]. An IQ ruler slides in: a plain person at 100, AI-1's mark above. Otto's eyebrows rise. |
+| 4 | 10–14 | Next, [AI-2]: [S2]. | Logo swap (whoosh), faster clicking, grade lands higher on the ruler. |
+| 5 | 14–18 | [AI-3]: [S3]. | Logo swap; clicking; grade lands; Otto leans back from the screen. |
+| 6 | 18–23 | And [AI-4]… [S4]. [Near-perfect / Perfect] score. | Last logo; the cursor barely pauses; the biggest grade lands with a shake; ruler maxes out. Otto's jaw drops. |
+| 7 | 23–28 | But Otto had a theory: that test is online, and AIs learn from the internet. They'd seen the answers. | Otto squints (suspicious). Whip-pan into "the internet": a giant glowing library; a logo-badged hand pulls out a page marked THE TEST — ANSWERS. |
+| 8 | 28–34 | So he gave them brand-new puzzles that were never posted. Every score dropped about fifteen points… | A sealed envelope "NEW PUZZLES" is torn open; all four grades tick DOWN together on the ruler; sweat on the logos; Otto points, triumphant. |
+| 9 | 34–40 | …and they still beat most people. Otto's still on question one, wondering… | The four marks stay well above the 100 person. Otto at his own test: question 1, eraser worn down, clock spinning, deadpan stare → hard cut to frame 1 as the voice loops into "What if the best AIs in the world took an IQ test?" |
+
+≈ 100 words ≈ 40 s.
+
+### Numbers: fill in from trackingai.org on recording day (this machine can't open that site)
+Rule: ONE test, ONE date, best model of each family, ordered lowest → highest. If two tie, use TrackingAI's own
+"average of last 7 sittings" to separate them; if still tied, say "tied" (don't invent a difference).
+Best reading of published reports (Mensa Norway online test, Oct 2026), NOT verified:
+| Family | Reported score | Reported by |
+|---|---|---|
+| Grok (Grok-4.5) | ~142 (avg of last 7) | iqmetrics |
+| ChatGPT (GPT-Astra-Ultra / GPT-6 Astra) | ~144 avg; one report: 151 max | iqmetrics, binaryverseai |
+| Gemini (3.1 Pro) | ~145 avg | iqmetrics |
+| Claude (Opus / Fable) | ~145 avg; one report: 151 max | iqmetrics, binaryverseai |
+→ Likely order today: Grok → ChatGPT → Gemini → Claude, but the top three are within ~3 points and reports conflict.
+Offline ("never posted") test: about 14–15 points lower on average (e.g. 151 → ~130, 145 → 128); offline scores reported
+116–136, all above 100, so "they still beat most people" holds (IQ 116 ≈ top 14 %).
+**Fairness:** these tools are made by Claude's maker. If Claude ends up last or first, that's what the data says; all four
+logos get the same size and style. **Logos:** draw simple badges in each brand's colour with the name (safer than copying
+exact logo artwork) unless the owner prefers the real logos, used only to identify each AI.
 
 ## v2 (owner 2026-11-30): opens on "What if four AIs took an IQ test?" so the topic is clear in 2 s and the end loops into it
 | # | t (s) | Narration (Liam, calm, deadpan) | Picture (something new every ~2 s, camera always moving) |
