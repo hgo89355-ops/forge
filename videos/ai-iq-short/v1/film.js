@@ -14,13 +14,13 @@
   const END = S('q9', 1) + 0.25;   // owner rule: end ≤ 0.3 s after the last word (loops into the first line)
   // the four AIs, LOWEST → HIGHEST (provisional scores, ../SCRIPT.md)
   const AIS = [
-    { key: 'grok', name: 'GROK', iq: 142, col: '#121317', t0: wordT('q2', 'grok') - 0.15, tScore: wordT('q3', '142') },
-    { key: 'chatgpt', name: 'CHATGPT', iq: 144, col: '#10A37F', t0: wordT('q4', 'chatgpt') - 0.2, tScore: wordT('q4', '144') },
-    { key: 'gemini', name: 'GEMINI', iq: 145, col: '#3B7BF6', t0: wordT('q5', 'gemini') - 0.2, tScore: wordT('q5', '145') },
-    { key: 'claude', name: 'CLAUDE', iq: 148, col: '#D97757', t0: wordT('q6', 'claude') - 0.2, tScore: wordT('q6', '148') },
+    { iq2: 125, t2: wordT('q8b', 'grok') - 0.1, tScore2: wordT('q8b', '125'), key: 'grok', name: 'GROK', iq: 142, col: '#121317', t0: wordT('q2', 'grok') - 0.15, tScore: wordT('q3', '142') },
+    { iq2: 131, t2: wordT('q8b', 'chatgpt') - 0.1, tScore2: wordT('q8b', '131'), key: 'chatgpt', name: 'CHATGPT', iq: 144, col: '#10A37F', t0: wordT('q4', 'chatgpt') - 0.2, tScore: wordT('q4', '144') },
+    { iq2: 130, t2: wordT('q8b', 'gemini') - 0.1, tScore2: wordT('q8b', '130'), key: 'gemini', name: 'GEMINI', iq: 145, col: '#3B7BF6', t0: wordT('q5', 'gemini') - 0.2, tScore: wordT('q5', '145') },
+    { iq2: 128, t2: wordT('q8b', 'claude') - 0.1, tScore2: wordT('q8b', '128'), key: 'claude', name: 'CLAUDE', iq: 148, col: '#D97757', t0: wordT('q6', 'claude') - 0.2, tScore: wordT('q6', '148') },
   ];
   const tSit = S('q2'), tAvg = wordT('q3', 'average'), tTheory = S('q7'), tOnline = wordT('q7', 'online'), tNet = wordT('q7', 'and') - 0.05,
-    tAnswers = wordT('q7', 'whole'), tNew = S('q8'), tDrop = wordT('q8', 'every'), tStill = S('q9'), tQ1 = wordT('q9', 'including');
+    tAnswers = wordT('q7', 'whole'), tNew = S('q8'), tDrop = wordT('q8', 'every'), tList = S('q8b'), tStill = S('q9'), tQ1 = wordT('q9', 'and');
   const SHOTS = [['room', 0, tSit], ['desk', tSit, tNet], ['net', tNet, tNew - 0.05], ['desk2', tNew - 0.05, tQ1 - 0.1], ['paper', tQ1 - 0.1, END]];
   window.FILM = { SHOTS, END, T };
   const OTTO = { gear: true };
@@ -97,7 +97,7 @@
     // the average person at 100
     o += `<path d="M760,${RY(100)} L1024,${RY(100)}" stroke="#7C8290" stroke-width="5" stroke-dasharray="12 8"/>` + Circ(800, RY(100) - 44, 16, '#C7CDD4', 4) + R(788, RY(100) - 28, 24, 28, '#C7CDD4', 4, 8) + Txt(880, RY(100) - 14, 'AVERAGE: 100', 24, '#5A606C');
     AIS.forEach((ai, i) => { const k = sp(win(t, ai.tScore, ai.tScore + 0.4), 0.7); if (k <= 0.01) return;
-      const yy = RY(ai.iq - 15 * drop), xx = 790 + i * 56;
+      const dk = drop ? io(win(t, ai.tScore2 - 0.1, ai.tScore2 + 0.4)) : 0, yy = RY(lerp(ai.iq, ai.iq2, dk)), xx = 790 + i * 56;
       o += `<path d="M${xx + 24},${f(yy)} L984,${f(yy)}" stroke="${ai.col}" stroke-width="3"/>` + badge(ai.key, xx, yy, 50 * k, 1); });
     return o + '</g>';
   }
@@ -168,16 +168,21 @@
       scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + Txt(SCR.x + SCR.w / 2, SCR.y + 120, 'NEW PUZZLES', 44, INK) + Txt(SCR.x + SCR.w / 2, SCR.y + 170, 'never posted online', 28, '#5A606C') + Txt(SCR.x + SCR.w / 2, SCR.y + 230, 'OFFLINE TEST', 30, '#E0393E');
       w += `<g transform="translate(330 ${DESK.top - 70})">` + R(-150, -70, 300, 150, '#E9DDBE', 7, 8) + Pth(`M-150,-70 L0,${f(lerp(10, -150, tear))} L150,-70`, '#D8CBA6', 6) + Txt(0, 46, 'TOP SECRET', 30, '#B0262B') + '</g>';
       p.expr = t > tDrop + 0.6 ? 'smug' : 'determined';
-      if (t > tDrop + 0.4) { p.armR = { x: 60, y: -110, bend: 0 }; p.handR = 'point'; }
-      if (t > tStill) { p.expr = 'annoyed'; p.armR = G.reach(p, 'R', [220, DESK.top - 30]); p.handR = 'grip'; }
+      if (t > tDrop + 0.4 && t < tList) { p.armR = { x: 60, y: -110, bend: 0 }; p.handR = 'point'; }
+      if (t > tList) { p.expr = 'surprised'; p.look = [1, -0.4]; }
+      if (t > tStill) { p.expr = 'annoyed'; p.armR = G.reach(p, 'R', [220, DESK.top - 30]); p.handR = 'grip'; near = ''; }
       cam = { cx: lerp(330, 160, io(win(t, tNew, tNew + 1.2))), cy: lerp(-300, -380, io(win(t, tNew, tNew + 1.2))), z: lerp(2.2, 1.5, io(win(t, tNew, tNew + 1.2))) };
-      if (t > tDrop - 0.1 && t < tStill + 0.3) over += Txt(560, lerp(380, 440, io(win(t, tDrop, tDrop + 0.8))), 'ABOUT −15', 110, '#E0393E', `stroke="${INK}" stroke-width="14" paint-order="stroke" opacity="${f(win(t, tDrop, tDrop + 0.2) * (1 - win(t, tStill, tStill + 0.3)))}"`);
+      { const cur2 = [...AIS].reverse().find((ai) => t >= ai.t2 && t < tStill);
+        if (cur2) { const k2 = sp(win(t, cur2.tScore2 - 0.05, cur2.tScore2 + 0.3), 0.6);
+          near = badge(cur2.key, -20, -700 + 10 * Math.sin(t * 4), 130 * sp(win(t, cur2.t2, cur2.t2 + 0.25), 0.7), 1);
+          if (t > cur2.tScore2 - 0.05) over += gradeCard({ iq: cur2.iq2, col: '#E0393E' }, k2, 520, 760, 1.15).replace('IQ SCORE', cur2.name + ' ↓'); } }
+      if (t > tDrop - 0.1 && t < tList + 0.2) over += Txt(560, lerp(380, 440, io(win(t, tDrop, tDrop + 0.8))), 'AROUND −15', 110, '#E0393E', `stroke="${INK}" stroke-width="14" paint-order="stroke" opacity="${f(win(t, tDrop, tDrop + 0.2) * (1 - win(t, tList, tList + 0.2)))}"`);
       if (t > tStill + 0.2 && t < tQ1) over += Txt(540, 420, 'STILL ABOVE MOST PEOPLE', 56, '#1E9E57', `stroke="${INK}" stroke-width="10" paint-order="stroke" opacity="${f(win(t, tStill + 0.2, tStill + 0.5))}"`);
     }
     w += chair(p.x - 20) + `<g>${scr.replace(/<g>/, '<g>')}</g>` + G.draw(p) + near;
     if (G.drawHands) w += G.drawHands(p);
     const rulerA = second ? win(t, tDrop - 0.3, tDrop) : win(t, tAvg - 0.1, tAvg + 0.2) * (1 - win(t, tTheory - 0.1, tTheory + 0.2));
-    over = ruler(t, rulerA, second ? io(win(t, tDrop + 0.1, tDrop + 0.9)) : 0) + over;
+    over = ruler(t, rulerA, second ? 1 : 0) + over;
     return { world: w, cam, bg: '#B9C7D8', lights: [[160, -700, 900, 0.85], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.5, '#9DB4FF'], [560, -480, 400, 0.6, '#FFD27A']], dark: 0.2, over };
   }
 
@@ -188,15 +193,15 @@
     return { world: internet(t), cam, bg: '#0E1633', lights: [[0, -100, 1400, 0.8, '#8FB2FF']], dark: 0.15, over };
   }
 
-  function scenePaper(t) {   // "Including Otto.": Otto's own grade lands on his screen — 99 — deadpan stare at the camera
+  function scenePaper(t) {   // "And Otto? Twelve." (owner 2026-11-30): his own grade lands on his screen — 12 — deadpan stare at the camera
     let w = room(t);
-    const tc = tQ1 + 0.35, k = sp(win(t, tc, tc + 0.35), 0.6), stare = io(win(t, tc + 0.4, tc + 0.8));
+    const tc = wordT('q9', '12') - 0.05, k = sp(win(t, tc, tc + 0.35), 0.6), stare = io(win(t, tc + 0.4, tc + 0.8));
     const p = seat(-10, { expr: t < tc ? 'smug' : 'deadpan', blink: blinkAt(t, 2.6), look: t < tc ? [1, -0.2] : [0, 0], face: lerp(0.35, 0, stare) });
     p.armR = G.reach(p, 'R', [220, DESK.top - 30]); p.handR = 'grip'; p.armL = G.reach(p, 'L', [170, DESK.top - 26]); p.handL = 'grip';
     const scr = R(SCR.x, SCR.y, SCR.w, SCR.h, '#F7F8FA', 0) + R(SCR.x, SCR.y, SCR.w, 34, '#3B5BA8', 0) + Txt(SCR.x + 70, SCR.y + 25, 'OTTO', 20, '#FFFFFF') + Txt(SCR.x + SCR.w / 2, SCR.y + 160, 'RESULTS…', 40, '#5A606C');
     w += chair(-30) + scr + G.draw(p);
     if (G.drawHands) w += G.drawHands(p);
-    const otto = { iq: 99, col: '#3B5BA8' };
+    const otto = { iq: 12, col: '#E0393E' };
     const over = t > tc - 0.05 ? gradeCard(otto, k, 540, 700, 1.25).replace('IQ SCORE', 'OTTO') : '';
     const zk = io(win(t, tc + 0.4, END));
     return { world: w, cam: { cx: lerp(160, 10, zk), cy: lerp(-380, -470, zk), z: lerp(1.5, 2.3, zk) }, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8], [SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, 500, 0.6, '#9DB4FF']], dark: 0.22, over };

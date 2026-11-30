@@ -23,6 +23,8 @@ def tick(): return click(4200) * 0.5
 AIS = [('q2', 'grok', 'q3', '142'), ('q4', 'chatgpt', 'q4', '144'), ('q5', 'gemini', 'q5', '145'), ('q6', 'claude', 'q6', '148')]
 for i in range(4): add(pop(), 0.9 + i * 0.25, 0.5)                       # the logos bounce on frame 1
 add(whoosh(0.35), T['q2'][0] - 0.05, 0.6)                                  # sits down
+AIS2 = [('q8b', 'grok', 'q8b', '125'), ('q8b', 'chatgpt', 'q8b', '131'), ('q8b', 'gemini', 'q8b', '130'), ('q8b', 'claude', 'q8b', '128')]
+for la, ka, lb, kb in AIS2: add(pop(), at(la, ka) - 0.1, 0.5); add(slide_down(0.5), at(lb, kb), 0.6)
 for la, ka, lb, kb in AIS:
     t0, t1 = at(la, ka) - 0.15, at(lb, kb)
     add(pop(), t0, 0.7)
@@ -32,7 +34,7 @@ for la, ka, lb, kb in AIS:
 add(whoosh(0.5), at('q7', 'and') - 0.15, 0.8)                             # into the internet
 add(whoosh(0.3), at('q7', 'answers') - 0.6, 0.5); add(thud(110, 0.25), at('q7', 'answers'), 0.8)
 add(tear(), at('q8', 'brand') - 0.05, 0.9)
-add(slide_down(), at('q8', 'every') + 0.1, 0.8)
-for k in range(12): add(tick(), at('q9', 'otto') + k * 0.25, 0.45)
+add(slide_down(), at('q8', 'every') + 0.1, 0.8); add(thud(55, 0.6), at('q9', '12'), 1.0)
+pass
 out = out / max(1e-6, np.abs(out).max()) * 0.8
 sf.write('audio/sfx.wav', out.astype(np.float32), SR); print('sfx', round(len(out) / SR, 2), 's')

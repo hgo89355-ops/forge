@@ -6,6 +6,12 @@ is shown not told, a dry-irony loop ending. Narrator only (characters don't spea
 **Titles to test:** A "What If 4 AIs Took an IQ Test? 🤖" (owner) · B "4 AIs Took an IQ Test. Then Someone Hid the Answers 🤖"
 **Competition (vidIQ search 2026-11-30, 5 credits):** AI-vs-AI Shorts are proven (FatherPhi "ChatGPT convinced it's rude by Claude" 6.8 M views, 55× outlier; Grok trolley-problem Short 7 M; "Which AI Is SMARTEST?" 603 K); no animated story Short about AIs taking an IQ test found → the angle is open.
 
+## v4 lines (owner 2026-11-30, as rendered in v3 draft): second run goes AI by AI, Otto gets 12
+q8 "So he gave them brand-new puzzles. Every score dropped by around fifteen." · q8b "Grok: 125. ChatGPT: 131. Gemini: 130.
+Claude: 128." · q9 "Still smarter than most people. And Otto? Twelve." Second-run numbers PROVISIONAL: ChatGPT ~131 (311institute,
+offline, Oct 14) and Claude ~128 (iqmetrics, offline) are reported; Grok 125 and Gemini 130 are PLACEHOLDERS until the
+TrackingAI offline leaderboard is checked. Otto's 12 is the cartoon joke (not real data).
+
 ## v3 (owner 2026-11-30): each AI takes the test on its own, LOWEST score first → HIGHEST, then Otto's theory
 First frame (owner): Otto STANDING in his room, the four AI logos in a row under him. Then he sits at his computer; each AI in
 turn: its logo pops up next to him, the logo is on the computer screen, a cursor clicks through the puzzles, the grade lands

@@ -57,16 +57,24 @@
  },
  {
   "id": "q8",
-  "say": "So he gave them brand-new puzzles. Every score dropped.",
-  "show": "So he gave them brand-new puzzles. Every score dropped.",
+  "say": "So he gave them brand-new puzzles. Every score dropped by around fifteen.",
+  "show": "So he gave them brand-new puzzles. Every score dropped by around fifteen.",
+  "gap": 0.15,
+  "voice": "am_michael",
+  "speed": 1.2
+ },
+ {
+  "id": "q8b",
+  "say": "Grok: one twenty-five. ChatGPT: one thirty-one. Gemini: one thirty. Claude: one twenty-eight.",
+  "show": "Grok: 125. ChatGPT: 131. Gemini: 130. Claude: 128.",
   "gap": 0.15,
   "voice": "am_michael",
   "speed": 1.2
  },
  {
   "id": "q9",
-  "say": "But they still beat most people. Including Otto.",
-  "show": "But they still beat most people. Including Otto.",
+  "say": "Still smarter than most people. And Otto? Twelve.",
+  "show": "Still smarter than most people. And Otto? 12.",
   "gap": 0.0,
   "voice": "am_michael",
   "speed": 1.2
