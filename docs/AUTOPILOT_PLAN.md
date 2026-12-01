@@ -39,3 +39,8 @@ re-uploads, mass posting, misleading titles/thumbnails.
 - **Owner's only job: Related video** on teaser Shorts (YouTube has no API for it). After a teaser goes public, the task
   ends its report with "ACTION: set Related video on <Short> → <long>" so the push notification nags the owner, and
   repeats it every run until the owner says done (tracked in UPLOAD_QUEUE.md).
+- **Scheduled tasks (created 2026-12-01, both DISABLED until the owner's go):** upload `trig_01LfScvbmFMJpMqGarfqkATE`
+  (10:00 pm Riyadh), publish `trig_0157tFSjU3VgL6q9mUWCrnXd` (1:00 am Riyadh). Fresh session per run, push notifications on.
+  They were created WITHOUT connectors (this tool can't attach them) → the owner must add **Composio** and **vidIQ** to both
+  in claude.ai → scheduled tasks, or they can't upload. Route tested 2026-12-01: file → vidIQ storage (tools/vidiq_push.sh)
+  → Composio workbench s3key ✓ (final YouTube upload not yet tried: waiting for the owner).
