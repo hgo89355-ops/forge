@@ -243,3 +243,19 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - "yt videos/" holds ONLY the final version of each video (one .mp4 per folder) + what's needed to post it (thumbnails,
   chapters). Every draft, older version and alternative goes to archive/yt-old-drafts/<folder>/ — never "old drafts" inside
   the upload folder. Replace the final file in place when a new version is approved.
+
+## Portal series + every story Short from now on (owner 2026-12-01, after Portal Part 1 v1–v3: "childish, AI-generated")
+- **The look to aim for: Alan Becker's "Animation vs." videos**, with OUR character: fast, fluid, weighty motion; real
+  speed (full sprints, not jogs); strong anticipation → hit → follow-through; smears/speed lines on fast moves; impact
+  frames and hard camera shake on hits; dynamic, close cameras (from the FRONT, really close, low angles), not flat
+  side-on stage shots. Nothing floaty, nothing slow, nothing "cute".
+- **NO random deadpan / death stares at the audience.** React like a person: shocked, scared, confused. (This overrides
+  docs/CHARACTER.md's "signature deadpan stare" — use a stare only if the owner asks for one.)
+- Show actions fully: open the door with the hand, both run through it. No characters just appearing inside.
+- Spoken reactions are SAID (a voice), not shown as a giant yellow word. No slide-whistle gag sounds.
+- Otto stays the SAME flat 2D character in every world (never swaps to the 3D model). The portal world is 3D (depth,
+  perspective, white space, white debris, the grey little planet) and the 2D characters live inside it.
+- Falls are FAST and hits are HARD.
+- Equations: in the Becker style, light blue, appear as things in the world when Otto interacts. Physics must be real
+  (e.g. he pushes the cube → the cube pushes back → he falls over: "Oh my god, what just happened?").
+- Gus doesn't hold Otto back; Otto pushes Gus aside, walks up, sticks his hand in, and is sucked in instantly (no spin).
