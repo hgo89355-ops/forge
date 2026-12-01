@@ -48,3 +48,27 @@ Physics claims to verify + source before scripting (Rule 6). vidIQ topic check w
 Release plan (proposal): build Parts 1–2 first; post them on back-to-back days in the daily slot; keep going to 5 only if
 Part 1's numbers are strong (stayed-to-watch ≥ 70%); then post the long cut. Start after the first week of analytics, so
 Part 1 uses what we learn about hooks.
+
+## v3 — owner 2026-12-01 (replaces the 5-part arc): fewer parts, Part 1 ≤ 50 s
+Voices: Gus and Otto SPEAK, but never in a well-known/stock voice ("popular voice" = risk + no character). Each gets his
+own made-up voice (plan: local Kokoro voices blended + pitched into a new voice per character, free; option later:
+ElevenLabs Voice Design when credits reset). The equations idea = Alan Becker's "Animation vs. Math" (symbols become
+physical things you can use); our take: the equation that appears is the REAL law for what Otto just did.
+
+**Part 1 (≤ 50 s)**
+0–6 s close on Otto + Gus walking home, music; weird whooshing + strong wind picks up, leaves fly; they look at each other.
+6–12 front door bangs open; wind pours out of Otto's room; door open: a HUGE swirling portal by the bed.
+12–20 Gus: "Don't." Otto inches closer, step by step (Gus again: "Otto. Don't.") → Otto: "I'm just trying it out."
+20–24 finger touches → finger stretches (rubber hose) → YANK → sucked through; Gus grabs at air.
+24–34 Otto falls pretty slowly toward a small grey Moon-coloured world, white debris drifting; bonks off TWO pieces → smashes
+      down (owner said "the building": ground or a structure on the planet? — ask).
+34–40 looks up: the portal far above, Gus's face peering through.
+40–48 DISCOVERY: Otto pokes a floating pebble → it drifts away and a glowing "F = m·a" pops up beside it; he pokes again,
+      the equation reacts. End scene.
+48–50 "PART 2 ↓" label in the frame (no black card) → Related video = Part 2.
+**Part 2 (≤ 50 s)** opens in the new world with a small "PART 2" tag at the top (no black screen).
+pushes a boulder → he slides back the other way + "F₁ = −F₂" → pulls a rock → "p = m·v" → shoves hard to blast himself up →
+a rock comes back and bonks him → he grabs the floating equations, slams them together → they lock into a glowing springy
+net = trampoline ("F = −k·x") → BOING → up to the portal → reaches Gus's hand → Gus pulls too hard → they SWAP: Otto
+tumbles out onto his bedroom floor, Gus falls into the portal → Otto scared, looks at the door… looks back at the portal
+(Gus's face down there now) → runs and DIVES in. "PART 3 ↓" (finale: both escape together).
