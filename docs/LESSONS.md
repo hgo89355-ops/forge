@@ -277,3 +277,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   (from ai-iq-short film.js) to the video's own scenes.js. Full 30 s render ≈ 40 s. tools/mix_music.sh puts the bed's beat drop
   on any second; tools/speed.sh trims + speeds a final (1.05× Shorts). Watch for wordT() prefix matches ("guess" hit "guessing").
 - Shorts RPM does not depend on length (pooled by views); percentage watched matters more → shorter/faster is free for Shorts.
+- 2026-12-01: cutting the voice after a punchline word and flashing the joke visually for <1 s needs no new voice credits (keep words_full.js / voice_full.wav as the untrimmed take).

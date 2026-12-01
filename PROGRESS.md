@@ -258,3 +258,7 @@
   Actually Works in 30 Seconds" (0:32) and 12 "How ChatGPT Picks the Next Word" (0:28); AI IQ final re-made at 1.05× (0:35, old
   1.0× in archive/). Each has SOURCES.md. Elevator Short script written, NOT voiced (needs a new 3D elevator + ~14 credits).
   Next: owner ✓ on 10/11/12 → upload queue; confirm AI IQ scores on trackingai.org; fresh-eyes review of 11/12.
+- 2026-12-01: AI works Short v2 (owner): voice now ends on "...makes things up."; then a ~0.8 s flash of Otto's homework with the
+  WHOLE false sentence ("It is made of cheese, mostly cheddar.") circled + red F on the beat drop (rewatch bait); the screen only
+  ever shows the true sentence before that. Final 0:29 at 1.05× in yt videos/11 (v1 in archive/). vidIQ has NO YouTube channel
+  connected (owner must open the connect link); 14 vidIQ credits left until Dec 30 (each Studio analytics read = 5).

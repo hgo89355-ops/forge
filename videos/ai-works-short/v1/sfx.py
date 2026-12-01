@@ -7,7 +7,7 @@ def at(line, pre):
     for w in W:
         if w['line'] == line and re.sub(r'[^a-z0-9]', '', w['t'].lower()).startswith(pre): return w['s']
     return T[line][0]
-END = T['a7'][1] + 0.55
+TP = T['a7'][1] + 0.04; END = TP + 0.85   # owner 2026-12-01: homework flash right after "...makes things up."
 out = np.zeros(int(SR * (END + 0.5))); rng = np.random.default_rng(5)
 def t_(d): return np.arange(int(SR * d)) / SR
 def env(d, a=0.002, dec=8.0): t = t_(d); return np.minimum(1, t / a) * np.exp(-t * dec)
@@ -48,7 +48,7 @@ add(whoosh(0.4), T['a6'][0] - 0.1, 0.6)
 for i in range(22): add(pop(), T['a6'][0] + i * 3.6 / 22, 0.25)
 # a7: red pen scribble, the F slam on "cheese"
 def scribble(d=0.9): n = rng.normal(0, 1, int(SR * d)); return n * (0.4 + 0.6 * np.abs(np.sin(t_(d) * 30))) * env(d, 0.01, 1.5) * 0.25
-add(whoosh(0.35), T['a7'][0] + 1.05, 0.6); add(scribble(), T['a7'][0] + 1.3, 0.7)
-add(thud(55, 0.6), at('a7', 'cheese'), 1.0); add(buzz(0.3), at('a7', 'cheese') + 0.02, 0.5)
+add(whoosh(0.25), TP - 0.08, 0.6); add(scribble(0.3), TP, 0.8)
+add(thud(55, 0.6), TP + 0.18, 1.0); add(buzz(0.3), TP + 0.2, 0.5)
 out = out / max(1e-6, np.abs(out).max()) * 0.8
 sf.write('audio/sfx.wav', out.astype(np.float32), SR); print('sfx', round(len(out) / SR, 2), 's')

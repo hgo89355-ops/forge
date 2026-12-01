@@ -54,17 +54,18 @@
   const SEATY = -70;
   const seat = (x, extra) => Object.assign({ x, y: SEATY, s: 1, dir: 1, face: 0.35, sit: 1, legL: { x: 95, y: 150 - SEATY, bend: 0.5 }, legR: { x: 125, y: 150 - SEATY, bend: 0.5 }, outfit: OTTO }, extra);
   // ===== "How AI Actually Works in 30 Seconds" — scenes (lines a1..a7) =====
-  const tType = S('a1'), tDone = wordT('a1', 'two'), tHow = S('a2'), tRead = S('a3'), tGame = S('a4'), tDials = S('a5'), tPredict = S('a6'), tMakes = S('a7'), tCheese = wordT('a7', 'cheese');
-  const END = S('a7', 1) + 0.55;
-  window.FILM_PUNCH = tCheese;   // the music's beat drop lands on the F
-  const SHOTS = [['desk', 0, tRead - 0.05], ['brain', tRead - 0.05, tGame - 0.05], ['game', tGame - 0.05, tDials - 0.05], ['dials', tDials - 0.05, tPredict - 0.05], ['desk2', tPredict - 0.05, tMakes + 1.2], ['paper', tMakes + 1.2, END]];
+  const tType = S('a1'), tDone = wordT('a1', 'two'), tHow = S('a2'), tRead = S('a3'), tGame = S('a4'), tDials = S('a5'), tPredict = S('a6'), tMakes = S('a7'), tPaper = S('a7', 1) + 0.04, tCheese = tPaper + 0.18;
+  const END = tPaper + 0.85;   // owner 2026-12-01: the homework flash is VERY short (rewatch bait)
+  window.FILM_NOCAP = tPaper;
+  window.FILM_PUNCH = tCheese;   // the music's beat drop lands on the F slam
+  const SHOTS = [['desk', 0, tRead - 0.05], ['brain', tRead - 0.05, tGame - 0.05], ['game', tGame - 0.05, tDials - 0.05], ['dials', tDials - 0.05, tPredict - 0.05], ['desk2', tPredict - 0.05, tPaper], ['paper', tPaper, END]];
   window.FILM = { SHOTS, END, T };
-  const ESSAY = ['The Moon is a rocky', 'world that orbits our', 'planet. It is made of', 'cheese, which is why', 'it looks so yellow.'];
+  const ESSAY = ['The Moon orbits Earth', 'every 27 days.', 'It is made of cheese,', 'mostly cheddar.'];   // the screen only ever shows the TRUE first sentence
   function chatScreen(t, u, typing) {   // the chat app on Otto's monitor: his prompt, then the essay (u = 0..1 written)
     const { x, y, w, h } = SCR; let o = R(x, y, w, h, '#F7F8FA', 0) + R(x, y, w, 34, '#3B5BA8', 0) + Txt(x + 60, y + 24, 'AI CHAT', 18, '#FFFFFF');
     const q = 'write my essay'.slice(0, Math.floor(typing * 14));
     o += R(x + w - 230, y + 46, 210, 40, '#DDE6FF', 0, 12) + Txt(x + w - 125, y + 72, q, 18, INK);
-    const nWords = Math.floor(u * 22); let k = 0;
+    const nWords = Math.floor(u * 7); let k = 0;
     ESSAY.forEach((ln, i) => { const ws = ln.split(' '), shown = ws.filter(() => k++ < nWords).join(' '); if (shown) o += `<text x="${x + 24}" y="${y + 120 + i * 30}" font-family="Inter" font-weight="700" font-size="20" fill="#3A3E48">${shown}</text>`; });
     return o;
   }
@@ -83,7 +84,7 @@
     } else {
       // "It predicts them, one word at a time": close on the screen, each new word pops big
       const k = io(win(t, tPredict, tPredict + 0.6)); cam = { cx: lerp(230, SCR.x + SCR.w / 2, k * 0.8), cy: lerp(-430, -470, k), z: lerp(1.32, 2.0, k) };
-      const words = ESSAY.join(' ').split(' '), n = Math.floor(u * 22), cur = words[Math.max(0, n - 1)];
+      const words = ESSAY.join(' ').split(' '), n = Math.floor(u * 7), cur = words[Math.max(0, n - 1)];
       if (t < tMakes && n > 0) over += Txt(540, 470, cur.toUpperCase(), 110, '#FFFFFF', `stroke="${INK}" stroke-width="16" paint-order="stroke"`);
       if (t > tMakes) { p.expr = 'worried'; over += Txt(540, 430, 'IT MAKES THINGS UP', 70, '#E0393E', `stroke="${INK}" stroke-width="12" paint-order="stroke" opacity="${f(win(t, tMakes, tMakes + 0.2))}"`); }
     }
@@ -157,11 +158,12 @@
     w += chair(-30) + chatScreen(t, 1, 1) + G.draw(p);
     let over = '';
     const k = sp(win(t, tCheese - 0.05, tCheese + 0.25), 0.55);
-    over += `<g transform="translate(540 760) rotate(-3)">` + R(-330, -380, 660, 760, '#FFFFFF', 7, 10);
-    ESSAY.forEach((ln, i) => { over += Txt(0, -260 + i * 70, ln, 40, '#3A3E48'); });
-    const circ = io(win(t, tMakes + 1.2, tCheese - 0.1));
-    over += `<ellipse cx="-150" cy="-62" rx="105" ry="38" fill="none" stroke="#E0393E" stroke-width="8" stroke-dasharray="${f(700 * circ)} 1000"/>`;
-    if (k > 0.01) over += `<g transform="translate(160 200) scale(${f(0.4 + 0.6 * k)}) rotate(-12)" opacity="${f(clamp01(k * 2))}">` + Txt(0, 0, 'F', 360, '#E0393E', `stroke="#7A1E2A" stroke-width="6" paint-order="stroke"`) + '</g>';
+    const zin = sp(win(t, tPaper, tPaper + 0.2), 0.8);
+    over += `<g transform="translate(540 800) scale(${f(0.85 + 0.15 * zin)}) rotate(-3)">` + R(-400, -400, 800, 800, '#FFFFFF', 7, 10) + Txt(0, -300, 'MY HOMEWORK — Otto', 34, '#7C8290');
+    ESSAY.forEach((ln, i) => { over += Txt(0, -200 + i * 90 + (i > 1 ? 20 : 0), ln, 56, '#3A3E48'); });
+    const circ = io(win(t, tPaper, tPaper + 0.22));   // the WHOLE false statement gets circled
+    over += `<ellipse cx="0" cy="-2" rx="340" ry="115" fill="none" stroke="#E0393E" stroke-width="12" stroke-dasharray="${f(1600 * circ)} 2000" transform="rotate(-2)"/>`;
+    if (k > 0.01) over += `<g transform="translate(230 370) scale(${f(0.35 + 0.5 * k)}) rotate(-12)" opacity="${f(clamp01(k * 2))}">` + Txt(0, 0, 'F', 360, '#E0393E', `stroke="#7A1E2A" stroke-width="6" paint-order="stroke"`) + '</g>';
     over += '</g>';
     return { world: w, cam: { cx: 0, cy: -470, z: 2.2 }, bg: '#B9C7D8', lights: [[160, -700, 900, 0.8]], dark: 0.25, over };
   }
@@ -185,7 +187,7 @@
     const sh = SHOTS.find((x) => t >= x[1] && t < x[2]) || SHOTS[SHOTS.length - 1];
     const Sx = scene(sh[0], t);
     let o = view(Sx.world, Sx.cam, W, HH, Sx.bg) + lighting(Sx.lights, Sx.cam, W, HH, Sx.dark, '#03050D') + (Sx.over || '');
-    o += captions(t);
+    if (!(window.FILM_NOCAP && t >= window.FILM_NOCAP)) o += captions(t);
     svg.innerHTML = o;
   };
 })();
