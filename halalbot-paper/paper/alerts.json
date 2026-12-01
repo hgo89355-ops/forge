@@ -1,10 +1,29 @@
 {
- "date": "2026-11-29",
- "markets_recorded": 355,
- "signals_today": 41,
- "bot_signals": 40,
- "shadow_signals": 1,
+ "date": "2026-11-30",
+ "markets_recorded": 358,
+ "signals_today": 39,
+ "bot_signals": 35,
+ "shadow_signals": 4,
  "alerts": [
-  "Volume spike: WLFI traded 8.0x its usual volume (-8.8%)"
+  "Volume spike: XTEN traded 27.8x its usual volume (-8.2%)",
+  "Volume spike: xyz:ZM traded 16.3x its usual volume (-1.5%)",
+  "Volume spike: xyz:EBAY traded 10.3x its usual volume (-3.7%)",
+  "Volume spike: xyz:SHAZ traded 7.6x its usual volume (+26.6%)",
+  "Volume spike: WLFI traded 6.0x its usual volume (-15.5%)",
+  "Volume spike: xyz:BE traded 5.7x its usual volume (+23.8%)",
+  "Volume spike: ZORA traded 5.2x its usual volume (+8.1%)",
+  "Volume spike: para:STX traded 4.9x its usual volume (+9.2%)",
+  "Volume spike: para:CIEN traded 4.4x its usual volume (+8.1%)",
+  "Volume spike: xyz:MAGS traded 4.1x its usual volume (+1.3%)",
+  "Signal skipped: TXN (Momentum 12-1); its outcome will be tracked",
+  "Signal skipped: CVX (Momentum 12-1); its outcome will be tracked",
+  "Signal skipped: EOG (Momentum 12-1); its outcome will be tracked",
+  "Signal skipped: COP (Momentum 12-1); its outcome will be tracked",
+  "Signal skipped: XOM (Momentum 12-1); its outcome will be tracked",
+  "Signal skipped: BRK-B (Triple MA); its outcome will be tracked",
+  "Signal skipped: AMZN (Pullback in trend); its outcome will be tracked",
+  "Signal skipped: EOG (Pullback in trend); its outcome will be tracked",
+  "Signal skipped: AMZN (PB rest); its outcome will be tracked",
+  "Signal skipped: EOG (PB rest); its outcome will be tracked"
  ]
 }
