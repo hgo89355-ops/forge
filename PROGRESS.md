@@ -262,3 +262,7 @@
   WHOLE false sentence ("It is made of cheese, mostly cheddar.") circled + red F on the beat drop (rewatch bait); the screen only
   ever shows the true sentence before that. Final 0:29 at 1.05× in yt videos/11 (v1 in archive/). vidIQ has NO YouTube channel
   connected (owner must open the connect link); 14 vidIQ credits left until Dec 30 (each Studio analytics read = 5).
+- 2026-12-01: owner connected the channel to vidIQ: "Reverse Engineer Everything" @reverseengineereverything, id UCWH2A1dhJg8DtsH-_L0RMCw
+  (0 videos yet). Analytics plan: ~3 days after the first posts, read Shorts stayed-to-watch vs swiped-away
+  (vidiq_channel_analytics_extended shorts_stayed_to_watch; needs the vidIQ browser extension open) + one retention curve
+  (vidiq_channel_analytics report audience_retention). 5 credits each; 14 left until Dec 30, so ≤2 reads before the refill.
