@@ -13,9 +13,30 @@ The task only touches rows marked **ready**, and updates this file after every u
 | 6 - lock clip unpickable | Clip (9:16, 0:46) | The Lock Nobody Could Pick for 60 Years 🔒 | waiting for owner ✓ | v3: shop-window challenge → 60 years → inventor was a toilet maker → Hobbs 1851, 16 DAYS → "what's keeping thieves out of your house right now?". Small "FULL VIDEO DOWN HERE ↓" label in the last 2 s. Post ONLY after the lock long is public; Related video = lock long. |
 | 7 - airplane short | Short (9:16, 0:34, true loop) | How Does a 400-Ton Plane Stay in the Air? ✈️ | waiting for owner ✓ | Main Short (no label). Turbulence drop → "how is it even staying up?" → 3D wing (tilt + curve, air pushed down = lift, low/high pressure, turbulence, built for 2.5×) → "Until," → loop. Sources: videos/airplane-short/SOURCES_SHORT.md. |
 | 8 - escalator long | Long (16:9, 2:10, loops to the hook) | The Hidden Half of Every Escalator (title test after vidIQ refill) | waiting for owner ✓ | 8 chapters (chapters.txt): hook, 3D machine, two hidden tracks, why it doesn't eat shoes, stand or walk (Holborn 2015), giants (Moscow, Hong Kong), the brandy (1896–1900), payoff. Thumbnail still to make. Sources: videos/escalator-long/SOURCES.md. |
-| 10 - ai iq short | Short (9:16, 0:35, 1.05×) | What If the Best AIs in the World Took an IQ Test? | waiting for owner ✓ | Confirm the 4 scores on trackingai.org first (owner screenshot). Desk smash on the beat drop. |
+| 10 - ai iq short | Short (9:16, 0:35, 1.05×) | What If the Best AIs in the World Took an IQ Test? | ready | Owner checked the scores on trackingai.org (2026-12-01). Desk smash on the beat drop. |
 | 11 - ai works short | Short (9:16, 0:29.8, 1.05×) | How AI Actually Works in 30 Seconds 🤖 | waiting for owner ✓ | v2: homework → reads everything → guess-the-next-word game → billions of dials → predicts word by word → "makes things up" → <1 s flash: the whole false sentence circled + red F. Space it ≥1 week from 12 (both use "the cat sat on the mat"). Sources: videos/ai-works-short/SOURCES.md. |
 | 12 - next word short | Short (9:16, 0:28, 1.05×) | How ChatGPT Picks the Next Word | waiting for owner ✓ | Tiny-person theory → nobody in there → scores every word → MAT/RUG/MOON → wheel spin (different answers) → dozens per second → Otto under the desk with a flashlight. Sources: videos/next-word-short/SOURCES.md. |
+
+
+## Autopilot queue (daily; owner 2026-12-01) — the posting tasks read and update THIS table
+**AUTOPILOT: PAUSED** (owner: wait until feature eligibility is done; the owner switches it to ON)
+Statuses: `next` (upload tonight) · `unlisted` (uploaded, waiting for 1:00 am) · `public` · `flagged` (stopped, see OWNER_TODO.md).
+Related video column: what the owner must set by hand after it is public ("–" = nothing).
+
+| # | Folder | Status | Video ID | Public (Riyadh) | Related video to set |
+|---|---|---|---|---|---|
+| 1 | 10 - ai iq short | next | | | – |
+| 2 | 3 - escalator short | | | | – |
+| 3 | 11 - ai works short | | | | – |
+| 4 | 9 - airplane long | | | | – |
+| 5 | 7 - airplane short | | | | 9 - airplane long |
+| 6 | 2 - lock long | | | | – |
+| 7 | 1 - lock short | | | | 2 - lock long |
+| 8 | 6 - lock clip unpickable | | | | 2 - lock long |
+| 9 | 12 - next word short | | | | – |
+| 10 | 4 - master key short | | | | 2 - lock long |
+| 11 | 5 - lock clip heist | | | | 2 - lock long |
+| 12 | 8 - escalator long | | | | – |
 
 ## The routine (planned; see docs/AUTOPILOT_PLAN.md)
 Every 3 days: take the next **ready** video → upload as Unlisted with title, description, chapters, thumbnail → wait
