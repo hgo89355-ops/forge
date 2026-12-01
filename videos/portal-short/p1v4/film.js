@@ -6,7 +6,7 @@
   const { f, clamp01, win, lerp, io, sp, hash } = H.util;
   const { R, Pth, Circ, Txt, view } = H;
   const INK = '#121317', W = 1080, HH = 1920, OTTO = { gear: true }, GUS = H.OUT.buddy;
-  const T = { bolt: 0.45, side: 2.3, house: 4.0, knob: 5.0, open: 5.35, burst: 5.9, slam: 6.75, END: 7.2 };
+  const T = { bolt: 0.45, side: 1.6, house: 4.0, knob: 5.0, open: 5.35, burst: 5.9, slam: 6.75, END: 7.2 };
   window.FILM = { END: T.END }; window.P1 = T;
   const cs = (k) => `stroke="${INK}" stroke-width="${k}" paint-order="stroke" stroke-linejoin="round"`;
   const shake = (t, t0, k, d = 4) => (t > t0 ? k * Math.exp(-(t - t0) * d) : 0);
@@ -54,6 +54,49 @@
       legL: { x: -30 + 8 * L, y: 150 - 120 * L, bend: 0.65 * L }, legR: { x: 30 - 8 * Rr, y: 150 - 120 * Rr, bend: -0.65 * Rr },
       armL: { x: -70 + 30 * Rr, y: 90 - 150 * Rr, bend: 0.5 }, armR: { x: 70 - 30 * L, y: 90 - 150 * L, bend: -0.5 }, handL: 'fist', handR: 'fist',
       bob: 22 * Math.abs(Math.cos(ph)), lean: 0.04, headTilt: 0.06 * Math.sin(ph) };
+  }
+  // ---- a real sprint cycle (side view): stance → heel kicks up behind → knee drives forward → reach → contact ----
+  function sprint(t, o = {}, period = 0.38) {
+    const ph = t / period, dr = o.dir || 1, out = {};
+    let flight = 0;
+    ['legR', 'legL'].forEach((k, i) => {
+      const u = ((ph + i * 0.5) % 1 + 1) % 1; let x, y, b;
+      if (u < 0.32) { const v = u / 0.32; x = lerp(78, -70, v); y = 150; b = -0.12; }                                  // stance: foot pushes back
+      else if (u < 0.6) { const v = (u - 0.32) / 0.28; x = lerp(-70, -78, v) - 18 * Math.sin(Math.PI * v); y = 150 - 95 * Math.sin(Math.PI * v * 0.5 + 0.0) ; b = -0.95 * Math.sin(Math.PI * v * 0.9 + 0.2); }   // heel kicks up behind
+      else if (u < 0.86) { const v = (u - 0.6) / 0.26; x = lerp(-78, 62, io(v)); y = lerp(55, 70, v); b = -0.9; }      // knee drives forward, high
+      else { const v = (u - 0.86) / 0.14; x = lerp(62, 78, v); y = lerp(70, 150, io(v)); b = lerp(-0.9, -0.12, v); }   // reach and plant
+      out[k] = { x: dr * x, y, bend: b };
+      if (u > 0.32 && u < 0.5) flight = Math.max(flight, Math.sin(Math.PI * (u - 0.32) / 0.18));
+    });
+    const sw = Math.sin(ph * Math.PI * 2);
+    Object.assign(out, { lean: 0.38, crouch: 0.12, bob: 16 * flight, squash: 1 - 0.05 * (1 - flight), headDX: 12,
+      armR: { x: dr * 58 * sw, y: 55 - 35 * Math.abs(sw), bend: -0.9 }, armL: { x: -dr * 58 * sw, y: 55 - 35 * Math.abs(sw), bend: 0.9 }, handR: 'fist', handL: 'fist' });
+    return Object.assign(out, o);
+  }
+  function shotRun(t) {
+    const flash = Math.max(t < 0.18 ? 1 - t / 0.18 : 0, t > T.bolt ? Math.exp(-(t - T.bolt) * 6) : 0);
+    const d = 760 * t, ox = d, gx = d - 230;
+    let w = R(ox - 4000, -4000, 8000, 4000, '#1A1E33', 0);
+    for (let i = 0; i < 12; i++) w += `<ellipse cx="${f(ox * 0.85 - 1400 + i * 300)}" cy="${f(-1150 + 80 * hash(i))}" rx="${f(260)}" ry="90" fill="${i % 2 ? '#262B45' : '#20243A'}"/>`;
+    for (let i = -8; i < 40; i++) { const x = i * 420 + ox * 0.35, hgt = 520 + 160 * hash(i * 3.1); w += R(x, -hgt - 120, 360, hgt, '#3A3653', 0) + Pth(`M${x - 20},${-hgt - 120} L${x + 180},${-hgt - 290} L${x + 380},${-hgt - 120}Z`, '#2E2A45', 0) + R(x + 70, -hgt + 30, 70, 80, hash(i) > 0.6 ? '#E9C46A' : '#24213A', 0, 6); }
+    w += R(ox - 4000, -120, 8000, 120, '#334A33', 0) + R(ox - 4000, -40, 8000, 140, '#6A665F', 6) + R(ox - 4000, 100, 8000, 900, '#2B2C34', 0);
+    for (let i = -20; i < 120; i++) w += `<path d="M${i * 160},-40 L${i * 160 - 30},100" stroke="#55524C" stroke-width="5"/>`;
+    // the lamp post right behind them gets struck
+    const LX = 420, hit = t > T.bolt, k = hit ? t - T.bolt : 0;
+    w += `<g transform="rotate(${f(hit ? -22 * Math.min(1, k * 2.2) : 0)} ${LX} -40)"><path d="M${LX},-40 L${LX},-700 L${LX + 90},-700" stroke="#1C1E26" stroke-width="18" fill="none"/>` + Circ(LX + 95, -690, 22, hit ? '#FFF6C9' : '#F2C230', 5) + '</g>';
+    if (hit) for (let i = 0; i < 24; i++) { const a = -Math.PI * hash(i), dd = 40 + k * (400 + 800 * hash(i * 2)); w += Circ(LX + 90 + Math.cos(a) * dd, -690 + Math.sin(a) * dd * 0.8 + 700 * k * k, 6 + 8 * hash(i * 3), i % 3 ? '#FFD27A' : '#FFFFFF', 0, `opacity="${f(Math.max(0, 1 - k))}"`); }
+    w += boltPath(LX + 60, -2600, LX + 95, -690, 9, hit ? Math.exp(-k * 4) : 0, 1.5);
+    const startle = hit && k < 0.5;
+    const po = sprint(t, { x: ox, y: 0, s: 1, dir: 1, face: 0.55, outfit: OTTO, expr: startle ? 'panic' : 'determined', blink: 0, look: startle ? [-1, -0.3] : [1, 0] });
+    const pg = sprint(t + 0.17, { x: gx, y: 0, s: 1, dir: 1, face: 0.45, outfit: GUS, expr: 'panic', blink: 0, look: [1, 0] });
+    for (const [x, c] of [[ox, '#1E5BFF'], [gx, '#3F7A5A']]) for (let i = 0; i < 5; i++) w += `<path d="M${f(x - 90 - i * 30)},${f(-320 + i * 55)} l${f(-170 - 40 * i)},0" stroke="${i < 2 ? c : '#FFFFFF'}" stroke-width="${f(9 - i)}" stroke-linecap="round" opacity="${f(0.5 - i * 0.08)}"/>`;
+    w += H.who('buddy', pg) + G.draw(po);
+    const sh = shake(t, T.bolt, 26) * Math.sin(t * 85);
+    const cam = { cx: ox + 40 + sh, cy: -420 + sh * 0.5, z: 1.3 };
+    let o = view(w, cam, W, HH, '#1A1E33') + rain(t, 1, -60);
+    if (t > T.side - 0.2 && t < T.side + 1.1) o += `<text x="540" y="1640" font-family="Inter" font-weight="900" font-size="120" text-anchor="middle" fill="#9BE3B5" ${cs(20)}>FASTER!!</text>`;
+    if (flash > 0.01) o += `<rect width="1080" height="1920" fill="#E8EEFF" opacity="${f(0.8 * flash)}"/>`;
+    return o;
   }
   const place = (p, x, y, s) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(s)})">${G.draw(p)}</g>`;
   function shotFront(t) {
@@ -106,7 +149,7 @@
     // purple light leaking under the door + around the frame
     o += `<rect x="410" y="1390" width="260" height="540" fill="none" stroke="#B79BFF" stroke-width="10" opacity="${f(0.6 * pulse)}"/>`;
     // the two of them racing into frame from the bottom (backs to camera), shrinking toward the door
-    const s = lerp(2.6, 1.2, io(u)), y = lerp(2300, 1930, io(u));
+    const s = lerp(1.7, 0.95, io(u)), y = lerp(2150, 1930, io(u));
     const back = (outfit, ph) => Object.assign(frontRunner(t, outfit, ph, 'determined', false), { face: 0 });
     o += place(Object.assign(back(GUS, 1.3), { alpha: 1 }), lerp(820, 640, io(u)), y + 40, s * 0.92) + place(back(OTTO, 0), lerp(300, 470, io(u)), y, s);
     o += rain(t, 0.9);
@@ -124,7 +167,7 @@
     if (open > 0.3) p.armR = { x: -60, y: -60, bend: 0.3 };   // throws his arm up against the blast
     w += G.draw(p);
     if (open > 0.05) for (let i = 0; i < 14; i++) { const ph = ((t - T.open) * 2 + hash(i)) % 1; w += `<path d="M${f(-100 + ph * 700)},${f(-800 + hash(i * 3) * 700)} l160,${f(-10 + 20 * hash(i))}" stroke="#E8DDFF" stroke-width="${f(4 + 6 * hash(i))}" stroke-linecap="round" opacity="${f(0.8 * (1 - ph))}"/>`; }
-    const cam = { cx: lerp(-60, 120, io(win(t, T.knob, T.open))), cy: -420, z: lerp(2.8, 2.1, open) };
+    const cam = { cx: lerp(40, 160, io(win(t, T.knob, T.open))), cy: -400, z: lerp(1.7, 1.4, open) };
     cam.cx += shake(t, T.open, 20) * Math.sin(t * 80);
     return view(w, cam, W, HH, '#8F8370') + rain(t, 0.4);
   }
@@ -136,13 +179,13 @@
     o += R(400, 640, 280, 600, '#262A44', 7) + rain(t * 0.5, 0.5);   // the open front door at the end of the hall, storm outside
     o += `<g transform="translate(400 640) scale(${f(slam)} 1)">` + R(0, 0, 280, 600, '#5A3424', 7, 4) + '</g>';
     o += `<rect width="1080" height="1920" fill="#9D72FF" opacity="${f(0.18 + 0.1 * Math.sin(t * 12))}"/>`;   // purple light from the room behind the camera
-    const s = lerp(0.5, 3.2, io(u)), y = lerp(1240, 2500, io(u));
+    const s = lerp(0.5, 1.9, io(u)), y = lerp(1240, 2100, io(u));
     if (u < 1) o += place(frontRunner(t, GUS, 1.3, 'shocked', false), lerp(600, 900, io(u)), y - 60 * s, s * 0.95) + place(frontRunner(t, OTTO, 0, 'determined', false), lerp(480, 300, io(u)), y, s);
     o += `<g transform="translate(${f(shake(t, T.slam, 22) * Math.sin(t * 90))} 0)"></g>`;
     return o;
   }
   const svg = document.getElementById('s');
   window.renderAt = function (t) {
-    svg.innerHTML = t < T.side ? shotFront(t) : t < T.house ? shotSide(t) : t < T.knob ? shotHouse(t) : t < T.burst ? shotKnob(t) : shotBurst(t);
+    svg.innerHTML = t < T.house ? shotRun(t) : t < T.knob ? shotHouse(t) : t < T.burst ? shotKnob(t) : shotBurst(t);
   };
 })();
