@@ -1,0 +1,176 @@
+# Upload metadata (titles, descriptions, tags) — used by the posting task. Edit here, not on YouTube.
+
+All: Category 27 Education · Made for kids: No · Altered/synthetic content: No (our own cartoons) · no "AI voice" line (owner 2026-11-28).
+
+## 1 - lock short
+- **Title:** Why a Burglar's Key Can't Open Your Door
+- **Type:** short
+- **Tags:** lock, how locks work, pin tumbler, burglar, engineering, how it works
+- **Description:**
+```
+A burglar's key slides right in… and still nothing turns. Here's the 2,700-year-old trick hiding inside your front-door lock.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 2 - lock long
+- **Title:** The 2,700-Year-Old Trick That Keeps Burglars Out of Your House
+- **Type:** long
+- **Tags:** lock, history of locks, pin tumbler lock, Bramah lock, Linus Yale, how locks work, crown jewels heist, engineering explained
+- **Description:**
+```
+In 1671 a thief walked out of the Tower of London with the Crown Jewels. Locks back then were a joke. This is the story of how we finally beat the burglars: the lock nobody could pick for 60 years, the man who picked it in 16 days, and the 2,700-year-old trick that is inside your front door right now.
+
+Chapters:
+0:00 The Heist (1671)
+0:26 Nobody Was Safe
+0:53 The Toilet Guy
+1:11 The 60-Year Challenge
+1:25 The Lock War
+1:49 The 2,700-Year-Old Trick
+2:13 Inside Your Lock
+2:32 Your Front Door
+
+How everyday machines really work, shown from the inside. New video every day.
+#engineering #howitworks #history
+```
+
+## 3 - escalator short
+- **Title:** Escalator Steps Secretly Flip Upside Down 😱
+- **Type:** short
+- **Tags:** escalator, how escalators work, engineering, how it works, machines
+- **Description:**
+```
+Every escalator step you've ever stood on spends half its life upside down, under your feet. Here's the hidden trick that keeps it flat while you ride.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 4 - master key short
+- **Title:** One Key Opens Every Door in the Building
+- **Type:** short
+- **Tags:** master key, lock, how locks work, engineering, how it works
+- **Description:**
+```
+One key opens every door in the building. So how can your key only open yours? The secret is a tiny extra piece inside the lock.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 5 - lock clip heist
+- **Title:** The Thief the King Rewarded 👑
+- **Type:** short
+- **Tags:** colonel blood, crown jewels, history, heist, lock
+- **Description:**
+```
+1671: a man steals the Crown Jewels… and the King gives him land. The wild true story of Colonel Blood, and why locks back then were a joke.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 6 - lock clip unpickable
+- **Title:** The Lock Nobody Could Pick for 60 Years 🔒
+- **Type:** short
+- **Tags:** bramah lock, lock picking history, alfred hobbs, history, lock
+- **Description:**
+```
+A London shop put a lock in the window with a challenge: pick it and win 200 guineas. For 60 years, nobody could. Then an American showed up.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 7 - airplane short
+- **Title:** How Does a 400-Ton Plane Stay in the Air? ✈️
+- **Type:** short
+- **Tags:** airplane, how planes fly, lift, turbulence, engineering
+- **Description:**
+```
+Your plane drops in turbulence… so how is a 400-ton machine staying up at all? It's all in the shape and tilt of the wing.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 8 - escalator long
+- **Title:** The Hidden Half of Every Escalator
+- **Type:** long
+- **Tags:** escalator, how escalators work, engineering explained, machines, how it works, escalator safety
+- **Description:**
+```
+Half of every escalator is hidden under the floor. We open one up: the two hidden tracks that keep every step flat, why it doesn't eat your shoes, and the strangest escalators on Earth.
+
+Chapters:
+0:00 The Hidden Half
+0:07 The Machine Under the Floor
+0:26 The Two Hidden Tracks
+0:43 Why It Doesn't Eat Your Shoes
+1:03 Stand or Walk?
+1:18 The Giants
+1:35 The First Escalators
+1:52 Your Next Ride
+
+How everyday machines really work, shown from the inside. New video every day.
+#engineering #howitworks #history
+```
+
+## 9 - airplane long
+- **Title:** Why Everyone Failed to Fly (Until Two Bike Mechanics)
+- **Type:** long
+- **Tags:** wright brothers, history of flight, how planes fly, first airplane, lift, engineering explained
+- **Description:**
+```
+For centuries, the smartest people on Earth tried to fly and failed. Then two bicycle mechanics from Ohio figured out the one thing everyone else missed.
+
+Chapters:
+0:00 Otto Tries to Fly
+0:18 Three Plans That Failed
+0:30 The Glider Man
+0:49 The $50,000 Splash
+1:03 Two Bike Mechanics
+1:25 How a Wing Really Works
+1:51 The Stall Pilots Train For
+
+How everyday machines really work, shown from the inside. New video every day.
+#engineering #howitworks #history
+```
+
+## 10 - ai iq short
+- **Title:** What If the Best AIs in the World Took an IQ Test?
+- **Type:** short
+- **Tags:** AI, ChatGPT, Gemini, Grok, Claude, IQ test
+- **Description:**
+```
+ChatGPT, Gemini, Grok and Claude take the same IQ test. Then Otto has a theory… and the scores drop. (Scores: TrackingAI.org, Mensa Norway test.)
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 11 - ai works short
+- **Title:** How AI Actually Works in 30 Seconds 🤖
+- **Type:** short
+- **Tags:** AI, how AI works, ChatGPT, artificial intelligence, machine learning
+- **Description:**
+```
+Otto asked an AI to write his homework. Here's what actually happens inside it, in 30 seconds.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 12 - next word short
+- **Title:** How ChatGPT Picks the Next Word
+- **Type:** short
+- **Tags:** ChatGPT, AI, how AI works, language model, next word prediction
+- **Description:**
+```
+There's no tiny person typing inside ChatGPT. Every reply is built one word at a time. Here's how it picks.
+
+How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
