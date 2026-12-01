@@ -1,0 +1,29 @@
+# Analytics notes — what our own numbers taught us (owner rule 2026-12-01)
+
+**Rule:** every time we read vidIQ / YouTube Studio data, add an entry here BEFORE doing anything else with it. Write the numbers,
+what they mean in plain words, and the change we will make. Re-read this file before planning, scripting or cutting any video.
+Goal (owner): millions of views per Short, hundreds of thousands per long video, more watch time, more money.
+
+Channel: Reverse Engineer Everything · @reverseengineereverything · UCWH2A1dhJg8DtsH-_L0RMCw (connected to vidIQ 2026-12-01).
+Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new data.
+
+## How to read the numbers (cheat sheet)
+| Number | Where | Healthy for a new Shorts channel | If low, the problem is… |
+|---|---|---|---|
+| Stayed to watch (vs swiped away) | extended → shorts_stayed_to_watch | 70%+ good, 80%+ great | the first 1–2 s: hook picture, first words |
+| Average % viewed (Shorts) | analytics → averageViewPercentage | 80%+; >100% means rewatches | pacing / the middle drags |
+| Retention curve (per video) | analytics → report audience_retention | flat line; end ≥ start for loops | the exact second the curve dips = fix that moment |
+| Views per Short after 7 days | analytics → video | first goal 1K+, then 10K+ | if stayed-to-watch AND % viewed are fine: topic/title |
+| Long: CTR (thumbnail clicks) | extended → thumbnail_ctr | 4–10% | thumbnail + title |
+| Long: average view duration | analytics → averageViewDuration | 40%+ of length | intro too slow / a chapter drags |
+| Subs per 1K views | analytics → subscribersGained | 2+ per 1K | no reason to come back (series, character) |
+
+## Predictions to check (write the guess before posting, then the real number)
+| Video | Posted | Our guess (30 days) | Real (7 d / 30 d) | Stayed to watch | % viewed | Lesson |
+|---|---|---|---|---|---|---|
+| 10 AI IQ Short | – | 3K–25K, best guess 8K | | | | |
+| 11 AI works Short | – | (guess on posting day) | | | | |
+
+## Entries (newest at the bottom)
+- 2026-12-01: channel connected, 0 videos. Nothing to read yet. First read ≈ 3 days after the first posts: stayed-to-watch for
+  every Short + the retention curve of the most-viewed one.

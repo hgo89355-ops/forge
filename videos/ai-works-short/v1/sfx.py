@@ -7,7 +7,7 @@ def at(line, pre):
     for w in W:
         if w['line'] == line and re.sub(r'[^a-z0-9]', '', w['t'].lower()).startswith(pre): return w['s']
     return T[line][0]
-TP = T['a7'][1] + 0.04; END = TP + 0.85   # owner 2026-12-01: homework flash right after "...makes things up."
+TP = T['a7'][1] + 0.04; END = TP + 0.65   # owner 2026-12-01: homework flash right after "...makes things up."
 out = np.zeros(int(SR * (END + 0.5))); rng = np.random.default_rng(5)
 def t_(d): return np.arange(int(SR * d)) / SR
 def env(d, a=0.002, dec=8.0): t = t_(d); return np.minimum(1, t / a) * np.exp(-t * dec)

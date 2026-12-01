@@ -55,7 +55,7 @@
   const seat = (x, extra) => Object.assign({ x, y: SEATY, s: 1, dir: 1, face: 0.35, sit: 1, legL: { x: 95, y: 150 - SEATY, bend: 0.5 }, legR: { x: 125, y: 150 - SEATY, bend: 0.5 }, outfit: OTTO }, extra);
   // ===== "How AI Actually Works in 30 Seconds" — scenes (lines a1..a7) =====
   const tType = S('a1'), tDone = wordT('a1', 'two'), tHow = S('a2'), tRead = S('a3'), tGame = S('a4'), tDials = S('a5'), tPredict = S('a6'), tMakes = S('a7'), tPaper = S('a7', 1) + 0.04, tCheese = tPaper + 0.18;
-  const END = tPaper + 0.85;   // owner 2026-12-01: the homework flash is VERY short (rewatch bait)
+  const END = tPaper + 0.65;   // owner 2026-12-01: the homework flash is VERY short (rewatch bait)
   window.FILM_NOCAP = tPaper;
   window.FILM_PUNCH = tCheese;   // the music's beat drop lands on the F slam
   const SHOTS = [['desk', 0, tRead - 0.05], ['brain', tRead - 0.05, tGame - 0.05], ['game', tGame - 0.05, tDials - 0.05], ['dials', tDials - 0.05, tPredict - 0.05], ['desk2', tPredict - 0.05, tPaper], ['paper', tPaper, END]];

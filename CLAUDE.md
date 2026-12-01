@@ -56,6 +56,7 @@ Open the detail files below **only when the task needs them**.
 | **docs/CONTENT_PLAN.md** | **Rolling 6-week plan + THE FORMULA to refill it every Sunday** |
 | docs/CALENDAR.md | Posting plan, topic-check evidence, what's been posted |
 | docs/LESSONS.md | What worked / what failed (tools, renders, network, timings) |
+| **docs/ANALYTICS_NOTES.md** | **Our own YouTube numbers + what they taught us. Add an entry EVERY time vidIQ/Studio data is read; read before planning** |
 | PROGRESS.md | What's in progress right now and the next step |
 | OWNER_TODO.md | Things only the owner can do (accounts, approvals, money decisions) |
 | docs/GROWTH_PLAN.md | Goal (millions of views per video) and the plan to get there |
