@@ -72,3 +72,16 @@ a rock comes back and bonks him → he grabs the floating equations, slams them 
 net = trampoline ("F = −k·x") → BOING → up to the portal → reaches Gus's hand → Gus pulls too hard → they SWAP: Otto
 tumbles out onto his bedroom floor, Gus falls into the portal → Otto scared, looks at the door… looks back at the portal
 (Gus's face down there now) → runs and DIVES in. "PART 3 ↓" (finale: both escape together).
+
+## v4 — owner 2026-12-01 (the string mechanic)
+- Part 2's trampoline: Otto grabs the ground and PULLS OUT glowing strings; each string carries its equation, and the
+  numbers change live as he drags it (stretch → F = −k·x with x counting up; angle → the upward part of the pull, T·sin θ).
+  He pins strings in many places → a few-second quick-cut build (no long montage) → trampoline → BOING.
+- LATER (Part 3 / long): his second trampoline barely bounces: one value is off (half a degree / one symbol) → panic.
+- "PART 2 ↓" (the Related-video link sits under the Short's title, so the arrow points at it). Ground, not a building
+  (default until the owner says otherwise).
+- Long version must add a NEW dimension, not repeat: ticking clock (the portal shrinking), both experimenting and failing
+  (the half-degree mistake), then "it all makes sense now": they combine strings into a giant slingshot
+  (stored spring energy → speed) and launch through; final beat: the equations came home with them (season-2 hook) +
+  tie-back to real life (trampolines, slingshots, bungee cords use these exact laws).
+- Character voices: our own blends (videos/portal-short/voices/make_voices.py): candidates gus_A/B/C, otto_A/B → owner picks.
