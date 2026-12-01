@@ -85,3 +85,10 @@ tumbles out onto his bedroom floor, Gus falls into the portal → Otto scared, l
   (stored spring energy → speed) and launch through; final beat: the equations came home with them (season-2 hook) +
   tie-back to real life (trampolines, slingshots, bungee cords use these exact laws).
 - Character voices: our own blends (videos/portal-short/voices/make_voices.py): candidates gus_A/B/C, otto_A/B → owner picks.
+
+## Release rule (owner 2026-12-01): never say "PART 2 ↓" before Part 2 is out
+Finish Part N+1 BEFORE posting Part N. Post Part N and Part N+1 the same night a few minutes apart (that night = 2 posts),
+then the owner sets Part N's Related video → Part N+1 right away (the publish task's notification nags). The long cut
+keeps the portal shrinking the whole time; the half-degree panic lines: "Why isn't it working?! … My calculations must be
+off… but this isn't possible… half a degree?!"
+- Part 1 v1 rendered 2026-12-01 (animation + dialogue subtitles, no voices yet): videos/portal-short/p1/renders/portal-p1-v1.mp4

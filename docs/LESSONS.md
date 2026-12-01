@@ -278,3 +278,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   on any second; tools/speed.sh trims + speeds a final (1.05× Shorts). Watch for wordT() prefix matches ("guess" hit "guessing").
 - Shorts RPM does not depend on length (pooled by views); percentage watched matters more → shorter/faster is free for Shorts.
 - 2026-12-01: cutting the voice after a punchline word and flashing the joke visually for <1 s needs no new voice credits (keep words_full.js / voice_full.wav as the untrimmed take).
+- 2026-12-01: Kokoro voice blends + asetrate pitch shift sound robotic (owner). Chatterbox (open source) installs fine in /home/user/cb-venv (container only) — try it for character voices next. Scheduled tasks made via create_trigger get NO connectors; the owner must add them in claude.ai.

@@ -1,0 +1,7 @@
+/* PORTAL — Part 1 "Don't Touch It". 1080×1920, window.renderAt(t). Built by build_film.sh from scenes.js + the shared room. */
+(function () {
+  const H = window.History2D, G = window.Guide2D;
+  const { f, clamp01, win, lerp, io, sp, bump, noise, blinkAt } = H.util;
+  const { R, Pth, Circ, Txt, view, lighting } = H;
+  const INK = '#121317', W = 1080, HH = 1920;
+  const OTTO = { gear: true };

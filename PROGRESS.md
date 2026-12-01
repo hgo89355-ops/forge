@@ -268,3 +268,4 @@
   (vidiq_channel_analytics report audience_retention). 5 credits each; 14 left until Dec 30, so ≤2 reads before the refill.
 - 2026-12-01: AI works ending trimmed 0.2 s more (homework flash now 0.65 s before 1.05×). Final 0:28.7.
 - 2026-12-01: AI works v4 (owner): voice ends "...makes things up. Like Ottos homework..." → homework flash 0.65 s (circled + F on the beat drop). Final 0:29.8.
+- 2026-12-01: Portal Part 1 v1 built (49.6 s, animation + subtitles, no voices; owner: voices later). Autopilot tasks created but OFF (need Composio + vidIQ connectors added by owner, and his go after feature eligibility). Next: owner review of Part 1 → build Part 2 → post both the same night.
