@@ -31,3 +31,18 @@ Web guides agree: tease, don't explain; 2–4 words; strong emotion; 5–7% CTR 
 - v4 glow thumbnail: curiosity yes, but no recognisable subject and no stakes → people don't know what they'd get.
 - Option B (door): a burglar at YOUR front door at night, blinding light pouring out of the keyhole, his face in shock,
   "2,000-YEAR-OLD SECRET" → subject + stakes + mystery + emotion. Recommended as the main thumbnail.
+
+## Lock long — the ranked top 5 (2026-12-02, videos/lock-long/thumbs_v2/top5_ranked.png)
+1. Burglar at YOUR door, blinding light from the keyhole — "2,000-YEAR-OLD SECRET" (subject + stakes + mystery + face)
+2. Extreme close-up of the burglar's terrified face lit by the keyhole — "IT'S IN YOUR DOOR" (biggest emotion; text = the twist)
+3. Owner's idea: Otto reaching for a pure glow — "2,000-YEAR-OLD SECRET" (most curiosity, but no subject/stakes)
+4. 700 BC vs TODAY, same glowing keyhole — "SAME SECRET" (clever, but no face/emotion)
+5. Thief running off with the Crown Jewels, guards chasing — "HE STOLE THE CROWN" (great story hook, weak link to the title)
+
+## Space — does it work for small channels? (YouTube API, videos since June 2025)
+Yes, and especially for SMALL channels: NotPlanetX (93K subs) 12.3M Short · OutwardAnimates (78K) 11.0M "What if you dropped
+10kg of tungsten from space?" · Universe Dimensions (101K) 10.5M long "TON 618 at different distances" · Nolas Studio (88K)
+3.4M "How big the Solar System REALLY is" · NullSpace (55K) 2.6M long · D.A (93K) 1.8M long. Also engineering: Mr Decode
+(113K) 22.8M Short "underwater metro tunnel engineering". Patterns: scale ("at different distances", "how big really"),
+"what if" disasters (black holes, rods from space), simulation look. Fits us as SPACE ENGINEERING + what-if physics
+(why the ISS doesn't fall, a spacesuit cut open, what if you dropped X from space) — and the portal series is already space.
