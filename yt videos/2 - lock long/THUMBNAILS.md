@@ -12,3 +12,9 @@ with a strong feeling; the picture asks, the title answers.
 
 Owner 2026-12-02: no key (the audience doesn't know what it means), just a bright light; Otto must look AT it; the
 thumbnail says "2,000-year-old" (round, punchy), the video keeps the real 2,700. Earlier versions: archive/yt-old-drafts/2 - lock long/.
+
+## Decision (owner 2026-12-02)
+Start with the owner's glow thumbnail ("thumbnail_glow (MAIN - owner's pick).jpg"). Thumbnails can be changed any time in
+YouTube Studio. ~3 days after publishing, read the CTR (vidIQ thumbnail_ctr, 5 credits, or Studio → Analytics → Reach):
+if it's under ~4%, swap in "thumbnail_burglar (swap-in if CTR is low).jpg" (burglar now obvious: eye mask, striped shirt,
+loot bag with $, crowbar). Other options (face / split / heist) stay in the folder.

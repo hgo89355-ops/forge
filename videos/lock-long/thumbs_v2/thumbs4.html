@@ -18,11 +18,16 @@ for (let i = 0; i < 18; i++) { const a = Math.PI * (0.6 + 0.8 * i / 17) + 0.05 *
 o += `<circle cx="${KX}" cy="${KY}" r="260" fill="url(#kh)"/>`;
 o += `<path d="M${KX - 14},${KY - 8} a14,14 0 1 1 28,0 l6,44 h-40z" fill="#FFFFFF" stroke="#FFF6D6" stroke-width="4"/>`;   // the keyhole, blazing
 // the burglar (Otto in a dark hoodie + beanie), big, recoiling, eyes wide, lit by the keyhole
-const p = { x: 0, y: 0, s: 1, dir: 1, face: 0.55, outfit: { tee: '#2B2D36', teeD: '#1C1E25', gear: false, phones: false, hair: 'short', hat: 'beanie', hatCol: '#1C1E25' },
+const p = { x: 0, y: 0, s: 1, dir: 1, face: 0.55, outfit: { tee: '#1C1E25', teeD: '#111216', stripes: '#E9E9EC', mask: true, gear: false, phones: false, hair: 'short', hat: 'beanie', hatCol: '#1C1E25' },
   expr: 'bugeyed', blink: 0, look: [1, -0.1], lean: -0.22, headTilt: 0.1, armR: { x: 120, y: -40, bend: -0.3 }, handR: 'open', armL: { x: 40, y: 30 }, handL: 'fist' };
 o += `<circle cx="460" cy="340" r="380" fill="url(#facelit)"/>`;
+// loot sack over his shoulder (behind him) with a big $
+o += `<g transform="translate(150 420) rotate(-12)"><path d="M0,0 C-120,40 -130,260 0,280 C130,260 120,40 0,0Z" fill="#B8A07A" stroke="${INK}" stroke-width="10"/><path d="M-30,-10 Q0,-40 30,-10" stroke="${INK}" stroke-width="10" fill="none"/>` + T(0, 190, 0, 150, '#2E7D32', 'text-anchor="middle"').replace('>0<', '>$<') + '</g>';
 o += `<g transform="translate(400 1260) scale(2.45)">${G.draw(p)}</g>`;
-o += `<path d="M640,250 L720,310 M600,190 L700,230" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.8"/>`;   // shock lines
+// a crowbar in his raised hand
+const hp = G.handPos(p, 'R'); const cx = 400 + hp[0] * 2.45, cy = 1260 + hp[1] * 2.45;
+o += `<g transform="translate(${cx} ${cy}) rotate(-35)"><path d="M0,-150 L0,90 Q0,130 40,130" stroke="${INK}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M0,-150 L0,90 Q0,130 40,130" stroke="#C0392B" stroke-width="16" fill="none" stroke-linecap="round"/></g>`;
+
 o += T(40, 120, 0, 74, '#FFFFFF').replace('>0<', '>2,000-YEAR-OLD<') + T(36, 240, 0, 132, '#FFD21F').replace('>0<', '>SECRET<');
 window.draw = () => { document.getElementById('s').innerHTML = o; };
 </script></body></html>
