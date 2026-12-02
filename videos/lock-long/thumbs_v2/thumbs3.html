@@ -9,17 +9,17 @@ const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Mat
 function scene(glowInner, text1, text2) {
   let o = `<defs>
     <radialGradient id="bg" cx="0.25" cy="0.2" r="1.0"><stop offset="0" stop-color="#3A2E66"/><stop offset="0.5" stop-color="#151633"/><stop offset="1" stop-color="#06070F"/></radialGradient>
-    <radialGradient id="halo"><stop offset="0" stop-color="#FFF6D0" stop-opacity="1"/><stop offset="0.25" stop-color="#FFD36B" stop-opacity="0.9"/><stop offset="0.6" stop-color="#FF9F2E" stop-opacity="0.25"/><stop offset="1" stop-color="#FF9F2E" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.18" stop-color="#FFFBEA" stop-opacity="1"/><stop offset="0.38" stop-color="#FFD36B" stop-opacity="0.85"/><stop offset="0.6" stop-color="#FF9F2E" stop-opacity="0.25"/><stop offset="1" stop-color="#FF9F2E" stop-opacity="0"/></radialGradient>
     <radialGradient id="face"><stop offset="0" stop-color="#FFD36B" stop-opacity="0.45"/><stop offset="1" stop-color="#FFD36B" stop-opacity="0"/></radialGradient>
     <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
   o += `<rect width="1280" height="720" fill="url(#bg)"/>`;
   const GX = 300, GY = 210;
   for (let i = 0; i < 16; i++) { const a = -0.3 + i * 0.36 + 0.1 * hash(i); o += `<path d="M${GX},${GY} L${GX + Math.cos(a - 0.05) * 1300},${GY + Math.sin(a - 0.05) * 1300} L${GX + Math.cos(a + 0.05) * 1300},${GY + Math.sin(a + 0.05) * 1300}Z" fill="#FFD36B" opacity="${0.05 + 0.07 * hash(i * 3)}"/>`; }   // light rays
-  o += `<circle cx="${GX}" cy="${GY}" r="330" fill="url(#halo)"/>`;
+  o += `<circle cx="${GX}" cy="${GY}" r="400" fill="url(#halo)"/><circle cx="${GX}" cy="${GY}" r="70" fill="#FFFFFF"/>`;
   for (let i = 0; i < 40; i++) o += `<circle cx="${GX + (hash(i) - 0.5) * 700}" cy="${GY + (hash(i * 2) - 0.3) * 520}" r="${1.5 + 3.5 * hash(i * 5)}" fill="#FFF1B8" opacity="${0.35 + 0.5 * hash(i * 7)}"/>`;   // floating dust in the light
   o += glowInner(GX, GY);
   // Otto: big, lit by the glow, looking up at it in awe, reaching for it
-  const p = { x: 0, y: 0, s: 1, dir: -1, face: 0.75, outfit: { gear: true }, expr: 'surprised', blink: 0, look: [-1, -1], headTilt: -0.22, lean: -0.1,
+  const p = { x: 0, y: 0, s: 1, dir: -1, face: -0.55, outfit: { gear: true }, expr: 'bugeyed', blink: 0, look: [-1, -0.45], headTilt: 0.12, lean: -0.1,
     armR: { x: -250, y: -190, stretch: 2.2, bend: 0.15 }, handR: 'open', armL: { x: -30, y: 80 } };
   o += `<circle cx="930" cy="470" r="360" fill="url(#face)"/>`;
   o += `<g transform="translate(960 1180) scale(1.85)">${G.draw(p)}</g>`;
@@ -27,10 +27,8 @@ function scene(glowInner, text1, text2) {
   return o;
 }
 const V = {
-  // A: a glowing ancient key hidden in the light (just a silhouette) — "2,700-YEAR-OLD / SECRET"
-  A: scene((x, y) => `<g transform="translate(${x} ${y}) rotate(-28)" opacity="0.85"><circle cx="-70" cy="0" r="46" fill="none" stroke="#7A4A12" stroke-width="20"/><rect x="-26" y="-11" width="150" height="22" rx="8" fill="#7A4A12"/><rect x="80" y="8" width="18" height="34" rx="4" fill="#7A4A12"/><rect x="108" y="8" width="16" height="26" rx="4" fill="#7A4A12"/></g>`, '2,700-YEAR-OLD', 'SECRET'),
-  // B: pure mystery — only the light, a glowing keyhole shape in it — "IT GUARDS / YOUR DOOR"
-  B: scene((x, y) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-22" r="34" fill="#2A1A08" opacity="0.8"/><path d="M-20,0 L20,0 L32,70 L-32,70Z" fill="#2A1A08" opacity="0.8"/></g>`, 'IT GUARDS', 'YOUR DOOR'),
+  // owner 2026-12-02: just a really bright glowing light (no key); Otto looks right at it; "2,000-YEAR-OLD SECRET" on the thumbnail
+  A: scene(() => '', '2,000-YEAR-OLD', 'SECRET'),
 };
 window.draw = (k) => { document.getElementById('s').innerHTML = V[k]; };
 </script></body></html>

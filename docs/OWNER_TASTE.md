@@ -261,6 +261,6 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Gus doesn't hold Otto back; Otto pushes Gus aside, walks up, sticks his hand in, and is sucked in instantly (no spin).
 
 ## Thumbnails (owner 2026-12-02)
-- Sell the MYSTERY, never the answer: "locks aren't interesting; a 2,700-year-old secret is." No mechanism/cutaway on the
+- Sell the MYSTERY, never the answer (no keys/locks/mechanisms; a bright unexplained glow worked best, Otto looking AT it): "locks aren't interesting; a 2,700-year-old secret is." No mechanism/cutaway on the
   thumbnail. Otto reacting to something hidden/glowing (awe, reaching for it), 2–3 huge words, dark vs glowing.
 - Only ONE public post per day; keep the next videos private (not unlisted) until their day (owner worries about bot flags).

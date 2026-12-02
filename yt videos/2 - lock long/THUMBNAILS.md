@@ -8,8 +8,7 @@ with a strong feeling; the picture asks, the title answers.
 
 | File | Idea | Text |
 |---|---|---|
-| thumbnail_A_secret (main).jpg | Night; a mysterious golden glow top-left with an ancient key hidden in the light; Otto looks up in awe, reaching for it (not touching) | 2,700-YEAR-OLD / SECRET |
-| thumbnail_B_guards_your_door.jpg | Same, the glow hides a keyhole | IT GUARDS / YOUR DOOR |
+| thumbnail_glow (main).jpg | Night; a really bright glowing light top-left (nothing inside it); Otto looks straight up at it, mouth open in awe, reaching for it | 2,000-YEAR-OLD / SECRET |
 
-Owner 2026-12-02: "locks aren't interesting; a 2,700-year-old secret is" → curiosity first: never show the answer (the lock
-mechanism) on the thumbnail. Upload A as main, B in Test & Compare. Earlier versions are in archive/yt-old-drafts/2 - lock long/.
+Owner 2026-12-02: no key (the audience doesn't know what it means), just a bright light; Otto must look AT it; the
+thumbnail says "2,000-year-old" (round, punchy), the video keeps the real 2,700. Earlier versions: archive/yt-old-drafts/2 - lock long/.
