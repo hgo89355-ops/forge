@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script src="../../../lib/components/guide2d.js"></script>
+<script src="../../../lib/components/history2d.js"></script>
+<script>
+const G = window.Guide2D, H = window.History2D, INK = '#121317';
+const T = (x, y, s, size, fill, extra = '') => `<text x="${x}" y="${y}" font-family="Inter, Arial" font-weight="900" font-size="${size}" fill="${fill}" stroke="${INK}" stroke-width="${size * 0.15}" paint-order="stroke" stroke-linejoin="round" ${extra}>${s}</text>`;
+const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+// a burglar at YOUR front door at night; blinding light pours out of the keyhole; he recoils in shock
+const KX = 905, KY = 330;
+let o = `<defs><radialGradient id="kh"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.15" stop-color="#FFF6D6"/><stop offset="0.45" stop-color="#FFC84A" stop-opacity="0.6"/><stop offset="1" stop-color="#FFC84A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="facelit" cx="0.7" cy="0.3"><stop offset="0" stop-color="#FFD36B" stop-opacity="0.5"/><stop offset="1" stop-color="#FFD36B" stop-opacity="0"/></radialGradient></defs>`;
+o += `<rect width="1280" height="720" fill="#141A33"/>`;
+for (let r = 0; r < 14; r++) for (let c = 0; c < 12; c++) o += `<rect x="${c * 120 - (r % 2) * 60}" y="${r * 55}" width="114" height="49" rx="3" fill="${['#2A2F4F', '#262B49', '#2E3456'][(r * 7 + c) % 3]}"/>`;   // brick wall
+o += `<rect x="700" y="20" width="420" height="720" fill="#0E2B22" stroke="${INK}" stroke-width="10"/><rect x="740" y="70" width="340" height="250" rx="8" fill="none" stroke="#0A1F18" stroke-width="12"/><rect x="740" y="380" width="340" height="300" rx="8" fill="none" stroke="#0A1F18" stroke-width="12"/>`;   // the front door
+o += `<circle cx="${KX}" cy="${KY - 20}" r="26" fill="#B98A2E" stroke="${INK}" stroke-width="6"/>`;
+for (let i = 0; i < 18; i++) { const a = Math.PI * (0.6 + 0.8 * i / 17) + 0.05 * hash(i); o += `<path d="M${KX},${KY} L${KX + Math.cos(a - 0.035) * 1500},${KY + Math.sin(a - 0.035) * 1500} L${KX + Math.cos(a + 0.035) * 1500},${KY + Math.sin(a + 0.035) * 1500}Z" fill="#FFE29A" opacity="${0.1 + 0.12 * hash(i * 3)}"/>`; }
+o += `<circle cx="${KX}" cy="${KY}" r="260" fill="url(#kh)"/>`;
+o += `<path d="M${KX - 14},${KY - 8} a14,14 0 1 1 28,0 l6,44 h-40z" fill="#FFFFFF" stroke="#FFF6D6" stroke-width="4"/>`;   // the keyhole, blazing
+// the burglar (Otto in a dark hoodie + beanie), big, recoiling, eyes wide, lit by the keyhole
+const p = { x: 0, y: 0, s: 1, dir: 1, face: 0.55, outfit: { tee: '#2B2D36', teeD: '#1C1E25', gear: false, phones: false, hair: 'short', hat: 'beanie', hatCol: '#1C1E25' },
+  expr: 'bugeyed', blink: 0, look: [1, -0.1], lean: -0.22, headTilt: 0.1, armR: { x: 120, y: -40, bend: -0.3 }, handR: 'open', armL: { x: 40, y: 30 }, handL: 'fist' };
+o += `<circle cx="460" cy="340" r="380" fill="url(#facelit)"/>`;
+o += `<g transform="translate(400 1260) scale(2.45)">${G.draw(p)}</g>`;
+o += `<path d="M640,250 L720,310 M600,190 L700,230" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.8"/>`;   // shock lines
+o += T(40, 120, 0, 74, '#FFFFFF').replace('>0<', '>2,000-YEAR-OLD<') + T(36, 240, 0, 132, '#FFD21F').replace('>0<', '>SECRET<');
+window.draw = () => { document.getElementById('s').innerHTML = o; };
+</script></body></html>
