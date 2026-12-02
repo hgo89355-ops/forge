@@ -259,3 +259,8 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Equations: in the Becker style, light blue, appear as things in the world when Otto interacts. Physics must be real
   (e.g. he pushes the cube → the cube pushes back → he falls over: "Oh my god, what just happened?").
 - Gus doesn't hold Otto back; Otto pushes Gus aside, walks up, sticks his hand in, and is sucked in instantly (no spin).
+
+## Thumbnails (owner 2026-12-02)
+- Sell the MYSTERY, never the answer: "locks aren't interesting; a 2,700-year-old secret is." No mechanism/cutaway on the
+  thumbnail. Otto reacting to something hidden/glowing (awe, reaching for it), 2–3 huge words, dark vs glowing.
+- Only ONE public post per day; keep the next videos private (not unlisted) until their day (owner worries about bot flags).

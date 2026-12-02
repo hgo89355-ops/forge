@@ -92,3 +92,8 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-02 (POSTED #1): Lock Short "Why a Burglar's Key Can't Open Your Door" uploaded unlisted 18:27 UTC (YouTube id i2PeBLTZJfA,
   category Education, not made for kids, no claims) and scheduled PUBLIC for 2026-12-03 1:00 am Riyadh (22:00 UTC) via
   YouTube's own scheduler. Related video → lock long once that is public.
+- 2026-12-02 (owner): post the lock LONG right after the lock Short (Shorts fade fast; the long must be out while the Short is
+  still getting views). Lock long uploaded PRIVATE (id 86haCgrJRZ0, title "This 2,700-Year-Old Secret Keeps You Safe Every
+  Night") → public 2026-12-04 1:00 am Riyadh. New order after that (one public post a day, 1:00 am Riyadh): Dec 5 AI IQ ·
+  Dec 6 unpickable clip (→ lock long) · Dec 7 escalator Short · Dec 8 How AI Works · Dec 9 airplane long · Dec 10 airplane
+  Short · Dec 11 heist clip (→ lock long) · Dec 12 master key (→ lock long) · Dec 13 next word · Dec 14 escalator long.

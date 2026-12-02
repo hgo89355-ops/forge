@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script src="../../../lib/components/guide2d.js"></script>
+<script src="../../../lib/components/history2d.js"></script>
+<script>
+const H = window.History2D, G = window.Guide2D, INK = '#121317';
+const T = (x, y, s, size, fill, extra = '') => `<text x="${x}" y="${y}" font-family="Inter, Arial" font-weight="900" font-size="${size}" fill="${fill}" stroke="${INK}" stroke-width="${size * 0.16}" paint-order="stroke" stroke-linejoin="round" ${extra}>${s}</text>`;
+const otto = (x, y, sc, pose) => `<g transform="translate(${x} ${y}) scale(${sc})">${G.draw(Object.assign({ x: 0, y: 0, s: 1, dir: 1, face: 0.6, outfit: { gear: true }, blink: 0, look: [1, 0] }, pose))}</g>`;
+// a modern pin-tumbler cylinder, cut open (flat, glossy): springs, red driver pins, blue key pins, gold plug, silver key
+function cylinder(x, y, s, opts = {}) {
+  const pins = opts.pins || [0.35, 0.7, 0.5, 0.85, 0.6], aligned = opts.aligned;
+  let o = `<g transform="translate(${x} ${y}) scale(${s})">`;
+  o += `<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D27A"/><stop offset="1" stop-color="#C9962E"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDF2"/><stop offset="1" stop-color="#9AA3AD"/></linearGradient><linearGradient id="red" x1="0" x2="1"><stop offset="0" stop-color="#E0393E"/><stop offset="0.45" stop-color="#FF6A6E"/><stop offset="1" stop-color="#B8262B"/></linearGradient><linearGradient id="blue" x1="0" x2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="0.45" stop-color="#5B8BFF"/><stop offset="1" stop-color="#1340C0"/></linearGradient></defs>`;
+  o += `<rect x="0" y="0" width="600" height="420" rx="26" fill="url(#steel)" stroke="${INK}" stroke-width="8"/>`;       // housing
+  o += `<rect x="20" y="230" width="560" height="170" rx="20" fill="url(#gold)" stroke="${INK}" stroke-width="7"/>`;     // plug
+  const shear = 230;
+  pins.forEach((h, i) => {
+    const cx = 80 + i * 110, kp = 60 + 80 * h, top = 40;
+    const kpTop = aligned ? shear : shear - (h - 0.45) * 150;
+    const dpTop = top + 60, dpBot = kpTop;
+    for (let k = 0; k < 6; k++) o += `<path d="M${cx - 26},${top + 6 + k * 9} L${cx + 26},${top + 10 + k * 9}" stroke="#6E7781" stroke-width="5"/>`;   // spring
+    o += `<rect x="${cx - 30}" y="${dpTop}" width="60" height="${dpBot - dpTop}" rx="10" fill="url(#red)" stroke="${INK}" stroke-width="6"/>`;
+    o += `<path d="M${cx - 30},${kpTop} L${cx + 30},${kpTop} L${cx + 30},${kpTop + kp} L${cx},${kpTop + kp + 26} L${cx - 30},${kpTop + kp}Z" fill="url(#blue)" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  });
+  if (aligned) o += `<path d="M10,${shear} L590,${shear}" stroke="#2BE07A" stroke-width="8" stroke-dasharray="26 12"/>`;
+  else o += `<path d="M10,${shear} L590,${shear}" stroke="#FF3B3B" stroke-width="7" stroke-dasharray="20 12"/>`;
+  return o + '</g>';
+}
+// the ancient Egyptian / Assyrian wooden pin lock: a wooden bolt with pegs dropping into holes, a big wooden key with pegs
+function woodLock(x, y, s) {
+  let o = `<g transform="translate(${x} ${y}) scale(${s})">`;
+  o += `<rect x="0" y="0" width="560" height="380" rx="16" fill="#8A5A34" stroke="${INK}" stroke-width="8"/>` + `<rect x="0" y="0" width="560" height="380" rx="16" fill="url(#grain)" opacity="0.25"/>`;
+  o += `<rect x="-60" y="200" width="680" height="90" rx="10" fill="#B07A45" stroke="${INK}" stroke-width="8"/>`;   // the bolt
+  for (let i = 0; i < 4; i++) { const cx = 140 + i * 100; o += `<rect x="${cx - 24}" y="${110 + (i % 2) * 10}" width="48" height="${120 - (i % 2) * 10}" rx="8" fill="#D9A866" stroke="${INK}" stroke-width="6"/>`; }   // wooden pegs (pins)
+  o += `<rect x="60" y="300" width="520" height="40" rx="10" fill="#6E4428" stroke="${INK}" stroke-width="7"/>`;   // the key slid in under
+  for (let i = 0; i < 4; i++) o += `<rect x="${126 + i * 100}" y="282" width="28" height="22" rx="4" fill="#6E4428" stroke="${INK}" stroke-width="5"/>`;
+  return o + '</g>';
+}
+const nightBg = `<defs><radialGradient id="bg" cx="0.65" cy="0.45" r="0.8"><stop offset="0" stop-color="#2B3366"/><stop offset="1" stop-color="#0B0E1E"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#FFE7A0" stop-opacity="0.75"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></radialGradient></defs><rect width="1280" height="720" fill="url(#bg)"/>`;
+const V = {
+  // A (main): the burglar can't beat it — Otto straining with a pick at a giant glowing cut-open lock; "2,700 YEARS"
+  A: nightBg + `<circle cx="880" cy="430" r="420" fill="url(#glow)"/>` + cylinder(560, 180, 1.18, { pins: [0.2, 0.8, 0.45, 0.95, 0.6] })
+     + otto(250, 690, 1.25, { expr: 'maxEffort', lean: 0.15, armR: { x: 140, y: -40, stretch: 1.5 }, handR: 'fist', armL: { x: 90, y: -10 }, handL: 'fist', crouch: 0.15 })
+     + `<path d="M440,455 L700,500" stroke="#C9CED6" stroke-width="10" stroke-linecap="round"/>`
+     + T(40, 170, 0, 128, '#FFD21F', 'transform="rotate(-4 40 170)"') .replace('>0<', '>2,700 YEARS<'),
+  // B: the same trick, 2,700 years apart — ancient wooden pin lock → arrow → your door's pin lock; "SAME TRICK"
+  B: `<rect width="1280" height="720" fill="#F2EFE8"/><rect x="0" y="0" width="640" height="720" fill="#E9D9BC"/>` + woodLock(60, 230, 0.95) + cylinder(700, 250, 0.88, { aligned: true })
+     + `<path d="M520,170 Q640,90 760,170" stroke="${INK}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M520,170 Q640,90 760,170" stroke="#FFD21F" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M745,135 L800,190 L725,200Z" fill="#FFD21F" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`
+     + T(70, 120, 0, 92, '#FFFFFF').replace('>0<', '>700 BC<') + T(860, 120, 0, 92, '#FFD21F').replace('>0<', '>TODAY<') + T(640, 690, 0, 104, '#FFFFFF', 'text-anchor="middle"').replace('>0<', '>SAME TRICK<'),
+  // C: the real 3D cutaway, huge (Jared-Owen style), Otto's shocked face at the edge; "YOUR DOOR"
+  C: `<rect width="1280" height="720" fill="#DDE3EA"/><image href="pins3d.png" x="-420" y="-40" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>`
+     + `<rect x="0" y="620" width="1280" height="100" fill="#D7DDE4"/>`
+     + otto(150, 900, 1.6, { expr: 'shocked', face: 0.5, armR: { x: 60, y: -150 }, handR: 'open', armL: { x: -40, y: 60 } })
+     + T(60, 130, 0, 120, '#FFD21F').replace('>0<', '>YOUR DOOR<'),
+};
+window.draw = (k) => { document.getElementById('s').innerHTML = V[k]; };
+</script></body></html>

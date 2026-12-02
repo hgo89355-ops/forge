@@ -15,12 +15,12 @@ How everyday machines really work, shown from the inside. New video every day.
 ```
 
 ## 2 - lock long
-- **Title:** The 2,700-Year-Old Trick That Keeps Burglars Out of Your House
+- **Title:** This 2,700-Year-Old Secret Keeps You Safe Every Night
 - **Type:** long
 - **Tags:** lock, history of locks, pin tumbler lock, Bramah lock, Linus Yale, how locks work, crown jewels heist, engineering explained
 - **Description:**
 ```
-In 1671 a thief walked out of the Tower of London with the Crown Jewels. Locks back then were a joke. This is the story of how we finally beat the burglars: the lock nobody could pick for 60 years, the man who picked it in 16 days, and the 2,700-year-old trick that is inside your front door right now.
+Every night, a 2,700-year-old secret stands between you and every burglar on your street. In 1671 a thief walked out of the Tower of London with the Crown Jewels. Locks back then were a joke. This is the story of how we finally beat the burglars: the lock nobody could pick for 60 years, the man who picked it in 16 days, and the 2,700-year-old trick that is inside your front door right now.
 
 Chapters:
 0:00 The Heist (1671)
