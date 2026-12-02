@@ -89,3 +89,6 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
   escalator Short, lock Short; week 2: airplane long (best long, 7/10) + airplane Short; lock long + its teasers after. 7 Shorts
   ready = ~2½ weeks at 3/week; build 3 more (How AI works, falling elevator, ChatGPT next word) before going daily.
 - 2026-11-30 late: two more Shorts ready for the owner's ✓ (11 AI works, 12 next word) → runway now 9 Shorts ≈ 3 weeks at 3/week.
+- 2026-12-02 (POSTED #1): Lock Short "Why a Burglar's Key Can't Open Your Door" uploaded unlisted 18:27 UTC (YouTube id i2PeBLTZJfA,
+  category Education, not made for kids, no claims) and scheduled PUBLIC for 2026-12-03 1:00 am Riyadh (22:00 UTC) via
+  YouTube's own scheduler. Related video → lock long once that is public.

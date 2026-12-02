@@ -21,6 +21,7 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
 ## Predictions to check (write the guess before posting, then the real number)
 | Video | Posted | Our guess (30 days) | Real (7 d / 30 d) | Stayed to watch | % viewed | Lesson |
 |---|---|---|---|---|---|---|
+| 1 Lock Short | 2026-12-03 1:00 am Riyadh (i2PeBLTZJfA) | 500–5K, best guess 1.5K (brand-new channel, 0 subs) | | | | |
 | 10 AI IQ Short | – | 3K–25K, best guess 8K | | | | |
 | 11 AI works Short | – | (guess on posting day) | | | | |
 

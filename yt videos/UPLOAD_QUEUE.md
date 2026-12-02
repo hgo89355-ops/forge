@@ -31,7 +31,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 4 | 9 - airplane long | | | | – |
 | 5 | 7 - airplane short | | | | 9 - airplane long |
 | 6 | 2 - lock long | | | | – |
-| 7 | 1 - lock short | | | | 2 - lock long |
+| 7 | 1 - lock short | scheduled (owner chose it as post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
 | 8 | 6 - lock clip unpickable | | | | 2 - lock long |
 | 9 | 12 - next word short | | | | – |
 | 10 | 4 - master key short | | | | 2 - lock long |
