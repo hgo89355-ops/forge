@@ -97,3 +97,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
   Night") → public 2026-12-04 1:00 am Riyadh. New order after that (one public post a day, 1:00 am Riyadh): Dec 5 AI IQ ·
   Dec 6 unpickable clip (→ lock long) · Dec 7 escalator Short · Dec 8 How AI Works · Dec 9 airplane long · Dec 10 airplane
   Short · Dec 11 heist clip (→ lock long) · Dec 12 master key (→ lock long) · Dec 13 next word · Dec 14 escalator long.
+- 2026-12-03 1:00 am Riyadh (22:00 UTC Dec 2): lock Short is PUBLIC ✅ (i2PeBLTZJfA, processed, not made for kids, no flags) — https://youtube.com/shorts/i2PeBLTZJfA
