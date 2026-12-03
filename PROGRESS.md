@@ -290,3 +290,5 @@
   docs/IDEAS_50.md: 6-format style mix (Teardown / Why-every-X-got-beaten / What-if / Genius invention / Scale / Rick vs the machine),
   reused-content safety rules, approval workflow (script + 3–4 frames → ✓ → build), 50 ideas + first 5 picks.
   NEXT: owner to name "this idea" (no link arrived) + pick ideas; write lock v2 script (theirs improved), voice, port all stations to v2 look, render.
+- 2026-12-03 late: owner asked for more scenes + smoother edges + no white background → rounder boxes (4 segments), bevelled mouldings,
+  brick wall, darker frame; 6 frames sent (anc/rom/lev/pt/mod wide/mod close). Small-channel research in docs/NICHE_PLAYBOOK.md.

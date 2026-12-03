@@ -157,3 +157,16 @@ Jared Owen: 4.45 M subscribers, 549 M lifetime views, 122 videos, **6.68 M views
 (old videos keep earning). vidIQ ad-revenue estimate (Education, US, long-form): **≈ $14k–$37k a month, middle ≈ $23k**
 (≈ $270k a year), ads only; sponsors and his Patreon come on top. Lesson: evergreen "how does X work" 3D videos keep
 paying for years.
+
+## Do tiny channels win in this niche? (2026-12-03, free YouTube API, 16 searches, 740 videos since Mar 2026)
+YES, for Shorts. Many 3D "how it works / what if" channels got 3–40M views within weeks of being created:
+- The Why Side: channel created Sep 26, lock Short (Nov 12) 19.96M. Median video 98K; 25 of 90 videos over 1M.
+- Discover Inside: created May 18, ATM Short (Jul 24) 40M.
+- Dig Deep 3D: created Nov 6, "How a Tree Becomes a Zombie-Proof Treehouse" (Nov 14) 12.6M, 10th video. Median 40K.
+- OutwardAnimates: created Oct 21, "What if you dropped 10kg of tungsten from space?" (Oct 22) 11M. Median 41K.
+- How Things Work: 7.8K subs, a 6.4M Short, BUT median 1.8K; 35 of 39 videos under 10K.
+- Robots Taught Me: 1.5K subs, 4.8M; median 1.5K. Curious Q: 1.9K subs, "What If Friction Disappeared" 3.1M.
+- mech minded: 12.9K subs, 5.4M. Mildly Elsewhere: created Sep 9, 47.6M top, median 192K.
+Lessons: subscribers don't matter, the topic + first 2 s do. Hits are rare for weak channels (1 in 30–40 videos),
+common for good ones (The Why Side, Mildly Elsewhere: 1 in 4). New format spotted: "How a ___ Becomes a ___" (a build/transformation).
+Many winners use AI-generated visuals (we don't; our hand-built look is a real difference).

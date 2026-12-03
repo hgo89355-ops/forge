@@ -105,7 +105,7 @@ const LockCopy = (function () {
       cobble: std(0xffffff, 0, 0.95, { map: stoneTex([8, 8]), bumpScale: 0.12 }),
       iron: std(0x4b4f55, 0.8, 0.5), keyIron: std(0x8c9299, 0.85, 0.38), ironDark: std(0x2f3237, 0.75, 0.55), ironCut: std(0x9aa0a8, 0.6, 0.45), stud: std(0x24262a, 0.85, 0.4),
       steel: std(0xc9d0d8, 1, 0.22), file: std(0x55595f, 0.9, 0.7),
-      georgian: paint(0x2f5a46), frameWhite: std(0xf1efe9, 0, 0.55), brick: std(0xffffff, 0, 0.9, { map: brickTex([3, 6]), bumpScale: 0.08 }),
+      georgian: paint(0x2f5a46), frameWhite: std(0xcfc9bd, 0, 0.6), brick: std(0xffffff, 0, 0.9, { map: brickTex([3, 6]), bumpScale: 0.08 }),
       brass: std(0xd9b061, 1, 0.26), brassDark: std(0xb48a3c, 1, 0.34), brassCut: std(0xe9cf8a, 0.5, 0.4), lever: std(0xc9a24b, 0.9, 0.3),
       det: std(0xc4572e, 0.6, 0.45), blocked: std(0xd8322f, 0.3, 0.4, { emissive: 0xd8322f, emissiveIntensity: 0.35 }),
       okGlow: std(0x2fb85f, 0.3, 0.4, { emissive: 0x2fb85f, emissiveIntensity: 0.35 }),
@@ -114,10 +114,10 @@ const LockCopy = (function () {
       navy: paint(0x16263f), navyCut: std(0x6d5a44, 0, 0.8), nickel: std(0xd9dde2, 1, 0.18), keyway: std(0x0d0d0d, 0, 0.9),
       shine: new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0, depthWrite: false }),
       lamp: std(0x2a2a2a, 0.7, 0.4), bulb: std(0xfff1c4, 0, 0.3, { emissive: 0xffd98a, emissiveIntensity: 1.2 }), step: std(0xb9b4aa, 0, 0.85),
-      wallGrey: std(0xd9d6d0, 0, 0.9), pickRed: std(0x7a140c, 0, 0.42, { clearcoat: 0.5, envMapIntensity: 0.4 }),
+      wallGrey: std(0xd9d6d0, 0, 0.9), brickWall: std(0xffffff, 0, 0.92, { map: brickTex([4.3, 2.75]), bumpScale: 0.12 }), pickRed: std(0x7a140c, 0, 0.42, { clearcoat: 0.5, envMapIntensity: 0.4 }),
     };
     const mesh = (g, m, parent, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; if (parent) parent.add(o); return o; };
-    const box = (w, h, d, m, p, x, y, z) => { const r = Math.min(0.14, Math.min(w, h, d) * 0.22); return mesh(r > 0.015 ? new EX.RoundedBoxGeometry(w, h, d, 2, r) : new THREE.BoxGeometry(w, h, d), m, p, x, y, z); };
+    const box = (w, h, d, m, p, x, y, z) => { const r = Math.min(0.32, Math.min(w, h, d) * 0.24); return mesh(r > 0.015 ? new EX.RoundedBoxGeometry(w, h, d, 4, r) : new THREE.BoxGeometry(w, h, d), m, p, x, y, z); };
     const cyl = (r, h, m, p, x, y, z, seg = 40) => mesh(new THREE.CylinderGeometry(r, r, h, seg), m, p, x, y, z);
     const cylZ = (r, h, m, p, x, y, z, seg = 40) => { const c = cyl(r, h, m, p, x, y, z, seg); c.rotation.x = Math.PI / 2; return c; };
     const lathe = (prof, m, p, x, y, z, seg = 64) => { const o = mesh(new THREE.LatheGeometry(prof.map(([r, zz]) => new THREE.Vector2(r, zz)), seg), m, p, x, y, z); o.rotation.x = Math.PI / 2; return o; };   // profile (radius, depth toward +z)
@@ -302,11 +302,14 @@ const LockCopy = (function () {
     {
       const g = S.mod = new THREE.Group(); scene.add(g);
       box(30, 66, 1.8, M.navy, g, 0, 0, -0.9);
-      const moulding = (x, y, w, h) => { const t = 1.0, d = 0.5; box(w, t, d, M.navy, g, x, y + h / 2, 0.15); box(w, t, d, M.navy, g, x, y - h / 2, 0.15); box(t, h, d, M.navy, g, x - w / 2, y, 0.15); box(t, h, d, M.navy, g, x + w / 2, y, 0.15);
+      const moulding = (x, y, w, h) => { const t = 1.0, o = new THREE.Shape(), a = w / 2, b = h / 2, c = 0.6;
+        o.moveTo(-a + c, -b); o.lineTo(a - c, -b); o.quadraticCurveTo(a, -b, a, -b + c); o.lineTo(a, b - c); o.quadraticCurveTo(a, b, a - c, b); o.lineTo(-a + c, b); o.quadraticCurveTo(-a, b, -a, b - c); o.lineTo(-a, -b + c); o.quadraticCurveTo(-a, -b, -a + c, -b);
+        const hp = new THREE.Path(); hp.moveTo(-a + t, -b + t); hp.lineTo(a - t, -b + t); hp.lineTo(a - t, b - t); hp.lineTo(-a + t, b - t); hp.lineTo(-a + t, -b + t); o.holes.push(hp);
+        const mg = new THREE.ExtrudeGeometry(o, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.3, bevelSegments: 5, curveSegments: 12 }); mesh(mg, M.navy, g, x, y, -0.05);
         box(w - 2.2, h - 2.2, 0.25, M.navy, g, x, y, 0.08); };
       [[-6.5, 18], [6.5, 18], [-6.5, -14], [6.5, -14]].forEach(([x, y]) => moulding(x, y, 10.5, 22));
-      box(3, 72, 3.4, M.frameWhite, g, -16.6, 2, -0.6); box(3, 72, 3.4, M.frameWhite, g, 16.6, 2, -0.6); box(36.2, 3, 3.4, M.frameWhite, g, 0, 36.5, -0.6);
-      box(160, 110, 2, M.wallGrey, g, 0, 12, -2.8);
+      box(2.2, 72, 3.0, M.frameWhite, g, -16.2, 2, -0.6); box(2.2, 72, 3.0, M.frameWhite, g, 16.2, 2, -0.6); box(34.6, 2.2, 3.0, M.frameWhite, g, 0, 36.1, -0.6);
+      box(160, 110, 2, M.brickWall, g, 0, 12, -2.8);
       box(44, 3, 10, M.step, g, 0, -34.5, 3); box(200, 2, 80, M.step, g, 0, -37, 0);
       const L = new THREE.Group(); g.add(L); L.position.set(10.5, 2, 0);
       lathe([[0, 0], [1.75, 0], [1.78, 0.12], [1.7, 0.26], [1.5, 0.36], [1.32, 0.42], [1.28, 0.55], [1.18, 0.62], [1.05, 0.66], [1.0, 0.8], [0.92, 0.9], [0.86, 0.93], [0, 0.95]], M.brass, L, 0, 0, 0);
