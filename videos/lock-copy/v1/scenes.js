@@ -234,6 +234,7 @@ const LockCopy = (function () {
       const g = S.table = new THREE.Group(); scene.add(g);
       box(60, 1.2, 30, M.tableWood, g, 0, -8.2, 0); box(58, 0.3, 28, M.cloth, g, 0, -7.45, 0);
       box(50, 60, 1, std(0x6b1f24, 0, 0.9), g, 0, 18, -16);              // red exhibition drape behind
+      box(160, 1, 120, M.tableWood, g, 0, -30, 0); box(160, 70, 1, std(0x6b1f24, 0, 0.9), g, 0, 5, -40);   // hall floor + far drape
       box(16, 2, 4, M.tableWood, g, -1.2, -6.4, -1.5);                    // lock stand
       const w = new THREE.Group(); g.add(w); w.position.set(7.5, -5.2, 6); w.rotation.x = -0.9; g.userData.watch = w;
       cylZ(3.0, 0.9, M.gold, w, 0, 0, 0, 48); const f = mesh(new THREE.CircleGeometry(2.7, 48), M.face, w, 0, 0, 0.47); f.castShadow = false;

@@ -35,6 +35,9 @@ FOR EACH VIDEO, WRITE:
    thumbnail shows.
 9. Top 5 comments by likes: what people praise, ask or complain about.
 
+SPECIAL: for WcBvwH7xYCw (the lock video) describe EVERY shot in order with its start time: what object, camera
+angle, camera move, background/setting, colors, and what moves. I want to rebuild it shot by shot.
+
 VIDEOS
 
 SHORTS (big hit vs flop from the same channel, so we can see the difference):
