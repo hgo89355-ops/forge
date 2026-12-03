@@ -1,0 +1,198 @@
+[
+{
+"id": "a1",
+"say": "For thousands of years, thieves beat every lock we built.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.35
+},
+{
+"id": "a2",
+"say": "The first was a wooden bolt, with loose pins that dropped in and jammed it.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.2
+},
+{
+"id": "a3",
+"say": "A key with pegs lifted them out.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.2
+},
+{
+"id": "a4",
+"say": "But any stick that shoved every pin all the way up, worked too.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.35
+},
+{
+"id": "b1",
+"say": "So the Romans used iron, and hid a maze of walls inside.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.15
+},
+{
+"id": "b2",
+"say": "Only a matching key could turn.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.25
+},
+{
+"id": "b3",
+"say": "But file most of the key away, and it slips past every wall.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.2
+},
+{
+"id": "b4",
+"say": "One skeleton key. Every door.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.35
+},
+{
+"id": "c1",
+"say": "So in seventeen seventy-eight, a locksmith added levers.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.15
+},
+{
+"id": "c2",
+"say": "Each had to be lifted to an exact height.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.15
+},
+{
+"id": "c3",
+"say": "Too low, blocked.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.1
+},
+{
+"id": "c4",
+"say": "Too high, blocked.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.25
+},
+{
+"id": "c5",
+"say": "But a patient thief could feel each lever settle into place.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.3
+},
+{
+"id": "d1",
+"say": "So Chubb built a trap.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.15
+},
+{
+"id": "d2",
+"say": "Lift one lever too far, and the lock jams itself shut.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.2
+},
+{
+"id": "d3",
+"say": "Thirty years, unbeaten.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.3
+},
+{
+"id": "d4",
+"say": "Then an American named Hobbs opened it in twenty-five minutes.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.4
+},
+{
+"id": "e1",
+"say": "So a father and son named Yale went back to the very first lock.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.1
+},
+{
+"id": "e2",
+"say": "But they cut every pin in two.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.25
+},
+{
+"id": "e3",
+"say": "Now every cut has to stop on exactly the same line.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.15
+},
+{
+"id": "e4",
+"say": "Too low, blocked.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.1
+},
+{
+"id": "e5",
+"say": "Too high, blocked.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.2
+},
+{
+"id": "e6",
+"say": "Only one key lines them all up, and the cylinder turns.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.3
+},
+{
+"id": "f1",
+"say": "They shrank it into brass, with a flat key for your pocket.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.15
+},
+{
+"id": "f2",
+"say": "It's on your front door right now.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.4
+},
+{
+"id": "f3",
+"say": "And yes, it can be beaten too.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.25
+},
+{
+"id": "f4",
+"say": "The lock was never built to be unbeatable.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.15
+},
+{
+"id": "f5",
+"say": "Just to take longer than a thief can afford to wait.",
+"voice": "am_fenrir",
+"speed": 0.95,
+"gap": 0.5
+}
+]
