@@ -306,3 +306,4 @@
   unlist the first lock Short after v2 posts, owner records own voice for the backlog. Waiting: owner ✓ + voice decision.
 - 2026-12-03 (late): lock v2 re-rendered and sent (lock_v2_1.1x.mp4, 66 s). Changes: pauses in "Too low… stuck. Too high… stuck.", new ending "It was just meant to send him to another house.", punch-in cuts and drift. Then mix at 1.1× → lock_v2_1.1x.mp4 → owner ✓. Voice is still Kokoro (placeholder).
 - Next: owner ✓ on lock v2; pick a better voice (ViewMax voice test, or ElevenLabs after Dec 18); watch the pick-a-lock Short (ArS, credits matiri3d) once the owner attaches the file or OKs the copy. "Our guy vs the machine" format dropped from plan (owner: stay 3D).
+- Voice: owner chose ViewMax "Everygen" voice, but ViewMax credits = 0. Revoice lock v2 with it when credits return (or use ElevenLabs after Dec 18). Never buy credits without the owner's OK.
