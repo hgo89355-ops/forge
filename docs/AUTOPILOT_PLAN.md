@@ -44,3 +44,5 @@ re-uploads, mass posting, misleading titles/thumbnails.
   They were created WITHOUT connectors (this tool can't attach them) → the owner must add **Composio** and **vidIQ** to both
   in claude.ai → scheduled tasks, or they can't upload. Route tested 2026-12-01: file → vidIQ storage (tools/vidiq_push.sh)
   → Composio workbench s3key ✓ (final YouTube upload not yet tried: waiting for the owner).
+- **2026-12-03 lesson:** Composio's YouTube API quota ran out (quotaExceeded). Schedule every video with YouTube's own scheduler
+  at upload time (private + publishAt) instead of a later flip, and keep Composio calls to the upload itself.

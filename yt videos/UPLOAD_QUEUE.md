@@ -30,7 +30,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 3 | 11 - ai works short | | | | – |
 | 4 | 9 - airplane long | | | | – |
 | 5 | 7 - airplane short | | | | 9 - airplane long |
-| 6 | 2 - lock long | private, goes PUBLIC 2026-12-04 1:00 am (owner: right after the lock Short) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
+| 6 | 2 - lock long | scheduled on YouTube (publishAt 2026-12-03 22:00 UTC = Dec 4 1:00 am Riyadh) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
 | 8 | 6 - lock clip unpickable | | | | 2 - lock long |
 | 9 | 12 - next word short | | | | – |
