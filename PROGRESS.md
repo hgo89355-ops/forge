@@ -297,3 +297,7 @@
   BACKLOG PLAN (owner, 2026-12-03): before grade 11 (months away) build a big backlog of Shorts for grades 11–12. Posting = upload
   private + publishAt (YouTube's own scheduler; no daily bot). Related video can't be set by API → link in description; owner/Chrome
   sets it in Studio monthly. After the first batch is uploaded: create a weekly check task (queue full? analytics notes).
+- 2026-12-03 ~17:00: lock v2 RENDERED (videos/lock-copy/v2/lock_v2.mp4, 70.3 s) and sent for owner ✓ (style check, not scheduled).
+  Draft scripts sent for ✓: videos/bolt-short (#27; owner to OK the Potters Bar hook) and videos/plane-door-short (#19).
+  Some facts in both were checked only via search snippets (sites blocked) → recheck before publishing.
+  NEXT: owner ✓ on lock v2 → upload private + publishAt (backlog); build bolt/plane once scripts are ✓.

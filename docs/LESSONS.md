@@ -293,3 +293,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-03: realism in Three.js: RoundedBoxGeometry + LatheGeometry + RoomEnvironment reflections + window-light spot + BokehPass DOF +
   grain/vignette. SAO made white halos (keep 0). Paint envMapIntensity >0.3 washes navy into pale blue; keep ~0.22, window ~45.
   Translating a rotated group along z pushes tools INTO the door — slide an inner child group instead.
+- 2026-12-03: realistic v2 render ≈ 1.1 s/frame with 4 SEPARATE browsers (one per worker); one shared browser used ~1 core only.
+  70 s Short = ~40 min. Night scenes need the env-map dimmed (RoomEnvironment lights everything) + exposure 0.45 + a warm torch spot.
+  Cinematic crowd = blurred SVG silhouettes in the foreground (3D toy figures looked like bowling pins).
