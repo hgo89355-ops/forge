@@ -296,3 +296,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-03: realistic v2 render ≈ 1.1 s/frame with 4 SEPARATE browsers (one per worker); one shared browser used ~1 core only.
   70 s Short = ~40 min. Night scenes need the env-map dimmed (RoomEnvironment lights everything) + exposure 0.45 + a warm torch spot.
   Cinematic crowd = blurred SVG silhouettes in the foreground (3D toy figures looked like bowling pins).
+- 2026-12-03: YouTube Data API research (16 searches × 100 units + details) used up the SAME daily quota as uploads →
+  keep research and upload days separate. ElevenLabs free = 10k chars/month (~9 Shorts), resets Dec 18 → owner's own voice is the real fix.

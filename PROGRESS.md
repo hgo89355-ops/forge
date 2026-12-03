@@ -301,3 +301,6 @@
   Draft scripts sent for ✓: videos/bolt-short (#27; owner to OK the Potters Bar hook) and videos/plane-door-short (#19).
   Some facts in both were checked only via search snippets (sites blocked) → recheck before publishing.
   NEXT: owner ✓ on lock v2 → upload private + publishAt (backlog); build bolt/plane once scripts are ✓.
+- 2026-12-03 ~19:00: lock v2 final = lock_v2_1.1x.mp4 (63.6 s, owner's new ending line, 1.1× speed). Remix table (theirs vs ours) in
+  videos/lock-copy/v2/REMIX_TABLE.md. Recommended to owner: lead with the new realistic style, hold the old white-background Shorts,
+  unlist the first lock Short after v2 posts, owner records own voice for the backlog. Waiting: owner ✓ + voice decision.
