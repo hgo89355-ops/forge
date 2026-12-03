@@ -299,3 +299,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-03: YouTube Data API research (16 searches × 100 units + details) used up the SAME daily quota as uploads →
   keep research and upload days separate. ElevenLabs free = 10k chars/month (~9 Shorts), resets Dec 18 → owner's own voice is the real fix.
 - 2026-12-03 lock v2: owner felt it "doesn't move enough". Fix: a punch-in camera cut halfway through every shot longer than 3.6 s, plus a small handheld drift. Pauses inside a line work best as separate TTS lines ("Too low," / "stuck.") with 0.3–0.5 s gaps.
+- OWNER RULE (2026-12-03): when the owner drops a video link, watch it with the /watch-video skill, NEVER with vidIQ. youtube.com is blocked here; yt-dlp works in the Composio workbench (no ffmpeg there: you get separate video + audio files), but copying them into this container was refused by the safety check, so ask the owner to attach the file or approve the copy.
