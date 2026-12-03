@@ -1,6 +1,11 @@
 # Progress
 
 ## Now
+- **2026-12-03 evening: lock "why" Short v1 RENDERED** → "yt videos/13 - lock why short/" (78.9 s at 1.05×), sent to owner
+  for ✓ (style check, never published without ✓). Also wrote docs/VIDEO_SYSTEM.md v0 (topic gate, script beats, visual
+  playbook, long-form spine) + docs/CHROME_RESEARCH_PROMPT.md (owner runs it in the Claude Chrome extension; 23 videos,
+  no vidIQ credits). Advice given: keep posting the finished Shorts 1/day; hold escalator/airplane topics for 3D remakes.
+  Next: owner ✓ on the Short; owner pastes the Chrome report → finalize VIDEO_SYSTEM v1.
 - **2026-12-03 afternoon: lock "why" Short v1 (videos/lock-why/v1, ~79 s)** — owner asked to remake the lock video in The Why
   Side's format: realistic 3D lock models (wooden 2,700-year-old pin lock, iron warded lock + skeleton key, Bramah's slider
   lock + his toilet, shop window sign, Hobbs picking it, modern pin lock), our own script + Otto & Gus burglar ending. Voice:

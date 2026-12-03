@@ -286,3 +286,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-03: Blender 5.0.1 installs as a Python module here (pip install bpy in a python3.11 venv, ~1 GB at /home/user/bpy-venv) but Cycles on 4 CPU cores = 46 s per 1080×1920 frame (32 samples) → not usable for daily Shorts. Three.js studio scenes render ~0.5 s/frame through Playwright.
 - 2026-12-03: free YouTube research works through Composio's YouTube Data API (own account quota): YOUTUBE_SEARCH_YOU_TUBE (100 units, filters: short, viewCount, publishedAfter) + YOUTUBE_GET_VIDEO_DETAILS_BATCH (1 unit/50 videos) + YOUTUBE_LIST_CHANNEL_VIDEOS in the remote workbench. Avoid GETANYAPI_* tools (they bill the Composio wallet = money). yt-dlp is bot-blocked there and youtube.com is blocked here.
 - 2026-12-03: History2DB.porchSize(1080, 1920) renders the 2D porch scenes natively in 9:16; a piecewise time map (short line times → long line times) reuses a long's 2D scene in a Short with new line timings.
+- 2026-12-03: lock-why Short (2,485 frames, 2 WebGL canvases + SVG) rendered in 765 s with 4 workers (~0.33 s/frame) — Three.js
+  "studio cutaway" Shorts are cheap enough for daily output. Mix: lock-long/v3/make_video.sh then tools/speed.sh 1.05.
+- 2026-12-03: hits vs flops on the SAME 3D channels (same look) differ 100–1000× → topic + first 2 s decide, not the visuals.
+  Free YouTube Data API via Composio workbench gives top/flop per channel in one call (no vidIQ credits).
