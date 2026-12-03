@@ -3,16 +3,6 @@
  "pnl": -59.2,
  "trades": 9,
  "wins": 3,
- "last_day": "2026-12-01",
- "today": [
-  {
-   "date": "2026-12-01",
-   "bought": "10:00",
-   "buy_price": 666.1,
-   "sold": "11:00",
-   "sell_price": 666.89,
-   "ret_pct": 0.109,
-   "why": "fell below band/VWAP"
-  }
- ]
+ "last_day": "2026-12-02",
+ "today": []
 }
