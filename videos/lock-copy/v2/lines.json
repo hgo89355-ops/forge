@@ -127,7 +127,14 @@
  },
  {
   "id": "f3",
-  "say": "Because a lock was never meant to stop every thief. Just to make him try the next house.",
+  "say": "Because a lock was never meant to stop a thief.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.6
+ },
+ {
+  "id": "f4",
+  "say": "Just to send him to the next house.",
   "voice": "am_fenrir",
   "speed": 1.0,
   "gap": 0.3

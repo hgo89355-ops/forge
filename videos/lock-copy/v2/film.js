@@ -20,7 +20,7 @@
     ['table', L0('d3') - 0.05], ['hobbs', L0('d4') - 0.05], ['anc4', L0('e1') - 0.1], ['pt1', L0('e2') - 0.05],
     ['mod2', L0('f1') - 0.1], ['mod3', L0('f2') - 0.05], ['mod4', L0('f3') - 0.05],
   ];
-  const END = L1('f3') + 0.7;
+  const END = L1('f4') + 0.7;
   const shotAt = (t) => { let k = 0; for (let i = 0; i < SH.length; i++) if (t >= SH[i][1]) k = i; return [SH[k][0], SH[k][1], k + 1 < SH.length ? SH[k + 1][1] : END]; };
   const NIGHT = 0x0d1422;
   const wob = (t, a) => [Math.sin(t * 2.3) * a, Math.sin(t * 1.7 + 1) * a * 0.7];   // hand-held torch wobble
@@ -116,8 +116,8 @@
         const pk = sm(seg(t, s0, s0 + 0.6)), tw = sm(seg(t, s0, s0 + 0.4)), w = wob(t, 0.35);
         return { show: ['mod'], cam: cam([10.5, 2, 0, 18, 28, 8], [10.5, 1.5, 0, 14, 22, 6], u), mod: { pick: pk, tw, jig: Math.sin(t * 17) * sm(seg(t, s0 + 0.7, s0 + 1.0)) }, dusk: 1, sky: NIGHT, torch: [10.5 + w[0], 2 + w[1], 0], aperture: 0.0002 };
       }
-      case 'mod4': {   // never meant to stop every thief … make him try the next house: the pick slides out, the torch beam leaves
-        const out = 1 - sm(seg(t, s0 + 0.8, s0 + 1.6)), tx = lerp(10.5, 40, sm(seg(t, A('f3', 'next') - 0.4, s1))), w = wob(t, 0.35);
+      case 'mod4': {   // never meant to stop a thief … (pause) just to send him to the next house: the pick slides out, the torch beam leaves
+        const out = 1 - sm(seg(t, s0 + 0.8, s0 + 1.6)), tx = lerp(10.5, 40, sm(seg(t, A('f4', 'next') - 0.4, s1))), w = wob(t, 0.35);
         return { show: ['mod'], cam: cam([10.5, 1.5, 0, 20, 18, 6], [8, 3, 0, 110, 8, 3], seg(t, s0 + 0.3, s1)), mod: { pick: out, tw: out, jig: Math.sin(t * 9) * out * 0.5 }, dusk: 1, sky: NIGHT, torch: [tx + w[0], 2 + w[1], 0, lerp(85, 35, seg(t, s0 + 0.3, s1))] };
       }
     }

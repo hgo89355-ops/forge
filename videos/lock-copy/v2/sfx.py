@@ -4,7 +4,7 @@ import json, re, numpy as np, soundfile as sf
 SR = 48000
 T = json.load(open('audio/lines_timing.json'))
 W = json.loads(re.search(r'window\.LW_WORDS=(\[.*?\]);', open('words.js').read(), re.S).group(1))
-END = T['f3'][1] + 0.7
+END = T['f4'][1] + 0.7
 out = np.zeros(int(SR * (END + 1))); rng = np.random.default_rng(7)
 src = open('../../lock-long/v3/sfx_long.py').read()
 exec(src[src.index('def t_(d)'):src.index('# ---------- shot cuts')])
@@ -64,7 +64,7 @@ add(ting(1800), at('e2', 'line') - 0.1, 0.4); tm = at('e2', 'miss'); add(scrape(
 s = L0('f1') - 0.1; add(scrape(0.4, 1.1), s + 0.05, 0.6); add(click_big(), s + 1.0, 1.0)
 s = L0('f2') - 0.05; night(s, END, 0.25); add(scrape(0.4, 1.4), s + 0.05, 0.5)
 for k in range(8): add(metal_tick(3000 + 300 * (k % 4), 0.04), s + 0.7 + k * 0.2, 0.35)
-add(scrape(0.5, 1.0), L0('f3') + 0.8, 0.45)
+add(scrape(0.5, 1.0), L0('f3') + 0.8, 0.45); add(wood(0.4), L0('f4') + 0.6, 0.25)
 out = out / max(1e-6, np.abs(out).max()) * 0.8
 sf.write('audio/sfx.wav', out.astype(np.float32), SR)
 # quiet warm pad: slow minor chords, soft attack, low-passed
