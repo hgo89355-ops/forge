@@ -101,3 +101,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-03 1:00 am Riyadh (22:00 UTC Dec 2): lock Short is PUBLIC ✅ (i2PeBLTZJfA, processed, not made for kids, no flags) — https://youtube.com/shorts/i2PeBLTZJfA
 - 2026-12-03 evening: lock "why" Short v1 (3D-first) rendered → owner ✓ needed before scheduling. Plan unchanged otherwise;
   escalator/airplane Shorts are candidates for 3D remakes (owner to decide whether to hold them).
+- 2026-12-03 night: style mix decided in docs/IDEAS_50.md — test 2 of each of 6 formats over 2–3 weeks, drop formats that flop twice.

@@ -285,3 +285,8 @@
 - 2026-12-01: hook test v6: Gus slams the door the second they're in, camera whip-pans to the portal; sound lowered (−20 LUFS).
 - 2026-12-02: FIRST POST scheduled (lock Short, i2PeBLTZJfA, public 1:00 am Riyadh Dec 3). Route that worked end-to-end: vidiq_video_upload(localFile)+tools/vidiq_push.sh → Composio workbench upload_local_file → YOUTUBE_MULTIPART_UPLOAD_VIDEO (account youtube_tiff-allie, unlisted) → vidiq_update_video(private+publishAt, 5 credits). vidIQ credits left: 9.
 - 2026-12-03: lock long (86haCgrJRZ0) put on YouTube's own scheduler → public Dec 4 1:00 am Riyadh (Composio quota exhausted, so the planned flip could have failed). Owner saw it 'private' and thought it was a mistake — it was deliberately private until its day.
+- 2026-12-03 late: lock copy v1 (their exact script, blocky) sent as a reference only (NEVER publish). Lock v2 realistic engine works
+  (videos/lock-copy/v2: ES-module Three.js, rounded edges, turned brass, window light, depth of field, grain); proof frames sent.
+  docs/IDEAS_50.md: 6-format style mix (Teardown / Why-every-X-got-beaten / What-if / Genius invention / Scale / Rick vs the machine),
+  reused-content safety rules, approval workflow (script + 3–4 frames → ✓ → build), 50 ideas + first 5 picks.
+  NEXT: owner to name "this idea" (no link arrived) + pick ideas; write lock v2 script (theirs improved), voice, port all stations to v2 look, render.

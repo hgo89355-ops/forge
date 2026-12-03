@@ -290,3 +290,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   "studio cutaway" Shorts are cheap enough for daily output. Mix: lock-long/v3/make_video.sh then tools/speed.sh 1.05.
 - 2026-12-03: hits vs flops on the SAME 3D channels (same look) differ 100–1000× → topic + first 2 s decide, not the visuals.
   Free YouTube Data API via Composio workbench gives top/flop per channel in one call (no vidIQ credits).
+- 2026-12-03: realism in Three.js: RoundedBoxGeometry + LatheGeometry + RoomEnvironment reflections + window-light spot + BokehPass DOF +
+  grain/vignette. SAO made white halos (keep 0). Paint envMapIntensity >0.3 washes navy into pale blue; keep ~0.22, window ~45.
+  Translating a rotated group along z pushes tools INTO the door — slide an inner child group instead.
