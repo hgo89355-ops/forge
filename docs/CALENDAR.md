@@ -103,3 +103,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
   escalator/airplane Shorts are candidates for 3D remakes (owner to decide whether to hold them).
 - 2026-12-03 night: style mix decided in docs/IDEAS_50.md — test 2 of each of 6 formats over 2–3 weeks, drop formats that flop twice.
 - 2026-12-03 evening: lock v2 (realistic, our script) awaiting ✓; backlog plan for grades 11–12 in docs/BACKLOG_PLAN.md.
+- 2026-12-03 22:00 UTC (Dec 4 1:00 am Riyadh): lock long PUBLIC (86haCgrJRZ0, "This 2,700-Year-Old Secret Keeps You Safe Every Night"), confirmed via oEmbed at 22:15. Owner to set the lock Short (i2PeBLTZJfA) Related video → this video, and check the glow thumbnail is on.
