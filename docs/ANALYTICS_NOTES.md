@@ -28,3 +28,9 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
 ## Entries (newest at the bottom)
 - 2026-12-01: channel connected, 0 videos. Nothing to read yet. First read ≈ 3 days after the first posts: stayed-to-watch for
   every Short + the retention curve of the most-viewed one.
+- 2026-12-03 (owner read Studio, ~1 day after posting): lock Short = 2 views; Shorts feed: 1 view, 100% swiped away;
+  one view from YouTube search (maybe the owner). YouTube Analytics API had no rows yet (it lags ~48 h).
+  Reading: this is NOT enough data to judge the hook (1 feed view). The real problem = YouTube barely tested it in the feed
+  (normal for a brand-new channel's first Short: tiny seed tests, often 24–72 h before the first real push).
+  Actions: don't delete/re-upload; keep the daily schedule; next Shorts open on motion/danger in frame 1 (docs/HOOK_AUDIT.md);
+  test one Short uploaded by hand in YouTube Studio to rule out any API-upload doubt; re-read numbers on Dec 5.
