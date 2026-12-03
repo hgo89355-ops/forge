@@ -14,7 +14,7 @@
 | **W** | **"What if…?"**: one wild situation, the physics answers it | Molli Kroni (16M) | Short 30–45 s | A real machine as the star, not a person getting hurt |
 | **G** | **Genius invention / inside a thing**: one clever hidden trick | Infinite Desk (28M), Discover Inside (ATM, 40M) | Short 25–40 s | Cutaway plus a "you never noticed" hook |
 | **S** | **Scale and danger**: giant or secret places | Tekto Explains (bunker, 19.7M) | Short or long | Accurate numbers on screen and a size comparison with our guy |
-| **R** | **Rick vs the machine**: our guy tries to cheat a machine and the machine wins | Nobody (this is our own) | Short 30–45 s | 100% ours: the character's deadpan, his fail, and the real reason it failed |
+| ~~R~~ (dropped 2026-12-03, owner: stay 3D) | **Rick vs the machine**: our guy tries to cheat a machine and the machine wins | Nobody (this is our own) | Short 30–45 s | 100% ours: the character's deadpan, his fail, and the real reason it failed |
 
 Test plan: over the next 2–3 weeks, post at least 2 of each format. After each one is 7 days old, check views, % watched and swipe-away rate (see docs/ANALYTICS_NOTES.md). If a format is weak twice in a row, drop it. If a format wins, give it half the slots.
 

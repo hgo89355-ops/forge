@@ -304,4 +304,5 @@
 - 2026-12-03 ~19:00: lock v2 final = lock_v2_1.1x.mp4 (63.6 s, owner's new ending line, 1.1× speed). Remix table (theirs vs ours) in
   videos/lock-copy/v2/REMIX_TABLE.md. Recommended to owner: lead with the new realistic style, hold the old white-background Shorts,
   unlist the first lock Short after v2 posts, owner records own voice for the backlog. Waiting: owner ✓ + voice decision.
-- 2026-12-03 (late): lock v2 re-render running. Changes: pauses in "Too low… stuck. Too high… stuck.", new ending "It was just meant to send him to another house.", punch-in cuts and drift. Then mix at 1.1× → lock_v2_1.1x.mp4 → owner ✓. Voice is still Kokoro (placeholder).
+- 2026-12-03 (late): lock v2 re-rendered and sent (lock_v2_1.1x.mp4, 66 s). Changes: pauses in "Too low… stuck. Too high… stuck.", new ending "It was just meant to send him to another house.", punch-in cuts and drift. Then mix at 1.1× → lock_v2_1.1x.mp4 → owner ✓. Voice is still Kokoro (placeholder).
+- Next: owner ✓ on lock v2; pick a better voice (ViewMax voice test, or ElevenLabs after Dec 18); watch the pick-a-lock Short (ArS, credits matiri3d) once the owner attaches the file or OKs the copy. "Our guy vs the machine" format dropped from plan (owner: stay 3D).
