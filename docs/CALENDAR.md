@@ -1,6 +1,7 @@
 # Calendar
 
 ## Posted
+- 2026-12-03: built lock "why" Short v1 (The Why Side format, 3D-first) — waiting for the owner's ✓ before it is scheduled.
 _Nothing posted yet._ Lock Short v7 (3D stickman) is waiting for the owner's ✓ — not scheduled. Prediction: 2K–10K views
 in 30 days most likely (videos/lock-short/deliver/VIEW_PREDICTION.md). Needs a new title (copycat already uses ours).
 

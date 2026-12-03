@@ -1,6 +1,12 @@
 # Progress
 
 ## Now
+- **2026-12-03 afternoon: lock "why" Short v1 (videos/lock-why/v1, ~79 s)** — owner asked to remake the lock video in The Why
+  Side's format: realistic 3D lock models (wooden 2,700-year-old pin lock, iron warded lock + skeleton key, Bramah's slider
+  lock + his toilet, shop window sign, Hobbs picking it, modern pin lock), our own script + Otto & Gus burglar ending. Voice:
+  old Liam lines + 4 new vidIQ lines (14 credits; vidIQ now 5 left, ElevenLabs 21 chars). Research: docs/COMPETITORS_3D.md
+  (Molli Kroni, Tekto Explains, Infinite Desk, Discover Inside…). Blender is free and runs here but 46 s/frame on CPU → stay
+  on Three.js. Next: owner ✓ on the Short + decide "switch all Shorts to 3D-first explainers" (recommended).
 - **2026-11-30 ~00:50 (owner, before sleeping): silences.** Airplane long v13 (2:08): the 1.5 s pause after "120 feet" is gone,
   every line gap ≤ 0.3 s (except the asked-for pause before "Hold that thought"), silences inside lines squeezed, ending 0.3 s
   after the last word; the only silence > 0.4 s left is the asked-for one. Escalator long v10: the 1 s silent end cut to 0.35 s.
