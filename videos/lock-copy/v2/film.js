@@ -16,13 +16,14 @@
   const SH = [
     ['hook', 0], ['whip', L0('h2') - 0.05], ['anc1', L0('a1') - 0.1], ['anc2', L0('a2') - 0.1],
     ['rom1', L0('b1') - 0.1], ['rom2', L0('b2') - 0.05], ['street', L0('b3') - 0.05],
-    ['lev1', L0('c1') - 0.1], ['lev2', L0('c2') - 0.05], ['lev3', L0('c3') - 0.05], ['dock', L0('d1') - 0.1], ['lev4', L0('d2') - 0.05],
+    ['lev1', L0('c1') - 0.1], ['lev2', L0('c2a') - 0.05], ['lev3', L0('c3') - 0.05], ['dock', L0('d1') - 0.1], ['lev4', L0('d2') - 0.05],
     ['table', L0('d3') - 0.05], ['hobbs', L0('d4') - 0.05], ['anc4', L0('e1') - 0.1], ['pt1', L0('e2') - 0.05],
     ['mod2', L0('f1') - 0.1], ['mod3', L0('f2') - 0.05], ['mod4', L0('f3') - 0.05],
   ];
   const END = L1('f4') + 0.7;
   const shotAt = (t) => { let k = 0; for (let i = 0; i < SH.length; i++) if (t >= SH[i][1]) k = i; return [SH[k][0], SH[k][1], k + 1 < SH.length ? SH[k + 1][1] : END]; };
   const NIGHT = 0x0d1422;
+  const NOPUNCH = ['hook', 'whip', 'street', 'dock', 'mod2', 'mod4', 'table', 'lev3'];
   const wob = (t, a) => [Math.sin(t * 2.3) * a, Math.sin(t * 1.7 + 1) * a * 0.7];   // hand-held torch wobble
 
   function state(t) {
@@ -67,7 +68,7 @@
         return { show: ['lev', 'levDoor'], cam: cam([-1, -0.5, 0, 64, -8, 4], [-1, -0.3, 0, 38, 8, 4], u), lev: { keyIn: sm(seg(t, tk - 0.2, tk + 0.5)), lift: NEED.map((n) => n * l) }, window: 45 };
       }
       case 'lev2': {   // too low → stuck; too high → stuck
-        const tl = A('c2', 'low'), th = A('c2', 'high');
+        const tl = L0('c2b') - 0.1, th = L0('c2d') - 0.1;   // the block lands on each "stuck" (after the pause)
         if (t < th - 0.15) { const h = [0.7, 0.55 * sm(seg(t, tl - 0.15, tl + 0.2)), 1.0], jig = t > tl + 0.3 ? 0.28 * Math.max(0, Math.sin((t - tl - 0.3) * 22)) * (1 - sm(seg(t, tl + 0.7, th - 0.15))) : 0;
           return { show: ['lev', 'levDoor'], cam: cam([-1, -0.3, 0, 36, 10, 4], [-0.5, -0.3, 0, 33, 14, 4], u), lev: { keyIn: 1, lift: h, jiggle: -jig, flag: [0, t > tl + 0.2 ? 'blocked' : 0, 0] }, window: 45 }; }
         const h = [0.7, lerp(0.55, 2.0, sm(seg(t, th - 0.15, th + 0.2))), 1.0], jig = t > th + 0.3 ? 0.28 * Math.max(0, Math.sin((t - th - 0.3) * 22)) : 0;
@@ -116,8 +117,8 @@
         const pk = sm(seg(t, s0, s0 + 0.6)), tw = sm(seg(t, s0, s0 + 0.4)), w = wob(t, 0.35);
         return { show: ['mod'], cam: cam([10.5, 2, 0, 18, 28, 8], [10.5, 1.5, 0, 14, 22, 6], u), mod: { pick: pk, tw, jig: Math.sin(t * 17) * sm(seg(t, s0 + 0.7, s0 + 1.0)) }, dusk: 1, sky: NIGHT, torch: [10.5 + w[0], 2 + w[1], 0], aperture: 0.0002 };
       }
-      case 'mod4': {   // never meant to stop a thief … (pause) just to send him to the next house: the pick slides out, the torch beam leaves
-        const out = 1 - sm(seg(t, s0 + 0.8, s0 + 1.6)), tx = lerp(10.5, 40, sm(seg(t, A('f4', 'next') - 0.4, s1))), w = wob(t, 0.35);
+      case 'mod4': {   // never meant to stop a thief … (pause) it was just meant to send him to another house: the pick slides out, the torch beam leaves
+        const out = 1 - sm(seg(t, s0 + 0.8, s0 + 1.6)), tx = lerp(10.5, 40, sm(seg(t, A('f4', 'another') - 0.4, s1))), w = wob(t, 0.35);
         return { show: ['mod'], cam: cam([10.5, 1.5, 0, 20, 18, 6], [8, 3, 0, 110, 8, 3], seg(t, s0 + 0.3, s1)), mod: { pick: out, tw: out, jig: Math.sin(t * 9) * out * 0.5 }, dusk: 1, sky: NIGHT, torch: [tx + w[0], 2 + w[1], 0, lerp(85, 35, seg(t, s0 + 0.3, s1))] };
       }
     }
@@ -148,12 +149,16 @@
       fill="#fff" stroke="rgba(0,0,0,0.55)" stroke-width="7" paint-order="stroke" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,0.45))">${txt}</text></g>`;
   }
   window.renderAt = (t) => {
-    const st = state(t); LC.draw(st);
+    const st = state(t); { const [n, s0, s1] = shotAt(t), m = (s0 + s1) / 2;
+      if (s1 - s0 > 3.6 && !NOPUNCH.includes(n) && t >= m) st.cam = [st.cam[0], st.cam[1], st.cam[2], st.cam[3] * 0.78, st.cam[4] + 13, st.cam[5] + 3];
+      const d = st.cam[3] * 0.006; st.cam = [st.cam[0] + Math.sin(t * 0.9) * d, st.cam[1] + Math.sin(t * 0.7 + 1.3) * d * 0.7, st.cam[2], st.cam[3], st.cam[4] + Math.sin(t * 0.5) * 0.6, st.cam[5]]; }
+    LC.draw(st);
     let ov = '';
     { const [n, s0] = shotAt(t); if (n === 'hobbs') ov += crowd(t, s0); }
     ov += captions(t);
-    const k = SH.findIndex((s) => Math.abs(t - s[1]) < 0.1 && s[1] > 0);   // quick white flash on hard cuts (theirs cut hard; keep subtle)
-    if (k >= 0) ov += `<rect width="1080" height="1920" fill="#fff" opacity="${0.18 * (1 - Math.abs(t - SH[k][1]) / 0.1)}"/>`;
+    const CUTS = SH.map((x) => x[1]).concat(SH.map((x, i) => { const s1 = i + 1 < SH.length ? SH[i + 1][1] : END; return s1 - x[1] > 3.6 && !NOPUNCH.includes(x[0]) ? (x[1] + s1) / 2 : -9; }));
+    const k = CUTS.findIndex((c) => Math.abs(t - c) < 0.1 && c > 0);   // quick white flash on hard cuts (theirs cut hard; keep subtle)
+    if (k >= 0) ov += `<rect width="1080" height="1920" fill="#fff" opacity="${0.18 * (1 - Math.abs(t - CUTS[k]) / 0.1)}"/>`;
     ov += `<rect width="1080" height="1920" fill="#000" opacity="${sm(seg(t, END - 0.35, END))}"/>`;
     svg.innerHTML = ov;
   };

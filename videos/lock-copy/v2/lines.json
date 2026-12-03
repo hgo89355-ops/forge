@@ -56,11 +56,32 @@
   "gap": 0.15
  },
  {
-  "id": "c2",
-  "say": "Too low, stuck. Too high, stuck.",
+  "id": "c2a",
+  "say": "Too low,",
   "voice": "am_fenrir",
   "speed": 1.0,
-  "gap": 0.2
+  "gap": 0.5
+ },
+ {
+  "id": "c2b",
+  "say": "stuck.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.3
+ },
+ {
+  "id": "c2c",
+  "say": "Too high,",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.5
+ },
+ {
+  "id": "c2d",
+  "say": "stuck.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
  },
  {
   "id": "c3",
@@ -134,7 +155,7 @@
  },
  {
   "id": "f4",
-  "say": "Just to send him to the next house.",
+  "say": "It was just meant to send him to another house.",
   "voice": "am_fenrir",
   "speed": 1.0,
   "gap": 0.3

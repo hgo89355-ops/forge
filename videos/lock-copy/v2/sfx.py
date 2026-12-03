@@ -13,7 +13,7 @@ def at(line, word):
         if re.sub(r'[^a-z0-9]', '', w['t'].lower()).startswith(word): return w['s']
     return T[line][0]
 L0 = lambda i: T[i][0]; L1 = lambda i: T[i][1]
-cuts = [L0('h2') - .05, L0('a1') - .1, L0('a2') - .1, L0('b1') - .1, L0('b2') - .05, L0('b3') - .05, L0('c1') - .1, L0('c2') - .05, L0('c3') - .05,
+cuts = [L0('h2') - .05, L0('a1') - .1, L0('a2') - .1, L0('b1') - .1, L0('b2') - .05, L0('b3') - .05, L0('c1') - .1, L0('c2a') - .05, L0('c3') - .05,
         L0('d1') - .1, L0('d2') - .05, L0('d3') - .05, L0('d4') - .05, L0('e1') - .1, L0('e2') - .05, L0('f1') - .1, L0('f2') - .05, L0('f3') - .05]
 for c in cuts: add(whoosh(0.3), c - 0.15, 0.3)
 def night(a, b, g):   # soft low wind for night shots
@@ -40,7 +40,7 @@ s = L0('b3') - 0.05
 for i in range(5): add(click_big(), s + 0.35 + i * 0.36, 0.5); add(wood(0.5), s + 0.6 + i * 0.36, 0.35)
 # Barron's levers
 tk = at('c1', 'levers'); add(scrape(0.4, 1.0), tk - 0.2, 0.5); te = at('c1', 'exact'); [add(metal_tick(2000 - 200 * i, 0.09), te - 0.2 + i * 0.25, 0.6) for i in range(3)]
-for tt in (at('c2', 'low'), at('c2', 'high')): add(metal_tick(1600, 0.1), tt, 0.5); add(clack(), tt + 0.3, 0.7)
+for tt in (L0('c2b') - 0.1, L0('c2d') - 0.1): add(metal_tick(1600, 0.1), tt, 0.5); add(clack(), tt + 0.3, 0.7)
 s = L0('c3') - 0.05; d = L0('d1') - 0.1 - s
 for i in range(3): add(metal_tick(2600, 0.06), s + (i + 0.6) * d / 3.2, 0.5); add(metal_tick(3400, 0.05), s + (i + 0.95) * d / 3.2, 0.7)
 # dockyard at night: wind, key, gate creak

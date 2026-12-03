@@ -11,7 +11,7 @@
 | | But file most of the key away, and it slips past every wall. | Thieves filed a key down to the bone, and it slipped past every wall. |
 | | One skeleton key. Every door. | One skeleton key. Door after door. |
 | **3. Levers** | So in 1778, a locksmith added levers. / Each had to be lifted to an exact height. | In 1778, Robert Barron added levers that had to rise to one exact height. |
-| | Too low, blocked. Too high, blocked. | Too low, stuck. Too high, stuck. |
+| | Too low, blocked. Too high, blocked. | Too low, (pause) stuck. Too high, (pause) stuck. |
 | | But a patient thief could feel each lever settle into place. | But a patient thief could feel each one click. |
 | **4. Chubb** | *(not in theirs)* | Then thieves robbed a navy dockyard with fake keys. |
 | | So Chubb built a trap. / Lift one lever too far, and the lock jams itself shut. | So Jeremiah Chubb added a trap. Push one lever too far, and the lock jams itself. |
@@ -22,7 +22,7 @@
 | **6. Ending** | They shrank it into brass, with a flat key for your pocket. | *(cut: slow)* |
 | | It's on your front door right now. | That's the lock on your front door right now. |
 | | And yes, it can be beaten too. | And a skilled picker can still open it. |
-| | The lock was never built to be unbeatable. / Just to take longer than a thief can afford to wait. | Because a lock was never meant to stop a thief. *(pause)* Just to send him to the next house. |
+| | The lock was never built to be unbeatable. / Just to take longer than a thief can afford to wait. | Because a lock was never meant to stop a thief. *(pause)* It was just meant to send him to another house. |
 
 Same story, same order, same rhythm ("too low / too high", the "so… but…" chain).
 Lines that are still very close to theirs (the owner may want them reworded more): the wooden-bolt line, the Romans line, and "too low, stuck / too high, stuck".
