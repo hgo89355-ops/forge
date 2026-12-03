@@ -292,3 +292,8 @@
   NEXT: owner to name "this idea" (no link arrived) + pick ideas; write lock v2 script (theirs improved), voice, port all stations to v2 look, render.
 - 2026-12-03 late: owner asked for more scenes + smoother edges + no white background → rounder boxes (4 segments), bevelled mouldings,
   brick wall, darker frame; 6 frames sent (anc/rom/lev/pt/mod wide/mod close). Small-channel research in docs/NICHE_PLAYBOOK.md.
+- 2026-12-03 night: OWNER DECISIONS (delegated "you can make it"): lock v2 script as written (SCRIPT.md), NO cartoon cameo, title
+  "The 2,700-Year War Between Locks and Thieves". Still a style-check: send render for ✓ before scheduling.
+  BACKLOG PLAN (owner, 2026-12-03): before grade 11 (months away) build a big backlog of Shorts for grades 11–12. Posting = upload
+  private + publishAt (YouTube's own scheduler; no daily bot). Related video can't be set by API → link in description; owner/Chrome
+  sets it in Studio monthly. After the first batch is uploaded: create a weekly check task (queue full? analytics notes).

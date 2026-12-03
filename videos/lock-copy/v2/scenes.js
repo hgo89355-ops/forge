@@ -258,9 +258,9 @@ const LockCopy = (function () {
     {
       const g = S.table = new THREE.Group(); scene.add(g);
       box(60, 1.2, 30, M.tableWood, g, 0, -8.2, 0); box(58, 0.3, 28, M.cloth, g, 0, -7.45, 0);
-      box(50, 60, 1, std(0x6b1f24, 0, 0.9), g, 0, 18, -16);              // red exhibition drape behind
+      box(50, 60, 1, std(0x6b1f24, 0, 0.9), g, 0, 18, -39);              // red exhibition drape behind
       box(160, 1, 120, M.tableWood, g, 0, -30, 0); box(160, 70, 1, std(0x6b1f24, 0, 0.9), g, 0, 5, -40);   // hall floor + far drape
-      box(16, 2, 4, M.tableWood, g, -1.2, -6.4, -1.5);                    // lock stand
+      box(16, 2, 4, M.tableWood, g, -1.2, -6.4, -1.5); box(58.6, 21, 0.4, M.cloth, g, 0, -18.4, 14.2);                    // lock stand
       const w = new THREE.Group(); g.add(w); w.position.set(7.5, -5.2, 6); w.rotation.x = -0.9; g.userData.watch = w;
       cylZ(3.0, 0.9, M.gold, w, 0, 0, 0, 48); const f = mesh(new THREE.CircleGeometry(2.7, 48), M.face, w, 0, 0, 0.47); f.castShadow = false;
       mesh(new THREE.TorusGeometry(0.7, 0.18, 10, 24), M.gold, w, 0, 3.75, 0); cyl(0.35, 0.7, M.gold, w, 0, 3.1, 0, 16);
@@ -330,6 +330,38 @@ const LockCopy = (function () {
       box(0.1, 0.12, 1.0, M.steel, tw, 0, -0.5, 0.5); box(0.1, 3.6, 0.12, M.steel, tw, 0, -2.3, 1.0);
       const lamp = new THREE.Group(); g.add(lamp); lamp.position.set(23, 20, 0); box(1.4, 3, 1.4, M.lamp, lamp, 0, 0, 0); box(2.6, 4.2, 2.6, M.bulb, lamp, 0, 3.4, 0); box(3.0, 0.4, 3.0, M.lamp, lamp, 0, 5.7, 0);
     }
+    // =============== CROWD (1851 witnesses) — dark figures behind the display table, out of focus
+    {
+      const g = S.table, cr = new THREE.Group(); g.add(cr); g.userData.crowd = cr; const r = rng(77);
+      const coat = [std(0x1d2230, 0, 0.85), std(0x2b211b, 0, 0.85), std(0x23262a, 0, 0.85)], skin = std(0x2e2421, 0, 0.8), hat = std(0x111114, 0, 0.6);
+      for (let i = 0; i < 11; i++) {
+        const f = new THREE.Group(); cr.add(f); const x = -30 + i * 6 + (r() - 0.5) * 2.5, z = -24 - (i % 3) * 5 - r() * 2, hgt = 0.9 + r() * 0.2;
+        f.position.set(x, -30, z); f.scale.setScalar(hgt);
+        mesh(new THREE.CapsuleGeometry(4.2, 20, 6, 16), coat[i % 3], f, 0, 16, 0); mesh(new THREE.SphereGeometry(2.6, 20, 14), skin, f, 0, 31, 0.3);
+        if (i % 3 !== 1) { cyl(2.4, 0.4, hat, f, 0, 33.2, 0.3, 20); cyl(1.8, 4.2, hat, f, 0, 35.4, 0.3, 20); }
+      }
+    }
+    // =============== DOCK: navy dockyard at night — quay wall, big plank gates with iron bands, lamp, ship masts, water
+    {
+      const g = S.dock = new THREE.Group(); scene.add(g); const u = g.userData;
+      box(240, 60, 6, M.stone, g, 0, 10, -8);                                   // dockyard wall
+      box(240, 4, 10, M.stone, g, 0, 42, -8);
+      [-1, 1].forEach((sd) => {
+        const hinge = new THREE.Group(); g.add(hinge); hinge.position.set(sd * 22, 0, -4.5); const leaf = new THREE.Group(); hinge.add(leaf);
+        for (let k = 0; k < 6; k++) box(7.1, 46, 2.2, M.oak, leaf, -sd * (3.6 + k * 7.2), 3, 0);
+        [-14, 6, 22].forEach((y) => box(43, 1.6, 0.6, M.ironDark, leaf, -sd * 21.6, y, 1.4));
+        u[sd < 0 ? 'gL' : 'gR'] = hinge;
+      });
+      const box2 = makeWard(u.gR.children[0]); box2.position.set(-4, 2, 1.6); box2.scale.setScalar(0.55); u.glock = box2;
+      box(400, 2, 160, M.cobble, g, 0, -21, 40);                               // quay
+      const water = mesh(new THREE.PlaneGeometry(600, 300), std(0x0c1a26, 0.2, 0.15, { envMapIntensity: 0.6 }), g, 0, -24, 200); water.rotation.x = -Math.PI / 2;
+      const post = new THREE.Group(); g.add(post); post.position.set(28, -20, 10); cyl(0.7, 34, M.lamp, post, 0, 17, 0, 12);
+      box(3.4, 5, 3.4, M.bulb, post, 0, 36, 0); box(4.2, 0.6, 4.2, M.lamp, post, 0, 38.8, 0);
+      const pl = new THREE.PointLight(0xffc77a, 0, 120, 1.6); post.add(pl); pl.position.set(0, 35, 3); u.lampLight = pl;
+      [-60, -20, 30].forEach((x, i) => cyl(0.8, 95 + i * 10, std(0x1a140f, 0, 0.9), g, x, 30, -60, 10));   // masts behind the wall
+      box(150, 1, 1, std(0x1a140f, 0, 0.9), g, -15, 62, -60);
+    }
+    const torch = new THREE.SpotLight(0xfff0d6, 0, 0, 0.16, 0.55, 0); scene.add(torch); scene.add(torch.target);
     const setCam = (tx, ty, tz, d0, az, el) => { const d = d0 * DK, a = (az * Math.PI) / 180, e = (el * Math.PI) / 180; camera.position.set(tx + d * Math.sin(a) * Math.cos(e), ty + d * Math.sin(e), tz + d * Math.cos(a) * Math.cos(e)); camera.lookAt(tx, ty, tz); camera.updateMatrixWorld(); };
     const v = new THREE.Vector3();
     const project = (x, y, z, obj) => { v.set(x, y, z); if (obj) obj.localToWorld(v); v.project(camera); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
@@ -338,10 +370,12 @@ const LockCopy = (function () {
       for (let i = 0; i < top.length - 1; i++) { const [x0, y0] = top[i], [x1, y1] = top[i + 1]; if (x >= x0 && x <= x1) return x1 === x0 ? Math.max(y0, y1) : lerp(y0, y1, (x - x0) / (x1 - x0)); }
       return -99; };
 
+    let lastDay = -1; const envDim = (day) => { if (Math.abs(day - lastDay) < 0.01) return; lastDay = day;
+      scene.traverse((o) => { if (!o.material) return; const m = o.material; if (m.userData.env0 == null) m.userData.env0 = m.envMapIntensity == null ? 1 : m.envMapIntensity; m.envMapIntensity = m.userData.env0 * (1 - 0.92 * day); }); };
     function draw(st) {
       Object.keys(S).forEach((k) => { S[k].visible = !!(st.show || []).includes(k); });
       scene.background.set(st.sky || 0xb9cde3);
-      const day = st.dusk || 0; renderer.toneMappingExposure = lerp(1.0, 0.55, day); sun.intensity = lerp(2.5, 0.35, day); hemi.intensity = lerp(0.6, 0.25, day); M.bulb.emissiveIntensity = lerp(1.2, 3.0, day);
+      const day = st.dusk || 0; renderer.toneMappingExposure = lerp(1.0, 0.45, day); sun.intensity = lerp(2.5, 0.1, day); hemi.intensity = lerp(0.6, 0.05, day); envDim(day); M.bulb.emissiveIntensity = lerp(1.2, 3.0, day);
       if (st.anc) {   // {keyIn, lift, slide, stick, stickIn, stickLift, drop (0 = resting), split 0..1, splitMat}
         const g = S.anc, u = g.userData, a = st.anc;
         const slide = -5 * (a.slide || 0); u.bolt.position.x = slide;
@@ -401,9 +435,13 @@ const LockCopy = (function () {
         u.pick.visible = (m.pick || 0) > 0.001; u.pick.position.set(0.05, 0.05 + (m.jig || 0) * 0.06, 0.95); u.pickIn.position.z = lerp(8, -1.0, m.pick || 0); u.pick.rotation.set(0.12 + (m.jig || 0) * 0.02, 1.05, 0);
         u.tw.visible = (m.tw || 0) > 0.001; u.tw.position.z = 0.95 + lerp(5, -0.9, m.tw || 0); u.tw.rotation.set(0, 0, 0.55 + 0.04 * (m.tw || 0));
       }
+      S.table.userData.crowd.visible = !!(st.table && st.table.crowd);
+      if (st.dock) { const u = S.dock.userData, d = st.dock; u.gL.rotation.y = -1.1 * (d.open || 0); u.gR.rotation.y = 1.1 * (d.open || 0); u.lampLight.intensity = d.lamp == null ? 3000 : d.lamp;
+        const L = u.glock.userData; L.key.visible = (d.keyIn || 0) > 0.001; L.key.position.z = lerp(14, 0, d.keyIn || 0); L.key.rotation.z = -(d.turn || 0) * Math.PI / 180; L.bolt.position.x = 3.2 * clamp01((d.turn || 0) / 300); }
       Object.values(S).forEach((o) => { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); });
       if (st.place) Object.entries(st.place).forEach(([k, p]) => { S[k].position.set(p[0] || 0, p[1] || 0, p[2] || 0); S[k].rotation.set(p[4] || 0, p[3] || 0, 0); S[k].scale.setScalar(p[5] == null ? 1 : p[5]); });
       const c = st.cam; setCam(...c); win.intensity = st.window != null ? st.window : 0; if (win.intensity) { win.position.set(c[0] - 60, c[1] + 45, c[2] + 70); win.target.position.set(c[0] - 2, c[1] + 2, 0); } sun.target.position.set(c[0], c[1], c[2]); sun.position.set(c[0] - 60, c[1] + 80, c[2] + 90);
+      if (st.torch) { const T = st.torch; torch.intensity = T[3] == null ? 85 : T[3]; torch.position.set(camera.position.x + 6, camera.position.y + 4, camera.position.z); torch.target.position.set(T[0], T[1], T[2]); } else torch.intensity = 0;
       bokeh.uniforms.focus.value = c[3] * DK * (st.focusK || 1); bokeh.uniforms.aperture.value = st.aperture != null ? st.aperture : 0.00012;
       sao.params.saoIntensity = st.ao != null ? st.ao : 0.0; grade.uniforms.seed.value = (st.seed || 0) % 97;
       composer.render();
