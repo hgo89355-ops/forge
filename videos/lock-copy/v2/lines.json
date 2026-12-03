@@ -1,0 +1,135 @@
+[
+ {
+  "id": "h1",
+  "say": "Every lock ever built has been beaten.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.3
+ },
+ {
+  "id": "h2",
+  "say": "And every time, locksmiths fought back.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "a1",
+  "say": "The first was a wooden bolt, with pins that dropped in and locked it.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "a2",
+  "say": "A key with pegs pushed them out... but so did any stick.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "b1",
+  "say": "So the Romans built them from iron, with a maze of walls inside.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "b2",
+  "say": "Thieves filed a key down to the bone, and it slipped past every wall.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "b3",
+  "say": "One skeleton key. Door after door.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "c1",
+  "say": "In seventeen seventy-eight, Robert Barron added levers that had to rise to one exact height.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "c2",
+  "say": "Too low, stuck. Too high, stuck.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.2
+ },
+ {
+  "id": "c3",
+  "say": "But a patient thief could feel each one click.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "d1",
+  "say": "Then thieves robbed a navy dockyard with fake keys.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "d2",
+  "say": "So Jeremiah Chubb added a trap. Push one lever too far, and the lock jams itself.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.2
+ },
+ {
+  "id": "d3",
+  "say": "Thirty-three years, unbeaten.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.2
+ },
+ {
+  "id": "d4",
+  "say": "Until eighteen fifty-one, when an American named Hobbs opened it in front of witnesses, in twenty-five minutes.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "e1",
+  "say": "So the Yales, a father and son, went back to that first wooden lock, and split every pin in two.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "e2",
+  "say": "Now every split has to land on one thin line. Miss by a hair, and it won't turn.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "f1",
+  "say": "That's the lock on your front door right now.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.2
+ },
+ {
+  "id": "f2",
+  "say": "And a skilled picker can still open it.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.25
+ },
+ {
+  "id": "f3",
+  "say": "Because a lock was never meant to stop every thief. Just to make him try the next house.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.3
+ }
+]
