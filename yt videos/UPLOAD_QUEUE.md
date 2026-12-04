@@ -26,7 +26,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | # | Folder | Status | Video ID | Public (Riyadh) | Related video to set |
 |---|---|---|---|---|---|
 | 1 | 10 - ai iq short | next | | | – |
-| 2 | 3 - escalator short | | | | – |
+| 2 | 3 - escalator short | next (owner uploads by hand in Studio, 2026-12-04) | | | – |
 | 3 | 11 - ai works short | | | | – |
 | 4 | 9 - airplane long | | | | – |
 | 5 | 7 - airplane short | | | | 9 - airplane long |
