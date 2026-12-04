@@ -1,98 +1,115 @@
 {
- "run_time_utc": "2026-12-03 00:42",
+ "run_time_utc": "2026-12-04 00:42",
  "paper_start": "2026-10-26",
- "last_stock_candle": "2026-12-02",
- "last_crypto_candle": "2026-12-02",
+ "last_stock_candle": "2026-12-03",
+ "last_crypto_candle": "2026-12-03",
  "markets_missing": [],
  "setups": {
   "main": {
-   "account_value": 10074.29,
-   "total_profit": 74.29,
-   "total_return_pct": 0.74,
-   "last_day": "2026-12-02",
-   "last_day_pnl": 72.16,
-   "main_bucket": 6946.19,
+   "account_value": 10038.14,
+   "total_profit": 38.14,
+   "total_return_pct": 0.38,
+   "last_day": "2026-12-03",
+   "last_day_pnl": -36.15,
+   "main_bucket": 6910.04,
    "high_reward_bucket": 3128.11,
    "worst_drop_pct": -4.4,
-   "open_trades": 12,
+   "open_trades": 13,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "XLU",
+     "symbol": "IBM",
      "strategy": "Turtle breakout",
-     "quantity": 1.620006,
-     "stop_loss": 43.9033,
-     "take_profit": 50.4671
-    },
-    {
-     "status": "SELL AT NEXT OPEN",
-     "symbol": "PEP",
-     "strategy": "Triple MA",
-     "quantity": 0.388319,
-     "stop_loss": "",
-     "take_profit": ""
+     "quantity": 0.072182,
+     "stop_loss": 266.4449,
+     "take_profit": 356.9208
     }
    ],
-   "closed_trades_total": 29,
+   "closed_trades_total": 30,
    "wins": 6,
-   "closed_last_day": [],
-   "left_on_table_total": 968.65,
+   "closed_last_day": [
+    {
+     "symbol": "PEP",
+     "engine": "Triple MA",
+     "reason": "signal",
+     "pnl_usd": -1.84
+    }
+   ],
+   "left_on_table_total": 970.42,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "bought": [
      {
-      "symbol": "HON",
+      "symbol": "XLU",
       "strategy": "Turtle breakout",
-      "price": 234.0438,
-      "value_usd": 216.77
+      "price": 44.4044,
+      "value_usd": 72.56
      }
     ],
-    "sold": [],
+    "sold": [
+     {
+      "symbol": "PEP",
+      "strategy": "Triple MA",
+      "reason": "signal",
+      "pnl_usd": -1.84,
+      "left_on_table_usd": 1.77
+     }
+    ],
     "profit_from_winners": 0,
-    "loss_from_losers": 0,
-    "left_on_table": 0
+    "loss_from_losers": -1.84,
+    "left_on_table": 1.77
    }
   },
   "setup5": {
-   "account_value": 9827.46,
-   "total_profit": -172.54,
-   "total_return_pct": -1.73,
-   "last_day": "2026-12-02",
-   "last_day_pnl": 64.93,
-   "main_bucket": 6726.09,
+   "account_value": 9845.72,
+   "total_profit": -154.28,
+   "total_return_pct": -1.54,
+   "last_day": "2026-12-03",
+   "last_day_pnl": 18.22,
+   "main_bucket": 6744.34,
    "high_reward_bucket": 3101.38,
    "worst_drop_pct": -6.63,
-   "open_trades": 16,
+   "open_trades": 15,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "TMO",
-     "strategy": "PB rest",
-     "quantity": 0.092332,
-     "stop_loss": 682.4083,
-     "take_profit": 903.4169
+     "symbol": "CSCO",
+     "strategy": "Triple MA",
+     "quantity": 0.166914,
+     "stop_loss": 96.7544,
+     "take_profit": ""
+    },
+    {
+     "status": "SELL AT NEXT OPEN",
+     "symbol": "AAPL",
+     "strategy": "Triple MA",
+     "quantity": 1.169664,
+     "stop_loss": "",
+     "take_profit": ""
+    },
+    {
+     "status": "SELL AT NEXT OPEN",
+     "symbol": "LINK-USD",
+     "strategy": "X RSI2 momentum",
+     "quantity": 4.663491,
+     "stop_loss": "",
+     "take_profit": ""
     }
    ],
    "closed_trades_total": 38,
    "wins": 3,
    "closed_last_day": [],
-   "left_on_table_total": 1339.66,
+   "left_on_table_total": 1339.65,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "bought": [
      {
-      "symbol": "TSLA",
-      "strategy": "Triple MA",
-      "price": 420.3099,
-      "value_usd": 492.69
-     },
-     {
-      "symbol": "HON",
-      "strategy": "Triple MA",
-      "price": 234.0438,
-      "value_usd": 38.25
+      "symbol": "TMO",
+      "strategy": "PB rest",
+      "price": 697.3667,
+      "value_usd": 64.6
      }
     ],
     "sold": [],
@@ -103,28 +120,37 @@
   }
  },
  "data_ok": true,
- "expected_stock_candle": "2026-12-02",
+ "expected_stock_candle": "2026-12-03",
  "records": {
-  "date": "2026-12-02",
-  "markets_recorded": 359,
-  "signals_today": 22,
-  "bot_signals": 12,
-  "shadow_signals": 10,
+  "date": "2026-12-03",
+  "markets_recorded": 363,
+  "signals_today": 25,
+  "bot_signals": 10,
+  "shadow_signals": 15,
   "alerts": [
-   "Unusual move: APE -21.5% (5.3x its normal daily move)",
-   "Volume spike: APE traded 93.5x its usual volume (-21.5%)",
-   "Volume spike: ANIME traded 11.5x its usual volume (-0.0%)",
-   "Volume spike: xyz:XBI traded 10.9x its usual volume (+2.1%)",
-   "Volume spike: STBL traded 9.5x its usual volume (-0.9%)",
-   "Volume spike: para:SMCI traded 8.8x its usual volume (+0.8%)",
-   "Volume spike: para:NET traded 8.7x its usual volume (-0.3%)",
-   "Volume spike: xyz:AMZN traded 6.7x its usual volume (-0.4%)",
-   "Volume spike: xyz:TWST traded 6.6x its usual volume (+2.0%)",
-   "Volume spike: FOGO traded 5.3x its usual volume (+3.7%)",
-   "Volume spike: para:CRDO traded 4.5x its usual volume (+4.7%)",
-   "Signal skipped: TMO (Pullback in trend); its outcome will be tracked",
-   "Signal skipped: DIS (Squeeze breakout); its outcome will be tracked",
-   "Signal skipped: XLU (TU rest); its outcome will be tracked"
+   "Unusual move: para:BTCD -3.1% (9.5x its normal daily move)",
+   "Unusual move: mkts:BVIV +35.9% (8.2x its normal daily move)",
+   "Unusual move: xyz:IBM +9.1% (5.8x its normal daily move)",
+   "Unusual move: ALGO +18.4% (5.2x its normal daily move)",
+   "Unusual move: BTC -10.3% (5.2x its normal daily move)",
+   "Unusual move: xyz:STRC -3.6% (4.6x its normal daily move)",
+   "Unusual move: xyz:MINIMAX +33.0% (4.6x its normal daily move)",
+   "Unusual move: xyz:QNT +28.7% (4.5x its normal daily move)",
+   "Unusual move: xyz:CRWD +15.4% (4.2x its normal daily move)",
+   "Unusual move: para:CRWD +15.1% (4.2x its normal daily move)",
+   "Volume spike: xyz:NET traded 50.5x its usual volume (+13.9%)",
+   "Volume spike: STRK traded 42.4x its usual volume (+37.2%)",
+   "Volume spike: ALGO traded 20.7x its usual volume (+18.4%)",
+   "Volume spike: xyz:QNT traded 12.7x its usual volume (+28.7%)",
+   "Volume spike: FIL traded 8.6x its usual volume (-2.6%)",
+   "Volume spike: io:IONQ traded 7.4x its usual volume (+20.1%)",
+   "Volume spike: para:NET traded 7.4x its usual volume (+13.0%)",
+   "Volume spike: mkts:BVIV traded 7.1x its usual volume (+35.9%)",
+   "Volume spike: xyz:STRC traded 6.6x its usual volume (-3.6%)",
+   "Volume spike: APE traded 6.4x its usual volume (-8.8%)",
+   "Signal skipped: TXN (Pullback in trend); its outcome will be tracked",
+   "Signal skipped: TXN (PB tech); its outcome will be tracked",
+   "Signal skipped: IBM (TU rest); its outcome will be tracked"
   ]
  }
 }
