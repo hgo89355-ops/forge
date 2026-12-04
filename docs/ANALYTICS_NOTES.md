@@ -34,3 +34,8 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
   (normal for a brand-new channel's first Short: tiny seed tests, often 24–72 h before the first real push).
   Actions: don't delete/re-upload; keep the daily schedule; next Shorts open on motion/danger in frame 1 (docs/HOOK_AUDIT.md);
   test one Short uploaded by hand in YouTube Studio to rule out any API-upload doubt; re-read numbers on Dec 5.
+- 2026-12-04 (owner): lock long (86haCgrJRZ0, public 2026-12-03 22:00 UTC) = 0 views after a few hours. Could not read data myself
+  (vidIQ credits 0, YouTube API quota exhausted until 08:00 UTC). Reading: 0 subs + 2 videos = YouTube has no audience to test a
+  long video on yet; the first long views usually come over days/weeks via search + suggested. Asked the owner to check in Studio:
+  Restrictions column = None, "Made for kids" = No, Analytics → Reach → Impressions (0 = never shown; >0 with low CTR = thumbnail).
+  Fix plan: daily Shorts (they build the audience), better voice, re-read on Dec 5–6.
