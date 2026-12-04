@@ -33,8 +33,10 @@
         const pk = sm(seg(t, 0.15, 0.9)), tw = sm(seg(t, 0.05, 0.6)), jig = Math.sin(t * 19) * sm(seg(t, 0.9, 1.2)) * (1 - sm(seg(t, 1.75, 1.9))), w = wob(t, 0.35);
         return { show: ['mod'], cam: cam([11.5, 1.2, 0, 30, 26, 6], [10.8, 1.6, 0, 21, 20, 5], u), mod: { pick: pk, tw, jig }, dusk: 1, sky: NIGHT, torch: [10.5 + w[0], 2 + w[1], 0], aperture: 0.0002 };
       }
-      case 'whip': {   // "and every time, locksmiths fought back" — rush back in time to the first lock (wide establishing → push in)
-        return { show: ['anc'], cam: cam([2, 2.5, 0, 140, -18, 6], [1.5, 2.5, 0, 62, -8, 3], io(u)), anc: {}, window: 45 };
+      case 'whip': {   // "and every time, locksmiths fought back" — two 0.6 s flash-forwards (Roman maze, Chubb jam), then rush back to the first lock
+        if (t < s0 + 0.6) return state(L0('b1') + 1.0 + (t - s0));
+        if (t < s0 + 1.2) return state(A('d2', 'jams') + 0.2 + (t - s0 - 0.6));
+        return { show: ['anc'], cam: cam([2, 2.5, 0, 140, -18, 6], [1.5, 2.5, 0, 62, -8, 3], io(seg(t, s0 + 1.2, s1))), anc: {}, window: 45 };
       }
       case 'anc1': {   // the wooden bolt; pins drop in on "dropped", the bolt is held on "locked"
         const td = A('a1', 'dropped'), tj = A('a1', 'locked');
@@ -141,7 +143,7 @@
   const chunks = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1];
     if (cur.length >= 3 || !nx || nx.line !== w.line || /[.,]$/.test(w.t) || (nx.s - w.e) > 0.25) { chunks.push(cur); cur = []; } }); }
   function captions(t) {
-    const c = chunks.find((ch, i) => t >= ch[0].s - 0.05 && t < (chunks[i + 1] ? Math.min(chunks[i + 1][0].s - 0.05, ch[ch.length - 1].e + 0.6) : ch[ch.length - 1].e + 0.6));
+    const c = chunks.find((ch, i) => t >= (i === 0 ? 0 : ch[0].s - 0.05) && t < (chunks[i + 1] ? Math.min(chunks[i + 1][0].s - 0.05, ch[ch.length - 1].e + 0.6) : ch[ch.length - 1].e + 0.6));
     if (!c) return '';
     const txt = c.map((w) => w.t).join(' ').replace(/[.,]+$/, '').replace(/\.\.\./g, '…').replace(/&/g, '&amp;');
     const pop = 0.92 + 0.08 * sm(seg(t, c[0].s - 0.05, c[0].s + 0.08));
@@ -157,6 +159,7 @@
     { const [n, s0] = shotAt(t); if (n === 'hobbs') ov += crowd(t, s0); }
     ov += captions(t);
     const CUTS = SH.map((x) => x[1]).concat(SH.map((x, i) => { const s1 = i + 1 < SH.length ? SH[i + 1][1] : END; return s1 - x[1] > 3.6 && !NOPUNCH.includes(x[0]) ? (x[1] + s1) / 2 : -9; }));
+    { const w = SH.find((x) => x[0] === 'whip')[1]; CUTS.push(w + 0.6, w + 1.2); }
     const k = CUTS.findIndex((c) => Math.abs(t - c) < 0.1 && c > 0);   // quick white flash on hard cuts (theirs cut hard; keep subtle)
     if (k >= 0) ov += `<rect width="1080" height="1920" fill="#fff" opacity="${0.18 * (1 - Math.abs(t - CUTS[k]) / 0.1)}"/>`;
     ov += `<rect width="1080" height="1920" fill="#000" opacity="${sm(seg(t, END - 0.35, END))}"/>`;
