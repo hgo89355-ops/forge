@@ -22,7 +22,7 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
 | Video | Posted | Our guess (30 days) | Real (7 d / 30 d) | Stayed to watch | % viewed | Lesson |
 |---|---|---|---|---|---|---|
 | 1 Lock Short | 2026-12-03 1:00 am Riyadh (i2PeBLTZJfA) | 500–5K, best guess 1.5K (brand-new channel, 0 subs) | | | | |
-| 3 Escalator Short | 2026-12-04 (by hand) | – | ~1,800 views / ~940 engaged (owner, ~1 day) | 58% | 22% (≈5 s of 22 s) | see entry 2026-12-05 |
+| 3 Escalator Short | 2026-12-04 (by hand) | – | ~1,800 views / ~940 engaged (owner, ~1 day) | 58% | ~99% (avg 22 s watched of 22.3 s, owner corrected) | see entry 2026-12-05 |
 | 10 AI IQ Short | – | 3K–25K, best guess 8K | | | | |
 | 11 AI works Short | – | (guess on posting day) | | | | |
 
@@ -47,3 +47,6 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
   lesson with no danger, the same thing that sank Tekto's river Short in docs/RESEARCH_TOP_3D_CHANNELS.md).
   Changes: frame 0 = the machine big + a shock line; a But/So ladder with danger every 8–15 s instead of naming parts;
   realistic 3D (lock v2 look) with 1 highlight colour and ≤2 labels; better voice. Remake the escalator in the v2 style.
+- 2026-12-05 CORRECTION (owner): the "22%" was a misread. The average view duration was ~22 s of a 22.3 s video, i.e. ~99% viewed.
+  So the middle (the diagram section) holds people fine. The ONLY weak number is 58% stayed to watch (target 70%+), so the fix
+  is the first 1–2 seconds: show the machine big in frame 0 with a shock line. Ignore the "grey diagram loses people" note above.
