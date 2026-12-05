@@ -22,6 +22,7 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
 | Video | Posted | Our guess (30 days) | Real (7 d / 30 d) | Stayed to watch | % viewed | Lesson |
 |---|---|---|---|---|---|---|
 | 1 Lock Short | 2026-12-03 1:00 am Riyadh (i2PeBLTZJfA) | 500–5K, best guess 1.5K (brand-new channel, 0 subs) | | | | |
+| 3 Escalator Short | 2026-12-04 (by hand) | – | ~1,800 views / ~940 engaged (owner, ~1 day) | 58% | 22% (≈5 s of 22 s) | see entry 2026-12-05 |
 | 10 AI IQ Short | – | 3K–25K, best guess 8K | | | | |
 | 11 AI works Short | – | (guess on posting day) | | | | |
 
@@ -39,3 +40,10 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
   long video on yet; the first long views usually come over days/weeks via search + suggested. Asked the owner to check in Studio:
   Restrictions column = None, "Made for kids" = No, Analytics → Reach → Impressions (0 = never shown; >0 with low CTR = thumbnail).
   Fix plan: daily Shorts (they build the audience), better voice, re-read on Dec 5–6.
+- 2026-12-05 (owner read Studio): escalator Short ~1,800 views, ~940 engaged views, 58% stayed to watch, average % viewed 22%
+  (≈5 s of a 22 s video). Reading: the channel is NOT blocked: YouTube tested it with ~1,800 people. It stopped because of
+  the numbers. 58% stayed is below the 70% target (frame 0 = a cropped cartoon body, the escalator isn't visible), and 22%
+  viewed is far below the 80% target. Most viewers leave in the 13 s grey diagram section with ~10 labels (a vocabulary
+  lesson with no danger, the same thing that sank Tekto's river Short in docs/RESEARCH_TOP_3D_CHANNELS.md).
+  Changes: frame 0 = the machine big + a shock line; a But/So ladder with danger every 8–15 s instead of naming parts;
+  realistic 3D (lock v2 look) with 1 highlight colour and ≤2 labels; better voice. Remake the escalator in the v2 style.
