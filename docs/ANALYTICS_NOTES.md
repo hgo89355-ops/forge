@@ -50,3 +50,7 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
 - 2026-12-05 CORRECTION (owner): the "22%" was a misread. The average view duration was ~22 s of a 22.3 s video, i.e. ~99% viewed.
   So the middle (the diagram section) holds people fine. The ONLY weak number is 58% stayed to watch (target 70%+), so the fix
   is the first 1–2 seconds: show the machine big in frame 0 with a shock line. Ignore the "grey diagram loses people" note above.
+- 2026-12-05 (API read, 13:30 UTC): escalator Short HZ3JycnqgkE = 1,918 views, 18 likes (0.9%), 0 comments. Lock Short 4 views,
+  lock long 0. YouTube Analytics API rows are still empty for Dec 4–5 (it lags ~48 h): re-read the retention curve and traffic
+  sources on Dec 7. Lessons for escalator v3: the stayed-to-watch fix (frame 0) plus something to comment on (0 comments on 1.9K
+  views), e.g. a claim people will argue with or a question.
