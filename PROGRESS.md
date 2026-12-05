@@ -309,3 +309,6 @@
 - Voice: owner chose ViewMax "Everygen" voice, but ViewMax credits = 0. Revoice lock v2 with it when credits return (or use ElevenLabs after Dec 18). Never buy credits without the owner's OK.
 - 2026-12-04: escalator Short posted by the owner (by hand). Lock v2 now has flash-forwards + caption from frame 0 (re-sent). Still blocked on a good voice. Research saved: docs/RESEARCH_TOP_3D_CHANNELS.md — use it for every new script (bolt, plane door, safes).
 - 2026-12-05: AI IQ Short posted as is (it already has the Liam voice; pinned comment "What would YOU score?"). Escalator v3 script (realistic 3D remake that fixes the first second) → videos/escalator-short/SCRIPT_v3.md, waiting for owner ✓ before building. Voice credits are 0 everywhere until Dec 18 (ElevenLabs) / vidIQ renewal.
+- 2026-12-05: Escalator v3 (realistic mall remake, SCRIPT_v3.md) built in videos/escalator-v3 (scenes.js mall + escalator3d.js copy with
+  merged step meshes, orange highlights, x-ray cladding; film.js 11 shots). Look-check stills sent to owner. Next: owner OK on the look →
+  sfx.py cue map → full render (~1,000 frames) → mix → send. Kokoro voice is a placeholder until voice credits return.

@@ -1,0 +1,100 @@
+[
+ {
+  "id": "h1",
+  "say": "Half the steps on this escalator are upside down.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "h2",
+  "say": "Right now.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "a1",
+  "say": "If each step just went round a loop, it would tip on the slope,",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.1
+ },
+ {
+  "id": "a2",
+  "say": "and throw you off.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "b1",
+  "say": "So every step rides on two tracks.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "b2",
+  "say": "On the slope, they split apart, and your step stays flat.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "c1",
+  "say": "But a moving stair at the top would trip you.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.3
+ },
+ {
+  "id": "c2",
+  "say": "So the tracks come back together, and the stairs melt into a flat floor.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "d1",
+  "say": "And where the floor disappears?",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "d2",
+  "say": "Teeth.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.3
+ },
+ {
+  "id": "d3",
+  "say": "They lock into grooves on every step, so nothing gets pulled in.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.35
+ },
+ {
+  "id": "e1",
+  "say": "Then a giant gear drags your step underneath, upside down,",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.15
+ },
+ {
+  "id": "e2",
+  "say": "and at the bottom, it flips back...",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.25
+ },
+ {
+  "id": "e3",
+  "say": "right under your feet.",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "gap": 0.2
+ }
+]
