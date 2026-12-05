@@ -106,3 +106,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-03 22:00 UTC (Dec 4 1:00 am Riyadh): lock long PUBLIC (86haCgrJRZ0, "This 2,700-Year-Old Secret Keeps You Safe Every Night"), confirmed via oEmbed at 22:15. Owner to set the lock Short (i2PeBLTZJfA) Related video → this video, and check the glow thumbnail is on.
 - 2026-12-04: owner checked Studio: Restrictions = None, Made for kids = No on both videos (no block). Plan: post daily from now; escalator Short next (owner uploads by hand in Studio = also tests hand vs API upload), then AI IQ Short.
 - 2026-12-04: escalator Short public (post #3, uploaded by hand). Next: AI IQ Short tomorrow.
+- 2026-12-05: AI IQ Short posted by the owner (post #4, by hand, unchanged). Airplane Short next, in a few days.
