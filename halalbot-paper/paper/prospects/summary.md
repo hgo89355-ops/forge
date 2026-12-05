@@ -1,1 +1,1 @@
-Prospects on 2026-12-03: 7 new across 6 markets; 40 being followed; 186 finished.
+Prospects on 2026-12-04: 20 new across 17 markets; 54 being followed; 192 finished.
