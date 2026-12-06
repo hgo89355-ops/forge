@@ -57,3 +57,10 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
 - 2026-12-06 (owner): the IQ Short "massively flopped". Owner rule from now: stick to PROVEN winners (topics with big outliers).
   References the owner picked: ArS pick-a-lock (10.3M, 2 cuts, one idea as steps) and The Why Side champagne (2.8M on an 86K
   channel, fix→"but"→fix ladder, callback ending). Notes in research/.
+- 2026-12-06 15:50 UTC (Data API): IQ Short Fqq94f6-Qvs = 445 views, 5 likes, 1 comment ~18 h after going public; escalator 1,990 /
+  18 likes / 0 comments; lock Short 4 (Analytics: 8 views, 65% avg viewed); lock long 0. Per-video retention/traffic not in the
+  Analytics API yet. Why the IQ Short flopped (picture check): off-niche for a machines channel (YouTube tests a new Short on
+  people like our last viewers); frame 0 = small cartoon guy in an empty room (same mistake as escalator v1); the middle is the
+  SAME desk shot for ~20 s while 8 numbers are read; no danger, no mechanism, flat 2D. Owner rule: proven winners only.
+- Lock long fix (same day): new title "The "Unpickable" Locks That Got Picked Anyway" + realistic 3D picked-lock thumbnail
+  (old one showed no lock and said 2,000 vs the title's 2,700). Re-check views 3 days after the change.

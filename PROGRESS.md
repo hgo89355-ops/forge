@@ -312,3 +312,6 @@
 - 2026-12-05: Escalator v3 (realistic mall remake, SCRIPT_v3.md) built in videos/escalator-v3 (scenes.js mall + escalator3d.js copy with
   merged step meshes, orange highlights, x-ray cladding; film.js 11 shots). Look-check stills sent to owner. Next: owner OK on the look →
   sfx.py cue map → full render (~1,000 frames) → mix → send. Kokoro voice is a placeholder until voice credits return.
+- 2026-12-06: IQ flop analysed (ANALYTICS_NOTES). Lock long: new thumbnail + title ready (yt videos/2 - lock long). Next to post:
+  airplane Short (AI Shorts skipped: off-niche). Next to build: realistic 3D lock-picking Short (binding pin), Related video = lock long.
+  Escalator v3 on hold (owner: escalator is not a proven winner).
