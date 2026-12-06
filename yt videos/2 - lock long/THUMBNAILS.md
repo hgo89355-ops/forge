@@ -18,3 +18,12 @@ Start with the owner's glow thumbnail ("thumbnail_glow (MAIN - owner's pick).jpg
 YouTube Studio. ~3 days after publishing, read the CTR (vidIQ thumbnail_ctr, 5 credits, or Studio → Analytics → Reach):
 if it's under ~4%, swap in "thumbnail_burglar (swap-in if CTR is low).jpg" (burglar now obvious: eye mask, striped shirt,
 loot bag with $, crowbar). Other options (face / split / heist) stay in the folder.
+
+## 2026-12-06: new main thumbnail + title (the video had 0 views after 3 days)
+- Old main ("2,000-YEAR-OLD SECRET", cartoon guy + glow) showed no lock at all, and its number didn't match the title (2,700).
+- Data (YouTube search, long lock videos by views): the big ones are about beating "unpickable" locks: Stuff Made Here
+  "TWO Unpickable (?) Locks" 14.1M, LockPickingLawyer "Unpickable Locks From Stuff Made Here" 13.7M, "This Lock Is
+  Indisputably 'Pickproof'" 7.8M, Works By Design "Making another pickproof lock" 8.3M, DaveHax "How to Pick a Lock" 13.4M.
+- NEW: thumbnail_unpickable — realistic 3D front-door lock at night, red-handled pick in the keyhole, torch light;
+  “UNPICKABLE” (yellow) + "PICKED IN 25 MIN" (Hobbs vs Chubb's detector lock, 1851, in the video).
+- NEW title: The "Unpickable" Locks That Got Picked Anyway
