@@ -305,3 +305,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-05: escalator v3 camera checks: a near-side mezzanine slab hid the whole escalator from 3/4 views (keep the viewer's side
   an open atrium); trip/feet shots read best from the bottom looking up with the legs out of frame; probe angles with tools/states.cjs.
 - 2026-12-06: Related video needs YouTube advanced features (owner doesn't have them) → every teaser ends "full video is on my channel" + FULL VIDEO ON MY CHANNEL pill (clip.js endCard). Heist/master-key teasers still say "click here"; redo after ElevenLabs resets (~Dec 18).
+- 2026-12-06: faster-whisper tiny.en cache is broken (model.bin missing, HF download blocked) and file input errors (av 'metadata_errors'). Fix: use small.en with local_files_only=True and pass raw float32 16 kHz numpy audio (ffmpeg -f f32le).
