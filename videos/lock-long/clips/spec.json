@@ -62,7 +62,7 @@
     ]
    },
    {
-    "new": "cta2",
+    "new": "cta3",
     "v": [
      168.579,
      170.794
@@ -70,8 +70,7 @@
     "yellow": [
      "full",
      "video",
-     "click",
-     "here"
+     "channel"
     ]
    }
   ]
