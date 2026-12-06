@@ -27,3 +27,6 @@ loot bag with $, crowbar). Other options (face / split / heist) stay in the fold
 - NEW: thumbnail_unpickable — realistic 3D front-door lock at night, red-handled pick in the keyhole, torch light;
   “UNPICKABLE” (yellow) + "PICKED IN 25 MIN" (Hobbs vs Chubb's detector lock, 1851, in the video).
 - NEW title: The "Unpickable" Locks That Got Picked Anyway
+- 2026-12-06 (owner: the 3D thumbnail doesn't match the cartoon video): NEW MAIN = thumbnail_unpickable_cartoon, same idea in the
+  video's flat style (the gold padlock from the 1851 scenes, popped open, red-handled pick). Source: thumbnail_unpickable_cartoon.html.
+  The 3D one stays as a Test & Compare option.
