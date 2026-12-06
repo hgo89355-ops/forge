@@ -54,3 +54,6 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
   lock long 0. YouTube Analytics API rows are still empty for Dec 4–5 (it lags ~48 h): re-read the retention curve and traffic
   sources on Dec 7. Lessons for escalator v3: the stayed-to-watch fix (frame 0) plus something to comment on (0 comments on 1.9K
   views), e.g. a claim people will argue with or a question.
+- 2026-12-06 (owner): the IQ Short "massively flopped". Owner rule from now: stick to PROVEN winners (topics with big outliers).
+  References the owner picked: ArS pick-a-lock (10.3M, 2 cuts, one idea as steps) and The Why Side champagne (2.8M on an 86K
+  channel, fix→"but"→fix ladder, callback ending). Notes in research/.

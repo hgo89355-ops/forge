@@ -1,5 +1,5 @@
 # Reference: "How To Pick A Lock Open In Under 40 Seconds" (ArS, credits matiri3d)
-https://www.youtube.com/shorts/QpE9R0Vga2w — 35 s. Transcript made 2026-12-03 (whisper tiny.en in the Composio workbench).
+https://www.youtube.com/shorts/QpE9R0Vga2w — 35 s. Stats 2026-12-06: 10.33M views, 373K likes, 1.2K comments (ArS, 1.01M subs; posted 2024-11-28; animation credited to matiri3d). Only 2 hard cuts (11.9 s, 28.8 s): long continuous shots of one cutaway. Transcript made 2026-12-03 (whisper tiny.en in the Composio workbench).
 Frames NOT seen yet (the video can't be copied into this container); owner to send a screen recording.
 
 [  0.0-  2.1] How to pick a lock in under 40 seconds.
