@@ -27,13 +27,13 @@ Related video column: what the owner must set by hand after it is public ("–" 
 |---|---|---|---|---|---|
 | 1 | 10 - ai iq short | posting now (owner, by hand, 2026-12-05) | | | – |
 | 2 | 3 - escalator short | public ✅ (post #3, uploaded by hand in Studio 2026-12-04) | | | – |
-| 3 | 11 - ai works short | | | | – |
+| 3 | 11 - ai works short | SKIPPED (owner 2026-12-06: AI is off-niche after the IQ flop) | | | – |
 | 4 | 9 - airplane long | | | | – |
-| 5 | 7 - airplane short | | | | 9 - airplane long |
+| 5 | 7 - airplane short | sent to owner to post 2026-12-07 | | | – (airplane long not out) |
 | 6 | 2 - lock long | public ✅ (post #2, live 2026-12-03 22:00 UTC; checked 22:15) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
-| 8 | 6 - lock clip unpickable | | | | 2 - lock long |
-| 9 | 12 - next word short | | | | – |
+| 8 | 6 - lock clip unpickable | sent to owner to post 2026-12-08 | | | 2 - lock long |
+| 9 | 12 - next word short | SKIPPED (AI, off-niche) | | | – |
 | 10 | 4 - master key short | | | | 2 - lock long |
 | 11 | 5 - lock clip heist | | | | 2 - lock long |
 | 12 | 8 - escalator long | | | | – |
