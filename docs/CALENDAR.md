@@ -108,3 +108,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-04: escalator Short public (post #3, uploaded by hand). Next: AI IQ Short tomorrow.
 - 2026-12-05: AI IQ Short posted by the owner (post #4, by hand, unchanged). Airplane Short next, in a few days.
 - 2026-12-06: owner rule: when asking the owner to post, attach the video file in chat. Sent airplane Short (post 12-07) + unpickable clip (12-08, Related = lock long).
+- 2026-12-06 (evening): lock-picking Short (realistic 3D) built, waiting for owner ✓. Order: airplane 12-07 → unpickable 12-08 → lock-picking (once ✓) → heist → master key (all 2D teasers now end 'full video on my channel', no Related video).
