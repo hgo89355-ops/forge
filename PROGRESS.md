@@ -315,3 +315,4 @@
 - 2026-12-06: IQ flop analysed (ANALYTICS_NOTES). Lock long: new thumbnail + title ready (yt videos/2 - lock long). Next to post:
   airplane Short (AI Shorts skipped: off-niche). Next to build: realistic 3D lock-picking Short (binding pin), Related video = lock long.
   Escalator v3 on hold (owner: escalator is not a proven winner).
+- 2026-12-06: Unpickable teaser v8 ("on my channel" ending) sent to owner for Dec 8. Next: binding-pin 3D Short (end with "full video on my channel").
