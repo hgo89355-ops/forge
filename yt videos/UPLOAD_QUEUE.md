@@ -8,8 +8,8 @@ The task only touches rows marked **ready**, and updates this file after every u
 | 1 - lock short | Short (9:16) | Why a Burglar's Key Can't Open Your Door | ready | Teaser for the long video: set its Related video to the long one once that is public. |
 | 2 - lock long | Long (16:9, 3:18) | The 2,700-Year-Old Trick That Keeps Burglars Out of Your House | ready | Thumbnail A main, B + C in Test & Compare; chapters in chapters.txt. Publish this BEFORE the Short. |
 | 3 - escalator short | Short (9:16, 0:22, true loop) | Escalator Steps Secretly Flip Upside Down 😱 | ready | Main Short (no teaser card). |
-| 4 - master key short | Short (9:16, 0:29) | One Key Opens Every Door in the Building | waiting for owner ✓ | Teaser. 2026-12-06 (v9): ends "…it's on my channel." + "FULL VIDEO ON MY CHANNEL" label (no Related video). |
-| 5 - lock clip heist | Clip (9:16, 0:53) | The Thief the King Rewarded 👑 | waiting for owner ✓ | v3 (owner 2026-11-29): re-told story — 1671 heist → Colonel Blood caught, pardoned, given land → locks were a joke → "the fix is on your front door right now". 2026-12-06: ending switched to "…it's on my channel." + "FULL VIDEO ON MY CHANNEL" label (no Related video). |
+| 4 - master key short | Short (9:16, 0:26) | One Key Opens Every Door in the Building 🔑 | ready (owner 2026-12-07: post next) | Teaser. 2026-12-06 (v9): ends "…it's on my channel." + "FULL VIDEO ON MY CHANNEL" label (no Related video). |
+| 5 - lock clip heist | Clip (9:16, 0:42) | Why Nothing Was Safe From Thieves 300 Years Ago 👑 | ready (owner 2026-12-07) | v3 (owner 2026-11-29): re-told story — 1671 heist → Colonel Blood caught, pardoned, given land → locks were a joke → "the fix is on your front door right now". 2026-12-06: ending switched to "…it's on my channel." + "FULL VIDEO ON MY CHANNEL" label (no Related video). |
 | 6 - lock clip unpickable | Clip (9:16, 0:46) | The Lock Nobody Could Pick for 60 Years 🔒 | waiting for owner ✓ | v3: shop-window challenge → 60 years → inventor was a toilet maker → Hobbs 1851, 16 DAYS → "what's keeping thieves out of your house right now?". v8 (2026-12-06): ends "…it's on my channel." + "FULL VIDEO ON MY CHANNEL" label (no Related video: owner lacks advanced features). Optional: pin a comment linking the lock long. |
 | 7 - airplane short | Short (9:16, 0:34, true loop) | How Does a 400-Ton Plane Stay in the Air? ✈️ | waiting for owner ✓ | Main Short (no label). Turbulence drop → "how is it even staying up?" → 3D wing (tilt + curve, air pushed down = lift, low/high pressure, turbulence, built for 2.5×) → "Until," → loop. Sources: videos/airplane-short/SOURCES_SHORT.md. |
 | 8 - escalator long | Long (16:9, 2:10, loops to the hook) | The Hidden Half of Every Escalator (title test after vidIQ refill) | waiting for owner ✓ | 8 chapters (chapters.txt): hook, 3D machine, two hidden tracks, why it doesn't eat shoes, stand or walk (Holborn 2015), giants (Moscow, Hong Kong), the brandy (1896–1900), payoff. Thumbnail still to make. Sources: videos/escalator-long/SOURCES.md. |
@@ -17,7 +17,7 @@ The task only touches rows marked **ready**, and updates this file after every u
 | 11 - ai works short | Short (9:16, 0:29.8, 1.05×) | How AI Actually Works in 30 Seconds 🤖 | waiting for owner ✓ | v2: homework → reads everything → guess-the-next-word game → billions of dials → predicts word by word → "makes things up" → <1 s flash: the whole false sentence circled + red F. Space it ≥1 week from 12 (both use "the cat sat on the mat"). Sources: videos/ai-works-short/SOURCES.md. |
 | 12 - next word short | Short (9:16, 0:28, 1.05×) | How ChatGPT Picks the Next Word | waiting for owner ✓ | Tiny-person theory → nobody in there → scores every word → MAT/RUG/MOON → wheel spin (different answers) → dozens per second → Otto under the desk with a flashlight. Sources: videos/next-word-short/SOURCES.md. |
 
-| 14 - lock picking short | Short (9:16, 0:25, realistic 3D, loops) | How Your Front Door Lock Gets Picked 🔓 | waiting for owner ✓ | NEW STYLE (realistic, Zack D Films-like). Proven topic (ArS 10.3M). Two bits of metal → five split pins → tension → only one jams (holes a hair out of line) → push, click → next → five clicks, it turns → trick (spool) pins fake the click → 'Would you notice?' (v2 2026-12-07, from the Studio report: no spoken channel ending, 1.1× voice, tools already moving on frame 1, last frame = first frame so it loops). Pinned comment: 'Would YOU notice a fake click? 👇'. Voice = free Kokoro placeholder (swap to Liam after ~Dec 18). Sources: videos/pick-short/SOURCES.md. |
+| 14 - lock picking short | Short (9:16, 0:25, realistic 3D, loops) | How to Pick a Lock in 20 Seconds 🔓 (owner 2026-12-07) | ready (owner 2026-12-07) | NEW STYLE (realistic, Zack D Films-like). Proven topic (ArS 10.3M). Two bits of metal → five split pins → tension → only one jams (holes a hair out of line) → push, click → next → five clicks, it turns → trick (spool) pins fake the click → 'Would you notice?' (v2 2026-12-07, from the Studio report: no spoken channel ending, 1.1× voice, tools already moving on frame 1, last frame = first frame so it loops). Pinned comment: 'Would YOU notice a fake click? 👇'. Voice = free Kokoro placeholder (swap to Liam after ~Dec 18). Sources: videos/pick-short/SOURCES.md. |
 
 ## Autopilot queue (daily; owner 2026-12-01) — the posting tasks read and update THIS table
 **AUTOPILOT: PAUSED** (owner: wait until feature eligibility is done; the owner switches it to ON)
@@ -35,9 +35,10 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
 | 8 | 6 - lock clip unpickable | sent to owner (v8, "on my channel") to post 2026-12-08 | | | none (pin comment instead) |
 | 9 | 12 - next word short | SKIPPED (AI, off-niche) | | | – |
-| 10 | 4 - master key short | | | | 2 - lock long |
-| 11 | 5 - lock clip heist | | | | 2 - lock long |
-| 12 | 8 - escalator long | | | | – |
+| 10 | 4 - master key short | next after 12-08 (v10: spoken channel ending cut, 0:26) | | | 2 - lock long |
+| 11 | 5 - lock clip heist | after master key (spoken ending cut, 0:42) | | | 2 - lock long |
+| 12 | 14 - lock picking short | after heist (first 3D) | | | – |
+| 13 | 8 - escalator long | | | | – |
 
 ## The routine (planned; see docs/AUTOPILOT_PLAN.md)
 Every 3 days: take the next **ready** video → upload as Unlisted with title, description, chapters, thumbnail → wait

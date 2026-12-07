@@ -1,6 +1,9 @@
 # Progress
 
 ## Now
+- **2026-12-07 (later): next 3 posts READY** (owner): master key 0:26 → heist 0:42 → lock picking 'How to Pick a Lock in 20 Seconds' (bigger
+  pick motion from frame 1, loops). Spoken channel endings trimmed off both 2D teasers. Titles/descriptions/pinned comments: docs/UPLOAD_METADATA.md.
+  Sent all 3 to the owner. Next: owner posts after the 12-08 unpickable clip.
 - **2026-12-07: lock-picking Short v2** (videos/pick-short; v1 backed up in v1/) — data-driven: 24.6 s (was 27), voice 1.1×, no spoken
   'full video on my channel' (long video gets ~1 impression), tools moving from frame 1 (IQ lost 68% in sec 1), last frame = first frame
   (escalator rewatched >100%). Sent to owner for ✓. Next: owner ✓ → post after the 12-08 unpickable clip; Liam voice after ~Dec 18.

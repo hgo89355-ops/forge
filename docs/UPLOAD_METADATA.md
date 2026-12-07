@@ -49,27 +49,29 @@ How everyday machines really work, shown from the inside. New video every day.
 ```
 
 ## 4 - master key short
-- **Title:** One Key Opens Every Door in the Building
+- **Title:** One Key Opens Every Door in the Building 🔑
 - **Type:** short
-- **Tags:** master key, lock, how locks work, engineering, how it works
+- **Tags:** master key, lock, how locks work, master key system, engineering, how it works
+- **Pinned comment:** Would you rather have the master key… or be the guy who lost it? 👇
 - **Description:**
 ```
-One key opens every door in the building. So how can your key only open yours? The secret is a tiny extra piece inside the lock.
+One key opens every door in the building… so why does yours only open one? The secret is a tiny extra piece hiding inside the lock.
 
-How everyday machines really work, shown from the inside. New video every day.
+How everyday machines really work, shown from the inside.
 #shorts #engineering #howitworks
 ```
 
 ## 5 - lock clip heist
-- **Title:** The Thief the King Rewarded 👑
+- **Title:** Why Nothing Was Safe From Thieves 300 Years Ago 👑
 - **Type:** short
-- **Tags:** colonel blood, crown jewels, history, heist, lock
+- **Tags:** skeleton key, crown jewels, warded lock, lock history, history, how locks work
+- **Pinned comment:** Which lock is on YOUR front door right now? 👇
 - **Description:**
 ```
-1671: a man steals the Crown Jewels… and the King gives him land. The wild true story of Colonel Blood, and why locks back then were a joke.
+1671: thieves go after the King's crown. Back then, locks were a joke: a simple filed-down "skeleton key" could slip past almost any lock on the street. Here's why, and how it got fixed.
 
-How everyday machines really work, shown from the inside. New video every day.
-#shorts #engineering #howitworks
+How everyday machines really work, shown from the inside.
+#shorts #history #howitworks
 ```
 
 ## 6 - lock clip unpickable
@@ -172,5 +174,18 @@ How everyday machines really work, shown from the inside. New video every day.
 There's no tiny person typing inside ChatGPT. Every reply is built one word at a time. Here's how it picks.
 
 How everyday machines really work, shown from the inside. New video every day.
+#shorts #engineering #howitworks
+```
+
+## 14 - lock picking short
+- **Title:** How to Pick a Lock in 20 Seconds 🔓
+- **Type:** short
+- **Tags:** lock picking, how to pick a lock, pin tumbler lock, how locks work, security pins, engineering
+- **Pinned comment:** Would YOU notice a fake click? 👇
+- **Description:**
+```
+Two bits of metal can open your front door. Here's what's really happening inside the lock: five split pins, one tiny flaw, and the trick pins good locks use to fool you.
+
+How everyday machines really work, shown from the inside.
 #shorts #engineering #howitworks
 ```
