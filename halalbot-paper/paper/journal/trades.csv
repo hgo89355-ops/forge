@@ -50,24 +50,24 @@ Setup 5,Triple MA,CSCO,open,2026-12-04,108.45,96.03,,,,0.21,,,
 Setup 5,PB rest,TMO,open,2026-12-03,697.37,676.51,898.23,,,0.8,,,
 Setup 5,Triple MA,TSLA,open,2026-12-02,420.35,362.95,,,,-11.26,,,
 Setup 5,Triple MA,HON,open,2026-12-02,234.04,213.05,,,,-0.21,,,
-Setup 5,X RSI2 momentum,LINK-USD,closed,2026-11-28,,,,2026-12-04,signal,-3.69,-0.43,no,8.85
-Setup 5,Triple MA,AAPL,closed,2026-11-27,,,,2026-12-04,signal,-10.7,-0.35,no,15.91
+Setup 5,X RSI2 momentum,LINK-USD,closed,2026-11-28,,,,2026-12-04,signal,-3.7,-0.43,no,8.85
+Setup 5,Triple MA,AAPL,closed,2026-11-27,,,,2026-12-04,signal,-10.69,-0.35,no,15.9
 Setup 5,Triple MA,PG,open,2026-11-25,173.43,163.57,,,,9.35,,,
 Setup 5,Triple MA,LOW,open,2026-11-25,232.35,211.9,,,,1.54,,,
 Setup 5,PB rest,MDT,closed,2026-11-24,,,,2026-11-24,stop,-17.36,-1.04,no,32.35
 Setup 5,X Hammer tech,AAPL,closed,2026-11-24,,,,2026-11-25,stop,-0.83,-1.12,no,0.29
 Setup 5,X Hammer tech,IBM,open,2026-11-23,230.8,223.39,,,,112.17,,,
-Setup 5,X Stochastic reversal,MSFT,closed,2026-11-23,,,,2026-11-25,stop,-0.99,-1.02,no,0.75
-Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-21,,,,2026-12-04,stop,-32.94,-1.01,no,95.65
-Setup 5,X Stochastic reversal,XRP-USD,closed,2026-11-21,,,,2026-12-04,stop,-32.95,-1.01,no,104.51
+Setup 5,X Stochastic reversal,MSFT,closed,2026-11-23,,,,2026-11-25,stop,-0.97,-1.02,no,0.73
+Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-21,,,,2026-12-04,stop,-32.94,-1.01,no,95.72
+Setup 5,X Stochastic reversal,XRP-USD,closed,2026-11-21,,,,2026-12-04,stop,-32.95,-1.01,no,104.58
 Setup 5,Triple MA,DIS,open,2026-11-20,121.15,112.37,,,,22.65,,,
 Setup 5,Dip after bull flag,LLY,open,2026-11-19,1370.75,1325.9,1804.16,,,23.88,,,
-Setup 5,Breakout-retest,LIN,closed,2026-11-18,,,,2026-11-20,stop,-1.51,-1.05,no,2.05
+Setup 5,Breakout-retest,LIN,closed,2026-11-18,,,,2026-11-20,stop,-1.5,-1.05,no,2.04
 Setup 5,Dip after bull flag,HD,open,2026-11-18,329.41,320.22,417.69,,,56.33,,,
 Setup 5,52-week high,PG,closed,2026-11-17,,,,2026-11-19,stop_gap,-0.21,-1.1,no,0.33
-Setup 5,Breakout-retest,SLB,closed,2026-11-16,,,,2026-11-17,stop,-1.36,-1.03,no,1.81
-Setup 5,X Stochastic reversal,ETH-USD,closed,2026-11-15,,,,2026-11-20,stop,-35.0,-1.01,no,52.04
-Setup 5,X Stochastic reversal,AVAX-USD,closed,2026-11-15,,,,2026-11-21,stop,-34.83,-1.01,no,28.29
+Setup 5,Breakout-retest,SLB,closed,2026-11-16,,,,2026-11-17,stop,-1.35,-1.03,no,1.79
+Setup 5,X Stochastic reversal,ETH-USD,closed,2026-11-15,,,,2026-11-20,stop,-35.0,-1.01,no,52.06
+Setup 5,X Stochastic reversal,AVAX-USD,closed,2026-11-15,,,,2026-11-21,stop,-34.83,-1.01,no,28.32
 Setup 5,X Stochastic reversal,BTC-USD,closed,2026-11-14,,,,2026-11-14,stop,-35.58,-1.03,no,39.66
 Setup 5,X Stochastic reversal,BNB-USD,closed,2026-11-14,,,,2026-11-14,stop,-4.08,-1.02,no,5.57
 Setup 5,Breakout-retest,ABT,closed,2026-11-13,,,,2026-11-17,stop,-0.24,-1.03,no,0.42
