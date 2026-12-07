@@ -32,7 +32,7 @@
     switch (name) {
       case 'hook': {   // frame 0: the torch is already on OUR door, the pick already at the keyhole; wrench + pick slide in, jiggle
         // v2 (data: IQ Short lost 68% in second 1): tools already in, jiggling from frame 0 — no slow slide-in
-        return Object.assign(night(cam([11.0, 1.4, 0, 24, 24, 6], [10.8, 1.6, 0, 17, 18, 5], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin(t * 19) } });
+        return Object.assign(night(cam([11.0, 1.4, 0, 24, 24, 6], [10.8, 1.6, 0, 17, 18, 5], u)), { show: ['mod'], mod: { pick: 0.86 + 0.14 * Math.cos(t * 9), tw: 1, jig: 3.2 * Math.sin(t * 19) } });   // owner 12-07: BIG raking motion from frame 1
       }
       case 'dive': {   // "Here's how." — push into the keyhole
         return Object.assign(night(cam([10.8, 1.6, 0, 17, 18, 5], [10.5, 2.0, 0, 5, 4, 1], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin(t * 19) * 0.6 } });
@@ -81,7 +81,7 @@
           pick: [PX[i], hh, sm(seg(t, s0, s0 + 0.5))], flag: PX.map((x, k) => (k === i ? (fake ? 'det' : 0) : 'okGlow')) }, window: 45, label: t > ttr - 0.1 ? ['TRICK PIN', i] : null };
       }
       case 'door': {   // would you notice? — back outside on your door; ends EXACTLY on the hook's first frame (loop)
-        return Object.assign(night(cam([10.7, 1.7, 0, 18, 20, 5], [11.0, 1.4, 0, 24, 24, 6], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin((t - END) * 19) } });
+        return Object.assign(night(cam([10.7, 1.7, 0, 18, 20, 5], [11.0, 1.4, 0, 24, 24, 6], u)), { show: ['mod'], mod: { pick: 0.86 + 0.14 * Math.cos((t - END) * 9), tw: 1, jig: 3.2 * Math.sin((t - END) * 19) } });
       }
     }
     return { show: [], cam: [0, 0, 0, 50, 0, 0] };
