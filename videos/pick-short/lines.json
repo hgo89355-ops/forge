@@ -1,14 +1,14 @@
 [
  {
   "id": "h1",
-  "say": "Two bits of metal can open your front door.",
+  "say": "How to pick a lock in 20 seconds.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.12
  },
  {
   "id": "h2",
-  "say": "Here's how.",
+  "say": "Grab a pick and a wrench.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.2
@@ -22,28 +22,28 @@
  },
  {
   "id": "p2",
-  "say": "Turn the lock even a little... and they jam.",
+  "say": "Turn the wrench a tiny bit... and they jam.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.25
  },
  {
   "id": "p3",
-  "say": "But no lock is perfect.",
+  "say": "But not all at once.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.1
  },
  {
   "id": "p4",
-  "say": "The holes are a hair out of line, so only one pin jams first.",
+  "say": "The holes are a hair off, so one jams first. The binding pin.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.2
  },
  {
   "id": "p5",
-  "say": "Push that one up... click. It's stuck above the line.",
+  "say": "Push it up... click. It's stuck.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.2
@@ -57,14 +57,14 @@
  },
  {
   "id": "p7",
-  "say": "Five clicks, and nothing's holding it. It turns.",
+  "say": "Five clicks, and it turns.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.3
  },
  {
   "id": "p8",
-  "say": "That's why good locks hide trick pins that fake the click.",
+  "say": "But good locks hide trick pins that fake the click.",
   "voice": "am_fenrir",
   "speed": 1.1,
   "gap": 0.15

@@ -36,6 +36,7 @@
   // owner 2026-11-29: no end card. In the last ~2 s, while the story keeps playing, a small label near the bottom
   // ("FULL VIDEO DOWN HERE" + arrow straight down at the Related-video link). Keeps the loop open for re-watches.
   function endCard(tc) {
+    if (D.noCard) return '';   // owner 2026-12-07: no channel label
     const a = win(tc, DUR - 2.0, DUR - 1.75); if (a <= 0) return '';
     const k = 0.85 + 0.15 * sp(win(tc, DUR - 2.0, DUR - 1.6), 0.8), b = 16 * Math.abs(Math.sin((tc - DUR) * 6));
     let o = `<g opacity="${f(a)}" transform="translate(540 1430) scale(${f(k)})">`;

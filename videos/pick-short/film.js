@@ -103,7 +103,7 @@
   }
 
   // captions: white bold words, 1–3 at a time, keywords yellow
-  const YEL = ['metal', 'two', 'jam', 'perfect', 'one', 'click', 'jams', 'five', 'clicks', 'turns', 'trick', 'fake', 'notice', 'channel'];
+  const YEL = ['pick', 'wrench', 'binding', 'seconds', '20', 'metal', 'two', 'jam', 'perfect', 'one', 'click', 'jams', 'five', 'clicks', 'turns', 'trick', 'fake', 'notice', 'channel'];
   const chunks = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1];
     if (cur.length >= 3 || !nx || nx.line !== w.line || /[.,?]$/.test(w.t) || (nx.s - w.e) > 0.25) { chunks.push(cur); cur = []; } }); }
   function captions(t) {

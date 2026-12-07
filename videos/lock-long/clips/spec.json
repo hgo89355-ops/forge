@@ -9,7 +9,7 @@
      28.141,
      31.761
     ],
-    "gap": 0.3,
+    "gap": 0.15,
     "yellow": [
      "three",
      "hundred",
@@ -60,20 +60,16 @@
      "front",
      "door"
     ]
-   },
-   {
-    "new": "cta3",
-    "v": [
-     168.579,
-     170.794
-    ],
-    "yellow": [
-     "full",
-     "video",
-     "channel"
-    ]
    }
-  ]
+  ],
+  "squeeze": {
+   "max_gap": 0.3,
+   "to": 0.12,
+   "long": 1.2,
+   "long_to": 0.5
+  },
+  "gap_out": 0.15,
+  "no_card": true
  },
  "unpickable": {
   "title": "The Lock Nobody Could Pick for 60 Years \ud83d\udd12",

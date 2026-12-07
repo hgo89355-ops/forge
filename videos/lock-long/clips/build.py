@@ -51,16 +51,38 @@ def run_words(a, b, upto=None):
 segs, words, vo, fx = [], [], [], []
 t = 0.0
 for i, sg in enumerate(spec['segs']):
-    gap = sg.get('gap', GAP_OUT)
+    gap = sg.get('gap', spec.get('gap_out', GAP_OUT))
     if 'lines' in sg:
         ws = run_words(*sg['lines'], upto=sg.get('upto'))
         if 'words' in sg:   # measured word times (the long's word list is off for this line)
             ws = [{'t': w[0], 's': w[1], 'e': w[2], 'y': len(w) > 3, 'line': sg['lines'][0]} for w in sg['words']]
-        v0, v1 = ws[0]['s'] - PRE, sg.get('end', ws[-1]['e'] + POST)
-        d = v1 - v0
-        a0, a1 = int(v0 * SR), int(v1 * SR)
-        vseg, fseg = voice[a0:a1].copy(), sfx[a0:a1].copy()
-        for w in ws: words.append({'t': w['t'], 's': round(w['s'] - v0 + t, 3), 'e': round(w['e'] - v0 + t, 3), 'y': w['y'], 'line': w['line']})
+        SQ = spec.get('squeeze')   # owner 2026-12-07: no stops — pauses inside a run fast-forward (picture keeps moving)
+        groups = [[ws[0]]]
+        for w in ws[1:]:
+            if SQ and w['s'] - groups[-1][-1]['e'] > SQ['max_gap']: groups.append([w])
+            else: groups[-1].append(w)
+        for gi, gw in enumerate(groups):
+            v0 = gw[0]['s'] - PRE
+            v1 = sg.get('end', gw[-1]['e'] + POST) if gi == len(groups) - 1 else gw[-1]['e'] + POST
+            d = v1 - v0; a0, a1 = int(v0 * SR), int(v1 * SR)
+            vseg, fseg = voice[a0:a1].copy(), sfx[a0:a1].copy()
+            for w in gw: words.append({'t': w['t'], 's': round(w['s'] - v0 + t, 3), 'e': round(w['e'] - v0 + t, 3), 'y': w['y'], 'line': w['line']})
+            if gi == len(groups) - 1: break
+            n = int(0.02 * SR)
+            for x in (vseg, fseg):
+                if len(x) > 2 * n: x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+            segs.append({'v0': round(v0, 3), 'v1': round(v1, 3), 'd': round(d, 3), 'vd': round(d, 3)})
+            vo.append(vseg); fx.append(fseg); t += d
+            # the pause: picture fast-forwards from v1 to the next run's start in T seconds; SFX = the loudest T-window of it
+            p0, p1 = v1, groups[gi + 1][0]['s'] - PRE
+            T = SQ['long_to'] if p1 - p0 > SQ['long'] else SQ['to']
+            span = sfx[int(p0 * SR):int(p1 * SR)]; L = int(T * SR)
+            if len(span) > L:
+                e = np.convolve(np.abs(span), np.ones(L), 'valid'); k = int(np.argmax(e)); fs_ = span[k:k + L].copy()
+            else: fs_ = np.zeros(L, np.float32)
+            if len(fs_) > 2 * n: fs_[:n] *= np.linspace(0, 1, n); fs_[-n:] *= np.linspace(1, 0, n)
+            segs.append({'v0': round(p0, 3), 'v1': round(p1, 3), 'd': round(T, 3), 'vd': round(T, 3)})
+            vo.append(np.zeros(L, np.float32)); fx.append(fs_); t += T
     else:
         if 'v' in sg: v0, v1 = sg['v']
         else:
@@ -94,5 +116,5 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/claude-0/clip_v.wav',
                 '-map', '[a]', '-ar', str(SR), f'{HERE}/audio/{name}.wav'], check=True)
 import os
 os.makedirs(f'{HERE}/data', exist_ok=True)
-open(f'{HERE}/data/{name}.js', 'w').write('window.CLIP_DATA=' + json.dumps({'segs': segs, 'words': words, 'dur': dur}) + ';\n')
+open(f'{HERE}/data/{name}.js', 'w').write('window.CLIP_DATA=' + json.dumps({'segs': segs, 'words': words, 'dur': dur, 'noCard': bool(spec.get('no_card'))}) + ';\n')
 print(name, 'clip', dur, 's +0.4 s tail =', round(dur + 0.4, 2), 's;', len(segs), 'segments')
