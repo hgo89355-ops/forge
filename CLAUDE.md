@@ -84,3 +84,5 @@ Open the detail files below **only when the task needs them**.
 - HyperFrames CLI via the installed plugin; render locally (CPU only — slow, plan for it).
 - Voice: local Kokoro (free) — default `am_fenrir` @ 1.0; ElevenLabs "Liam" on the free tier as an option.
 - Word timings: faster-whisper (local). Topic research: vidIQ (5 credits per outlier search).
+- **Our own analytics: never spend vidIQ credits to read them (owner 2026-12-07). Ask the owner for Studio screenshots.**
+  Free reads are fine (YouTube Data/Analytics API via Composio: views, likes, watch time; no CTR there).

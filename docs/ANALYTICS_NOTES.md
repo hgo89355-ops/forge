@@ -70,3 +70,16 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
 - YouTube Data API: 86haCgrJRZ0 now titled "The "Unpickable" Locks That Got Picked Anyway." (owner applied the new title) → 1 view, 0 likes, 0 comments. Analytics API Dec 4–6: 0 views counted yet (≈48 h lag).
 - CTR not readable here (the Analytics API has no impressions/CTR). With ~1 view there are too few impressions for CTR to mean anything.
 - The old rule "swap in thumbnail_burglar if CTR < 4%" is out of date: the owner already tried the robber thumbnail and it flopped; the current pick is the new cartoon "UNPICKABLE" thumbnail (2026-12-06). Next step: owner reads Studio → Analytics → Reach (impressions + CTR) in a few days; the realistic lock-picking Short can feed it ("full video on my channel").
+
+## 2026-12-07 evening — owner's Studio screenshots (since published)
+Owner rule: don't spend vidIQ credits on our own analytics — ask him for Studio screenshots. Lock long: 0 views → no CTR to read.
+
+| Short | Views | Stayed to watch | Avg viewed | Avg duration | Likes | Subs | Traffic |
+|---|---|---|---|---|---|---|---|
+| Escalator (0:23, posted Dec 5 1 am) | 2.0K (986 unique, 1.0K engaged) | **58.5%** | **95%** | 0:21 | 18 | +1 | Shorts feed 97.5%, search 1.8%; 48-h views now 75 (spike is over) |
+| AI IQ (0:36, posted Dec 6 1 am) | 503 (149 engaged) | **32.0%** | 78% | 0:28 | 7–8 | +1 | Shorts feed 456, search 39 |
+
+What it teaches:
+- **The IQ Short died in the first second, not in the middle.** Only 32% chose to keep watching (escalator 58.5%), but those who stayed watched 78%. Fix = the opening frame/line, exactly the diagnosis from 12-06 (weak first frame, off-niche).
+- **The escalator is our best-held Short so far** (58.5% stayed, 95% watched, loops) but YouTube stopped pushing it at ~2K: 0 shares. Next Shorts need a reason to share/comment (the pick Short ends "Would you notice?").
+- Viewers: male 25–34; US 28%, Philippines 14%, Saudi 5% (escalator).
