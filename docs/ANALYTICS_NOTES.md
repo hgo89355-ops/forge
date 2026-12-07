@@ -64,3 +64,9 @@ Credits: 5 per Studio read. Plan the reads; don't waste them on days with no new
   SAME desk shot for ~20 s while 8 numbers are read; no danger, no mechanism, flat 2D. Owner rule: proven winners only.
 - Lock long fix (same day): new title "The "Unpickable" Locks That Got Picked Anyway" + realistic 3D picked-lock thumbnail
   (old one showed no lock and said 2,000 vs the title's 2,700). Re-check views 3 days after the change.
+
+## 2026-12-07 17:00 UTC — lock long CTR check (scheduled task)
+- vidIQ thumbnail_ctr report could not run: the vidIQ browser extension is not connected (no credits spent; 9 add-on credits left, renewal 2026-12-30).
+- YouTube Data API: 86haCgrJRZ0 now titled "The "Unpickable" Locks That Got Picked Anyway." (owner applied the new title) → 1 view, 0 likes, 0 comments. Analytics API Dec 4–6: 0 views counted yet (≈48 h lag).
+- CTR not readable here (the Analytics API has no impressions/CTR). With ~1 view there are too few impressions for CTR to mean anything.
+- The old rule "swap in thumbnail_burglar if CTR < 4%" is out of date: the owner already tried the robber thumbnail and it flopped; the current pick is the new cartoon "UNPICKABLE" thumbnail (2026-12-06). Next step: owner reads Studio → Analytics → Reach (impressions + CTR) in a few days; the realistic lock-picking Short can feed it ("full video on my channel").
