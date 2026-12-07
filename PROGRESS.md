@@ -326,3 +326,4 @@
   Escalator v3 on hold (owner: escalator is not a proven winner).
 - 2026-12-06: Unpickable teaser v8 ("on my channel" ending) sent to owner for Dec 8. Next: binding-pin 3D Short (end with "full video on my channel").
 - 2026-12-06 (evening): Lock-picking Short v1 (realistic 3D, 27 s, Kokoro placeholder voice) → "yt videos/14 - lock picking short", sent to owner for ✓. Heist + master-key teasers re-made with the "it's on my channel" ending (Liam snippet reused, no credits). 2D Shorts left before the realistic ones: airplane (Dec 7), unpickable (Dec 8), heist, master key. Next: owner ✓ on the pick Short; swap in Liam after ~Dec 18; next realistic Short.
+- 2026-12-07 (late): lock-picking Short re-voiced with ViewMax **Brian** (owner pick; Everygen too jolly, Jon/Antoni/Alex tested). 0:28. Owner's own cloned voice test sent (voice_test/YOUR_OWN_VOICE_test.mp3) — swap if he prefers it. ViewMax credits ≈ 58 left.
