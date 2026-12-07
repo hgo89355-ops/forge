@@ -6,10 +6,10 @@
    {
     "new": "o1",
     "v": [
-     28.141,
+     28.6,
      31.761
     ],
-    "gap": 0.15,
+    "gap": 0.3,
     "yellow": [
      "three",
      "hundred",
@@ -34,7 +34,8 @@
     "lines": [
      "n2",
      "n2"
-    ]
+    ],
+    "from": "locks"
    },
    {
     "lines": [
@@ -63,12 +64,12 @@
    }
   ],
   "squeeze": {
-   "max_gap": 0.3,
-   "to": 0.12,
+   "max_gap": 0.45,
+   "to": 0.3,
    "long": 1.2,
-   "long_to": 0.5
+   "long_to": 0.8
   },
-  "gap_out": 0.15,
+  "gap_out": 0.25,
   "no_card": true
  },
  "unpickable": {

@@ -56,6 +56,8 @@ for i, sg in enumerate(spec['segs']):
         ws = run_words(*sg['lines'], upto=sg.get('upto'))
         if 'words' in sg:   # measured word times (the long's word list is off for this line)
             ws = [{'t': w[0], 's': w[1], 'e': w[2], 'y': len(w) > 3, 'line': sg['lines'][0]} for w in sg['words']]
+        if 'from' in sg: ws = ws[next(i for i, w in enumerate(ws) if w['t'] == sg['from']):]   # start at this word
+        if 'from' in sg: ws = [dict(ws[0], t=ws[0]['t'][:1].upper() + ws[0]['t'][1:])] + ws[1:]   # new sentence → capital
         SQ = spec.get('squeeze')   # owner 2026-12-07: no stops — pauses inside a run fast-forward (picture keeps moving)
         groups = [[ws[0]]]
         for w in ws[1:]:
