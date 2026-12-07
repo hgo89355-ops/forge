@@ -16,10 +16,11 @@
 
   const SH = [['hook', 0], ['dive', L0('h2') - 0.1], ['pins', L0('p1') - 0.1], ['tension', L0('p2') - 0.05], ['flaw', L0('p3') - 0.1],
     ['set1', L0('p5') - 0.1], ['set2', L0('p6') - 0.05], ['open', L0('p7') - 0.05], ['spool', L0('p8') - 0.15], ['door', L0('p9') - 0.1]];
-  const END = L1('cta') + 0.45;
+  const END = L1('p9') + 0.35;
+  const EDGE = (t) => Math.min(1, t / 0.6, (END - t) / 0.6);   // drift/wobble fade to 0 at both ends → the last frame IS the first frame (seamless loop)
   const shotAt = (t) => { let k = 0; for (let i = 0; i < SH.length; i++) if (t >= SH[i][1]) k = i; return [SH[k][0], SH[k][1], k + 1 < SH.length ? SH[k + 1][1] : END]; };
   const NIGHT = 0x0d1422, NOPUNCH = ['hook', 'dive', 'door', 'open'];
-  const wob = (t, a) => [Math.sin(t * 2.3) * a, Math.sin(t * 1.7 + 1) * a * 0.7];
+  const wob = (t, a) => [Math.sin(t * 2.3) * a * EDGE(t), Math.sin(t * 1.7 + 1) * a * 0.7 * EDGE(t)];
   const CUT = [0, 0.8, 0, 42, 10, 3];   // the cutaway, whole lock in frame
 
   // lifting pin i to its shear height over [a, b] then "click" at b: returns {lift, set}
@@ -30,8 +31,8 @@
     const night = (c) => ({ dusk: 1, sky: NIGHT, torch: [10.5 + wob(t, 0.35)[0], 2 + wob(t, 0.35)[1], 0], aperture: 0.0002, cam: c });
     switch (name) {
       case 'hook': {   // frame 0: the torch is already on OUR door, the pick already at the keyhole; wrench + pick slide in, jiggle
-        const pk = lerp(0.35, 1, sm(seg(t, 0.0, 0.9))), tw = sm(seg(t, 0.25, 1.0)), jig = Math.sin(t * 19) * sm(seg(t, 1.1, 1.4));
-        return Object.assign(night(cam([11.0, 1.4, 0, 24, 24, 6], [10.8, 1.6, 0, 17, 18, 5], u)), { show: ['mod'], mod: { pick: pk, tw, jig } });
+        // v2 (data: IQ Short lost 68% in second 1): tools already in, jiggling from frame 0 — no slow slide-in
+        return Object.assign(night(cam([11.0, 1.4, 0, 24, 24, 6], [10.8, 1.6, 0, 17, 18, 5], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin(t * 19) } });
       }
       case 'dive': {   // "Here's how." — push into the keyhole
         return Object.assign(night(cam([10.8, 1.6, 0, 17, 18, 5], [10.5, 2.0, 0, 5, 4, 1], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin(t * 19) * 0.6 } });
@@ -79,8 +80,8 @@
         return { show: ['pt'], cam: cam([2, 1.4, 0, 34, -12, 4], [2, 1.4, 0, 26, -16, 3], u), pt: { tw: 1, turn, lift, spool: i, spoolY: fake ? SHEAR - 0.8 : null, set: PX.map((x, k) => k !== i),
           pick: [PX[i], hh, sm(seg(t, s0, s0 + 0.5))], flag: PX.map((x, k) => (k === i ? (fake ? 'det' : 0) : 'okGlow')) }, window: 45, label: t > ttr - 0.1 ? ['TRICK PIN', i] : null };
       }
-      case 'door': {   // would you notice? — back outside, night, the pick working in your lock; full video on the channel
-        return Object.assign(night(cam([10.8, 2.0, 0, 34, 30, 7], [10.6, 1.8, 0, 22, 22, 5], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin(t * 15) * 0.8 } });
+      case 'door': {   // would you notice? — back outside on your door; ends EXACTLY on the hook's first frame (loop)
+        return Object.assign(night(cam([10.7, 1.7, 0, 18, 20, 5], [11.0, 1.4, 0, 24, 24, 6], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin((t - END) * 19) } });
       }
     }
     return { show: [], cam: [0, 0, 0, 50, 0, 0] };
@@ -114,20 +115,15 @@
     return `<g transform="translate(540 1455) scale(${pop})"><text x="0" y="0" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-weight="800" font-size="78"
       fill="#fff" stroke="rgba(0,0,0,0.6)" stroke-width="8" paint-order="stroke" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,0.45))">${txt}</text></g>`;
   }
-  function endCard(t) {   // owner 2026-12-06: no Related video → "FULL VIDEO ON MY CHANNEL"
-    const a = back(seg(t, L0('cta') - 0.1, L0('cta') + 0.3)); if (t < L0('cta') - 0.1) return '';
-    return `<g transform="translate(540 1640) scale(${a})"><rect x="-420" y="-50" width="840" height="100" rx="50" fill="#fff" stroke="#121317" stroke-width="7"/>
-      <text x="0" y="18" font-family="Inter" font-weight="900" font-size="50" text-anchor="middle" fill="#121317">FULL VIDEO ON MY CHANNEL</text></g>`;
-  }
   window.renderAt = (t) => {
     const st = state(t); { const [n, s0, s1] = shotAt(t), m = (s0 + s1) / 2;
       if (s1 - s0 > 3.6 && !NOPUNCH.includes(n) && t >= m) st.cam = [st.cam[0], st.cam[1], st.cam[2], st.cam[3] * 0.82, st.cam[4] + 10, st.cam[5] + 2];
-      const d = st.cam[3] * 0.006; st.cam = [st.cam[0] + Math.sin(t * 0.9) * d, st.cam[1] + Math.sin(t * 0.7 + 1.3) * d * 0.7, st.cam[2], st.cam[3], st.cam[4] + Math.sin(t * 0.5) * 0.6, st.cam[5]]; }
+      const d = st.cam[3] * 0.006 * EDGE(t); st.cam = [st.cam[0] + Math.sin(t * 0.9) * d, st.cam[1] + Math.sin(t * 0.7 + 1.3) * d * 0.7, st.cam[2], st.cam[3], st.cam[4] + Math.sin(t * 0.5) * 0.6 * EDGE(t), st.cam[5]]; }
     LC.draw(st);
     let ov = ''; const [n, s0] = shotAt(t);
     if (n === 'flaw') ov += drillLines(t, s0);
     if (st.label) ov += label(st.label[0], st.label[1]);
-    ov += captions(t) + endCard(t);
+    ov += captions(t);
     const CUTS = SH.map((x) => x[1]).filter((c) => c > 0), k = CUTS.findIndex((c) => Math.abs(t - c) < 0.1);
     if (k >= 0) ov += `<rect width="1080" height="1920" fill="#fff" opacity="${0.2 * (1 - Math.abs(t - CUTS[k]) / 0.1)}"/>`;
     svg.innerHTML = ov;

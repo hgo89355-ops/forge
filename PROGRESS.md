@@ -1,6 +1,9 @@
 # Progress
 
 ## Now
+- **2026-12-07: lock-picking Short v2** (videos/pick-short; v1 backed up in v1/) — data-driven: 24.6 s (was 27), voice 1.1×, no spoken
+  'full video on my channel' (long video gets ~1 impression), tools moving from frame 1 (IQ lost 68% in sec 1), last frame = first frame
+  (escalator rewatched >100%). Sent to owner for ✓. Next: owner ✓ → post after the 12-08 unpickable clip; Liam voice after ~Dec 18.
 - **2026-12-03 evening: lock "why" Short v1 RENDERED** → "yt videos/13 - lock why short/" (78.9 s at 1.05×), sent to owner
   for ✓ (style check, never published without ✓). Also wrote docs/VIDEO_SYSTEM.md v0 (topic gate, script beats, visual
   playbook, long-form spine) + docs/CHROME_RESEARCH_PROMPT.md (owner runs it in the Claude Chrome extension; 23 videos,
