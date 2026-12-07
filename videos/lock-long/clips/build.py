@@ -99,7 +99,7 @@ for i, sg in enumerate(spec['segs']):
         if len(x) > 2 * n: x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
     last = i == len(spec['segs']) - 1
     g = 0.0 if last else gap
-    segs.append({'v0': round(v0, 3), 'v1': round(v1, 3), 'd': round(d + g, 3), 'vd': round(d, 3)})
+    segs.append({'v0': round(v0, 3), 'v1': round(v1, 3), 'd': round(d + g, 3), 'vd': round(d, 3), **({'xf': sg['xf']} if 'xf' in sg and len(groups if 'lines' in sg else [0]) == 1 else {})})
     vo += [vseg, np.zeros(int(g * SR), np.float32)]; fx += [fseg, np.zeros(int(g * SR), np.float32)]
     t += d + g
 

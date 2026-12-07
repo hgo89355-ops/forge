@@ -48,12 +48,13 @@
   if (B && B.porchSize) B.porchSize(W, HH);
   const svg = document.getElementById('s'), cv = document.getElementById('c'); cv.style.display = 'none';
   // window.renderLong(t): draw the long video's picture at long-time t (9:16 camera) — used for stills when choosing shots
-  function draw(t, tc) {
+  function draw(t, tc, ret) {
     const sh = F.SHOTS.find((s) => t >= s[1] && t < s[2]) || F.SHOTS[F.SHOTS.length - 1];
     const lib = B && B.SC[sh[0]] ? B : H;
     const S = lib.SC[sh[0]](t, T);
     if (typeof S === 'string') {   // porch scenes: drawn by Door2D straight at 9:16
       let o = S; if (sh[3]) o += H.tag(sh[3], 1, W);
+      if (ret) return o;
       if (tc != null) { if (tc < DUR) o += captions(tc); o += endCard(tc); }
       svg.innerHTML = o; return;
     }
@@ -68,10 +69,20 @@
     const dk = S.dark == null ? 0.6 : S.dark;   // audit: the night gate read as a black screen on a phone → lighter in clips
     if (S.lights) o += H.lighting(S.lights, cam, W, HH, sh[0] === 'gate' ? Math.min(dk, 0.32) : dk, S.tint);
     if (S.overlay) o += S.overlay;
+    if (ret) return o;
     if (sh[3]) o += H.tag(sh[3], 1, W);
     if (tc != null) { if (tc < DUR) o += captions(tc); o += endCard(tc); }
     svg.innerHTML = o;
   }
   window.renderLong = (t) => draw(t, null);
-  window.renderAt = (tc) => draw(toLong(Math.min(tc, DUR - 0.001)), tc);
+  // owner 2026-12-07: a segment with xf fades in over the end of the pause before it (no hard cut)
+  window.renderAt = (tc) => {
+    const i = D.segs.findIndex((s, k) => s.xf && tc > starts[k] - s.xf * 0.7 && tc < starts[k] + s.xf * 0.3);
+    if (i < 0) return draw(toLong(Math.min(tc, DUR - 0.001)), tc);
+    const s = D.segs[i], a = Math.min(1, Math.max(0, (tc - (starts[i] - s.xf * 0.7)) / s.xf)), e = a * a * (3 - 2 * a);
+    const tOut = tc < starts[i] ? toLong(tc) : (D.segs[i - 1].v1 + (tc - starts[i - 1] - D.segs[i - 1].vd)), tIn = s.v0 + Math.max(0.1, tc - starts[i]);   // +0.1: skip the pre-roll (it can sit in the previous scene)
+    let o = `<g>${draw(tOut, null, true)}</g><g opacity="${(e).toFixed(3)}">${draw(tIn, null, true)}</g>`;
+    const sh = F.SHOTS.find((x) => tIn >= x[1] && tIn < x[2]); if (sh && sh[3]) o += H.tag(sh[3], 1, W);
+    if (tc < DUR) o += captions(tc); o += endCard(tc); svg.innerHTML = o;
+  };
 })();

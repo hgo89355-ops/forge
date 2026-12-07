@@ -68,7 +68,13 @@ def drill(d=0.8):
     return s * np.minimum(1, t/0.05) * np.minimum(1, (d-t)/0.05) * 0.18
 
 # hallway
-add(jingle(), 0.3, 0.9); add(ting(2600), 0.6, 0.5)
+# owner 2026-12-07 hook: key turns → CLICK → doors burst open one after another (whoosh pans) → glint on the ring → doors slam
+add(scrape(0.12), 0.0, 0.5); add(click_big(), 0.1, 1.0)
+for i, h in enumerate([0.42, 0.8, 1.12, 1.45]):
+    if i: add(click_big() * 0.8, h - 0.28, 0.7)
+    add(creak(0.3), h, 0.5); add(knock(), h + 0.22, 0.9)
+add(whoosh(0.5), 0.5, 0.7); add(whoosh(0.35), 1.58, 0.8); add(ting(2600), 1.68, 0.5)
+for i in range(4): add(knock() * 0.9, 2.2 + i * 0.03, 0.8)
 for w_ in ['k2', 'k2b', 'k2c']: add(click_big() * 0.7, T[w_][0] - 0.05, 0.7); add(creak(0.45), T[w_][0] + 0.12, 0.6)
 add(pop(), at('k3', 'own'), 0.4); add(whoosh(0.6), T['k3b'][0] + 0.1, 1.0)
 # 3D lock
@@ -81,7 +87,7 @@ for i in range(20): add(pop(), at('k8b', 'every') + i * 0.05, 0.25)
 add(drill(0.9), T['k9'][0] + 0.1, 0.8); add(drill(0.9), T['k9'][0] + 2.45, 0.8); add(clack(), T['k9'][0] + 1.0, 0.5)
 for i in range(6): add(clack() * 0.7, T['k9b'][0] + i * 0.06, 0.6)
 add(buzz(0.35, 140), T['k9b'][0] + 0.2, 0.5)
-add(whoosh(0.4), T['k9b'][1] + 0.1, 0.8); add(pop(), T['k9b'][1] + 0.3, 0.6)          # end card
+
 out = out / max(1e-6, np.abs(out).max()) * 0.8
 sf.write('audio/sfx.wav', out.astype(np.float32), SR)
 print('sfx', round(len(out) / SR, 2), 's')

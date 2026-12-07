@@ -55,14 +55,25 @@
     const tDoor = S('k2'), tNei = S('k2b'), tClo = S('k2c'), tOwn = S('k3'), tHow = S('k3b');
     const o1 = sp(win(t, tDoor + 0.1, tDoor + 0.45), 0.7), o2 = sp(win(t, tNei, tNei + 0.35), 0.7), o3_ = sp(win(t, tClo + 0.1, tClo + 0.5), 0.7);
     let w = hallBack(t);
-    w += door(-560, '4A', 0) + door(0, '4B', o1 * (1 - win(t, tOwn - 0.3, tOwn))) + door(560, '4C', o2 * (1 - win(t, tOwn - 0.3, tOwn)), cat()) + door(1120, 'JANITOR', o3_, closet());
+    // owner 2026-12-07 hook: frame 1 = the gold key turning in 4A → CLICK! → every door bursts open down the hall (domino)
+    const HO = [0.42, 0.8, 1.12, 1.45], hO = (i) => (t < tDoor ? Math.min(1, sp(win(t, HO[i], HO[i] + 0.3), 0.7)) * (1 - io(win(t, 2.02, 2.3))) : 0);
+    w += door(-560, '4A', hO(0)) + door(0, '4B', Math.max(hO(1), o1 * (1 - win(t, tOwn - 0.3, tOwn)))) + door(560, '4C', Math.max(hO(2), o2 * (1 - win(t, tOwn - 0.3, tOwn))), cat()) + door(1120, 'JANITOR', Math.max(hO(3), o3_), closet());
+    if (t < tDoor) DOORS.forEach(([x], i) => { const a = win(t, HO[i] - 0.3, HO[i] - 0.22) * (1 - win(t, HO[i] + 0.1, HO[i] + 0.2)); if (a > 0) { const k = sp(win(t, HO[i] - 0.3, HO[i] - 0.1), 0.6);
+      w += `<g opacity="${f(a)}" transform="translate(${x + LOCK[0] - 50} ${LOCK[1] - 150}) scale(${f((i ? 0.75 : 1) * (0.6 + 0.4 * k))}) rotate(-8)">` + Txt(0, 0, 'CLICK!', 80, '#FFD21F', `stroke="${INK}" stroke-width="14" paint-order="stroke"`) + '</g>'; } });
     // Otto: where he stands for each beat
     let ox = -240, p, extra = '';
-    if (t < tDoor) {                                      // hook: holds the ring up, smug, the master key glints
-      p = { x: ox, y: 0, s: 1, dir: 1, face: 0.3, ...standLegs(26), expr: 'smug', outfit: OTTO, blink: blinkAt(t, 2.6) };
-      const rp = [ox + 165, -470 + 6 * Math.sin(t * 6)]; p.armR = G.reach(p, 'R', [rp[0] - 8, rp[1] - 34]); p.handR = 'grip';
-      extra = keyRing(rp[0], rp[1], bump(t, 0.5, 1.4) + bump(t, 1.6, 2.2), 1);
-      extra += label('MASTER KEY', rp[0] + 10, rp[1] - 190, win(t, 0.25, 0.5), { size: 34, color: '#B8860B' });   // audit: which ONE key? point at the gold one
+    if (t < tDoor) {                                      // hook: key already in 4A's lock → turn → CLICK; later he holds the ring up, smug
+      ox = -720; const lx = -560 + LOCK[0], ly = LOCK[1];
+      p = { x: ox, y: 0, s: 1, dir: 1, face: t < 1.6 ? 0.7 : 0.3, look: t < 1.6 ? [1, 0.1] : [0, 0], ...standLegs(26), expr: t < 0.42 ? 'sneaky' : 'smug', outfit: OTTO, blink: blinkAt(t, 2.6) };
+      if (t < 0.42) {
+        p.armR = G.reach(p, 'R', [lx - 125, ly + 4]); p.handR = 'grip';
+        const sq = Math.cos(Math.PI * 0.5 * io(win(t, 0.02, 0.14)));
+        extra = `<g transform="translate(${lx - 112} ${ly}) scale(1 ${f(Math.max(0.25, sq))})">` + oneKey(0, 0, '#D8AD4F', 0, 1) + '</g>';
+      } else if (t < 1.6) { p.armR = { x: 30, y: 90 }; extra = ''; }
+      else {
+        const rp = [ox + 165, -470 + 6 * Math.sin(t * 6)]; p.armR = G.reach(p, 'R', [rp[0] - 8, rp[1] - 34]); p.handR = 'grip';
+        extra = keyRing(rp[0], rp[1], bump(t, 1.65, 2.25), 1) + label('MASTER KEY', rp[0] + 10, rp[1] - 190, win(t, 1.7, 1.9), { size: 34, color: '#B8860B' });
+      }
     } else if (t < tOwn) {                                // walks the doors: key in the lock (hand at the cylinder)
       const at = t < tNei ? 0 : t < tClo ? 560 : 1120, k = io(win(t, t < tNei ? tDoor - 0.15 : t < tClo ? tNei - 0.15 : tClo - 0.15, (t < tNei ? tDoor : t < tClo ? tNei : tClo) + 0.1));
       ox = at - 150; p = { x: ox, y: 0, s: 1, dir: 1, face: 0.6, ...standLegs(26), expr: t < tClo ? 'sneaky' : 'smug', outfit: OTTO, look: [1, 0.2] };
@@ -77,7 +88,13 @@
     w += G.draw(p) + extra + G.drawHands(p);
     // camera: punchy cuts per beat; the end dives into door 4B's lock
     let cam;
-    if (t < tDoor) cam = { cx: -150, cy: -400, z: lerp(1.85, 2.05, win(t, 0, tDoor)) };
+    if (t < tDoor) {   // hook camera: tight on the lock → pull back + whip down the hall as the doors burst open → whip back to Otto
+      const shake = [0, 1, 2, 3].reduce((a, i) => a + 14 * bump(t, HO[i], HO[i] + 0.12), 0);
+      if (t < 0.42) cam = { cx: -400, cy: -300, z: lerp(2.7, 2.9, win(t, 0, 0.42)) };
+      else if (t < 1.6) cam = { cx: lerp(-400, 1240, io(win(t, 0.5, 1.5))), cy: lerp(-300, -330, win(t, 0.42, 0.7)), z: lerp(2.9, 1.35, io(win(t, 0.42, 0.7))) };
+      else cam = { cx: lerp(1240, -560, io(win(t, 1.6, 1.78))), cy: lerp(-330, -400, win(t, 1.6, 1.78)), z: lerp(1.35, 1.95, io(win(t, 1.6, 1.78))) };
+      cam.cy += shake;
+    }
     else if (t < tNei) cam = { cx: LOCK[0] - 40, cy: -300, z: 2.6 };
     else if (t < tClo) cam = { cx: 560 + 100, cy: -260, z: 2.0 };
     else if (t < tOwn) cam = { cx: 1120 + 20, cy: -330, z: 1.6 };
