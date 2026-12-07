@@ -1,6 +1,9 @@
 # Progress
 
 ## Now
+- **2026-12-07 night: owner review fixes done** — master key v11 (new hook: key turns, CLICK, every door bursts open; no Otto in 3D;
+  0:26), heist (natural pauses, 'Because' + crossfade, slower ending with a pause, pillar fix, clean first frame; 0:42), lock picking v3
+  (tutorial script 'How to pick a lock in 20 seconds…', 0:22). All in yt videos/, sent to owner. Next: owner posts after 12-08.
 - **2026-12-07 (later): next 3 posts READY** (owner): master key 0:26 → heist 0:42 → lock picking 'How to Pick a Lock in 20 Seconds' (bigger
   pick motion from frame 1, loops). Spoken channel endings trimmed off both 2D teasers. Titles/descriptions/pinned comments: docs/UPLOAD_METADATA.md.
   Sent all 3 to the owner. Next: owner posts after the 12-08 unpickable clip.
