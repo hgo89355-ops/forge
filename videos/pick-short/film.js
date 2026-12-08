@@ -1,4 +1,4 @@
-/* Lock-picking Short (2026-12-06) — "Two bits of metal can open your front door." Realistic code-built 3D (engine from
+/* Lock-picking Short (2026-12-06; v6 2026-12-08: reference script, 2 cuts, Alex voice, no sfx) — "Two bits of metal can open your front door." Realistic code-built 3D (engine from
  * lock-copy v2), real mechanism: tension → one binding pin → lift to the shear line → set (driver caught above, key pin
  * falls) → next pin binds → all set → plug turns. Then the spool (trick) pin false set. window.renderAt(t) draws frame t. */
 (function () {
@@ -13,80 +13,79 @@
   const cam = (c0, c1, u) => c0.map((v, i) => lerp(v, c1[i], io(u)));
   const L0 = (id) => T[id][0], L1 = (id) => T[id][1];
   const PX = LC.PX, KT = LC.KT, SHEAR = LC.SHEAR, ORDER = [2, 0, 3, 1, 4];   // binding order (from the holes' tiny misalignment)
-
-  const SH = [['hook', 0], ['dive', L0('h2') - 0.1], ['pins', L0('p1') - 0.1], ['tension', L0('p2') - 0.05], ['flaw', L0('p3') - 0.1],
-    ['set1', L0('p5') - 0.1], ['set2', L0('p6') - 0.05], ['open', L0('p7') - 0.05], ['spool', L0('p8') - 0.15], ['door', L0('p9') - 0.1]];
-  const END = L1('p9') + 0.35;
-  const EDGE = (t) => Math.min(1, t / 0.6, (END - t) / 0.6);   // drift/wobble fade to 0 at both ends → the last frame IS the first frame (seamless loop)
+  // v6 (owner 2026-12-08): the reference's script line by line, ONLY 2 HARD CUTS like the reference:
+  // door (hook) → push into the keyhole → CUT 1 → one long continuous cutaway (all the picking) → CUT 2 → door (end = frame 0, loops)
+  const CUT1 = A('p1', 'five') - 0.3, CUT2 = L0('e1') - 0.15, END = L1('e1') + 0.35;
+  const SH = [['hook', 0], ['dive', L1('h1') - 0.1], ['inside', CUT1], ['door', CUT2]];
+  const EDGE = (t) => Math.min(1, t / 0.6, (END - t) / 0.6);   // drift fades to 0 at both ends → last frame IS the first frame
   const shotAt = (t) => { let k = 0; for (let i = 0; i < SH.length; i++) if (t >= SH[i][1]) k = i; return [SH[k][0], SH[k][1], k + 1 < SH.length ? SH[k + 1][1] : END]; };
-  const NIGHT = 0x0d1422, NOPUNCH = ['hook', 'dive', 'door', 'open'];
+  const NIGHT = 0x0d1422;
   const wob = (t, a) => [Math.sin(t * 2.3) * a * EDGE(t), Math.sin(t * 1.7 + 1) * a * 0.7 * EDGE(t)];
-  const CUT = [0, 0.8, 0, 42, 10, 3];   // the cutaway, whole lock in frame
+  const I0 = ORDER[0], I1 = ORDER[1], REST = -0.9;
+  // one continuous camera path through the cutaway (eased between keys, never jumps)
+  const KEYS = [
+    [CUT1, [0, 1.6, 0, 58, 24, 8]], [A('p1', 'wrench'), [0, 0.8, 0, 42, 10, 3]], [A('p1', 'except'), [0, 1.0, 0, 38, 8, 3]],
+    [A('p2', 'binding'), [0, 1.2, 0, 32, 6, 3]], [A('p3', 'push'), [0, 1.0, 0, 28, 10, 3]], [A('p4', 'click') + 0.6, [0, 1.0, 0, 27, 12, 3]],
+    [A('p5', 'different'), [-1.2, 1.0, 0, 29, 14, 3]], [A('p6', 'too') + 0.3, [-1.5, 1.0, 0, 28, 16, 3]],
+    [A('p7', 'every'), [-1.0, 0.9, 0, 32, 14, 4]], [A('p7', 'turn') - 0.1, [0, 0.8, 0, 38, 14, 5]], [L1('p7'), [-0.5, 0.5, 0, 50, 30, 12]], [CUT2, [-0.5, 0.45, 0, 52, 31, 12]]];
+  function camAt(t) {
+    if (t <= KEYS[0][0]) return KEYS[0][1].slice();
+    for (let k = 0; k < KEYS.length - 1; k++) if (t < KEYS[k + 1][0]) return cam(KEYS[k][1], KEYS[k + 1][1], seg(t, KEYS[k][0], KEYS[k + 1][0]));
+    return KEYS[KEYS.length - 1][1].slice();
+  }
+  const near = (i) => KT[i] + 0.25;   // an easy pin pushes right up (past the line), then springs back down
 
-  // lifting pin i to its shear height over [a, b] then "click" at b: returns {lift, set}
-  function pickPin(t, i, a, b) { const u = seg(t, a, b); return { h: lerp(-0.9, KT[i], io(u)), done: t >= b }; }
+  function inside(t) {
+    const set = PX.map(() => false), lift = PX.map(() => null), flag = PX.map(() => 0);
+    let px = PX[0], ph = REST, pin = sm(seg(t, CUT1, CUT1 + 0.6)), label = null, shear = 0;
+    const tw = sm(seg(t, A('p1', 'wrench') - 0.15, A('p1', 'wrench') + 0.35)), turn0 = -4 * sm(seg(t, A('p1', 'turned'), A('p1', 'turned') + 0.4));
+    // "they all push up easily": the pick bumps pins 0,1,3,4 and each springs straight back down
+    const ta = A('p1', 'they'), tb = A('p1', 'except'), easy = [0, 1, 3, 4], dt = (tb - ta) / easy.length;
+    easy.forEach((k, n) => { const a = ta + n * dt, u = seg(t, a, a + dt);
+      if (t >= a - dt * 0.3) px = lerp(n ? PX[easy[n - 1]] : PX[0], PX[k], io(seg(t, a - dt * 0.3, a)));
+      if (u > 0 && u < 1) { ph = lerp(REST, near(k), Math.sin(Math.PI * u)); lift[k] = ph; } });
+    // "except one": the pick slides to the binding pin and it won't move
+    if (t >= tb - 0.05) { px = lerp(PX[4], PX[I0], io(seg(t, tb - 0.05, tb + 0.35))); ph = REST + 0.15 * Math.sin(Math.PI * seg(t, tb + 0.35, tb + 0.75)); }
+    if (t >= A('p1', 'one') - 0.05) flag[I0] = 'blocked';
+    if (t >= A('p2', 'binding') - 0.1 && t < A('p4', 'click')) label = ['BINDING PIN', I0];
+    // "push it up with the pick" … "you'll hear a click" → set
+    const tp = A('p3', 'push'), tc = A('p4', 'click');
+    if (t >= tp && t < tc) { ph = lerp(REST, KT[I0] - 0.12, io(seg(t, tp, A('p3', 'pick') + 0.4))); lift[I0] = ph; }
+    if (t >= tc) { set[I0] = true; flag[I0] = 'okGlow'; ph = REST; shear = sm(seg(t, tc, tc + 0.2)) * (1 - sm(seg(t, tc + 0.9, tc + 1.4))); }
+    // "a different pin starts binding" → "back and forth" → "push it up too" → set
+    const td = A('p5', 'different'), tbk = A('p6', 'back'), tn = A('p6', 'next'), tp2 = A('p6', 'push'), tt = A('p6', 'too') + 0.25;
+    if (t >= td - 0.05) flag[I1] = t >= tt ? 'okGlow' : 'blocked';
+    if (t >= tbk) { const u = seg(t, tbk, tn); px = lerp(PX[I0], PX[I1], io(u)) + 1.1 * Math.sin(u * Math.PI * 4) * (1 - u); ph = REST + 0.18 * Math.abs(Math.sin(u * Math.PI * 4)) * (1 - u); }
+    if (t >= tp2 && t < tt) { ph = lerp(REST, KT[I1], io(seg(t, tp2, tt))); lift[I1] = ph; }
+    if (t >= tt) { set[I1] = true; ph = REST; }
+    // "once every pin has clicked, one by one" → the last three, quick
+    const tr0 = A('p7', 'every'), tr1 = A('p7', 'the') - 0.1, rest3 = [ORDER[2], ORDER[3], ORDER[4]], d3 = (tr1 - tr0) / 3;
+    rest3.forEach((i, n) => { const a = tr0 + n * d3, b = a + d3 * 0.75, prev = n ? PX[rest3[n - 1]] : PX[I1];
+      if (t >= a - d3 * 0.25) px = lerp(prev, PX[i], io(seg(t, a - d3 * 0.25, a)));
+      if (t >= a && t < b) { ph = lerp(REST, KT[i], io(seg(t, a, b))); lift[i] = ph; }
+      if (t >= b) { set[i] = true; flag[i] = 'okGlow'; if (n === 2) ph = REST; } });
+    PX.forEach((x, k) => { if (set[k]) flag[k] = 'okGlow'; });
+    // "the wrench can finally turn, and the lock opens" (pick slides out first)
+    const tT = A('p7', 'turn'), all = set.every(Boolean), out = sm(seg(t, tT - 0.5, tT - 0.15));
+    const turn = all ? lerp(-7, -90, io(seg(t, tT - 0.1, tT + 0.8))) : turn0 + (set[I0] ? -1 : 0) + (set[I1] ? -1 : 0);
+    if (all) shear = Math.max(shear, 1 - sm(seg(t, tT + 0.6, A('p7', 'magic') + 0.4)));
+    return { show: ['pt'], cam: camAt(t), pt: { tw, turn, lift, set, pick: out < 1 ? [px, ph, pin * (1 - out)] : null, flag, shear }, window: 45, label };
+  }
 
   function state(t) {
     const [name, s0, s1] = shotAt(t), u = seg(t, s0, s1);
     const night = (c) => ({ dusk: 1, sky: NIGHT, torch: [10.5 + wob(t, 0.35)[0], 2 + wob(t, 0.35)[1], 0], aperture: 0.0002, cam: c });
     switch (name) {
-      case 'hook': {   // frame 0: the torch is already on OUR door, the pick already at the keyhole; wrench + pick slide in, jiggle
-        // v2 (data: IQ Short lost 68% in second 1): tools already in, jiggling from frame 0 — no slow slide-in
-        return Object.assign(night(cam([11.0, 1.4, 0, 24, 24, 6], [10.8, 1.6, 0, 17, 18, 5], u)), { show: ['mod'], mod: { pick: 0.86 + 0.14 * Math.cos(t * 9), tw: 1, jig: 3.2 * Math.sin(t * 19) } });   // owner 12-07: BIG raking motion from frame 1
-      }
-      case 'dive': {   // "Here's how." — push into the keyhole
+      case 'hook':   // frame 0: tools already in OUR door's keyhole, raking (data: viewers leave in second 1)
+        return Object.assign(night(cam([11.0, 1.4, 0, 24, 24, 6], [10.8, 1.6, 0, 17, 18, 5], u)), { show: ['mod'], mod: { pick: 0.86 + 0.14 * Math.cos(t * 9), tw: 1, jig: 3.2 * Math.sin(t * 19) } });
+      case 'dive':   // "Inside the lock…" — push into the keyhole (no cut)
         return Object.assign(night(cam([10.8, 1.6, 0, 17, 18, 5], [10.5, 2.0, 0, 5, 4, 1], u)), { show: ['mod'], mod: { pick: 1, tw: 1, jig: Math.sin(t * 19) * 0.6 } });
-      }
-      case 'pins': {   // five pins, each cut in two (the line glows on "two")
-        const tt = A('p1', 'two');
-        return { show: ['pt'], cam: cam([0, 1.6, 0, 58, 24, 8], CUT, u), pt: { shear: sm(seg(t, tt - 0.1, tt + 0.2)) * (1 - sm(seg(t, s1 - 0.3, s1))) }, window: 45 };
-      }
-      case 'tension': {   // the wrench goes in and turns the plug a hair … every driver jams (red flash)
-        const tw = sm(seg(t, s0, s0 + 0.5)), tj = A('p2', 'jam'), turn = -4 * sm(seg(t, s0 + 0.6, s0 + 1.1));
-        const jam = t > tj - 0.05 ? 1 - sm(seg(t, tj + 0.6, s1)) : 0, shake = t > tj - 0.05 ? Math.sin((t - tj) * 40) * 0.8 * (1 - sm(seg(t, tj, tj + 0.4))) : 0;
-        return { show: ['pt'], cam: cam(CUT, [0, 1.2, 0, 36, 12, 4], u), pt: { tw, turn: turn + shake, flag: jam > 0.5 ? PX.map(() => 'blocked') : null }, window: 45 };
-      }
-      case 'flaw': {   // no lock is perfect: the holes are a hair out of line → only ONE pin jams first
-        const to = A('p4', 'one');
-        return { show: ['pt'], cam: cam([0, 1.2, 0, 36, 12, 4], [0, 1.5, 0, 32, 6, 3], u), pt: { tw: 1, turn: -4, flag: t > to - 0.1 ? PX.map((x, i) => (i === ORDER[0] ? 'blocked' : 0)) : null }, window: 45 };
-      }
-      case 'set1': {   // push that one up … click (green) — its top half stays above the line, the bottom half drops back
-        const tp = A('p5', 'push'), tc = A('p5', 'click'), i = ORDER[0], p = pickPin(t, i, tp, tc - 0.05), pin = sm(seg(t, s0, tp));
-        const lift = PX.map(() => null); if (!p.done) lift[i] = p.h;
-        const ts = A('p5', 'stuck');
-        return { show: ['pt'], cam: cam([0, 1.2, 0, 32, 6, 3], [0, 1.0, 0, 27, 12, 3], u), pt: { tw: 1, turn: p.done ? -5 : -4, lift, set: PX.map((x, k) => k === i && p.done), pick: [PX[i], p.done ? -0.9 : p.h, pin],
-          flag: PX.map((x, k) => (k === i ? (p.done ? 'okGlow' : 'blocked') : 0)), shear: sm(seg(t, ts, ts + 0.3)) }, window: 45, label: !p.done ? ['BINDING PIN', i] : null };
-      }
-      case 'set2': {   // now the next one jams. push … click
-        const tj = A('p6', 'jams'), tp = A('p6', 'push'), tc = A('p6', 'click'), i = ORDER[1], j0 = ORDER[0];
-        const p = pickPin(t, i, tp, tc - 0.05), mv = io(seg(t, tj, tp)), px = lerp(PX[j0], PX[i], mv);
-        const lift = PX.map(() => null); if (!p.done && t > tp) lift[i] = p.h;
-        return { show: ['pt'], cam: cam([0, 1.0, 0, 27, 12, 3], [-1.5, 1.0, 0, 27, 16, 3], u), pt: { tw: 1, turn: p.done ? -6 : -5, lift, set: PX.map((x, k) => k === j0 || (k === i && p.done)),
-          pick: [px, t > tp && !p.done ? p.h : -0.9, 1], flag: PX.map((x, k) => (k === j0 || (k === i && p.done) ? 'okGlow' : k === i && t > tj - 0.1 ? 'blocked' : 0)) }, window: 45 };
-      }
-      case 'open': {   // five clicks (3 quick ones) … nothing's holding it … it turns
-        const tf = A('p7', 'five') - 0.1, tt = A('p7', 'turns'), rest = [ORDER[2], ORDER[3], ORDER[4]], dt = 0.36;
-        const set = PX.map((x, k) => k === ORDER[0] || k === ORDER[1]), lift = PX.map(() => null); let px = PX[ORDER[1]], ph = -0.9;
-        rest.forEach((i, n) => { const a = tf + n * dt, b = a + dt * 0.8, prev = n ? PX[rest[n - 1]] : PX[ORDER[1]];
-          if (t >= a - dt * 0.2) px = lerp(prev, PX[i], io(seg(t, a - dt * 0.2, a))); if (t >= a && t < b) { ph = lerp(-0.9, KT[i], io(seg(t, a, b))); lift[i] = ph; } if (t >= b) set[i] = true; });
-        const allSet = set.every(Boolean), turn = allSet ? lerp(-7, -90, io(seg(t, tt - 0.15, tt + 0.7))) : -6, out = sm(seg(t, tt - 0.4, tt - 0.1));
-        return { show: ['pt'], cam: cam([-1.5, 1.0, 0, 30, 14, 3], [-0.5, 0.5, 0, 50, 30, 12], seg(t, tt - 0.4, s1)), pt: { tw: 1, turn, lift, set, pick: out < 1 ? [px, ph, 1 - out] : null,
-          flag: PX.map((x, k) => (set[k] ? 'okGlow' : 0)), shear: allSet ? 1 - sm(seg(t, tt + 0.5, s1)) : 0 }, window: 45 };
-      }
-      case 'spool': {   // good locks hide trick pins that fake the click: the spool's thin waist catches, the plug gives a little … and stops
-        const ttr = A('p8', 'trick'), tf = A('p8', 'fake'), i = 3, h0 = -0.6;   // h0 puts the spool's waist on the line
-        const lift = PX.map(() => null), hh = lerp(-0.9, h0, io(seg(t, ttr - 0.2, tf - 0.1))); lift[i] = hh;
-        const fake = t > tf - 0.05, turn = fake ? -5 - 9 * back(seg(t, tf - 0.05, tf + 0.35)) : -5;
-        return { show: ['pt'], cam: cam([2, 1.4, 0, 34, -12, 4], [2, 1.4, 0, 26, -16, 3], u), pt: { tw: 1, turn, lift, spool: i, spoolY: fake ? SHEAR - 0.8 : null, set: PX.map((x, k) => k !== i),
-          pick: [PX[i], hh, sm(seg(t, s0, s0 + 0.5))], flag: PX.map((x, k) => (k === i ? (fake ? 'det' : 0) : 'okGlow')) }, window: 45, label: t > ttr - 0.1 ? ['TRICK PIN', i] : null };
-      }
-      case 'door': {   // would you notice? — back outside on your door; ends EXACTLY on the hook's first frame (loop)
+      case 'inside': return inside(t);
+      case 'door':   // "Now you can break into Ethan's room easily." — back outside; ends EXACTLY on the hook's first frame (loop)
         return Object.assign(night(cam([10.7, 1.7, 0, 18, 20, 5], [11.0, 1.4, 0, 24, 24, 6], u)), { show: ['mod'], mod: { pick: 0.86 + 0.14 * Math.cos((t - END) * 9), tw: 1, jig: 3.2 * Math.sin((t - END) * 19) } });
-      }
     }
     return { show: [], cam: [0, 0, 0, 50, 0, 0] };
   }
-
   // white rounded label box + thin line to a dot on the part (channel style)
   function label(txt, i) {
     const [x, y] = LC.project(PX[i], SHEAR + 1.6, 0.6, LC.S.pt), bx = Math.min(840, Math.max(240, x)), by = 520, w = txt.length * 34 + 70;
@@ -103,7 +102,7 @@
   }
 
   // captions: white bold words, 1–3 at a time, keywords yellow
-  const YEL = ['pick', 'wrench', 'binding', 'seconds', '20', 'metal', 'two', 'jam', 'perfect', 'one', 'click', 'jams', 'five', 'clicks', 'turns', 'trick', 'fake', 'notice', 'channel'];
+  const YEL = ['pick', 'wrench', 'binding', 'seconds', '20', 'five', 'one', 'jammed', 'click', 'clicked', 'unlocked', 'different', 'turn', 'opens', 'magic', 'ethans'];
   const chunks = []; { let cur = []; WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1];
     if (cur.length >= 3 || !nx || nx.line !== w.line || /[.,?]$/.test(w.t) || (nx.s - w.e) > 0.25) { chunks.push(cur); cur = []; } }); }
   function captions(t) {
@@ -117,14 +116,12 @@
   }
   window.renderAt = (t) => {
     const st = state(t); { const [n, s0, s1] = shotAt(t), m = (s0 + s1) / 2;
-      if (s1 - s0 > 3.6 && !NOPUNCH.includes(n) && t >= m) st.cam = [st.cam[0], st.cam[1], st.cam[2], st.cam[3] * 0.82, st.cam[4] + 10, st.cam[5] + 2];
-      const d = st.cam[3] * 0.006 * EDGE(t); st.cam = [st.cam[0] + Math.sin(t * 0.9) * d, st.cam[1] + Math.sin(t * 0.7 + 1.3) * d * 0.7, st.cam[2], st.cam[3], st.cam[4] + Math.sin(t * 0.5) * 0.6 * EDGE(t), st.cam[5]]; }
+            const d = st.cam[3] * 0.006 * EDGE(t); st.cam = [st.cam[0] + Math.sin(t * 0.9) * d, st.cam[1] + Math.sin(t * 0.7 + 1.3) * d * 0.7, st.cam[2], st.cam[3], st.cam[4] + Math.sin(t * 0.5) * 0.6 * EDGE(t), st.cam[5]]; }
     LC.draw(st);
     let ov = ''; const [n, s0] = shotAt(t);
-    if (n === 'flaw') ov += drillLines(t, s0);
-    if (st.label) ov += label(st.label[0], st.label[1]);
+        if (st.label) ov += label(st.label[0], st.label[1]);
     ov += captions(t);
-    const CUTS = SH.map((x) => x[1]).filter((c) => c > 0), k = CUTS.findIndex((c) => Math.abs(t - c) < 0.1);
+    const CUTS = [CUT1, CUT2], k = CUTS.findIndex((c) => Math.abs(t - c) < 0.1);
     if (k >= 0) ov += `<rect width="1080" height="1920" fill="#fff" opacity="${0.2 * (1 - Math.abs(t - CUTS[k]) / 0.1)}"/>`;
     svg.innerHTML = ov;
   };

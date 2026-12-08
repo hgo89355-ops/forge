@@ -301,7 +301,7 @@ const LockCopy = (function () {
       const spProf = [[0, -0.8], [0.5, -0.8], [0.5, -0.5], [0.28, -0.36], [0.28, 0.36], [0.5, 0.5], [0.5, 0.8], [0, 0.8]].map(([r, y]) => new THREE.Vector2(r, y));
       g.userData.spool = PX.map((x) => { const m = mesh(new THREE.LatheGeometry(spProf, 32), M.steel, g, x, 0, 0.05); m.visible = false; return m; });
       const pk = new THREE.Group(); g.add(pk); g.userData.pk = pk;            // local: hook tip top at (0, HK), shaft along +x at y 0
-      box(10, 0.34, 0.34, M.nickel, pk, 5.0, 0, 0); box(0.36, 1.1, 0.34, M.nickel, pk, 0.0, 0.5, 0);
+      box(10, 0.5, 0.5, M.nickel, pk, 5.0, 0, 0); box(0.55, 1.1, 0.5, M.nickel, pk, 0.0, 0.5, 0);   // v6: thicker so it reads on a phone
       const ph2 = mesh(new THREE.CapsuleGeometry(0.55, 5, 8, 20), M.pickRed, pk, 12.8, 0, 0); ph2.rotation.z = Math.PI / 2;
       const tw2 = new THREE.Group(); plug.add(tw2); g.userData.tw = tw2;      // tension wrench: short leg in the keyway bottom, long arm down outside
       box(3.2, 0.18, 0.3, M.steel, tw2, 6.6, -1.45, 0.3); box(0.18, 6.0, 0.3, M.steel, tw2, 8.15, -4.4, 0.3);
@@ -442,7 +442,7 @@ const LockCopy = (function () {
         M.shine.opacity = 0.9 * (p.shear || 0);
         u.pk.visible = !!p.pick; if (p.pick) {   // [x of the pin under the tip, tip height (= key pin bottom), in 0..1]
           const [px2, th, pin] = p.pick, HK = 0.95, Sx = px2 + 0.1, Sy = th - HK, Px = 7.0, Py = -1.3, a2 = Math.atan2(Py - Sy, Px - Sx), dd = lerp(16, 0, pin == null ? 1 : pin);
-          u.pk.rotation.set(0, 0, a2); u.pk.position.set(Sx + Math.cos(a2) * dd, Sy + Math.sin(a2) * dd, 0.32); }
+          u.pk.rotation.set(0, 0, a2); u.pk.position.set(Sx + Math.cos(a2) * dd, Sy + Math.sin(a2) * dd, 0.7); }   // v6: in front of the cut face, never hidden
         u.tw.visible = !!p.tw;
       }
       if (st.mod) {   // {keyIn, turn deg, pick 0..1 in, tw, jig}

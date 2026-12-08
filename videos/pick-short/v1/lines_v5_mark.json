@@ -1,0 +1,79 @@
+[
+ {
+  "id": "h1",
+  "say": "How to pick a lock in 20 seconds.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.12
+ },
+ {
+  "id": "h2",
+  "say": "You need a pick and a wrench.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p1",
+  "say": "Inside the lock are five pins, each cut in two.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.15
+ },
+ {
+  "id": "p2",
+  "say": "Turn the wrench a tiny bit, and the pins jam.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.25
+ },
+ {
+  "id": "p3",
+  "say": "But not all at once.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.1
+ },
+ {
+  "id": "p4",
+  "say": "The holes are a hair off, so one pin jams first. That's the binding pin.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p5",
+  "say": "Find it, and push it up with the pick... click. It's stuck.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p6",
+  "say": "Now another pin jams. Find it. Push... click.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p7",
+  "say": "Five clicks later, the wrench turns... and it opens like magic.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.3
+ },
+ {
+  "id": "p8",
+  "say": "But good locks hide trick pins that fake the click.",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.15
+ },
+ {
+  "id": "p9",
+  "say": "Would you notice?",
+  "voice": "viewmax:mark (stability 80)",
+  "speed": 1.1,
+  "gap": 0.25
+ }
+]
