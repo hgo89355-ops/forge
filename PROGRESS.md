@@ -332,3 +332,4 @@
 - 2026-12-08: lock-picking v7 = v6 + last line 'Ethan's mom's room easily. So...' + whole video at 1.10x (0:35). Title stays 'in 20 seconds' (owner: 'under 40' would rank the reference above us in search).
 - 2026-12-08: lock-picking v8 = v7 at 1.2x (owner), 0:32. Ready to post.
 - 2026-12-08: lock-picking v9 = 1.32x (owner wanted ~28–29 s), 0:28.9.
+- 2026-12-08: lock-picking v10 = 1.26x (owner), 30.300000s. Ready to post.
