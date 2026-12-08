@@ -333,3 +333,4 @@
 - 2026-12-08: lock-picking v8 = v7 at 1.2x (owner), 0:32. Ready to post.
 - 2026-12-08: lock-picking v9 = 1.32x (owner wanted ~28–29 s), 0:28.9.
 - 2026-12-08: lock-picking v10 = 1.26x (owner), 30.300000s. Ready to post.
+- 2026-12-08 (late): Lock picking Short v11 → "How to Pick a Lock in 30 Seconds" (hook re-voiced, 0:30.0), thumbnail made. Airplane long thumbnail made (A "THEY ALL FELL." main, B "1,000 YEARS OF THIS"). AI shorts 11/12 back in the queue (owner). Suggested order: 11 AI (Dec 9) → 9 airplane long (Dec 10) → 8 escalator long (Dec 12) → 14 lock picking (Dec 14) → 12 next word (Dec 16). Next: owner posts; ask Studio screenshots after 48 h.

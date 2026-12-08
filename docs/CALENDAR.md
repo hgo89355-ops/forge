@@ -114,3 +114,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-07: 14 lock-picking Short final = Brian voice, 0:28 (videos/pick-short/pick_v4.mp4 → yt videos/14…). Posting order unchanged: master key → heist → lock picking.
 - 2026-12-08: 14 lock-picking Short v5 = calm ViewMax Mark voice, script follows the ArS reference, NO sound effects, 0:29. Ready.
 - 2026-12-08: owner posted unpickable clip, master key Short, heist clip. Left unposted & finished: airplane Short (sent 12-07, status unknown), escalator long, airplane long (both waiting for owner ✓), lock-picking Short (ready).
+- 2026-12-08: Plan: 11 AI works Short (Dec 9) → 9 airplane long (Dec 10) → 8 escalator long (Dec 12) → 14 lock picking Short "…in 30 Seconds" (Dec 14) → 12 next word Short (Dec 16). Long videos spaced 2+ days apart so each gets its own test window.

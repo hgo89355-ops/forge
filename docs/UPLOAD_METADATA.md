@@ -102,6 +102,7 @@ How everyday machines really work, shown from the inside. New video every day.
 - **Title:** The Hidden Half of Every Escalator
 - **Type:** long
 - **Tags:** escalator, how escalators work, engineering explained, machines, how it works, escalator safety
+- **Pinned comment:** Stand on the right or walk on the left? Which one are you? 👇
 - **Description:**
 ```
 Half of every escalator is hidden under the floor. We open one up: the two hidden tracks that keep every step flat, why it doesn't eat your shoes, and the strangest escalators on Earth.
@@ -124,6 +125,7 @@ How everyday machines really work, shown from the inside. New video every day.
 - **Title:** Why Everyone Failed to Fly (Until Two Bike Mechanics)
 - **Type:** long
 - **Tags:** wright brothers, history of flight, how planes fly, first airplane, lift, engineering explained
+- **Pinned comment:** Be honest: would you have jumped off that tower? 👇
 - **Description:**
 ```
 For centuries, the smartest people on Earth tried to fly and failed. Then two bicycle mechanics from Ohio figured out the one thing everyone else missed.
@@ -157,6 +159,7 @@ How everyday machines really work, shown from the inside. New video every day.
 - **Title:** How AI Actually Works in 30 Seconds 🤖
 - **Type:** short
 - **Tags:** AI, how AI works, ChatGPT, artificial intelligence, machine learning
+- **Pinned comment:** What's the weirdest thing you've ever asked an AI? 👇
 - **Description:**
 ```
 Otto asked an AI to write his homework. Here's what actually happens inside it, in 30 seconds.
@@ -169,6 +172,7 @@ How everyday machines really work, shown from the inside. New video every day.
 - **Title:** How ChatGPT Picks the Next Word
 - **Type:** short
 - **Tags:** ChatGPT, AI, how AI works, language model, next word prediction
+- **Pinned comment:** Finish it like an AI would: "The cat sat on the…" 👇
 - **Description:**
 ```
 There's no tiny person typing inside ChatGPT. Every reply is built one word at a time. Here's how it picks.
@@ -178,7 +182,7 @@ How everyday machines really work, shown from the inside. New video every day.
 ```
 
 ## 14 - lock picking short
-- **Title:** How to Pick a Lock in 20 Seconds 🔓
+- **Title:** How to Pick a Lock in 30 Seconds 🔓
 - **Type:** short
 - **Tags:** lock picking, how to pick a lock, binding pin, pin tumbler lock, how locks work, engineering
 - **Pinned comment:** Ethan's mom, if you're reading this… change your lock 👀 (alt: Did you know about the binding pin before this? 👇)
