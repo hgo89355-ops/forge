@@ -12,7 +12,7 @@ The task only touches rows marked **ready**, and updates this file after every u
 | 5 - lock clip heist | Clip (9:16, 0:42) | Why Nothing Was Safe From Thieves 300 Years Ago 👑 | ready (owner 2026-12-07) | v3 (owner 2026-11-29): re-told story — 1671 heist → Colonel Blood caught, pardoned, given land → locks were a joke → "the fix is on your front door right now". 2026-12-06: ending switched to "…it's on my channel." + "FULL VIDEO ON MY CHANNEL" label (no Related video). |
 | 6 - lock clip unpickable | Clip (9:16, 0:46) | The Lock Nobody Could Pick for 60 Years 🔒 | waiting for owner ✓ | v3: shop-window challenge → 60 years → inventor was a toilet maker → Hobbs 1851, 16 DAYS → "what's keeping thieves out of your house right now?". v8 (2026-12-06): ends "…it's on my channel." + "FULL VIDEO ON MY CHANNEL" label (no Related video: owner lacks advanced features). Optional: pin a comment linking the lock long. |
 | 7 - airplane short | Short (9:16, 0:34, true loop) | How Does a 400-Ton Plane Stay in the Air? ✈️ | waiting for owner ✓ | Main Short (no label). Turbulence drop → "how is it even staying up?" → 3D wing (tilt + curve, air pushed down = lift, low/high pressure, turbulence, built for 2.5×) → "Until," → loop. Sources: videos/airplane-short/SOURCES_SHORT.md. |
-| 8 - escalator long | Long (16:9, 2:10, loops to the hook) | The Hidden Half of Every Escalator (title test after vidIQ refill) | waiting for owner ✓ | 8 chapters (chapters.txt): hook, 3D machine, two hidden tracks, why it doesn't eat shoes, stand or walk (Holborn 2015), giants (Moscow, Hong Kong), the brandy (1896–1900), payoff. Thumbnail: thumbnail_A_upside (main).jpg. Sources: videos/escalator-long/SOURCES.md. |
+| 8 - escalator long | Long (16:9, 2:10, loops to the hook) | The Hidden Half of Every Escalator (title test after vidIQ refill) | waiting for owner ✓ | 8 chapters (chapters.txt): hook, 3D machine, two hidden tracks, why it doesn't eat shoes, stand or walk (Holborn 2015), giants (Moscow, Hong Kong), the brandy (1896–1900), payoff. Thumbnail: thumbnail.jpg (v2 2026-12-08: whole 3D escalator + guy pointing, 'HIDDEN HALF?!'; old A/B removed after owner: 'awful'). Sources: videos/escalator-long/SOURCES.md. |
 | 10 - ai iq short | Short (9:16, 0:35, 1.05×) | What If the Best AIs in the World Took an IQ Test? | ready | Owner checked the scores on trackingai.org (2026-12-01). Desk smash on the beat drop. |
 | 11 - ai works short | Short (9:16, 0:29.8, 1.05×) | How AI Actually Works in 30 Seconds 🤖 | waiting for owner ✓ | v2: homework → reads everything → guess-the-next-word game → billions of dials → predicts word by word → "makes things up" → <1 s flash: the whole false sentence circled + red F. Space it ≥1 week from 12 (both use "the cat sat on the mat"). Sources: videos/ai-works-short/SOURCES.md. |
 | 12 - next word short | Short (9:16, 0:28, 1.05×) | How ChatGPT Picks the Next Word | waiting for owner ✓ | Tiny-person theory → nobody in there → scores every word → MAT/RUG/MOON → wheel spin (different answers) → dozens per second → Otto under the desk with a flashlight. Sources: videos/next-word-short/SOURCES.md. |
@@ -30,14 +30,14 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 2 | 3 - escalator short | public ✅ (post #3, uploaded by hand in Studio 2026-12-04) | | | – |
 | 3 | 11 - ai works short | ready — owner 2026-12-08: post it after all (suggested Dec 9) | | | – |
 | 4 | 9 - airplane long | ready, thumbnail made 2026-12-08 (suggested Dec 10) | | | – |
-| 5 | 7 - airplane short | sent to owner to post 2026-12-07 | | | – (airplane long not out) |
+| 5 | 7 - airplane short | public ✅ (owner; ≈1.8K views by 2026-12-08) | | | – (airplane long not out) |
 | 6 | 2 - lock long | public ✅ (post #2, live 2026-12-03 22:00 UTC; checked 22:15) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
-| 8 | 6 - lock clip unpickable | public ✅ (owner, 2026-12-08) | | | none (pin comment instead) |
+| 8 | 6 - lock clip unpickable | public ✅ (owner; 1,139 views, 20 likes, 2 comments by 2026-12-08) | | | none (pin comment instead) |
 | 9 | 12 - next word short | ready — post ≥1 week after 11 (suggested Dec 16) | | | – |
-| 10 | 4 - master key short | public ✅ (owner, 2026-12-08) | | | 2 - lock long |
-| 11 | 5 - lock clip heist | public ✅ (owner, 2026-12-08) | | | 2 - lock long |
-| 12 | 14 - lock picking short | ready: v11, 0:30, title '…in 30 Seconds' (suggested Dec 14) | | | – |
+| 10 | 4 - master key short | scheduled ⏰ (owner, 2026-12-08 — 0 views = not out yet, NOT a flop) | | | 2 - lock long |
+| 11 | 5 - lock clip heist | scheduled ⏰ (owner, 2026-12-08 — 0 views = not out yet) | | | 2 - lock long |
+| 12 | 14 - lock picking short | ready: v12 (2026-12-08): 0:30.0 at 1.2×, big title on frame 0, voice starts at 0.04 s (suggested Dec 14) | | | – |
 | 13 | 8 - escalator long | ready (suggested Dec 12) | | | – |
 
 ## The routine (planned; see docs/AUTOPILOT_PLAN.md)

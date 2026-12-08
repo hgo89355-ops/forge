@@ -9,48 +9,48 @@
   "id": "p1",
   "say": "Inside the lock are five pins, and with the wrench turned slightly, they all push up easily, except one.",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.25
+  "gap": 0.18
  },
  {
   "id": "p2",
   "say": "That one pin is jammed tight, and it's called the binding pin.",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.2
+  "gap": 0.18
  },
  {
   "id": "p3",
   "say": "Your job is to find that binding pin and push it up with the pick.",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.15
+  "gap": 0.18
  },
  {
   "id": "p4",
   "say": "Do it right, and you'll hear a click, which means that pin is unlocked.",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.25
+  "gap": 0.18
  },
  {
   "id": "p5",
   "say": "And now a different pin starts binding.",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.15
+  "gap": 0.18
  },
  {
   "id": "p6",
   "say": "So you go back and forth to find the next binding pin, and push it up too.",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.25
+  "gap": 0.18
  },
  {
   "id": "p7",
   "say": "Once every pin has clicked, one by one, the wrench can finally turn, and the lock opens, like magic.",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.35
+  "gap": 0.32
  },
  {
   "id": "e1",
   "say": "Now you can break into Ethan's mom's room easily. So...",
   "voice": "viewmax:alex (default settings)",
-  "gap": 0.3
+  "gap": 0.25
  }
 ]

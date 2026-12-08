@@ -320,3 +320,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-08: Changing one spoken line (h1 "20"→"30 seconds") = 1 ViewMax credit + pad the new take to the old length → timing unchanged, re-render only that line's frames (~3 min). Check the frame count after a partial render (end frame is exclusive: frame 96 was missing).
 - 2026-12-08: Whisper "Thanks for watching…" at the end of a clip = a hallucination on silence; confirm with volumedetect (-91 dB) before worrying.
 - 2026-12-08: Short thumbnail: use a frame BETWEEN two lines (no caption on screen) so the big text doesn't fight the caption.
+- 2026-12-08: SVG text with `paint-order="stroke"` shows dark lines inside letters when the font has overlapping parts (Inter "E", "L"). Draw two layers instead: outline text first, then plain fill text on top.
+- 2026-12-08: A thumbnail made from a fixed film time breaks when the film is re-cut (escalator t=23.7 became a gear close-up). Probe several clean frames on a contact sheet first, then pick.
+- 2026-12-08: 0 views on a video the owner scheduled = not published yet. Check the status before calling it a flop.

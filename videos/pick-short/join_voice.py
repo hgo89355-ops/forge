@@ -3,7 +3,8 @@
 import json, sys, numpy as np, soundfile as sf, librosa
 SR = 24000; d = sys.argv[1]
 L = json.load(open('lines.json'))
-out = [np.zeros(int(0.3 * SR), np.float32)]; T = {}; t = 0.3
+import os; LEAD = float(os.environ.get("LEAD", 0.3))
+out = [np.zeros(int(LEAD * SR), np.float32)]; T = {}; t = LEAD
 for l in L:
     a, sr = sf.read(f'audio/{d}/{l["id"]}.wav', dtype='float32')
     if a.ndim > 1: a = a.mean(1)

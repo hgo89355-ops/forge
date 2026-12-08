@@ -1,6 +1,12 @@
 # Progress
 
 ## Now
+- **2026-12-08 (owner: "thumbnails awful", 30-s lock Short, why views come in bursts):** new long-video thumbnails —
+  airplane "THEY ALL FELL." (guy falling off a tower with paper wings) and escalator "HIDDEN HALF?!" (whole 3D escalator,
+  red ring, guy pointing); old A/B removed from yt videos/8 + 9. Lock-picking Short v12: voice starts at 0.04 s, big
+  "HOW TO PICK A LOCK / IN 30 SECONDS" title on frame 0, 36.0 s rendered → 1.2× = 0:30.0. Research answer on view bursts
+  in docs/ANALYTICS_NOTES.md (seed-audience tests; March 2025 view-count change). Master key + heist are SCHEDULED (0 views = normal).
+  Next: owner sends Studio "stayed to watch" for the airplane Short + "60 years" clip, and says which old channel he means.
 - **2026-12-07 night: owner review fixes done** — master key v11 (new hook: key turns, CLICK, every door bursts open; no Otto in 3D;
   0:26), heist (natural pauses, 'Because' + crossfade, slower ending with a pause, pillar fix, clean first frame; 0:42), lock picking v3
   (tutorial script 'How to pick a lock in 20 seconds…', 0:22). All in yt videos/, sent to owner. Next: owner posts after 12-08.

@@ -15,7 +15,7 @@
   const PX = LC.PX, KT = LC.KT, SHEAR = LC.SHEAR, ORDER = [2, 0, 3, 1, 4];   // binding order (from the holes' tiny misalignment)
   // v6 (owner 2026-12-08): the reference's script line by line, ONLY 2 HARD CUTS like the reference:
   // door (hook) → push into the keyhole → CUT 1 → one long continuous cutaway (all the picking) → CUT 2 → door (end = frame 0, loops)
-  const CUT1 = A('p1', 'five') - 0.3, CUT2 = L0('e1') - 0.15, END = L1('e1') + 0.35;
+  const CUT1 = A('p1', 'five') - 0.3, CUT2 = L0('e1') - 0.15, END = L1('e1') + 0.25;   // v12: 36.0 s at 1x = 30.0 s at 1.2x
   const SH = [['hook', 0], ['dive', L1('h1') - 0.1], ['inside', CUT1], ['door', CUT2]];
   const EDGE = (t) => Math.min(1, t / 0.6, (END - t) / 0.6);   // drift fades to 0 at both ends → last frame IS the first frame
   const shotAt = (t) => { let k = 0; for (let i = 0; i < SH.length; i++) if (t >= SH[i][1]) k = i; return [SH[k][0], SH[k][1], k + 1 < SH.length ? SH[k + 1][1] : END]; };
@@ -114,13 +114,22 @@
     return `<g transform="translate(540 1455) scale(${pop})"><text x="0" y="0" text-anchor="middle" font-family="Montserrat, Inter, Arial, sans-serif" font-weight="800" font-size="78"
       fill="#fff" stroke="rgba(0,0,0,0.6)" stroke-width="8" paint-order="stroke" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,0.45))">${txt}</text></g>`;
   }
+  // v12 hook (2026-12-08): the promise is READABLE on frame 0 (big title, same words as the thumbnail), so a viewer who
+  // decides in the first second knows exactly what they get. Word captions stay off while it is up.
+  const TITLE_END = L1('h1') + 0.15;
+  function title(t) {
+    if (t >= TITLE_END + 0.2) return '';
+    const out = seg(t, TITLE_END, TITLE_END + 0.2), sc = (1 + 0.025 * Math.sin(t * 6)) * (1 - 0.35 * out), op = 1 - out;
+    const T1 = (str, c, y, fs) => `<text x="540" y="${y}" text-anchor="middle" font-family="Inter, Arial" font-weight="900" font-size="${fs}" fill="${c}" stroke="#121317" stroke-width="24" paint-order="stroke">${str}</text>`;
+    return `<g opacity="${op}" transform="translate(540 390) scale(${sc}) rotate(-3) translate(-540 -390)">${T1('HOW TO PICK A LOCK', '#FFFFFF', 345, 92)}${T1('IN 30 SECONDS', '#FFD21F', 465, 112)}</g>`;
+  }
   window.renderAt = (t) => {
     const st = state(t); { const [n, s0, s1] = shotAt(t), m = (s0 + s1) / 2;
             const d = st.cam[3] * 0.006 * EDGE(t); st.cam = [st.cam[0] + Math.sin(t * 0.9) * d, st.cam[1] + Math.sin(t * 0.7 + 1.3) * d * 0.7, st.cam[2], st.cam[3], st.cam[4] + Math.sin(t * 0.5) * 0.6 * EDGE(t), st.cam[5]]; }
     LC.draw(st);
     let ov = ''; const [n, s0] = shotAt(t);
         if (st.label) ov += label(st.label[0], st.label[1]);
-    ov += captions(t);
+    if (t < TITLE_END) ov += title(t); else { ov += title(t); ov += captions(t); }
     const CUTS = [CUT1, CUT2], k = CUTS.findIndex((c) => Math.abs(t - c) < 0.1);
     if (k >= 0) ov += `<rect width="1080" height="1920" fill="#fff" opacity="${0.2 * (1 - Math.abs(t - CUTS[k]) / 0.1)}"/>`;
     svg.innerHTML = ov;

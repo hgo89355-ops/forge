@@ -83,3 +83,14 @@ What it teaches:
 - **The IQ Short died in the first second, not in the middle.** Only 32% chose to keep watching (escalator 58.5%), but those who stayed watched 78%. Fix = the opening frame/line, exactly the diagnosis from 12-06 (weak first frame, off-niche).
 - **The escalator is our best-held Short so far** (58.5% stayed, 95% watched, loops) but YouTube stopped pushing it at ~2K: 0 shares. Next Shorts need a reason to share/comment (the pick Short ends "Would you notice?").
 - Viewers: male 25–34; US 28%, Philippines 14%, Saudi 5% (escalator).
+
+## 2026-12-08 — why our views come in bursts (YouTube Analytics API, free; no vidIQ credits)
+- Channel to date: ~2,403 Shorts views; **Shorts feed 2,318 (96.5%)**, search 66, everything else tiny. No subscriber base yet.
+  Daily: Dec 4 = 1,843, Dec 5 = 563 (escalator spike then drop). Airplane Short ≈1,833; "60 years" lock clip 1,139 (20 likes, 2 comments).
+  Master key + heist show 0 because they are SCHEDULED (owner) — not a result.
+- Why the stair-steps: YouTube shows a new Short to a small seed group, then widens it or stops depending on how those
+  viewers react (YouTube Shorts lead, TechCrunch 2023-08-25). With ~97% of views from the feed and no subs, every Short
+  lives or dies on those test rounds → burst, pause, maybe another burst, then flat. That's normal for a new Shorts channel.
+- Old-channel comparison: since 2025-03-31 YouTube counts every play/replay as a Short view; the old count is now
+  "engaged views" (TechCrunch 2025-03-26). Our escalator: 2.0K views but ~1.0K engaged. Old channel not connected → unverified.
+- Lever that we control: "stayed to watch" (escalator 58.5%, IQ 32%). Target 70%+. Ask owner for airplane + "60 years" Studio numbers.
