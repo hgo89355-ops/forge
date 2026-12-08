@@ -113,3 +113,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-07 (owner): next 3 ready to post with descriptions in docs/UPLOAD_METADATA.md: master key (0:26) → heist (0:42) → lock picking "How to Pick a Lock in 20 Seconds" (first 3D). Spoken "full video on my channel" endings cut from both 2D teasers.
 - 2026-12-07: 14 lock-picking Short final = Brian voice, 0:28 (videos/pick-short/pick_v4.mp4 → yt videos/14…). Posting order unchanged: master key → heist → lock picking.
 - 2026-12-08: 14 lock-picking Short v5 = calm ViewMax Mark voice, script follows the ArS reference, NO sound effects, 0:29. Ready.
+- 2026-12-08: owner posted unpickable clip, master key Short, heist clip. Left unposted & finished: airplane Short (sent 12-07, status unknown), escalator long, airplane long (both waiting for owner ✓), lock-picking Short (ready).

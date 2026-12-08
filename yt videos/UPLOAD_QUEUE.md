@@ -33,10 +33,10 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 5 | 7 - airplane short | sent to owner to post 2026-12-07 | | | – (airplane long not out) |
 | 6 | 2 - lock long | public ✅ (post #2, live 2026-12-03 22:00 UTC; checked 22:15) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
-| 8 | 6 - lock clip unpickable | sent to owner (v8, "on my channel") to post 2026-12-08 | | | none (pin comment instead) |
+| 8 | 6 - lock clip unpickable | public ✅ (owner, 2026-12-08) | | | none (pin comment instead) |
 | 9 | 12 - next word short | SKIPPED (AI, off-niche) | | | – |
-| 10 | 4 - master key short | next after 12-08 (v10: spoken channel ending cut, 0:26) | | | 2 - lock long |
-| 11 | 5 - lock clip heist | after master key (spoken ending cut, 0:42) | | | 2 - lock long |
+| 10 | 4 - master key short | public ✅ (owner, 2026-12-08) | | | 2 - lock long |
+| 11 | 5 - lock clip heist | public ✅ (owner, 2026-12-08) | | | 2 - lock long |
 | 12 | 14 - lock picking short | after heist (first 3D) | | | – |
 | 13 | 8 - escalator long | | | | – |
 
