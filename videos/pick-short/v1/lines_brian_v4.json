@@ -1,0 +1,79 @@
+[
+ {
+  "id": "h1",
+  "say": "How to pick a lock in 20 seconds.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.12
+ },
+ {
+  "id": "h2",
+  "say": "Grab a pick and a wrench.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p1",
+  "say": "Inside are five pins, each cut in two.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.15
+ },
+ {
+  "id": "p2",
+  "say": "Turn the wrench a tiny bit... and they jam.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.25
+ },
+ {
+  "id": "p3",
+  "say": "But not all at once.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.1
+ },
+ {
+  "id": "p4",
+  "say": "The holes are a hair off, so one jams first. The binding pin.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p5",
+  "say": "Push it up... click. It's stuck.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p6",
+  "say": "Now the next one jams. Push... click.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.2
+ },
+ {
+  "id": "p7",
+  "say": "Five clicks, and it turns.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.3
+ },
+ {
+  "id": "p8",
+  "say": "But good locks hide trick pins that fake the click.",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.15
+ },
+ {
+  "id": "p9",
+  "say": "Would you notice?",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "gap": 0.25
+ }
+]

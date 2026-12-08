@@ -9,3 +9,5 @@
 | Good locks hide trick pins that fake the click (spool pins) | Wikipedia, Lock picking: security pins "shaped like a spool, mushroom, or barrel… feel as though they have set when in fact they have not"; Pin tumbler lock: spool pins "make the pin appear to be set when in fact it is still blocking the shear line" |
 
 Dropped (no solid source): "picked in under 30 seconds" (only forum anecdotes and other products).
+
+v5 (2026-12-08, Mark voice) script follows the ArS reference's order (pins → one binds → push → click → next → all set → wrench turns → "opens like magic"), same claims as above. "Like magic" is a figure of speech. Title "in 20 seconds" = the owner's chosen title (like the reference's "under 40 seconds"); it is not a timing claim we state as fact, and the video runs 0:29.
