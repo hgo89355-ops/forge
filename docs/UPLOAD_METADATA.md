@@ -180,11 +180,11 @@ How everyday machines really work, shown from the inside. New video every day.
 ## 14 - lock picking short
 - **Title:** How to Pick a Lock in 20 Seconds 🔓
 - **Type:** short
-- **Tags:** lock picking, how to pick a lock, pin tumbler lock, how locks work, security pins, engineering
-- **Pinned comment:** Would YOU notice a fake click? 👇
+- **Tags:** lock picking, how to pick a lock, binding pin, pin tumbler lock, how locks work, engineering
+- **Pinned comment:** Ethan's mom, if you're reading this… change your lock 👀 (alt: Did you know about the binding pin before this? 👇)
 - **Description:**
 ```
-Two bits of metal can open your front door. Here's what's really happening inside the lock: five split pins, one tiny flaw, and the trick pins good locks use to fool you.
+Two bits of metal can open a lock. Here's what's really happening inside: five pins, the one "binding pin" that jams first, and the click that means it's beaten.
 
 How everyday machines really work, shown from the inside.
 #shorts #engineering #howitworks
