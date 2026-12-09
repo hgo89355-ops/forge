@@ -94,3 +94,6 @@ What it teaches:
 - Old-channel comparison: since 2025-03-31 YouTube counts every play/replay as a Short view; the old count is now
   "engaged views" (TechCrunch 2025-03-26). Our escalator: 2.0K views but ~1.0K engaged. Old channel not connected → unverified.
 - Lever that we control: "stayed to watch" (escalator 58.5%, IQ 32%). Target 70%+. Ask owner for airplane + "60 years" Studio numbers.
+- Owner 2026-12-09: the old channel was BEFORE 2025, mostly Shorts, "Top 5 / ranking" videos (e.g. best skiing moments).
+  So its counts were the old style (= today's "engaged views"), and a countdown keeps people waiting for #1. Studio numbers for
+  both channels requested via docs/CHROME_STATS_PROMPT.md (the cloud session can't drive his Chrome).
