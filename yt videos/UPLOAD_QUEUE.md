@@ -37,7 +37,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 9 | 12 - next word short | ready — post ≥1 week after 11 (suggested Dec 16) | | | – |
 | 10 | 4 - master key short | scheduled ⏰ (owner, 2026-12-08 — 0 views = not out yet, NOT a flop) | | | 2 - lock long |
 | 11 | 5 - lock clip heist | scheduled ⏰ (owner, 2026-12-08 — 0 views = not out yet) | | | 2 - lock long |
-| 12 | 14 - lock picking short | ready: v12 at 1.26× = 0:28.6 (owner 2026-12-09; 1.2× copy in videos/pick-short/pick_v12.mp4), big title on frame 0, voice starts at 0.04 s (suggested Dec 14) | | | – |
+| 12 | 14 - lock picking short | ready: v12 at 1.2× = exactly 0:30.0 (owner 2026-12-09; 1.26× copy in videos/pick-short/pick_v12_126.mp4), big title on frame 0, voice starts at 0.04 s (suggested Dec 14) | | | – |
 | 13 | 8 - escalator long | ready (suggested Dec 12) | | | – |
 
 ## The routine (planned; see docs/AUTOPILOT_PLAN.md)
