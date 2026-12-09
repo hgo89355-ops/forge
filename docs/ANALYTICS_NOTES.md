@@ -97,3 +97,23 @@ What it teaches:
 - Owner 2026-12-09: the old channel was BEFORE 2025, mostly Shorts, "Top 5 / ranking" videos (e.g. best skiing moments).
   So its counts were the old style (= today's "engaged views"), and a countdown keeps people waiting for #1. Studio numbers for
   both channels requested via docs/CHROME_STATS_PROMPT.md (the cloud session can't drive his Chrome).
+
+## 2026-12-09 17:50 Riyadh — full Studio read (owner's Chrome extension, docs/CHROME_STATS_PROMPT.md)
+| Short | Len | Views | Engaged | Stayed | Avg viewed | Shares | Days of views |
+|---|---|---|---|---|---|---|---|
+| 60 years lock clip | 0:49 | 1,174 | 669 | **61.0%** | 82% | 0 | 547 → 627 (still going) |
+| Escalator | 0:23 | 2,002 | 1,024 | 58.8% | 95% | 0 | 1,836 → 151 → 10 → 3 |
+| Airplane | 0:35 | 1,859 | 912 | 50.8% | **54%** | 0 | 893 → 946 → 20 |
+| Heist clip | 0:42 | 305 | 130 | 47.1% | – | 0 | day 1 only |
+| AI IQ | 0:36 | 519 | 154 | 32.2% | 79% | 0 | 412 → 62 → 39 → 7 |
+| Burglar key (first Short) | 0:25 | 7 | 2 | 16.7% | – | 0 | almost never shown |
+Lock long: 3 impressions, 3 views. Audience: 100% new viewers, +3 subs in 28 days, men 67%, 25–44 = 62%, US 21%.
+Lessons:
+- **0 shares on ~5,900 views, 100% new viewers.** Every Short = one 1–2 day test, then flat. No second waves at all.
+- **Airplane lost half its viewers between 0:05 and 0:14**: the turbulence tension is resolved at 0:04 ("smooth again"),
+  the same seat shot holds ~8 s, then cuts to an abstract grey wing slice. Rule: never resolve the danger before the payoff;
+  change the picture every 2–3 s; show the real machine, not an abstract diagram, in the first 15 s.
+- **60 years clip: big drop at 0:47–0:48 (82% → 60%) = the "it's on my channel" ending.** Spoken channel CTAs at the end
+  kill the loop. (Lock picking Short already has none.)
+- Search terms are random ("owls are cats", "shadow slave") → YouTube hasn't matched us to a niche audience yet.
+- Old channel = "Ranknoroc" (50 subs). The extension's account switch was blocked; owner must switch accounts himself, then rerun Part 2.
