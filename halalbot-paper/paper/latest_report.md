@@ -1,44 +1,45 @@
-# Paper trading report — 2026-12-08 00:42 UTC
+# Paper trading report — 2026-12-09 00:42 UTC
 
-Paper start: 2026-10-26 with $10,000 per setup. Last stock candle: 2026-12-07, last crypto candle: 2026-12-07.
+Paper start: 2026-10-26 with $10,000 per setup. Last stock candle: 2026-12-08, last crypto candle: 2026-12-08.
 
 ## Alerts
 
-- Unusual move: AZTEC +28.0% (4.8x its normal daily move)
-- Unusual move: ZETA +28.8% (4.5x its normal daily move)
-- Volume spike: AZTEC traded 35.5x its usual volume (+28.0%)
-- Volume spike: ZETA traded 30.8x its usual volume (+28.8%)
-- Volume spike: STBL traded 7.6x its usual volume (-2.3%)
-- Volume spike: SOPH traded 5.7x its usual volume (+10.1%)
-- Volume spike: xyz:NATGAS traded 5.7x its usual volume (-2.6%)
-- Volume spike: xyz:CRWV traded 5.5x its usual volume (-7.1%)
-- Volume spike: xyz:TSLA traded 4.0x its usual volume (-11.8%)
-- Signal skipped: DIS (Bull flag); its outcome will be tracked
-- Signal skipped: CVX (Triple MA); its outcome will be tracked
-- Signal skipped: GE (Triple MA); its outcome will be tracked
-- Signal skipped: BMY (Triple MA); its outcome will be tracked
-- Signal skipped: XLY (Triple MA); its outcome will be tracked
-- Signal skipped: XLB (Triple MA); its outcome will be tracked
-- Signal skipped: ABT (PB rest); its outcome will be tracked
+- Unusual move: xyz:SNXX +648.8% (46.7x its normal daily move)
+- Unusual move: ENA +24.5% (4.3x its normal daily move)
+- Unusual move: SAGA +21.5% (4.3x its normal daily move)
+- Volume spike: xyz:JIO traded 15.5x its usual volume (+2.0%)
+- Volume spike: ZETA traded 11.6x its usual volume (+14.7%)
+- Volume spike: xyz:NET traded 9.6x its usual volume (-0.6%)
+- Volume spike: xyz:QNT traded 9.3x its usual volume (+5.1%)
+- Volume spike: xyz:XBI traded 6.7x its usual volume (-2.0%)
+- Volume spike: BSV traded 6.0x its usual volume (+13.5%)
+- Volume spike: xyz:NATGAS traded 5.2x its usual volume (-0.2%)
+- Volume spike: para:SOFI traded 4.5x its usual volume (+2.2%)
+- Volume spike: ENA traded 4.3x its usual volume (+24.5%)
+- Volume spike: xyz:TWST traded 4.3x its usual volume (+3.8%)
+- Signal skipped: LLY (Triple MA); its outcome will be tracked
+- Signal skipped: XLC (Triple MA); its outcome will be tracked
+- Signal skipped: XLRE (Triple MA); its outcome will be tracked
+- Signal skipped: ABBV (PB rest); its outcome will be tracked
+- Signal skipped: ABBV (Pullback in trend); its outcome will be tracked
 
-Recorded 364 Liquid markets; 22 signals logged today (22 from the bot, 0 shadow signals on other markets).
+Recorded 365 Liquid markets; 19 signals logged today (15 from the bot, 4 shadow signals on other markets).
 
 ## Main setup
 
-- Account: $10,054.97 (+0.55% since start)
-- Last day (2026-12-07): -14.99 USD
-- Main bucket $6,926.86, high-reward bucket $3,128.11
-- Open trades: 14; closed so far: 31 (6 wins)
-- Worst drop so far: -4.4%; left on the table (closed trades): $971.67
-- Closed last day: IBM (Turtle breakout, stop) -0.85
-- Orders for the next open: BUY ABT (Pullback in trend), stop 103.4397
+- Account: $10,030.99 (+0.31% since start)
+- Last day (2026-12-08): -23.98 USD
+- Main bucket $6,902.89, high-reward bucket $3,128.11
+- Open trades: 14; closed so far: 32 (6 wins)
+- Worst drop so far: -4.4%; left on the table (closed trades): $973.60
+- Closed last day: XLU (Turtle breakout, stop) -1.11
+- Orders for the next open: BUY CSCO (Squeeze breakout), stop 112.5723
 
 ## Setup 5 (comparison)
 
-- Account: $9,730.53 (-2.69% since start)
-- Last day (2026-12-07): -88.82 USD
-- Main bucket $6,629.15, high-reward bucket $3,101.38
-- Open trades: 15; closed so far: 43 (3 wins)
-- Worst drop so far: -6.63%; left on the table (closed trades): $1,637.23
-- Closed last day: TSLA (Triple MA, stop) -67.05
-- Orders for the next open: BUY META (Triple MA), stop 575.4455
+- Account: $9,799.12 (-2.01% since start)
+- Last day (2026-12-08): +33.02 USD
+- Main bucket $6,697.74, high-reward bucket $3,101.38
+- Open trades: 15; closed so far: 42 (3 wins)
+- Worst drop so far: -6.43%; left on the table (closed trades): $1,599.52
+- Orders for the next open: BUY PFE (Triple MA), stop 26.8763; SELL LOW (Triple MA)
