@@ -1,8 +1,18 @@
 {
- "account": 9940.8,
- "pnl": -59.2,
- "trades": 9,
+ "account": 9938.71,
+ "pnl": -61.29,
+ "trades": 10,
  "wins": 3,
- "last_day": "2026-12-08",
- "today": []
+ "last_day": "2026-12-09",
+ "today": [
+  {
+   "date": "2026-12-09",
+   "bought": "10:00",
+   "buy_price": 653.41,
+   "sold": "11:00",
+   "sell_price": 653.34,
+   "ret_pct": -0.021,
+   "why": "fell below band/VWAP"
+  }
+ ]
 }

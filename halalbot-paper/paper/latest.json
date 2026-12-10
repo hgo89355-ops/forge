@@ -1,143 +1,158 @@
 {
- "run_time_utc": "2026-12-09 00:42",
+ "run_time_utc": "2026-12-10 00:42",
  "paper_start": "2026-10-26",
- "last_stock_candle": "2026-12-08",
- "last_crypto_candle": "2026-12-08",
+ "last_stock_candle": "2026-12-09",
+ "last_crypto_candle": "2026-12-09",
  "markets_missing": [],
  "setups": {
   "main": {
-   "account_value": 10030.99,
-   "total_profit": 30.99,
-   "total_return_pct": 0.31,
-   "last_day": "2026-12-08",
-   "last_day_pnl": -23.98,
-   "main_bucket": 6902.89,
+   "account_value": 10028.71,
+   "total_profit": 28.71,
+   "total_return_pct": 0.29,
+   "last_day": "2026-12-09",
+   "last_day_pnl": -2.28,
+   "main_bucket": 6900.6,
    "high_reward_bucket": 3128.11,
    "worst_drop_pct": -4.4,
    "open_trades": 14,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "CSCO",
-     "strategy": "Squeeze breakout",
-     "quantity": 0.411393,
-     "stop_loss": 112.5723,
-     "take_profit": 161.3867
+     "symbol": "XLB",
+     "strategy": "Pullback in trend",
+     "quantity": 0.436297,
+     "stop_loss": 50.7957,
+     "take_profit": 61.6225
     }
    ],
-   "closed_trades_total": 32,
+   "closed_trades_total": 33,
    "wins": 6,
    "closed_last_day": [
     {
-     "symbol": "XLU",
-     "engine": "Turtle breakout",
+     "symbol": "PFE",
+     "engine": "Pullback in trend",
      "reason": "stop",
-     "pnl_usd": -1.11
+     "pnl_usd": -0.59
     }
    ],
-   "left_on_table_total": 973.6,
+   "left_on_table_total": 974.49,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "bought": [
      {
-      "symbol": "ABT",
-      "strategy": "Pullback in trend",
-      "price": 106.9268,
-      "value_usd": 11.86
+      "symbol": "CSCO",
+      "strategy": "Squeeze breakout",
+      "price": 116.7967,
+      "value_usd": 49.74
      }
     ],
     "sold": [
      {
-      "symbol": "XLU",
-      "strategy": "Turtle breakout",
+      "symbol": "PFE",
+      "strategy": "Pullback in trend",
       "reason": "stop",
-      "pnl_usd": -1.11,
-      "left_on_table_usd": 1.93
+      "pnl_usd": -0.59,
+      "left_on_table_usd": 0.89
      }
     ],
     "profit_from_winners": 0,
-    "loss_from_losers": -1.11,
-    "left_on_table": 1.93
+    "loss_from_losers": -0.59,
+    "left_on_table": 0.89
    }
   },
   "setup5": {
-   "account_value": 9799.12,
-   "total_profit": -200.88,
-   "total_return_pct": -2.01,
-   "last_day": "2026-12-08",
-   "last_day_pnl": 33.02,
-   "main_bucket": 6697.74,
+   "account_value": 9852.64,
+   "total_profit": -147.36,
+   "total_return_pct": -1.47,
+   "last_day": "2026-12-09",
+   "last_day_pnl": -22.03,
+   "main_bucket": 6751.27,
    "high_reward_bucket": 3101.38,
-   "worst_drop_pct": -6.43,
-   "open_trades": 15,
+   "worst_drop_pct": -7.24,
+   "open_trades": 19,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "PFE",
+     "symbol": "AAPL",
      "strategy": "Triple MA",
-     "quantity": 1.148009,
-     "stop_loss": 26.8763,
+     "quantity": 0.038105,
+     "stop_loss": 330.3831,
      "take_profit": ""
     },
     {
      "status": "SELL AT NEXT OPEN",
-     "symbol": "LOW",
+     "symbol": "CVX",
      "strategy": "Triple MA",
-     "quantity": 0.21934,
+     "quantity": 1.985239,
      "stop_loss": "",
      "take_profit": ""
     }
    ],
-   "closed_trades_total": 42,
+   "closed_trades_total": 41,
    "wins": 3,
-   "closed_last_day": [],
-   "left_on_table_total": 1599.52,
+   "closed_last_day": [
+    {
+     "symbol": "COP",
+     "engine": "Triple MA",
+     "reason": "signal",
+     "pnl_usd": -0.7
+    }
+   ],
+   "left_on_table_total": 1366.67,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "bought": [
      {
-      "symbol": "META",
+      "symbol": "PFE",
       "strategy": "Triple MA",
-      "price": 660.2396,
-      "value_usd": 401.03
+      "price": 28.6786,
+      "value_usd": 44.87
      }
     ],
-    "sold": [],
+    "sold": [
+     {
+      "symbol": "COP",
+      "strategy": "Triple MA",
+      "reason": "signal",
+      "pnl_usd": -0.7,
+      "left_on_table_usd": 0.9
+     }
+    ],
     "profit_from_winners": 0,
-    "loss_from_losers": 0,
-    "left_on_table": 0
+    "loss_from_losers": -0.7,
+    "left_on_table": 0.9
    }
   }
  },
  "data_ok": true,
- "expected_stock_candle": "2026-12-08",
+ "expected_stock_candle": "2026-12-09",
  "records": {
-  "date": "2026-12-08",
-  "markets_recorded": 365,
-  "signals_today": 19,
-  "bot_signals": 15,
+  "date": "2026-12-09",
+  "markets_recorded": 369,
+  "signals_today": 29,
+  "bot_signals": 25,
   "shadow_signals": 4,
   "alerts": [
-   "Unusual move: xyz:SNXX +648.8% (46.7x its normal daily move)",
-   "Unusual move: ENA +24.5% (4.3x its normal daily move)",
-   "Unusual move: SAGA +21.5% (4.3x its normal daily move)",
-   "Volume spike: xyz:JIO traded 15.5x its usual volume (+2.0%)",
-   "Volume spike: ZETA traded 11.6x its usual volume (+14.7%)",
-   "Volume spike: xyz:NET traded 9.6x its usual volume (-0.6%)",
-   "Volume spike: xyz:QNT traded 9.3x its usual volume (+5.1%)",
-   "Volume spike: xyz:XBI traded 6.7x its usual volume (-2.0%)",
-   "Volume spike: BSV traded 6.0x its usual volume (+13.5%)",
-   "Volume spike: xyz:NATGAS traded 5.2x its usual volume (-0.2%)",
-   "Volume spike: para:SOFI traded 4.5x its usual volume (+2.2%)",
-   "Volume spike: ENA traded 4.3x its usual volume (+24.5%)",
-   "Volume spike: xyz:TWST traded 4.3x its usual volume (+3.8%)",
-   "Signal skipped: LLY (Triple MA); its outcome will be tracked",
-   "Signal skipped: XLC (Triple MA); its outcome will be tracked",
-   "Signal skipped: XLRE (Triple MA); its outcome will be tracked",
-   "Signal skipped: ABBV (PB rest); its outcome will be tracked",
-   "Signal skipped: ABBV (Pullback in trend); its outcome will be tracked"
+   "Unusual move: ZETA -33.0% (4.3x its normal daily move)",
+   "Volume spike: xyz:NET traded 13.1x its usual volume (-1.3%)",
+   "Volume spike: para:GDX traded 9.6x its usual volume (+3.3%)",
+   "Volume spike: xyz:RIVN traded 8.6x its usual volume (-6.1%)",
+   "Volume spike: para:NET traded 8.1x its usual volume (-0.9%)",
+   "Volume spike: ZETA traded 8.1x its usual volume (-33.0%)",
+   "Volume spike: FET traded 5.4x its usual volume (-2.2%)",
+   "Volume spike: NIL traded 5.0x its usual volume (+10.7%)",
+   "Volume spike: xyz:MUU traded 4.8x its usual volume (+24.1%)",
+   "Volume spike: xyz:AVGO traded 4.6x its usual volume (+6.5%)",
+   "Signal skipped: HD (PB rest); its outcome will be tracked",
+   "Signal skipped: XLB (PB rest); its outcome will be tracked",
+   "Signal skipped: MRK (Triple MA); its outcome will be tracked",
+   "Signal skipped: DE (Triple MA); its outcome will be tracked",
+   "Signal skipped: TMO (Triple MA); its outcome will be tracked",
+   "Signal skipped: DHR (Triple MA); its outcome will be tracked",
+   "Signal skipped: XLE (Triple MA); its outcome will be tracked",
+   "Signal skipped: HD (Pullback in trend); its outcome will be tracked"
   ]
  }
 }
