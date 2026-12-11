@@ -1,0 +1,98 @@
+# Hook playbook — read before writing ANY Short or long-video opening
+Built 2026-12-11 from 7 reference videos the owner picked (Kallaway ×3, Jenny Hoyos interview, Build Your Tribe
+"1,300 hooks", Metricool storytelling, SpactYT Shorts algorithm) + our own Studio click-off data.
+Why: our "stayed to watch" is 32–61% on every Short (target 70%+, great 85%+). The hook is the problem.
+
+## 1. The one-line rule
+**In the first 2 seconds the viewer must SEE the topic and FEEL a gap (A they believe vs B we will show).**
+Topic clarity + on-target curiosity. Everything else below is how.
+
+## 2. The 4 hook killers (Kallaway) — check every opening line against them
+| Killer | What it looks like | Fix |
+|---|---|---|
+| DELAY | topic lands after 3+ s; setup first ("Three hundred years ago…") | topic in the first 1–2 s, payoff image on frame 0 |
+| CONFUSION | big words, passive voice, jargon ("aerofoil", "binding pin") | 5th-grade words or lower; readable with no context ("drunk grandma" test) |
+| IRRELEVANCE | about "a man" or "Otto", not the viewer | "you / your"; tie to something the viewer does or fears |
+| DISINTEREST | no tension; just a fact | CONTRAST: "You think A. Actually B." (stated or implied) |
+
+## 3. Formulas (pick one, write 3 versions, keep the best)
+1. **Context → "But get this" → Snapback** (Kallaway, 8M Vegas Sphere):
+   "This plane weighs 400 tons. Its wings hold it up. *But get this:* the wings aren't pushing up at all — they're pulling."
+2. **Hook + Foreshadow** (Jenny Hoyos, ≤3 s, 2 lines): say the promise AND the ending you'll reach.
+   "How to pick a lock in 30 seconds… and by the end you'll know the one pin that gives every lock away."
+3. **Goldilocks curiosity gap** (1,300 hooks): specific topic + one missing piece. Not "this changed everything" (too vague),
+   not the whole answer (too small).
+4. **Negative / threat word** in the hook beats positive: never, stop, don't, wrong, danger, fail, lose.
+5. **Investigator**: "There's a secret part of every escalator nobody ever sees."
+6. **Experimenter / Magician**: show it happening live ("Watch this pin…") — visual stun on frame 0.
+7. **Direct address / identity**: "If you've ever been scared on a plane…", "Pilots never worry about this."
+8. **In medias res** (Metricool): start in the middle of the chaos, then rewind ("How did we get here?").
+9. **Outcome / data**: realistic, specific numbers ("400 tons", "35,000 feet", "200 guineas").
+10. **Comparison**: split screen / before-after on frame 0.
+
+## 4. The first frame (the visual hook matters MORE than the words)
+- Frame 0 = the payoff image or the moment of danger, already MOVING. Never a static seat, a dark yard, an empty window.
+- Matches the words exactly (viewers look → listen → look back to check). Misaligned = they leave.
+- Uncluttered, bright, high contrast, saturated; one big subject; an arrow / pointing hand directs the eye.
+- 3–5 BIG words on screen that say the hook (many watch muted). Never rely on a sound effect to hook.
+- Test: pause at 0.5 s. Would a 7-year-old who barely speaks English know what this video is about? If no, redo.
+- SpactYT: "stayed vs swiped" is decided mostly by the **first ~10 frames** + who YouTube shows it to. Words alone can't save a bad frame 0.
+
+## 5. Words
+- Hook = **5–8 words** (max 12). Staccato short sentences. Active voice.
+- Reading level ≤ 5th grade (check at readabilityformulas.com). Avoid insider terms; explain them in plain words later.
+- Lead with the benefit or the threat, never with the date, the name, or "so…".
+
+## 6. After the hook (how to hold people to the end)
+- **Transition without breaking pace**: "So I picked it." — never "let's get started", "first, some history".
+- **But / therefore** storytelling, never "and then". Each beat is a problem or a twist.
+- **Speed to value ≈ 4 s**: the first real "huh!" lands right after the hook.
+- **Something new every 2–3 s** (picture change, zoom, label, gag).
+- **Mechanism that pulls to the end**: a counter ("3 pins left"), a timer ("30 seconds"), a list ("step 2 of 3"),
+  a foreshadowed ending. Viewers stay to see it close.
+- **Don't resolve the tension early.** (Our airplane Short calmed the drop at 0:05 → lost people 0:05–0:14.)
+- **Payoff, then END.** No CTA, no "it's on my channel", no outro. Cut the last second if it isn't needed
+  (Jenny: trimming 1 s of end-drop took retention 83% → 88% and the Short took off). Last line should loop into the first.
+- Write the HOOK and the LAST LINE first, then the middle.
+
+## 7. Shares and comments (we have 0 shares on ~6K views — the hidden problem)
+- Shares push Shorts more than anything else (Jenny's most-shared Short: 20% share/view, 92% stayed).
+- Make it "send-to-a-friend" content: something useful about people/life, a surprising trick, a debate.
+- Benchmarks (SpactYT): % viewed 90%+ for 20–40 s Shorts (100%+ under 20 s, 80%+ over 40 s); likes 3–5% of engaged views;
+  comments + shares ≥ 0.5% of views; subscribers ≥ 0.1% of views.
+- The algorithm tests in waves: 0–50 → 50–500 → 500–1.5K → 1.5K–5K → 5K–12.5K → 12.5K–25K → viral push if metrics hold.
+  Our Shorts stall at ~2K = wave 4 fails on stayed % and shares.
+
+## 8. Story techniques that work in 30 s (Metricool + Jenny)
+- **Story + twist** makes anything viral: a goal, an obstacle, an ironic ending.
+- In medias res, flashback (start at the funniest moment, rewind), setting the scene (one vivid detail).
+- Hook swap: a gripping moment → match cut into the machine (we do this with the 2D-to-3D dive).
+
+## 9. MANDATORY research before every new Short (owner rule 2026-12-11)
+Before writing a script, find **3–4 videos on the SAME topic that did very well, at least ONE from a very small channel**
+(views ≫ subscribers = the topic/hook did the work, not the audience). Free ways: workbench yt-dlp `ytsearch20:` + view counts,
+vidIQ only if credits allow. For each, write down in videos/<slug>/RESEARCH.md: title, views, channel size, the exact first line,
+what frame 0 shows, length, how it ends. Then write OUR hook — better, never copied.
+
+## 10. Checklist (tick all before rendering)
+- [ ] Researched 3–4 hits on the same topic, ≥1 from a tiny channel (RESEARCH.md)
+- [ ] Frame 0 = moving payoff/danger image that matches the words
+- [ ] 3–5 big on-screen words on frame 0
+- [ ] Hook 5–8 words, ≤ 5th grade, has "you" or a threat word, has contrast A vs B
+- [ ] Topic clear by 2 s; first "huh!" by 4 s
+- [ ] Foreshadow line (what we'll reveal at the end) inside the first 3 s
+- [ ] A mechanism pulling to the end (timer / counter / steps)
+- [ ] No tension released before the last 5 s
+- [ ] Ends on the payoff; no CTA; last line loops to the first
+- [ ] A reason to share or comment
+- [ ] Whole script readable by a 7-year-old
+
+## 11. Our own data (update every Studio read — details in docs/ANALYTICS_NOTES.md)
+| Short | Stayed | Where people left | Lesson |
+|---|---|---|---|
+| 60 years clip | 61% | 0:47 at "it's on my channel" | never end on a CTA |
+| Escalator | 58.8% | first 8 s, then looped | frame 0 didn't show the escalator |
+| Airplane | 50.8% | 0:05–0:14 | tension resolved too early; static seat; abstract wing |
+| Heist | 47.1% | — | opened on an empty window + a date |
+| IQ | 32.2% | first 7 s | off-niche + static frame 0 |
+| Burglar key | 16.7% | — | dark, unclear frame 0 |
