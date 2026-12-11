@@ -122,26 +122,7 @@ How everyday machines really work, shown from the inside. New video every day.
 ```
 
 ## 9 - airplane long
-- **Title:** Why Everyone Failed to Fly (Until Two Bike Mechanics)
-- **Type:** long
-- **Tags:** wright brothers, history of flight, how planes fly, first airplane, lift, engineering explained
-- **Pinned comment:** Be honest: would you have jumped off that tower? 👇
-- **Description:**
-```
-For centuries, the smartest people on Earth tried to fly and failed. Then two bicycle mechanics from Ohio figured out the one thing everyone else missed.
-
-Chapters:
-0:00 Otto Tries to Fly
-0:18 Three Plans That Failed
-0:30 The Glider Man
-0:49 The $50,000 Splash
-1:03 Two Bike Mechanics
-1:25 How a Wing Really Works
-1:51 The Stall Pilots Train For
-
-How everyday machines really work, shown from the inside. New video every day.
-#engineering #howitworks #history
-```
+v14 (2026-12-11, new 10 s flash-forward hook): see **yt videos/9 - airplane long/POST_THIS.md** for title, description, chapters, tags.
 
 ## 10 - ai iq short
 - **Title:** What If the Best AIs in the World Took an IQ Test?

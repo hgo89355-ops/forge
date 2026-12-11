@@ -29,7 +29,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 1 | 10 - ai iq short | posting now (owner, by hand, 2026-12-05) | | | – |
 | 2 | 3 - escalator short | public ✅ (post #3, uploaded by hand in Studio 2026-12-04) | | | – |
 | 3 | 11 - ai works short | ready — owner 2026-12-08: post it after all (suggested Dec 9) | | | – |
-| 4 | 9 - airplane long | ready, thumbnail made 2026-12-08 (suggested Dec 10) | | | – |
+| 4 | 9 - airplane long | ready v14 (2026-12-11): new 10 s hook + owner's vidIQ thumbnail; everything in POST_THIS.md | | | – |
 | 5 | 7 - airplane short | public ✅ (owner; ≈1.8K views by 2026-12-08) | | | – (airplane long not out) |
 | 6 | 2 - lock long | public ✅ (post #2, live 2026-12-03 22:00 UTC; checked 22:15) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
