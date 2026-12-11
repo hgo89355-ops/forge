@@ -1,3 +1,7 @@
+# UPDATE 2026-12-11 (owner): the "first person you look at when everyone laughs" line is the OWNER'S OWN OBSERVATION,
+said in his own voice as "I noticed… usually". The video makes no science claim, so nothing below is quoted on screen.
+The research below stays as background (it shows no study has proven the look; don't say "scientists say").
+
 # Crush Short — fact check (2026-12-11)
 **The owner's line: "in a laughing room, the first person someone looks at is their crush."**
 Verdict: **popular claim, NOT proven.** I found no study that measures this. Several searches found only related research:
