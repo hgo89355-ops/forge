@@ -340,3 +340,10 @@
 - 2026-12-08: lock-picking v9 = 1.32x (owner wanted ~28–29 s), 0:28.9.
 - 2026-12-08: lock-picking v10 = 1.26x (owner), 30.300000s. Ready to post.
 - 2026-12-08 (late): Lock picking Short v11 → "How to Pick a Lock in 30 Seconds" (hook re-voiced, 0:30.0), thumbnail made. Airplane long thumbnail made (A "THEY ALL FELL." main, B "1,000 YEARS OF THIS"). AI shorts 11/12 back in the queue (owner). Suggested order: 11 AI (Dec 9) → 9 airplane long (Dec 10) → 8 escalator long (Dec 12) → 14 lock picking (Dec 14) → 12 next word (Dec 16). Next: owner posts; ask Studio screenshots after 48 h.
+- 2026-12-11: Hook playbook written (docs/HOOK_PLAYBOOK.md, from the owner's 7 videos + our Studio data; linked in CLAUDE.md;
+  NEW RULE: research 3–4 hit Shorts on the same topic, ≥1 tiny channel, before every Short). Airplane long v14: 10 s flash-forward
+  hook (old Liam lines, no credits) + owner's vidIQ "LIFT" thumbnail + new title "How a 400-Ton Plane Stays in the Air (Everyone
+  Before 1903 Crashed)" → "yt videos/9 - airplane long/POST_THIS.md". Lock picking Short v13: 30-second clock + 5 pin dots (0:30.0).
+  Crush Short: RESEARCH.md + SOURCES.md + SCRIPT.md v1 in videos/crush-short — the "laughing room" claim is NOT proven, so the script
+  says "people say…" then gives the real study (strangers can tell friend-laugh vs date-laugh). Waiting for owner ✓ on that framing
+  + voice choice (Kokoro now, or Liam after ~Dec 18). Next: owner posts 11 AI works / 9 airplane long; build the crush Short (3D).

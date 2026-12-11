@@ -116,3 +116,5 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-08: owner posted unpickable clip, master key Short, heist clip. Left unposted & finished: airplane Short (sent 12-07, status unknown), escalator long, airplane long (both waiting for owner ✓), lock-picking Short (ready).
 - 2026-12-08: Plan: 11 AI works Short (Dec 9) → 9 airplane long (Dec 10) → 8 escalator long (Dec 12) → 14 lock picking Short "…in 30 Seconds" (Dec 14) → 12 next word Short (Dec 16). Long videos spaced 2+ days apart so each gets its own test window.
 - 2026-12-08 (later): master key + heist = SCHEDULED by the owner (not yet out). Airplane Short is public (~1.8K). New thumbnails for 8 escalator long + 9 airplane long; 14 lock picking v12 (0:30.0, 1.2×, title on frame 0). Plan order unchanged.
+- 2026-12-11: Airplane long re-cut (v14, new hook, owner's thumbnail) and lock picking Short v13 ready. New Short in planning:
+  crush Short (people psychology, Zack D Films-like realistic 3D) — script v1 waiting for owner ✓.

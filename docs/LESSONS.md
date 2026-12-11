@@ -323,3 +323,10 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-08: SVG text with `paint-order="stroke"` shows dark lines inside letters when the font has overlapping parts (Inter "E", "L"). Draw two layers instead: outline text first, then plain fill text on top.
 - 2026-12-08: A thumbnail made from a fixed film time breaks when the film is re-cut (escalator t=23.7 became a gear close-up). Probe several clean frames on a contact sheet first, then pick.
 - 2026-12-08: 0 views on a video the owner scheduled = not published yet. Check the status before calling it a flop.
+- 2026-12-11: With no voice credits left (ElevenLabs 2 chars, vidIQ 4, ViewMax 0), a new hook can still be built from lines
+  ALREADY voiced: a 10 s flash-forward montage cut from the finished long (audio+video from the same spans, so burned captions stay
+  in sync). Find cut points by RMS dips in the audio (20 ms windows), not whisper word times (they were ~0.15 s off).
+- 2026-12-11: Shorts research for free: Composio YOUTUBE_SEARCH_YOU_TUBE (videoDuration short, order viewCount, account alias)
+  + yt-dlp metadata (views, subs). yt-dlp ytsearch/hashtag pages skip Shorts; video downloads in the workbench now hit YouTube's
+  bot check, so first frames can't be viewed there.
+- 2026-12-11: A visual-only "mechanism" (countdown clock + pin progress dots) is a cheap retention fix that needs no new voice.
