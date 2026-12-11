@@ -123,6 +123,23 @@
     const T1 = (str, c, y, fs) => `<text x="540" y="${y}" text-anchor="middle" font-family="Inter, Arial" font-weight="900" font-size="${fs}" fill="${c}" stroke="#121317" stroke-width="24" paint-order="stroke">${str}</text>`;
     return `<g opacity="${op}" transform="translate(540 390) scale(${sc}) rotate(-3) translate(-540 -390)">${T1('HOW TO PICK A LOCK', '#FFFFFF', 345, 92)}${T1('IN 30 SECONDS', '#FFD21F', 465, 112)}</g>`;
   }
+  // v13 (hook playbook 2026-12-11): a MECHANISM that pulls to the end — a 30-second countdown (real seconds of the 1.2× final)
+  // + five pin dots that turn green as each pin clicks. When the lock opens the clock stops green: "beat the clock".
+  const SPEED = 1.2, T_OPEN = A('p7', 'opens');
+  function hud(t, st) {
+    const a = sm(seg(t, TITLE_END - 0.1, TITLE_END + 0.25)) * (1 - sm(seg(t, END - 0.4, END - 0.05))); if (a <= 0) return '';
+    const tt = Math.min(t, T_OPEN), rem = Math.max(0, Math.ceil(30 - tt / SPEED - 1e-6)), open = t >= T_OPEN;
+    const n = st.pt && st.pt.set ? st.pt.set.filter(Boolean).length : (t >= CUT2 ? 5 : 0);
+    const pop = open ? 1 + 0.18 * Math.sin(Math.PI * seg(t, T_OPEN, T_OPEN + 0.35)) : 1 + 0.06 * Math.max(0, 1 - ((30 - tt / SPEED) % 1) * 4);
+    const col = open ? '#2FBF71' : (rem <= 5 ? '#E0393E' : '#121317');
+    let o = `<g opacity="${a}" font-family="Inter, Arial" transform="translate(540 250) scale(${pop})">`;
+    o += `<rect x="-200" y="-62" width="400" height="124" rx="62" fill="#fff" stroke="#121317" stroke-width="7"/>`;
+    o += `<circle cx="-128" cy="0" r="36" fill="none" stroke="${col}" stroke-width="8"/><line x1="-128" y1="0" x2="-128" y2="-24" stroke="${col}" stroke-width="7" stroke-linecap="round" transform="rotate(${(tt / SPEED) * 12} -128 0)"/><rect x="-138" y="-50" width="20" height="10" rx="4" fill="${col}"/>`;
+    o += `<text x="40" y="30" text-anchor="middle" font-weight="900" font-size="86" fill="${col}">0:${String(rem).padStart(2, '0')}</text></g>`;
+    o += `<g opacity="${a}" transform="translate(540 362)">`;
+    for (let k = 0; k < 5; k++) { const on = k < n; o += `<circle cx="${(k - 2) * 62}" cy="0" r="${on ? 22 : 19}" fill="${on ? '#2FBF71' : 'rgba(255,255,255,0.35)'}" stroke="#121317" stroke-width="5"/>`; }
+    return o + `</g>`;
+  }
   window.renderAt = (t) => {
     const st = state(t); { const [n, s0, s1] = shotAt(t), m = (s0 + s1) / 2;
             const d = st.cam[3] * 0.006 * EDGE(t); st.cam = [st.cam[0] + Math.sin(t * 0.9) * d, st.cam[1] + Math.sin(t * 0.7 + 1.3) * d * 0.7, st.cam[2], st.cam[3], st.cam[4] + Math.sin(t * 0.5) * 0.6 * EDGE(t), st.cam[5]]; }
@@ -130,6 +147,7 @@
     let ov = ''; const [n, s0] = shotAt(t);
         if (st.label) ov += label(st.label[0], st.label[1]);
     if (t < TITLE_END) ov += title(t); else { ov += title(t); ov += captions(t); }
+    ov += hud(t, st);
     const CUTS = [CUT1, CUT2], k = CUTS.findIndex((c) => Math.abs(t - c) < 0.1);
     if (k >= 0) ov += `<rect width="1080" height="1920" fill="#fff" opacity="${0.2 * (1 - Math.abs(t - CUTS[k]) / 0.1)}"/>`;
     svg.innerHTML = ov;
