@@ -68,6 +68,11 @@ Topic clarity + on-target curiosity. Everything else below is how.
 - In medias res, flashback (start at the funniest moment, rewind), setting the scene (one vivid detail).
 - Hook swap: a gripping moment → match cut into the machine (we do this with the 2D-to-3D dive).
 
+## 8b. Cold opens: ONE idea, never a montage (owner 2026-12-11)
+- A flash-forward of 5 unrelated lines ("400-ton jet… newspaper… into the river… Wright brothers… pilots") felt like
+  "random hooks jumbled together". A cold open = ONE question with its stakes, max 2 lines, ~5 s, then straight into the story.
+- "In the middle" open for a how-to Short: show the PROBLEM moment first (the jammed pin), THEN say the promise ("How to… in 30 s").
+
 ## 9. MANDATORY research before every new Short (owner rule 2026-12-11)
 Before writing a script, find **3–4 videos on the SAME topic that did very well, at least ONE from a very small channel**
 (views ≫ subscribers = the topic/hook did the work, not the audience). Free ways: workbench yt-dlp `ytsearch20:` + view counts,

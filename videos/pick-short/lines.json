@@ -1,19 +1,19 @@
 [
  {
-  "id": "h1",
-  "say": "How to pick a lock in 30 seconds.",
+  "id": "p2",
+  "say": "That one pin is jammed tight, and it's called the binding pin.",
   "voice": "viewmax:alex (default settings)",
   "gap": 0.3
  },
  {
-  "id": "p1",
-  "say": "Inside the lock are five pins, and with the wrench turned slightly, they all push up easily, except one.",
+  "id": "h1",
+  "say": "How to pick a lock in 30 seconds.",
   "voice": "viewmax:alex (default settings)",
   "gap": 0.18
  },
  {
-  "id": "p2",
-  "say": "That one pin is jammed tight, and it's called the binding pin.",
+  "id": "p1",
+  "say": "Inside the lock are five pins, and with the wrench turned slightly, they all push up easily, except one.",
   "voice": "viewmax:alex (default settings)",
   "gap": 0.18
  },

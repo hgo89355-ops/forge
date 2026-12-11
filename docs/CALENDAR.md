@@ -118,3 +118,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-08 (later): master key + heist = SCHEDULED by the owner (not yet out). Airplane Short is public (~1.8K). New thumbnails for 8 escalator long + 9 airplane long; 14 lock picking v12 (0:30.0, 1.2×, title on frame 0). Plan order unchanged.
 - 2026-12-11: Airplane long re-cut (v14, new hook, owner's thumbnail) and lock picking Short v13 ready. New Short in planning:
   crush Short (people psychology, Zack D Films-like realistic 3D) — script v1 waiting for owner ✓.
+- 2026-12-11 (later): airplane long → v15 (new one-idea opening), lock picking Short → v14 (new start). Crush Short waits for the owner's voice recording.

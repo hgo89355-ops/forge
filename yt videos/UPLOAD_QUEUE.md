@@ -29,7 +29,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 1 | 10 - ai iq short | posting now (owner, by hand, 2026-12-05) | | | – |
 | 2 | 3 - escalator short | public ✅ (post #3, uploaded by hand in Studio 2026-12-04) | | | – |
 | 3 | 11 - ai works short | ready — owner 2026-12-08: post it after all (suggested Dec 9) | | | – |
-| 4 | 9 - airplane long | ready v14 (2026-12-11): new 10 s hook + owner's vidIQ thumbnail; everything in POST_THIS.md | | | – |
+| 4 | 9 - airplane long | ready v15 (2026-12-11): one-idea 5 s opening (400-ton jet → 'pilots train for hours to avoid one thing') + owner's vidIQ thumbnail; everything in POST_THIS.md | | | – |
 | 5 | 7 - airplane short | public ✅ (owner; ≈1.8K views by 2026-12-08) | | | – (airplane long not out) |
 | 6 | 2 - lock long | public ✅ (post #2, live 2026-12-03 22:00 UTC; checked 22:15) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
@@ -37,7 +37,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 9 | 12 - next word short | ready — post ≥1 week after 11 (suggested Dec 16) | | | – |
 | 10 | 4 - master key short | scheduled ⏰ (owner, 2026-12-08 — 0 views = not out yet, NOT a flop) | | | 2 - lock long |
 | 11 | 5 - lock clip heist | scheduled ⏰ (owner, 2026-12-08 — 0 views = not out yet) | | | 2 - lock long |
-| 12 | 14 - lock picking short | ready v13 (2026-12-11): exactly 0:30.0; + ticking 30-second clock and 5 pin dots that turn green (hook playbook: a reason to stay to the end); clock stops green at 0:05 when the lock opens (suggested Dec 14) | | | – |
+| 12 | 14 - lock picking short | ready v14 (2026-12-11): NEW START — frame 0 inside the lock, red jammed pin + 'YOUR LOCK'S WEAK SPOT', first line 'That one pin is jammed tight… the binding pin', then the 30-second promise + clock; ends diving back into the keyhole (loops); exactly 0:30.0 (suggested Dec 14) | | | – |
 | 13 | 8 - escalator long | ready (suggested Dec 12) | | | – |
 
 ## The routine (planned; see docs/AUTOPILOT_PLAN.md)

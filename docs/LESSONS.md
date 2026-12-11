@@ -330,3 +330,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   + yt-dlp metadata (views, subs). yt-dlp ytsearch/hashtag pages skip Shorts; video downloads in the workbench now hit YouTube's
   bot check, so first frames can't be viewed there.
 - 2026-12-11: A visual-only "mechanism" (countdown clock + pin progress dots) is a cheap retention fix that needs no new voice.
+- 2026-12-11: Re-ordering existing voice lines is a free hook rewrite: lock Short v14 moved "That one pin is jammed tight… the binding pin" in front of
+  "How to pick a lock in 30 seconds" (join_voice.py + shift words.js by each line's offset, no whisper). Lines after the hook keep their exact times.
+- 2026-12-11: Owner rejects montage cold opens (5 unrelated flash-forward lines). One idea, ≤2 lines. ffmpeg: building trim+concat from ONE long input
+  buffers the whole file and got OOM-killed next to a render; cut each piece to its own small file first (-ss before -i), then concat.

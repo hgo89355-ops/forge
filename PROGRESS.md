@@ -347,3 +347,8 @@
   Crush Short: RESEARCH.md + SOURCES.md + SCRIPT.md v1 in videos/crush-short — the "laughing room" claim is NOT proven, so the script
   says "people say…" then gives the real study (strangers can tell friend-laugh vs date-laugh). Waiting for owner ✓ on that framing
   + voice choice (Kokoro now, or Liam after ~Dec 18). Next: owner posts 11 AI works / 9 airplane long; build the crush Short (3D).
+- 2026-12-11 (later, owner: "you didn't even change the start" / "first 16 s of the airplane are random hooks" / "the laughing room is
+  my own observation, I'll say it"): lock picking Short v14 = new start (frame 0 inside the lock, jammed red pin, "YOUR LOCK'S WEAK SPOT",
+  first line "That one pin is jammed tight…", promise second, ends diving into the keyhole → loops). Airplane long v15 = 5 s one-idea
+  opening (jet → "pilots train for hours to avoid one thing" → Otto). Crush script v2 = owner's observation in his own voice
+  (videos/crush-short/RECORD_YOUR_VOICE.md). Next: owner records the crush lines → build the realistic 3D classroom Short.
