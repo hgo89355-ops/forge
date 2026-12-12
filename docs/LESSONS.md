@@ -343,3 +343,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-12: Owner: crush A and B "look nothing like Zack D Films". His look = realistic sculpted CGI faces (pores, wrinkles, big
   glassy eyes), sky-blue gradient backdrop, macro close-ups, ~1 s cuts, small white captions, quiet music bed. Sphere-built people can't
   reach it. YouTube is blocked here; ViewMax download_video (free) + media.everygen.ai fetch works for watching references.
+- 2026-12-12: Zack-style humans ARE doable for free: Blender as a Python module (bpy) + MakeHuman CC0 data files parsed by our own code
+  (never run the MPFB add-on's code). Gotchas: sRGB skin tone must be raised to 2.2; strand hair needs clumping + low normal factor; helper
+  lower lashes look like eyeliner (use upper only); brows need short, dense, slightly lifted strands. Cost: ~20–90 s/frame at 540×960
+  on 4 CPU cores (eye macro shots are the slowest), so a 14 s Short takes ~4 h. Two processes × 2 threads with interleaved frames.

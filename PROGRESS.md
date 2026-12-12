@@ -1,6 +1,11 @@
 # Progress
 
 ## Now
+- **2026-12-12 (later): Crush Short v3 = real Zack-style 3D (Blender, free).** Own human builder tools/human/build_human.py
+  (MakeHuman CC0 body data + our own hair, eyes, teeth, clothes, rig, expressions), classroom scene videos/crush-short/v3/scene.py
+  (10 shots, ~1 s cuts), captions (make_captions.py), code-made music bed with a sad 'womp' at the twist (music.py), assemble.sh.
+  Full render running (430 frames, ~4 h on CPU) → /tmp/claude-0/crushv3. Also: niche research (RESEARCH.md) + channel re-audit
+  (docs/CHANNEL_REAUDIT_2026-12-12.md, name pick "So That's How"). Next: assemble → send to owner for ✓; owner picks the channel name.
 - **2026-12-08 (owner: "thumbnails awful", 30-s lock Short, why views come in bursts):** new long-video thumbnails —
   airplane "THEY ALL FELL." (guy falling off a tower with paper wings) and escalator "HIDDEN HALF?!" (whole 3D escalator,
   red ring, guy pointing); old A/B removed from yt videos/8 + 9. Lock-picking Short v12: voice starts at 0.04 s, big

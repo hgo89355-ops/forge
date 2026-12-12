@@ -9,3 +9,7 @@ videos/*/renders/seg2d/
 
 # intermediate voice+sfx mix (rebuilt by make_video.sh every render)
 videos/*/v1/audio/mix.wav
+
+__pycache__/
+videos/crush-short/v3/mix.wav
+videos/crush-short/v3/music.wav
