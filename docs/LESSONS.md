@@ -340,3 +340,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-12: ViewMax "Clone remix" on the original-footage route (1 restyled still, Seedance 2.5 Flash 480p, 21 credits) restyled ONLY the
   person in that still (Mia); everyone else stayed in our look. A full restyle needs the motion-map route: depth_video + one still per shot
   (~35 credits for 10 shots). Quote first; credits run out fast.
+- 2026-12-12: Owner: crush A and B "look nothing like Zack D Films". His look = realistic sculpted CGI faces (pores, wrinkles, big
+  glassy eyes), sky-blue gradient backdrop, macro close-ups, ~1 s cuts, small white captions, quiet music bed. Sphere-built people can't
+  reach it. YouTube is blocked here; ViewMax download_video (free) + media.everygen.ai fetch works for watching references.

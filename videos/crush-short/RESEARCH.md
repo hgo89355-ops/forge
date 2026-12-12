@@ -18,3 +18,15 @@ to you, their brain silently begins to associate you with that object…"
 
 Lessons: the topic itself pulls millions even on 8K-sub channels; titles use 🤫/😱 + "psychology"; ONE trick beats a list for
 tiny channels; 25–35 s. Couldn't view their first frames (YouTube now blocks downloads in the research workspace).
+
+## Zack D Films references (2026-12-12, owner: "both look nothing like Zack D Films")
+Zack has no crush/psychology Short. Closest two, downloaded via ViewMax download_video (free) and watched frame by frame:
+- https://www.youtube.com/shorts/aF5mx3sFXmw "Why George Washington Never Smiled 🤔" (2025) — THE signature look.
+  Frame 0 = extreme macro close-up of rotten teeth; first words "His teeth were infected and fell out" (starts mid-story,
+  "his" = who? answered 2 s later). Realistic CGI people: skin pores, wrinkles, slightly big caricature heads/eyes, glassy eyes.
+  Plain sky-blue gradient studio background between story sets; objects float on it (teeth, a donkey, a dollar bill).
+  Cut about every 1 s; small plain white captions (2–3 words, no yellow) in the middle-low; payoff = the title's answer, last line.
+- https://www.youtube.com/shorts/QCEhA_CwwfU "Why There Is No 'E' Grade 🤔" (2022, older) — stock footage, not the 3D look.
+  Hook = "Have you ever wondered why…" + "Why is this? Well the answer is actually pretty simple. You see,…"
+Sound: never silent — in pauses the audio stays around −22 dB (a quiet music/sound bed under the voice the whole way).
+Our A (code spheres) and B (1-person AI restyle) miss this look: the gap is realistic sculpted faces + skin, not lighting.
