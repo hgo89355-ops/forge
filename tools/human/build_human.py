@@ -1,0 +1,800 @@
+"""Realistic human builder (Zack-D-Films look) — our own code, reads only CC0 data files.
+
+Data: MakeHuman hm08 base mesh + targets (CC0, from the MPFB2 repo's data folder). We do NOT run the
+MPFB add-on: this script parses the .obj / .target.gz files itself and builds everything in bpy.
+
+Usage (inside the bpy venv):
+  /home/user/bpyenv/bin/python tools/human/build_human.py --preset teen_boy --out still.png [--res 540x960] [--samples 64]
+Or import and call build_person(preset) from a scene script.
+"""
+import bpy, bmesh, gzip, math, random, sys, os, argparse
+from mathutils import Vector, Matrix
+import numpy as np
+
+DATA = '/home/user/mpfb2/src/mpfb/data'
+SCALE = 0.1  # obj units are decimetres -> metres
+
+
+# ---------- parsing ----------
+def load_obj():
+    V, VT, F = [], [], []
+    g = None
+    with open(f'{DATA}/3dobjs/base.obj') as fh:
+        for line in fh:
+            if line.startswith('v '):
+                V.append([float(x) for x in line.split()[1:4]])
+            elif line.startswith('vt '):
+                VT.append([float(x) for x in line.split()[1:3]])
+            elif line.startswith('g '):
+                g = line.split()[1]
+            elif line.startswith('f '):
+                vs, ts = [], []
+                for tok in line.split()[1:]:
+                    a = tok.split('/')
+                    vs.append(int(a[0]) - 1)
+                    ts.append(int(a[1]) - 1 if len(a) > 1 and a[1] else -1)
+                F.append((vs, ts, g))
+    return np.array(V, dtype=np.float64), np.array(VT), F
+
+
+_tcache = {}
+def target(path):
+    if path not in _tcache:
+        idx, d = [], []
+        with gzip.open(f'{DATA}/targets/{path}.target.gz', 'rt') as fh:
+            for line in fh:
+                if line[0] in '#\n':
+                    continue
+                p = line.split()
+                idx.append(int(p[0])); d.append([float(p[1]), float(p[2]), float(p[3])])
+        _tcache[path] = (np.array(idx, dtype=np.int64), np.array(d, dtype=np.float64).reshape(-1, 3))
+    return _tcache[path]
+
+
+def apply(V, path, w):
+    if abs(w) < 1e-6:
+        return
+    i, d = target(path)
+    V[i] += w * d
+
+
+def age_parts(age):
+    """MakeHuman age slider 0..1 -> weights of baby/child/young/old."""
+    if age < 0.1875:
+        t = age / 0.1875; return {'baby': 1 - t, 'child': t}
+    if age < 0.5:
+        t = (age - 0.1875) / 0.3125; return {'child': 1 - t, 'young': t}
+    t = (age - 0.5) / 0.5; return {'young': 1 - t, 'old': t}
+
+
+def years_to_age(y):
+    if y < 11: return y / 11 * 0.1875
+    if y < 25: return 0.1875 + (y - 11) / 14 * 0.3125
+    return 0.5 + (y - 25) / 65 * 0.5
+
+
+def macro(V, gender=1.0, years=25, muscle=0.5, weight=0.5, race=None):
+    race = race or {'caucasian': 1.0}
+    G = {'female': 1 - gender, 'male': gender}
+    A = age_parts(years_to_age(years))
+    M = ({'minmuscle': 1 - muscle * 2, 'averagemuscle': muscle * 2} if muscle < 0.5
+         else {'averagemuscle': 2 - muscle * 2, 'maxmuscle': muscle * 2 - 1})
+    W = ({'minweight': 1 - weight * 2, 'averageweight': weight * 2} if weight < 0.5
+         else {'averageweight': 2 - weight * 2, 'maxweight': weight * 2 - 1})
+    for r, rw in race.items():
+        for g, gw in G.items():
+            for a, aw in A.items():
+                apply(V, f'macrodetails/{r}-{g}-{a}', rw * gw * aw)
+    for g, gw in G.items():
+        for a, aw in A.items():
+            for m, mw in M.items():
+                for w_, ww in W.items():
+                    apply(V, f'macrodetails/universal-{g}-{a}-{m}-{w_}', gw * aw * mw * ww)
+
+
+def to_blender(V):
+    # MakeHuman: y up, +z = front.  Blender: z up, character faces -Y.
+    return np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1) * SCALE
+
+
+# ---------- materials ----------
+def node(nt, kind, loc=(0, 0), **kw):
+    n = nt.nodes.new(kind); n.location = loc
+    for k, v in kw.items():
+        n.inputs[k].default_value = v
+    return n
+
+
+def img(path, noncolor=True):
+    im = bpy.data.images.load(path, check_existing=True)
+    if noncolor:
+        im.colorspace_settings.name = 'Non-Color'
+    return im
+
+
+def skin_material(name, tone=(0.80, 0.56, 0.44), seed=0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = node(nt, 'ShaderNodeOutputMaterial', (900, 0))
+    bsdf = node(nt, 'ShaderNodeBsdfPrincipled', (600, 0))
+    bsdf.inputs['Subsurface Weight'].default_value = 0.35
+    bsdf.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.18)
+    bsdf.inputs['Subsurface Scale'].default_value = 0.012
+    bsdf.inputs['IOR'].default_value = 1.4
+    tc = node(nt, 'ShaderNodeTexCoord', (-900, 0))
+    uv = node(nt, 'ShaderNodeUVMap', (-900, -300))
+    # blotchy colour variation
+    n1 = node(nt, 'ShaderNodeTexNoise', (-600, 200), Scale=18.0, Detail=6.0, Roughness=0.6)
+    nt.links.new(tc.outputs['Object'], n1.inputs['Vector'])
+    ramp = node(nt, 'ShaderNodeValToRGB', (-350, 200))
+    r = tuple(c ** 2.2 for c in tone)  # presets are sRGB, shader wants linear
+    ramp.color_ramp.elements[0].color = (r[0] * 0.86, r[1] * 0.78, r[2] * 0.76, 1)
+    ramp.color_ramp.elements[1].color = (min(1, r[0] * 1.05), r[1] * 1.02, r[2] * 1.0, 1)
+    nt.links.new(n1.outputs['Fac'], ramp.inputs['Fac'])
+    col = ramp.outputs['Color']
+    # redness masks (lips, cheeks/ears area, eyelids) from MakeHuman CC0 UV masks
+    for i, (tex, tint, amt) in enumerate([('mpfb_lips.jpg', (0.42, 0.10, 0.09, 1), 0.85),
+                                         ('mpfb_ears.jpg', (0.78, 0.38, 0.32, 1), 0.35),
+                                         ('mpfb_eyelids.jpg', (0.62, 0.38, 0.34, 1), 0.3),
+                                         ('mpfb_inside-mouth.jpg', (0.10, 0.015, 0.015, 1), 1.0)]):
+        t = nt.nodes.new('ShaderNodeTexImage'); t.location = (-600, -200 - 250 * i)
+        t.image = img(f'{DATA}/textures/{tex}')
+        nt.links.new(uv.outputs['UV'], t.inputs['Vector'])
+        mul = node(nt, 'ShaderNodeMath', (-350, -200 - 250 * i)); mul.operation = 'MULTIPLY'
+        mul.inputs[1].default_value = amt
+        nt.links.new(t.outputs['Color'], mul.inputs[0])
+        mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.location = (-100, -200 - 250 * i)
+        nt.links.new(mul.outputs[0], mix.inputs['Factor'])
+        nt.links.new(col, mix.inputs['A'])
+        mix.inputs['B'].default_value = tint
+        col = mix.outputs['Result']
+    nt.links.new(col, bsdf.inputs['Base Color'])
+    nt.links.new(col, bsdf.inputs['Subsurface Radius']) if False else None
+    # roughness variation + pores bump
+    n2 = node(nt, 'ShaderNodeTexNoise', (-600, 500), Scale=60.0, Detail=4.0)
+    nt.links.new(tc.outputs['Object'], n2.inputs['Vector'])
+    rr = node(nt, 'ShaderNodeMapRange', (-350, 500)); rr.inputs['To Min'].default_value = 0.38; rr.inputs['To Max'].default_value = 0.62
+    nt.links.new(n2.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], bsdf.inputs['Roughness'])
+    pores = node(nt, 'ShaderNodeTexVoronoi', (-600, 800), Scale=900.0)
+    nt.links.new(tc.outputs['Object'], pores.inputs['Vector'])
+    fine = node(nt, 'ShaderNodeTexNoise', (-600, 1050), Scale=300.0, Detail=8.0)
+    nt.links.new(tc.outputs['Object'], fine.inputs['Vector'])
+    pr = node(nt, 'ShaderNodeMapRange', (-400, 800)); pr.inputs['From Min'].default_value = 0.0
+    pr.inputs['From Max'].default_value = 0.22; pr.inputs['To Min'].default_value = 0.0; pr.inputs['To Max'].default_value = 1.0
+    nt.links.new(pores.outputs['Distance'], pr.inputs['Value'])   # small dark dots = pores
+    fs = node(nt, 'ShaderNodeMath', (-400, 1050)); fs.operation = 'MULTIPLY'; fs.inputs[1].default_value = 0.6
+    nt.links.new(fine.outputs['Fac'], fs.inputs[0])
+    add = node(nt, 'ShaderNodeMath', (-250, 900)); add.operation = 'ADD'
+    nt.links.new(pr.outputs['Result'], add.inputs[0]); nt.links.new(fs.outputs[0], add.inputs[1])
+    bump = node(nt, 'ShaderNodeBump', (300, 600), Strength=0.3, Distance=0.0006)
+    nt.links.new(add.outputs[0], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    bsdf.inputs['Specular IOR Level'].default_value = 0.45
+    bsdf.inputs['Coat Weight'].default_value = 0.08
+    bsdf.inputs['Coat Roughness'].default_value = 0.3
+    nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def eye_material(name, iris=(0.25, 0.14, 0.06)):
+    """Sphere in its own local space, front = -Y. Procedural sclera/iris/pupil + glassy coat."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = node(nt, 'ShaderNodeOutputMaterial', (900, 0))
+    bsdf = node(nt, 'ShaderNodeBsdfPrincipled', (600, 0))
+    bsdf.inputs['Roughness'].default_value = 0.25
+    bsdf.inputs['Coat Weight'].default_value = 1.0
+    bsdf.inputs['Coat Roughness'].default_value = 0.0
+    bsdf.inputs['Subsurface Weight'].default_value = 0.1
+    tc = node(nt, 'ShaderNodeTexCoord', (-1000, 0))
+    sep = node(nt, 'ShaderNodeSeparateXYZ', (-800, 0))
+    nt.links.new(tc.outputs['Object'], sep.inputs['Vector'])
+    # radial distance from the front axis, in units of radius (object coords are normalized: radius 1)
+    sx = node(nt, 'ShaderNodeMath', (-600, 100)); sx.operation = 'MULTIPLY'
+    nt.links.new(sep.outputs['X'], sx.inputs[0]); nt.links.new(sep.outputs['X'], sx.inputs[1])
+    sz = node(nt, 'ShaderNodeMath', (-600, -100)); sz.operation = 'MULTIPLY'
+    nt.links.new(sep.outputs['Z'], sz.inputs[0]); nt.links.new(sep.outputs['Z'], sz.inputs[1])
+    s = node(nt, 'ShaderNodeMath', (-450, 0)); s.operation = 'ADD'
+    nt.links.new(sx.outputs[0], s.inputs[0]); nt.links.new(sz.outputs[0], s.inputs[1])
+    rad = node(nt, 'ShaderNodeMath', (-300, 0)); rad.operation = 'SQRT'
+    nt.links.new(s.outputs[0], rad.inputs[0])
+    # back half stays white: add (Y>0) * 2
+    gt = node(nt, 'ShaderNodeMath', (-450, -250)); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.0
+    nt.links.new(sep.outputs['Y'], gt.inputs[0])
+    gt2 = node(nt, 'ShaderNodeMath', (-300, -250)); gt2.operation = 'MULTIPLY'; gt2.inputs[1].default_value = 2.0
+    nt.links.new(gt.outputs[0], gt2.inputs[0])
+    r2 = node(nt, 'ShaderNodeMath', (-150, 0)); r2.operation = 'ADD'
+    nt.links.new(rad.outputs[0], r2.inputs[0]); nt.links.new(gt2.outputs[0], r2.inputs[1])
+    # iris fibres
+    ang = node(nt, 'ShaderNodeMath', (-450, 300)); ang.operation = 'ARCTAN2'
+    nt.links.new(sep.outputs['Z'], ang.inputs[0]); nt.links.new(sep.outputs['X'], ang.inputs[1])
+    angm = node(nt, 'ShaderNodeMath', (-380, 380)); angm.operation = 'MULTIPLY'; angm.inputs[1].default_value = 9.0
+    nt.links.new(ang.outputs[0], angm.inputs[0])
+    cmb = node(nt, 'ShaderNodeCombineXYZ', (-300, 300))
+    nt.links.new(angm.outputs[0], cmb.inputs['X']); nt.links.new(rad.outputs[0], cmb.inputs['Y'])
+    fib = node(nt, 'ShaderNodeTexNoise', (-150, 300), Scale=5.0, Detail=10.0, Roughness=0.7)
+    nt.links.new(cmb.outputs['Vector'], fib.inputs['Vector'])
+    ramp = node(nt, 'ShaderNodeValToRGB', (50, 0))
+    cr = ramp.color_ramp; cr.interpolation = 'EASE'
+    e = cr.elements
+    e[0].position = 0.0; e[0].color = (0.005, 0.005, 0.005, 1)          # pupil
+    e[1].position = 1.0; e[1].color = (0.92, 0.88, 0.84, 1)            # sclera
+    for pos, c in [(0.17, (0.005, 0.005, 0.005, 1)), (0.20, (*iris, 1)), (0.36, (iris[0] * 1.6, iris[1] * 1.5, iris[2] * 1.3, 1)),
+                   (0.43, (iris[0] * 0.5, iris[1] * 0.5, iris[2] * 0.5, 1)), (0.47, (0.80, 0.70, 0.66, 1)), (0.75, (0.93, 0.88, 0.84, 1))]:
+        el = cr.elements.new(pos); el.color = c
+    nt.links.new(r2.outputs[0], ramp.inputs['Fac'])
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.location = (350, 0)
+    mix.blend_type = 'OVERLAY'; mix.inputs['Factor'].default_value = 0.7
+    nt.links.new(ramp.outputs['Color'], mix.inputs['A']); nt.links.new(fib.outputs['Color'], mix.inputs['B'])
+    nt.links.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
+    nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def simple_mat(name, color, rough=0.5, sss=0.0, sheen=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*color, 1)
+    b.inputs['Roughness'].default_value = rough
+    b.inputs['Subsurface Weight'].default_value = sss
+    b.inputs['Sheen Weight'].default_value = sheen
+    return m
+
+
+def fabric_mat(name, color):
+    m = simple_mat(name, color, rough=0.85, sheen=0.6)
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    tc = node(nt, 'ShaderNodeTexCoord', (-800, -300))
+    w = node(nt, 'ShaderNodeTexWave', (-500, -300), Scale=900.0, Distortion=1.5)
+    nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
+    bump = node(nt, 'ShaderNodeBump', (-200, -300), Strength=0.25, Distance=0.0005)
+    nt.links.new(w.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def hair_mat(name, melanin=0.85, red=0.15, rough=0.45):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = node(nt, 'ShaderNodeOutputMaterial', (400, 0))
+    h = nt.nodes.new('ShaderNodeBsdfHairPrincipled'); h.location = (100, 0)
+    h.parametrization = 'MELANIN'
+    h.inputs['Melanin'].default_value = melanin
+    h.inputs['Melanin Redness'].default_value = red
+    h.inputs['Roughness'].default_value = rough
+    h.inputs['Random Roughness'].default_value = 0.3
+    h.inputs['Random Color'].default_value = 0.15
+    nt.links.new(h.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+# ---------- geometry helpers ----------
+def mesh_from(name, Vb, faces, uvs=None, smooth=True):
+    used = sorted({i for f in faces for i in f[0]})
+    remap = {o: n for n, o in enumerate(used)}
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(Vb[i]) for i in used], [], [[remap[i] for i in f[0]] for f in faces])
+    if uvs is not None:
+        uvl = me.uv_layers.new(name='UVMap')
+        k = 0
+        for f in faces:
+            for t in f[1]:
+                uvl.data[k].uv = uvs[t] if t >= 0 else (0, 0)
+                k += 1
+    for p in me.polygons:
+        p.use_smooth = smooth
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(ob)
+    return ob, remap
+
+
+def group_center(Vb, groups, name):
+    idx = []
+    for a, b in groups[name]:
+        idx += list(range(a, b + 1))
+    P = Vb[idx]
+    c = P.mean(0)
+    return c, P
+
+
+def sample_surface(P, tris, n, rng):
+    a, b, c = P[tris[:, 0]], P[tris[:, 1]], P[tris[:, 2]]
+    cr = np.cross(b - a, c - a)
+    area = np.linalg.norm(cr, axis=1)
+    nrm = cr / np.maximum(area[:, None], 1e-12)
+    pick = rng.choice(len(tris), n, p=area / area.sum())
+    u, v = rng.random(n), rng.random(n)
+    flip = u + v > 1; u[flip], v[flip] = 1 - u[flip], 1 - v[flip]
+    pts = a[pick] + (b[pick] - a[pick]) * u[:, None] + (c[pick] - a[pick]) * v[:, None]
+    return pts, nrm[pick]
+
+
+def curves_object(name, strands, radius_root, radius_tip, mat):
+    """strands: list of (k,3) arrays (same k)."""
+    k = len(strands[0])
+    cv = bpy.data.hair_curves.new(name)
+    cv.add_curves([k] * len(strands))
+    pos = np.concatenate(strands).astype(np.float32)
+    cv.attributes['position'].data.foreach_set('vector', pos.ravel())
+    rad = np.tile(np.linspace(radius_root, radius_tip, k).astype(np.float32), len(strands))
+    if 'radius' not in cv.attributes:
+        cv.attributes.new('radius', 'FLOAT', 'POINT')
+    cv.attributes['radius'].data.foreach_set('value', rad)
+    cv.materials.append(mat)
+    ob = bpy.data.objects.new(name, cv)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+EXPRESSION_UNITS = ['mouth-corner-puller', 'mouth-open', 'mouth-elevation', 'mouth-depression', 'mouth-pursing',
+                    'mouth-retraction', 'mouth-upward-retraction', 'eye-left-slit', 'eye-right-slit',
+                    'eye-left-closure', 'eye-right-closure', 'eye-left-opened-up', 'eye-right-opened-up',
+                    'eyebrows-left-up', 'eyebrows-right-up', 'eyebrows-left-down', 'eyebrows-right-down',
+                    'eyebrows-left-inner-up', 'eyebrows-right-inner-up', 'nose-left-elevation', 'nose-right-elevation']
+
+EXPRESSIONS = {
+    'neutral': {},
+    'laugh': {'mouth-corner-puller': 1.0, 'mouth-open': 0.6, 'mouth-upward-retraction': 0.4, 'eye-left-slit': 0.6,
+              'eye-right-slit': 0.6, 'eyebrows-left-up': 0.3, 'eyebrows-right-up': 0.3, 'nose-left-elevation': 0.3,
+              'nose-right-elevation': 0.3},
+    'smile': {'mouth-corner-puller': 0.7, 'eye-left-slit': 0.25, 'eye-right-slit': 0.25},
+    'shock': {'mouth-open': 0.7, 'eye-left-opened-up': 0.8, 'eye-right-opened-up': 0.8, 'eyebrows-left-up': 0.9,
+              'eyebrows-right-up': 0.9},
+    'sad': {'mouth-depression': 0.6, 'eyebrows-left-inner-up': 0.8, 'eyebrows-right-inner-up': 0.8},
+    'embarrassed': {'mouth-corner-puller': 0.35, 'mouth-pursing': 0.3, 'eyebrows-left-inner-up': 0.6,
+                    'eyebrows-right-inner-up': 0.6, 'eye-left-slit': 0.3, 'eye-right-slit': 0.3},
+}
+
+
+def set_expression(root, expr, frame=None, amount=1.0):
+    body = [c for c in root.children if c.name.endswith('_body')][0]
+    keys = body.data.shape_keys.key_blocks
+    want = EXPRESSIONS[expr]
+    for kb in keys[1:]:
+        kb.value = want.get(kb.name, 0.0) * amount
+        if frame is not None:
+            kb.keyframe_insert('value', frame=frame)
+
+
+# ---------- presets ----------
+PRESETS = {
+    'teen_boy':  dict(gender=1.0, years=15, muscle=0.5, weight=0.45, tone=(0.86, 0.64, 0.52), hair='short_messy',
+                      hair_mel=0.9, iris=(0.10, 0.05, 0.02), shirt=(0.10, 0.26, 0.16)),
+    'teen_girl': dict(gender=0.0, years=15, muscle=0.5, weight=0.45, tone=(0.84, 0.60, 0.50), hair='ponytail',
+                      hair_mel=0.72, hair_red=0.3, iris=(0.12, 0.22, 0.25), shirt=(0.85, 0.80, 0.72),
+                      face={'head/head-oval': 0.6, 'mouth/mouth-upperlip-volume-incr': 0.7, 'chin/chin-width-decr': 0.5}),
+    'teacher':   dict(gender=1.0, years=48, muscle=0.5, weight=0.7, tone=(0.80, 0.56, 0.45), hair='balding',
+                      hair_mel=0.5, hair_red=0.03, iris=(0.15, 0.17, 0.20), shirt=(0.62, 0.66, 0.70)),
+    'jake':      dict(gender=1.0, years=15, muscle=0.6, weight=0.5, tone=(0.62, 0.40, 0.28), hair='short_messy',
+                      hair_mel=1.0, iris=(0.12, 0.06, 0.03), shirt=(0.75, 0.15, 0.12)),
+}
+
+
+def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), name=None):
+    P = PRESETS[preset]; rng = np.random.default_rng(seed)
+    name = name or preset
+    V, VT, F = load_obj()
+    macro(V, P['gender'], P['years'], P['muscle'], P['weight'])
+    face = {'eyes/l-eye-scale-incr': 0.6, 'eyes/r-eye-scale-incr': 0.6,
+            'mouth/mouth-upperlip-volume-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.5}
+    face.update(P.get('face', {}))
+    for tp, tw in face.items():
+        apply(V, tp, tw)
+    Vb = to_blender(V)
+    import json
+    groups = json.load(open(f'{DATA}/mesh_metadata/basemesh_vertex_groups.json'))
+    # caricature: slightly bigger head (Zack's characters have big heads + eyes)
+    neck_c, _ = group_center(Vb, groups, 'joint-neck')
+    headc, _ = group_center(Vb, groups, 'joint-head')
+    z0 = neck_c[2]
+    t = np.clip((Vb[:, 2] - z0) / 0.06, 0, 1)
+    t = t * t * (3 - 2 * t)
+    s_head = 1 + (big_head - 1) * t
+    piv = np.array([headc[0], headc[1], z0])
+    Vb = piv + (Vb - piv) * s_head[:, None]
+
+    body_faces = [f for f in F if f[2] == 'body']
+    body, bremap = mesh_from(name + '_body', Vb, body_faces, VT)
+    # facial expression units (CC0 targets) as shape keys, so scenes can animate laughs/looks
+    race = 'caucasian'
+    body.shape_key_add(name='Basis')
+    bidx_arr = np.array(sorted(bremap.keys()))
+    scale_v = np.array([s[i] for i in bidx_arr]) if False else None
+    for unit in EXPRESSION_UNITS:
+        ti, td = target(f'expression/units/{race}/{unit}')
+        sk = body.shape_key_add(name=unit, from_mix=False)
+        co = np.empty(len(bremap) * 3); sk.data.foreach_get('co', co); co = co.reshape(-1, 3)
+        for i, d in zip(ti, td):
+            j = bremap.get(int(i))
+            if j is not None:
+                db = np.array([d[0], -d[2], d[1]]) * SCALE * s_head[int(i)]
+                co[j] += db
+        sk.data.foreach_set('co', co.ravel())
+    body.data.materials.append(skin_material(name + '_skin', P['tone'], seed))
+    sub = body.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
+
+    # eyes: fit spheres to the helper eye geometry
+    eyes = []
+    for side in 'lr':
+        c, pts = group_center(Vb, groups, f'helper-{side}-eye')
+        r = np.linalg.norm(pts - c, axis=1).mean()
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=1.0, location=tuple(c))
+        e = bpy.context.active_object; e.name = f'{name}_eye_{side}'
+        e.scale = (r * 1.0,) * 3
+        bpy.ops.object.shade_smooth()
+        e.data.materials.append(eye_material(f'{name}_eyemat_{side}', P['iris']))
+        eyes.append(e)
+    eye_r = r
+    # eyelashes (helper planes) dark
+    lash = [f for f in F if f[2] and 'eyelashes' in f[2]]
+    if lash and P['gender'] < 0.5:
+        lo, _ = mesh_from(name + '_lashes', Vb, lash)
+        lo.data.materials.append(simple_mat(name + '_lashmat', (0.02, 0.015, 0.01), 0.6))
+    # teeth: a row of rounded teeth along each helper arc (the helper itself is a crude slab)
+    tmat = simple_mat(name + '_teethmat', (0.80, 0.76, 0.66), 0.25, sss=0.15)
+    for gname, down in (('helper-upper-teeth', 1), ('helper-lower-teeth', -1)):
+        _, tp = group_center(Vb, groups, gname)
+        x = tp[:, 0]
+        cy = np.polyfit(x, tp[:, 1], 2); cz = np.polyfit(x, tp[:, 2], 1)
+        xs = np.linspace(x.min() * 0.92, x.max() * 0.92, 10)
+        for k, xx in enumerate(xs):
+            front = 1 - abs(k - 4.5) / 4.5
+            w = (xs[1] - xs[0]) * 0.97
+            hh = (0.0105 if down > 0 else 0.0085) * big_head * (0.75 + 0.25 * front)
+            loc = (xx, np.polyval(cy, xx) - 0.0005, np.polyval(cz, xx) - down * hh * 0.1)
+            bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+            tooth = bpy.context.active_object; tooth.name = f'{name}_tooth_{gname[7]}{k}'
+            tooth.scale = (w, w * 0.7, hh)
+            slope = 2 * cy[0] * xx + cy[1]
+            tooth.rotation_euler = (0, 0, math.atan(slope))
+            bv = tooth.modifiers.new('bev', 'BEVEL'); bv.width = w * 0.18; bv.segments = 3
+            tooth.modifiers.new('sub', 'SUBSURF').levels = 1
+            tooth.data.materials.append(tmat)
+            bpy.ops.object.shade_smooth()
+    # ---- shirt: torso/arms part of the body pushed out
+    bidx = sorted({i for f in body_faces for i in f[0]})
+    shoulder_z = group_center(Vb, groups, 'joint-l-clavicle')[0][2]
+    shirt_faces = []
+    for f in body_faces:
+        zc = Vb[f[0], 2].mean()
+        xc = abs(Vb[f[0], 0].mean())
+        if z0 - 0.62 < zc < z0 - 0.02 and not (zc < shoulder_z - 0.30 and xc > 0.24):
+            shirt_faces.append(f)
+    so, _ = mesh_from(name + '_shirt', Vb, shirt_faces)
+    bm = bmesh.new(); bm.from_mesh(so.data)
+    nc = np.array(neck_c)
+    co = Vector((nc[0], nc[1] - 0.02, nc[2] - 0.035))
+    nn = Vector((0, -0.45, 1)).normalized()      # front of the collar sits lower
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=nn, clear_outer=True)
+    bm.to_mesh(so.data); bm.free()
+    so.data.materials.append(fabric_mat(name + '_shirtmat', P['shirt']))
+    sol = so.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.006; sol.offset = 1; sol.use_rim = True
+    disp = so.modifiers.new('push', 'DISPLACE'); disp.strength = 0.006; disp.mid_level = 0
+    so.modifiers.new('sub', 'SUBSURF').levels = 1
+
+    # ---- hair (strands we generate ourselves)
+    eye_z = group_center(Vb, groups, 'joint-l-eye')[0][2]
+    eye_y = group_center(Vb, groups, 'joint-l-eye')[0][1]
+    style = P['hair']
+    headv = Vb[Vb[:, 2] > z0 + 0.03]
+    C = (headv.min(0) + headv.max(0)) / 2
+    halfw = (headv[:, 0].max() - headv[:, 0].min()) / 2
+
+    def scalp_margin(c):
+        """how far (m) the point is inside the hair area; negative = outside."""
+        dy = c[1] - C[1]; dx = c[0] - C[0]
+        a = -dy / max(1e-6, math.hypot(dx, dy))
+        if style in ('long', 'ponytail'):
+            hl = eye_z + (0.05 - 0.03 * min(1, (dx / halfw) ** 2) if a > 0.3 else -0.02 + 0.07 * max(a, -1) if a > -0.2 else -0.075)
+        else:
+            hl = eye_z + (0.055 if a > 0.55 else (0.02 if a > -0.2 else -0.055))
+        m = c[2] - hl
+        if abs(dx) > halfw * 0.8 and eye_z - 0.065 < c[2] < eye_z + 0.025 and -0.045 < dy < 0.03:
+            m = min(m, -0.01)
+        if style == 'balding' and (a > 0.3 or (c[2] > eye_z + 0.065 and dy < 0.06)):
+            m = -0.01
+        return m
+
+    def scalp_ok(c, slack=0.0):
+        dy = c[1] - C[1]; dx = c[0] - C[0]
+        a = -dy / max(1e-6, math.hypot(dx, dy))          # 1 = front, -1 = back
+        if style in ('long', 'ponytail'):
+            hl = eye_z + (0.05 - 0.03 * min(1, (dx / halfw) ** 2) if a > 0.3 else -0.02 + 0.07 * max(a, -1) if a > -0.2 else -0.075)
+        else:
+            hl = eye_z + (0.055 if a > 0.55 else (0.02 if a > -0.2 else -0.055))
+        if c[2] < hl - slack:
+            return False
+        # ears
+        if abs(dx) > halfw * 0.8 and eye_z - 0.065 < c[2] < eye_z + 0.025 and -0.045 < dy < 0.03:
+            return False
+        if style == 'balding' and (a > 0.3 or (c[2] > eye_z + 0.065 and dy < 0.06)):
+            return False
+        return True
+    hair_faces = [f for f in body_faces if Vb[f[0], 2].mean() > z0 + 0.03 and any(scalp_ok(Vb[i], 0.012) for i in f[0])]
+    tris = []
+    for f in hair_faces:
+        q = f[0]
+        tris.append([q[0], q[1], q[2]])
+        if len(q) == 4:
+            tris.append([q[0], q[2], q[3]])
+    tris = np.array(tris)
+    n = {'short_messy': 60000, 'long': 70000, 'balding': 15000, 'ponytail': 90000}[style]
+    pts, nrm = sample_surface(Vb, tris, int(n * 1.3), rng)
+    okm = np.array([scalp_ok(q) for q in pts])
+    pts, nrm = pts[okm], nrm[okm]
+    out_ = np.sign(((pts - C) * nrm).sum(1))[:, None]
+    nrm = nrm * out_
+    crown = C + np.array([0, 0.035, 0.10])
+    L = {'short_messy': 0.045, 'long': 0.30, 'balding': 0.025, 'ponytail': 0.2}[style]
+    K = 8 if style not in ('long', 'ponytail') else 14
+    tie = C + np.array([0, 0.088, -0.005])
+    r0_tail = np.linalg.norm(Vb[Vb[:, 2] > z0 + 0.03] - C, axis=1).max() * 0.98
+    def grow(p, nm, r0, ln, jit):
+        if style == 'ponytail':
+            a0 = (p - C) / np.linalg.norm(p - C); a1 = (tie - C) / np.linalg.norm(tie - C)
+            om = math.acos(np.clip(a0 @ a1, -1, 1))
+            arr = []
+            for k in range(K):
+                t_ = k / (K - 1)
+                if om < 1e-4:
+                    dirv = a0
+                else:
+                    dirv = (math.sin((1 - t_) * om) * a0 + math.sin(t_ * om) * a1) / math.sin(om)
+                rr = r0 + 0.002 + 0.005 * math.sin(math.pi * t_) + 0.002 * t_
+                arr.append(C + dirv * rr)
+            return np.array(arr)
+        flow = p - crown
+        if style == 'short_messy' and p[1] < C[1]:
+            flow = flow + np.array([0.3, -0.6, 0.15])  # fringe swept forward
+        if style == 'long':
+            sx = 1.0 if p[0] >= C[0] else -1.0
+            flow = np.array([sx * 1.0, 0.5, -0.2]) if p[1] < C[1] + 0.02 else np.array([sx * 0.3, 0.6, -1.0])
+        flow -= nm * (flow @ nm)
+        fl = np.linalg.norm(flow)
+        flow = flow / fl if fl > 1e-6 else np.array([0, 0, -1.0])
+        d = nm * (0.15 if style != 'long' else 0.12) + flow
+        d /= np.linalg.norm(d)
+        q = p.copy(); arr = [q.copy()]
+        for k in range(1, K):
+            grav = np.array([0, 0, -1.0]) * (0.15 if style != 'long' else 1.6)
+            fk = 0.25 if style != 'long' else 0.25 * max(0.0, 1 - 2.5 * k / K)
+            d = d + flow * fk + grav * (k / K) + jit * 0.15
+            d /= np.linalg.norm(d)
+            q = q + d * ln / (K - 1)
+            v = q - C; rv = np.linalg.norm(v)
+            minr = r0 + 0.002 + 0.004 * k / K
+            if rv < minr:
+                q = C + v / rv * minr
+            if style == 'long' and q[2] < eye_z + 0.07 and q[1] < C[1] + 0.02:
+                dx_ = q[0] - C[0]
+                if abs(dx_) < halfw * 1.05:
+                    q[0] = C[0] + (1 if dx_ >= 0 else -1) * halfw * 1.05
+            arr.append(q.copy())
+        return np.array(arr)
+    # guides
+    ng = max(1500, len(pts) // 12)
+    gi = rng.choice(len(pts), ng, replace=False)
+    guides = []
+    for j in gi:
+        p, nm = pts[j], nrm[j]
+        side = 1.0 if style == 'long' else (0.55 if abs(p[0] - C[0]) > halfw * 0.7 and p[2] < eye_z + 0.04 else 1.0)
+        ln = L * side * (0.75 + 0.5 * rng.random())
+        guides.append(grow(p, nm, np.linalg.norm(p - C), ln, rng.normal(0, 0.2, 3)))
+    guides = np.array(guides)
+    groots = guides[:, 0]
+    # children follow nearest guide, converge toward it at the tips (clumps)
+    strands = []
+    tK = np.linspace(0, 1, K)[:, None]
+    clump = 0.3
+    for p in pts:
+        j = np.argmin(((groots - p) ** 2).sum(1))
+        off = p - groots[j]
+        g = guides[j]
+        child = g + off[None, :] * (1 - clump * tK) + rng.normal(0, 0.0006 if style != 'ponytail' else 0.0012, (K, 3)) * tK
+        child[0] = p
+        strands.append(child)
+    if style == 'ponytail':
+        # the tail itself, falling from the tie
+        tg = []
+        for j in range(400):
+            ang = rng.random() * 2 * math.pi; rr = 0.009 * math.sqrt(rng.random())
+            p0 = tie + np.array([math.cos(ang) * rr, 0.01, math.sin(ang) * rr])
+            d = np.array([rng.normal(0, 0.15), 0.8, -0.2]); q = p0.copy(); arr = [q.copy()]
+            ln = 0.22 * (0.7 + 0.5 * rng.random())
+            for k in range(1, K):
+                d = d + np.array([0, 0, -1.0]) * 0.5; d /= np.linalg.norm(d)
+                q = q + d * ln / (K - 1)
+                v = q - C; rv = np.linalg.norm(v)
+                if rv < r0_tail:
+                    q = C + v / rv * r0_tail
+                arr.append(q.copy())
+            tg.append(np.array(arr))
+        tg = np.array(tg)
+        for i in range(12000):
+            j = rng.integers(len(tg)); off = rng.normal(0, 0.003, 3)
+            strands.append(tg[j] + off[None, :] * (1 - 0.5 * tK) + rng.normal(0, 0.0008, (K, 3)) * tK)
+    hm = hair_mat(name + '_hairmat', P['hair_mel'], P.get('hair_red', 0.15))
+    hair = curves_object(name + '_hair', strands, 0.00035, 0.0001, hm)
+    # base cap under the hair so no scalp shows through
+    cap_faces = [f for f in hair_faces if all(scalp_ok(Vb[i] + np.array([0, 0, -0.008])) for i in f[0])]
+    cap, _ = mesh_from(name + '_cap', Vb, cap_faces or hair_faces)
+    cd = cap.modifiers.new('push', 'DISPLACE'); cd.strength = 0.0015; cd.mid_level = 0
+    hm_ = 1 - P['hair_mel']
+    capm = simple_mat(name + '_capmat', (0.16 * hm_ + 0.012, 0.08 * hm_ + 0.008, 0.035 * hm_ + 0.005), 0.8)
+    cap.data.materials.append(capm)
+    cap.hide_render = True   # replaced by the painted scalp below (smooth hairline)
+    # paint the scalp under the hair in hair colour, fading out at the hairline
+    used = sorted(bremap.keys())
+    vals = np.zeros(len(used), dtype=np.float32)
+    for o, nidx in bremap.items():
+        c = Vb[o]
+        if c[2] > z0 + 0.02:
+            m = scalp_margin(c)
+            vals[nidx] = float(np.clip(m / 0.012, 0, 1))
+    ca = body.data.color_attributes.new('scalp', 'FLOAT', 'POINT')
+    ca.data.foreach_set('value', vals) if hasattr(ca.data[0], 'value') else None
+    if not hasattr(ca.data[0], 'value'):
+        fa = body.data.attributes['scalp']
+        fa.data.foreach_set('value', vals)
+    sm = body.data.materials[0]; nt = sm.node_tree
+    bsdf = nt.nodes['Principled BSDF']
+    src = bsdf.inputs['Base Color'].links[0].from_socket
+    at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'scalp'; at.location = (100, 400)
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.location = (350, 300)
+    nt.links.new(at.outputs['Fac'], mx.inputs['Factor']); nt.links.new(src, mx.inputs['A'])
+    mx.inputs['B'].default_value = (*capm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value[:3], 1)
+    nt.links.new(mx.outputs['Result'], bsdf.inputs['Base Color'])
+
+    # ---- eyebrows: short strands on the body surface above each eye
+    btris = []
+    for f in body_faces:
+        q = f[0]
+        btris.append([q[0], q[1], q[2]])
+        if len(q) == 4:
+            btris.append([q[0], q[2], q[3]])
+    btris = np.array(btris)
+    bstr = []
+    for ei, e in enumerate(eyes):
+        ec = np.array(e.location)
+        cen = Vb[btris].mean(1)
+        sx = 1 if ec[0] > 0 else -1
+        rel = cen - ec
+        u = rel[:, 0] * sx  # + = outward (temple)
+        arc_z = eye_r * 1.55 + 0.25 * eye_r * np.cos(np.clip(u / (eye_r * 1.6), -1.5, 1.5)) - eye_r * 0.25
+        bw = 1.0 if P['gender'] > 0.5 else 0.6
+        sel = (u > -eye_r * 1.05) & (u < eye_r * 1.55) & (np.abs(rel[:, 2] - arc_z) < bw * eye_r * (0.32 - 0.12 * np.clip(u / (eye_r * 1.5), 0, 1))) & (rel[:, 1] < 0)
+        bt = btris[sel]
+        if len(bt) == 0:
+            continue
+        p2, n2 = sample_surface(Vb, bt, 1100 if P['gender'] > 0.5 else 650, rng)
+        n2 = n2 * np.sign(((p2 - ec) * n2).sum(1))[:, None]
+        for p, nm in zip(p2, n2):
+            uu = (p[0] - ec[0]) * sx
+            dirx = np.array([sx, 0, 0.35 if uu < eye_r * 0.5 else -0.25])
+            dirx -= nm * (dirx @ nm); dirx /= np.linalg.norm(dirx)
+            d = dirx * 0.8 + nm * 0.35
+            ln = eye_r * (0.30 + 0.2 * rng.random())
+            arr = [p.copy()]
+            q = p.copy()
+            for k in range(1, 5):
+                d = d - nm * 0.18; d /= np.linalg.norm(d)
+                q = q + d * ln / 4
+                arr.append(q.copy())
+            bstr.append(np.array(arr))
+    if bstr:
+        curves_object(name + '_brows', bstr, 0.00012, 0.00003, hair_mat(name + '_browmat', min(1, P['hair_mel'] + 0.1), 0.05, 0.4))
+
+    root = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(root)
+    for ob in list(bpy.context.collection.objects):
+        if ob.name.startswith(name + '_') and ob.parent is None:
+            ob.parent = root
+    root.location = location
+    info = dict(eye_l=np.array(eyes[0].location), eye_r=np.array(eyes[1].location), eye_radius=eye_r,
+                head=headc, neck=neck_c)
+    return root, info
+
+
+# ---------- scene ----------
+def setup_scene(res=(1080, 1920), samples=64):
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'
+    sc.cycles.device = 'CPU'
+    sc.cycles.samples = samples
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x, sc.render.resolution_y = res
+    sc.render.resolution_percentage = 100
+    sc.view_settings.view_transform = 'AgX'
+    sc.view_settings.look = 'AgX - Medium High Contrast'
+    sc.cycles.max_bounces = 6
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.35, 0.62, 0.95, 1)
+    w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.25
+    return sc
+
+
+def blue_backdrop(center, dist=1.5, size=6):
+    """Zack-style sky-blue gradient card behind the subject (emission, not lit)."""
+    bpy.ops.mesh.primitive_plane_add(size=size, location=(center[0], center[1] + dist, center[2]), rotation=(math.pi / 2, 0, 0))
+    p = bpy.context.active_object; p.name = 'backdrop'
+    m = bpy.data.materials.new('backdrop'); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = node(nt, 'ShaderNodeOutputMaterial', (600, 0))
+    em = node(nt, 'ShaderNodeEmission', (400, 0), Strength=1.0)
+    tc = node(nt, 'ShaderNodeTexCoord', (-400, 0))
+    sep = node(nt, 'ShaderNodeSeparateXYZ', (-200, 0))
+    nt.links.new(tc.outputs['UV'], sep.inputs['Vector'])
+    ramp = node(nt, 'ShaderNodeValToRGB', (0, 0))
+    ramp.color_ramp.elements[0].color = (0.10, 0.38, 0.85, 1)
+    ramp.color_ramp.elements[1].color = (0.35, 0.70, 1.0, 1)
+    nt.links.new(sep.outputs['Y'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
+    nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    p.data.materials.append(m)
+    p.visible_shadow = False
+    return p
+
+
+def studio_lights(target):
+    t = Vector(target)
+    def area(name, loc, energy, size, color=(1, 1, 1)):
+        bpy.ops.object.light_add(type='AREA', location=loc)
+        L = bpy.context.active_object; L.name = name
+        L.data.energy = energy; L.data.size = size; L.data.color = color
+        d = t - L.location; L.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+        return L
+    bpy.ops.object.light_add(type='AREA', location=t + Vector((-0.15, -1.2, 0.25)))
+    E = bpy.context.active_object; E.name = 'eyelight'; E.data.energy = 6; E.data.size = 0.25
+    d = t - E.location; E.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    area('key', t + Vector((-0.9, -1.0, 0.55)), 60, 0.5, (1.0, 0.95, 0.88))
+    area('fill', t + Vector((1.1, -0.9, 0.0)), 8, 1.5, (0.85, 0.92, 1.0))
+    area('rim', t + Vector((-0.6, 0.9, 0.5)), 14, 0.8, (0.8, 0.9, 1.0))
+
+
+def camera(loc, target, lens=85, fstop=None, focus=None):
+    bpy.ops.object.camera_add(location=loc)
+    cam = bpy.context.active_object
+    d = Vector(target) - cam.location
+    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    cam.data.lens = lens
+    cam.data.sensor_width = 36
+    if fstop:
+        cam.data.dof.use_dof = True
+        cam.data.dof.aperture_fstop = fstop
+        cam.data.dof.focus_distance = focus or d.length
+    bpy.context.scene.camera = cam
+    return cam
+
+
+if __name__ == '__main__':
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--preset', default='teen_boy')
+    ap.add_argument('--out', default='/tmp/human.png')
+    ap.add_argument('--res', default='540x960')
+    ap.add_argument('--samples', type=int, default=48)
+    ap.add_argument('--shot', default='portrait')
+    ap.add_argument('--expr', default='neutral')
+    a = ap.parse_args(argv)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    w, h = map(int, a.res.split('x'))
+    setup_scene((w, h), a.samples)
+    root, info = build_person(a.preset)
+    set_expression(root, a.expr)
+    eye_mid = (info['eye_l'] + info['eye_r']) / 2
+    tgt = eye_mid + np.array([0, 0, -0.03])
+    if a.shot == 'portrait':
+        camera(tuple(tgt + np.array([0.12, -0.75, 0.02])), tuple(tgt), lens=70, fstop=2.8)
+    elif a.shot == 'tq':
+        camera(tuple(tgt + np.array([0.45, -0.62, 0.03])), tuple(tgt + np.array([0.0, 0.03, 0])), lens=70, fstop=2.8)
+    elif a.shot == 'eyes':
+        el = info['eye_l'] if info['eye_l'][0] < info['eye_r'][0] else info['eye_r']
+        er = info['eye_radius']
+        foc = el + np.array([0.0, -er, 0.004])
+        off = np.array([0.01, -0.14, 0.01])
+        camera(tuple(foc + off), tuple(foc), lens=100, fstop=5.6, focus=float(np.linalg.norm(off)))
+    else:
+        camera(tuple(tgt + np.array([0.3, -2.2, -0.3])), tuple(tgt + np.array([0, 0, -0.35])), lens=50)
+    blue_backdrop(tgt)
+    studio_lights(tgt)
+    bpy.context.scene.render.filepath = a.out
+    bpy.ops.render.render(write_still=True)
+    print('WROTE', a.out)
