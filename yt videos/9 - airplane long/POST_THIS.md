@@ -1,5 +1,5 @@
-# Airplane long — ready to post (v15, 2026-12-11)
-File: How a 400-Ton Plane Stays in the Air.mp4 (2:13) · Thumbnail: thumbnail.jpg (owner's vidIQ "LIFT" design)
+# Airplane long — ready to post (v16, 2026-12-12)
+File: How a 400-Ton Plane Stays in the Air.mp4 (2:08) · Thumbnail: thumbnail.jpg (owner's vidIQ "LIFT" design)
 
 **Title:** How a 400-Ton Plane Stays in the Air (Everyone Before 1903 Crashed)
 (Backup title: Why Everyone Failed to Fly (Until Two Bike Mechanics))
@@ -10,12 +10,12 @@ A 400-ton jet flies on nothing but air. For 1,000 years, everyone who tried it c
 
 Chapters:
 0:00 Otto Tries to Fly
-0:22 Three Plans That Failed
-0:34 The Glider Man
-0:54 The $50,000 Splash
-1:07 Two Bike Mechanics
-1:30 How a Wing Really Works
-1:55 The Stall Pilots Train For
+0:17 Three Plans That Failed
+0:29 The Glider Man
+0:49 The $50,000 Splash
+1:02 Two Bike Mechanics
+1:25 How a Wing Really Works
+1:50 The Stall Pilots Train For
 
 How everyday machines really work, shown from the inside.
 #engineering #howitworks #history
@@ -26,11 +26,11 @@ How everyday machines really work, shown from the inside.
 After it's live: set it as the Related video of the airplane Short.
 
 ## What changed
-- v15 (owner: "the first 16 seconds are a bunch of random hooks jumbled together"): the opening is now ONE idea, 4.9 s,
-  built from Liam lines already in the video (no credits): "A 400-ton jumbo jet flies. / Pilots train for hours to avoid
-  one thing." (jet with "≈400 TONS" → cockpit with the STALL light) → straight into Otto's story. v14's 5-line montage
-  (newspaper, river, Wright brothers) is gone.
-- Frame 0 = the jet + "≈400 TONS" (matches the thumbnail's plane + wing).
-- Open loops: (1) "the one thing pilots avoid" → paid off at 1:47–1:55 (the stall); (2) "Why did the air let go? Hold that
-  thought." (0:51) → paid off at 1:52; (3) "a newspaper said a million years" → 12 seconds in 1903, the Moon 66 years later.
+- v16 (owner 2026-12-12: the v15 opening "happened again" = still felt like random hooks): NO borrowed cold open. The video starts on
+  its own story, which is one idea from the first second: "Otto wants to see the pyramids so badly, he built his own wings. He jumped.
+  And broke his leg." Lesson: lines lifted from the END of a video never feel connected to the start.
+- Open loops already inside the story: "Why did the air let go? Hold that thought." (0:46) → answered at 1:47 (the stall);
+  "a newspaper said a million years" (0:57) → 12 seconds in 1903, the Moon 66 years later.
+- A tied-in hook needs ONE newly recorded line (Liam credits return ~Dec 18, or the owner records it), e.g.:
+  "This guy is about to jump off a roof with homemade wings. A 400-ton jet does it every day. So why did it take us a thousand years?"
 - Ends on Otto gripping the armrest (no CTA, no outro).
