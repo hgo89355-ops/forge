@@ -334,3 +334,9 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   "How to pick a lock in 30 seconds" (join_voice.py + shift words.js by each line's offset, no whisper). Lines after the hook keep their exact times.
 - 2026-12-11: Owner rejects montage cold opens (5 unrelated flash-forward lines). One idea, ≤2 lines. ffmpeg: building trim+concat from ONE long input
   buffers the whole file and got OOM-killed next to a render; cut each piece to its own small file first (-ss before -i), then concat.
+- 2026-12-12: "Zack D Films pace" for free = Kokoro am_puck @1.2 with 0.08–0.2 s gaps (52 words → 13.6 s, ~3.8 words/s). Never clone a
+  real creator's voice; pick a similar free voice. Split renders (?layer=3d jpg + ?layer=ov transparent png, tools/render_layer.cjs) let one
+  clean 3D pass feed both our mix and an AI remix, with our captions/arrows laid back on top (overlay positions still match).
+- 2026-12-12: ViewMax "Clone remix" on the original-footage route (1 restyled still, Seedance 2.5 Flash 480p, 21 credits) restyled ONLY the
+  person in that still (Mia); everyone else stayed in our look. A full restyle needs the motion-map route: depth_video + one still per shot
+  (~35 credits for 10 shots). Quote first; credits run out fast.

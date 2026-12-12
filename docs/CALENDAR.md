@@ -119,3 +119,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-11: Airplane long re-cut (v14, new hook, owner's thumbnail) and lock picking Short v13 ready. New Short in planning:
   crush Short (people psychology, Zack D Films-like realistic 3D) — script v1 waiting for owner ✓.
 - 2026-12-11 (later): airplane long → v15 (new one-idea opening), lock picking Short → v14 (new start). Crush Short waits for the owner's voice recording.
+- 2026-12-12: Crush Short A/B versions sent (waiting for owner ✓, row 13 in UPLOAD_QUEUE). Airplane long = v16 (original opening).

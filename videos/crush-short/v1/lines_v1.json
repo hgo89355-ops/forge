@@ -1,0 +1,11 @@
+[
+ {"id": "l1", "say": "When a whole class laughs, watch where everyone looks.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.35},
+ {"id": "l2", "say": "I noticed something.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.25},
+ {"id": "l3", "say": "The first person you look at, is usually your crush.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.4},
+ {"id": "l4", "say": "So I tested it.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.35},
+ {"id": "l5", "say": "The teacher tripped. Everyone laughed.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.3},
+ {"id": "l6", "say": "Jake looked straight at Mia.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.25},
+ {"id": "l7", "say": "Mia looked straight at Jake.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.35},
+ {"id": "l8", "say": "And I looked at Mia.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.6},
+ {"id": "l9", "say": "Who was still looking at Jake.", "voice": "am_fenrir", "speed": 1.0, "gap": 0.5}
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "l1",
+  "say": "When a whole class laughs, watch where everyone looks.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.15
+ },
+ {
+  "id": "l2",
+  "say": "I noticed something.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.1
+ },
+ {
+  "id": "l3",
+  "say": "The first person you look at, is usually your crush.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.2
+ },
+ {
+  "id": "l4",
+  "say": "So I tested it.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.15
+ },
+ {
+  "id": "l5",
+  "say": "The teacher tripped. Everyone laughed.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.12
+ },
+ {
+  "id": "l6",
+  "say": "Jake looked straight at Mia.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.08
+ },
+ {
+  "id": "l7",
+  "say": "Mia looked straight at Jake.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.15
+ },
+ {
+  "id": "l8",
+  "say": "And I looked at Mia.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.35
+ },
+ {
+  "id": "l9",
+  "say": "Who was still looking at Jake.",
+  "voice": "am_puck",
+  "speed": 1.2,
+  "gap": 0.5
+ }
+]

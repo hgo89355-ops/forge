@@ -29,7 +29,7 @@ Related video column: what the owner must set by hand after it is public ("–" 
 | 1 | 10 - ai iq short | posting now (owner, by hand, 2026-12-05) | | | – |
 | 2 | 3 - escalator short | public ✅ (post #3, uploaded by hand in Studio 2026-12-04) | | | – |
 | 3 | 11 - ai works short | ready — owner 2026-12-08: post it after all (suggested Dec 9) | | | – |
-| 4 | 9 - airplane long | ready v15 (2026-12-11): one-idea 5 s opening (400-ton jet → 'pilots train for hours to avoid one thing') + owner's vidIQ thumbnail; everything in POST_THIS.md | | | – |
+| 4 | 9 - airplane long | ready v16 (2026-12-11, owner: v15 opening still felt jumbled): the ORIGINAL 2:08 video, starts straight on its own story (Otto on the roof) — no borrowed cold open; owner's vidIQ thumbnail; chapters + everything in POST_THIS.md | | | – |
 | 5 | 7 - airplane short | public ✅ (owner; ≈1.8K views by 2026-12-08) | | | – (airplane long not out) |
 | 6 | 2 - lock long | public ✅ (post #2, live 2026-12-03 22:00 UTC; checked 22:15) | 86haCgrJRZ0 | 2026-12-04 1:00 am | – (then set it as the lock Short's Related video) |
 | 7 | 1 - lock short | public ✅ (post #1) | i2PeBLTZJfA | 2026-12-03 1:00 am | 2 - lock long (once it is public) |
@@ -44,3 +44,4 @@ Related video column: what the owner must set by hand after it is public ("–" 
 Every 3 days: take the next **ready** video → upload as Unlisted with title, description, chapters, thumbnail → wait
 for processing and YouTube's checks (copyright + ad-suitability) → if all clear, schedule it Public at the next posting
 slot → mark it **scheduled** here and in docs/CALENDAR.md. Anything flagged: stop and tell the owner.
+| 13 | 15 - crush short | waiting for owner ✓ (test of a new story style; scratch Kokoro voice until the owner records his own) | | | – |

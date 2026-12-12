@@ -352,3 +352,6 @@
   first line "That one pin is jammed tight…", promise second, ends diving into the keyhole → loops). Airplane long v15 = 5 s one-idea
   opening (jet → "pilots train for hours to avoid one thing" → Otto). Crush script v2 = owner's observation in his own voice
   (videos/crush-short/RECORD_YOUR_VOICE.md). Next: owner records the crush lines → build the realistic 3D classroom Short.
+- 2026-12-12: Crush Short built two ways for the owner to compare (yt videos/15 - crush short/): A = our code animation, Zack-style pace
+  (Kokoro Puck 1.2×, 14.3 s, 10 shots); B = ViewMax remix of A (only Mia restyled — 21 of 26 bought credits used, 5 left until Dec 24).
+  Airplane long v16 file sent. Next: owner picks A or B (or full remix after Dec 24 refill) and records his voice.
