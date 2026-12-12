@@ -136,7 +136,7 @@ def skin_material(name, tone=(0.80, 0.56, 0.44), seed=0):
     for i, (tex, tint, amt) in enumerate([('mpfb_lips.jpg', (0.42, 0.10, 0.09, 1), 0.85),
                                          ('mpfb_ears.jpg', (0.78, 0.38, 0.32, 1), 0.35),
                                          ('mpfb_eyelids.jpg', (0.62, 0.38, 0.34, 1), 0.3),
-                                         ('mpfb_inside-mouth.jpg', (0.10, 0.015, 0.015, 1), 1.0)]):
+                                         ('mpfb_inside-mouth.jpg', (0.22, 0.05, 0.05, 1), 0.85)]):
         t = nt.nodes.new('ShaderNodeTexImage'); t.location = (-600, -200 - 250 * i)
         t.image = img(f'{DATA}/textures/{tex}')
         nt.links.new(uv.outputs['UV'], t.inputs['Vector'])
@@ -345,7 +345,7 @@ EXPRESSIONS = {
 
 
 def set_expression(root, expr, frame=None, amount=1.0):
-    body = [c for c in root.children if c.name.endswith('_body')][0]
+    body = [c for c in root.children_recursive if c.name.endswith('_body')][0]
     keys = body.data.shape_keys.key_blocks
     want = EXPRESSIONS[expr]
     for kb in keys[1:]:
@@ -361,14 +361,20 @@ PRESETS = {
     'teen_girl': dict(gender=0.0, years=15, muscle=0.5, weight=0.45, tone=(0.84, 0.60, 0.50), hair='ponytail',
                       hair_mel=0.72, hair_red=0.3, iris=(0.12, 0.22, 0.25), shirt=(0.85, 0.80, 0.72),
                       face={'head/head-oval': 0.6, 'mouth/mouth-upperlip-volume-incr': 0.7, 'chin/chin-width-decr': 0.5}),
-    'teacher':   dict(gender=1.0, years=48, muscle=0.5, weight=0.7, tone=(0.80, 0.56, 0.45), hair='balding',
+    'teacher':   dict(gender=1.0, years=48, muscle=0.5, weight=0.7, tone=(0.80, 0.56, 0.45), hair='balding', long_sleeves=True,
+                      pants=(0.25, 0.22, 0.18), shoes=(0.12, 0.08, 0.05),
                       hair_mel=0.5, hair_red=0.03, iris=(0.15, 0.17, 0.20), shirt=(0.62, 0.66, 0.70)),
+    'girl2':     dict(gender=0.0, years=15, muscle=0.5, weight=0.55, tone=(0.70, 0.50, 0.38), hair='ponytail',
+                      hair_mel=0.97, hair_red=0.1, iris=(0.08, 0.04, 0.02), shirt=(0.55, 0.20, 0.35),
+                      face={'head/head-round': 0.4}),
+    'boy2':      dict(gender=1.0, years=15, muscle=0.4, weight=0.4, tone=(0.88, 0.68, 0.56), hair='short_messy',
+                      hair_mel=0.35, hair_red=0.25, iris=(0.10, 0.20, 0.28), shirt=(0.20, 0.20, 0.24)),
     'jake':      dict(gender=1.0, years=15, muscle=0.6, weight=0.5, tone=(0.62, 0.40, 0.28), hair='short_messy',
                       hair_mel=1.0, iris=(0.12, 0.06, 0.03), shirt=(0.75, 0.15, 0.12)),
 }
 
 
-def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), name=None):
+def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), name=None, hair_scale=1.0):
     P = PRESETS[preset]; rng = np.random.default_rng(seed)
     name = name or preset
     V, VT, F = load_obj()
@@ -425,6 +431,9 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     eye_r = r
     # eyelashes (helper planes) dark
     lash = [f for f in F if f[2] and 'eyelashes' in f[2]]
+    # upper lashes only: the lower row read as heavy eyeliner in close-ups
+    ez = np.mean([e.location[2] for e in eyes])
+    lash = [f for f in lash if Vb[list(f[0])][:, 2].mean() > ez]
     if lash and P['gender'] < 0.5:
         lo, _ = mesh_from(name + '_lashes', Vb, lash)
         lo.data.materials.append(simple_mat(name + '_lashmat', (0.02, 0.015, 0.01), 0.6))
@@ -452,18 +461,51 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     # ---- shirt: torso/arms part of the body pushed out
     bidx = sorted({i for f in body_faces for i in f[0]})
     shoulder_z = group_center(Vb, groups, 'joint-l-clavicle')[0][2]
-    shirt_faces = []
+    pelvis_z = group_center(Vb, groups, 'joint-pelvis')[0][2]
+    elbow_x = abs(group_center(Vb, groups, 'joint-l-elbow')[0][0])
+    wrist_x = abs(group_center(Vb, groups, 'joint-l-hand')[0][0])
+    ankle_z = group_center(Vb, groups, 'joint-l-ankle')[0][2]
+    sleeve_x = (wrist_x - 0.02) if P.get('long_sleeves') else (elbow_x * 0.55 + abs(group_center(Vb, groups, 'joint-l-shoulder')[0][0]) * 0.45)
+    sh_j = group_center(Vb, groups, 'joint-l-shoulder')[0]; wr_j = group_center(Vb, groups, 'joint-l-hand')[0]
+    shirt_faces, pant_faces, shoe_faces = [], [], []
     for f in body_faces:
         zc = Vb[f[0], 2].mean()
         xc = abs(Vb[f[0], 0].mean())
-        if z0 - 0.62 < zc < z0 - 0.02 and not (zc < shoulder_z - 0.30 and xc > 0.24):
+        if zc > z0 - 0.02:
+            continue
+        if xc > 0.2:
+            armz = sh_j[2] + (xc - abs(sh_j[0])) * (wr_j[2] - sh_j[2]) / (abs(wr_j[0]) - abs(sh_j[0]))
+            on_arm = abs(zc - armz) < 0.1
+        else:
+            on_arm = False
+        if zc > pelvis_z - 0.06 and ((xc < 0.2) or (on_arm and xc < sleeve_x + 0.03)):
             shirt_faces.append(f)
+        elif ankle_z + 0.025 < zc < pelvis_z + 0.04 and xc < 0.3:
+            pant_faces.append(f)
+        elif zc <= ankle_z + 0.025:
+            shoe_faces.append(f)
+    clothes = []
+    for nm_, fl, colr, th, push in (('_pants', pant_faces, P.get('pants', (0.06, 0.08, 0.14)), 0.005, 0.005),
+                                     ('_shoes', shoe_faces, P.get('shoes', (0.9, 0.9, 0.88)), 0.008, 0.008)):
+        co_, _ = mesh_from(name + nm_, Vb, fl)
+        co_.data.materials.append(fabric_mat(name + nm_ + 'mat', colr) if nm_ == '_pants' else simple_mat(name + nm_ + 'mat', colr, 0.5))
+        sl = co_.modifiers.new('thick', 'SOLIDIFY'); sl.thickness = th; sl.offset = 1; sl.use_rim = True
+        dp = co_.modifiers.new('push', 'DISPLACE'); dp.strength = push; dp.mid_level = 0
+        co_.modifiers.new('sub', 'SUBSURF').levels = 1
+        clothes.append(co_)
     so, _ = mesh_from(name + '_shirt', Vb, shirt_faces)
     bm = bmesh.new(); bm.from_mesh(so.data)
     nc = np.array(neck_c)
     co = Vector((nc[0], nc[1] - 0.02, nc[2] - 0.035))
     nn = Vector((0, -0.45, 1)).normalized()      # front of the collar sits lower
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=nn, clear_outer=True)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, 0, pelvis_z - 0.03)),
+                           plane_no=Vector((0, 0, -1)), clear_outer=True)
+    ad_ = Vector((abs(wr_j[0]) - abs(sh_j[0]), 0, wr_j[2] - sh_j[2])).normalized()
+    sz_ = sh_j[2] + (sleeve_x - abs(sh_j[0])) * ad_.z / max(ad_.x, 1e-6)
+    for sg_ in (1, -1):
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((sg_ * sleeve_x, 0, sz_)),
+                               plane_no=Vector((sg_ * ad_.x, 0, ad_.z)), clear_outer=True)
     bm.to_mesh(so.data); bm.free()
     so.data.materials.append(fabric_mat(name + '_shirtmat', P['shirt']))
     sol = so.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.006; sol.offset = 1; sol.use_rim = True
@@ -517,7 +559,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
             tris.append([q[0], q[2], q[3]])
     tris = np.array(tris)
     n = {'short_messy': 60000, 'long': 70000, 'balding': 15000, 'ponytail': 90000}[style]
-    pts, nrm = sample_surface(Vb, tris, int(n * 1.3), rng)
+    pts, nrm = sample_surface(Vb, tris, int(n * 1.3 * hair_scale), rng)
     okm = np.array([scalp_ok(q) for q in pts])
     pts, nrm = pts[okm], nrm[okm]
     out_ = np.sign(((pts - C) * nrm).sum(1))[:, None]
@@ -571,6 +613,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         return np.array(arr)
     # guides
     ng = max(1500, len(pts) // 12)
+    ng = min(ng, len(pts))
     gi = rng.choice(len(pts), ng, replace=False)
     guides = []
     for j in gi:
@@ -608,7 +651,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
                 arr.append(q.copy())
             tg.append(np.array(arr))
         tg = np.array(tg)
-        for i in range(12000):
+        for i in range(int(12000 * hair_scale)):
             j = rng.integers(len(tg)); off = rng.normal(0, 0.003, 3)
             strands.append(tg[j] + off[None, :] * (1 - 0.5 * tK) + rng.normal(0, 0.0008, (K, 3)) * tK)
     hm = hair_mat(name + '_hairmat', P['hair_mel'], P.get('hair_red', 0.15))
@@ -658,39 +701,163 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         sx = 1 if ec[0] > 0 else -1
         rel = cen - ec
         u = rel[:, 0] * sx  # + = outward (temple)
-        arc_z = eye_r * 1.55 + 0.25 * eye_r * np.cos(np.clip(u / (eye_r * 1.6), -1.5, 1.5)) - eye_r * 0.25
+        arc_z = eye_r * 1.42 + 0.25 * eye_r * np.cos(np.clip(u / (eye_r * 1.6), -1.5, 1.5)) - eye_r * 0.25
         bw = 1.0 if P['gender'] > 0.5 else 0.6
         sel = (u > -eye_r * 1.05) & (u < eye_r * 1.55) & (np.abs(rel[:, 2] - arc_z) < bw * eye_r * (0.32 - 0.12 * np.clip(u / (eye_r * 1.5), 0, 1))) & (rel[:, 1] < 0)
         bt = btris[sel]
         if len(bt) == 0:
             continue
-        p2, n2 = sample_surface(Vb, bt, 1100 if P['gender'] > 0.5 else 650, rng)
+        p2, n2 = sample_surface(Vb, bt, 2200 if P['gender'] > 0.5 else 1400, rng)
         n2 = n2 * np.sign(((p2 - ec) * n2).sum(1))[:, None]
         for p, nm in zip(p2, n2):
             uu = (p[0] - ec[0]) * sx
             dirx = np.array([sx, 0, 0.35 if uu < eye_r * 0.5 else -0.25])
             dirx -= nm * (dirx @ nm); dirx /= np.linalg.norm(dirx)
-            d = dirx * 0.8 + nm * 0.35
-            ln = eye_r * (0.30 + 0.2 * rng.random())
+            d = dirx * 0.85 + nm * 0.28
+            ln = eye_r * (0.24 + 0.14 * rng.random())
             arr = [p.copy()]
             q = p.copy()
             for k in range(1, 5):
-                d = d - nm * 0.18; d /= np.linalg.norm(d)
+                d = d - nm * 0.22; d /= np.linalg.norm(d)
                 q = q + d * ln / 4
                 arr.append(q.copy())
             bstr.append(np.array(arr))
     if bstr:
-        curves_object(name + '_brows', bstr, 0.00012, 0.00003, hair_mat(name + '_browmat', min(1, P['hair_mel'] + 0.1), 0.05, 0.4))
+        curves_object(name + '_brows', bstr, 0.00016, 0.00004, hair_mat(name + '_browmat', min(1, P['hair_mel'] + 0.2), 0.05, 0.4))
 
-    root = bpy.data.objects.new(name, None)
-    bpy.context.collection.objects.link(root)
-    for ob in list(bpy.context.collection.objects):
-        if ob.name.startswith(name + '_') and ob.parent is None:
-            ob.parent = root
-    root.location = location
-    info = dict(eye_l=np.array(eyes[0].location), eye_r=np.array(eyes[1].location), eye_radius=eye_r,
-                head=headc, neck=neck_c)
+    arm = rig_person(name, Vb, groups, bremap, body, [so] + clothes, eyes)
+    arm.location = location
+    info = dict(eye_l=np.array(eyes[0].matrix_world.translation), eye_r=np.array(eyes[1].matrix_world.translation),
+                eye_radius=eye_r, head=headc, neck=neck_c, eyes=eyes, body=body)
+    root = arm
     return root, info
+
+
+# ---------- rig (MakeHuman CC0 "game_engine" skeleton + weights, built by our own code) ----------
+RIG = 'game_engine'
+
+
+def rig_person(name, Vb, groups, bremap, body, clothes, eyes):
+    import json
+    from mathutils.kdtree import KDTree
+    rj = json.load(open(f'{DATA}/rigs/standard/rig.{RIG}.json'))
+    wj = json.load(open(f'{DATA}/rigs/standard/weights.{RIG}.json'))['weights']
+
+    def jpos(spec):
+        if spec['strategy'] == 'CUBE':
+            return group_center(Vb, groups, spec['cube_name'])[0]
+        return Vb[spec['vertex_indices']].mean(0)
+    ad = bpy.data.armatures.new(name + '_rig')
+    arm = bpy.data.objects.new(name, ad)
+    bpy.context.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode='EDIT')
+    for bn, b in rj.items():
+        eb = ad.edit_bones.new(bn)
+        eb.head = Vector(jpos(b['head'])); eb.tail = Vector(jpos(b['tail']))
+        if (eb.tail - eb.head).length < 1e-4:
+            eb.tail = eb.head + Vector((0, 0, 0.01))
+        eb.roll = b.get('roll', 0.0)
+    for bn, b in rj.items():
+        if b.get('parent'):
+            ad.edit_bones[bn].parent = ad.edit_bones[b['parent']]
+            ad.edit_bones[bn].use_connect = b.get('use_connect', False)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    # body weights
+    for bn, lst in wj.items():
+        vg = body.vertex_groups.new(name=bn)
+        for vi, w in lst:
+            j = bremap.get(int(vi))
+            if j is not None:
+                vg.add([j], w, 'REPLACE')
+    def add_arm_mod(ob):
+        m = ob.modifiers.new('rig', 'ARMATURE'); m.object = arm
+        while ob.modifiers[0] != m:
+            bpy.ops.object.modifier_move_up({'object': ob}, modifier=m.name) if False else None
+            ob.modifiers.move(len(ob.modifiers) - 1, 0)
+    add_arm_mod(body)
+    # shirt: copy weights from the nearest body vertex
+    bco = [v.co for v in body.data.vertices]
+    kd = KDTree(len(bco))
+    for i, c in enumerate(bco):
+        kd.insert(c, i)
+    kd.balance()
+    bw = {}
+    for vg in body.vertex_groups:
+        bw[vg.index] = vg.name
+    vmap = [[] for _ in bco]
+    for v in body.data.vertices:
+        vmap[v.index] = [(bw[g.group], g.weight) for g in v.groups]
+    for shirt in clothes:
+        for v in shirt.data.vertices:
+            _, j, _ = kd.find(v.co)
+            for gname, w in vmap[j]:
+                vg = shirt.vertex_groups.get(gname) or shirt.vertex_groups.new(name=gname)
+                vg.add([v.index], w, 'REPLACE')
+        add_arm_mod(shirt)
+    for ob in [body] + list(clothes):
+        ob.parent = arm
+    # rigid parts follow the head bone
+    bpy.context.view_layer.update()
+    for ob in list(bpy.context.collection.objects):
+        if ob.name.startswith(name + '_') and ob.parent is None and ob not in (arm,):
+            mw = ob.matrix_world.copy()
+            ob.parent = arm; ob.parent_type = 'BONE'; ob.parent_bone = 'head'
+            bpy.context.view_layer.update()
+            ob.matrix_world = mw
+    # eye look targets
+    tgt = bpy.data.objects.new(name + '_look', None)
+    bpy.context.collection.objects.link(tgt)
+    mid = (eyes[0].matrix_world.translation + eyes[1].matrix_world.translation) / 2
+    tgt.location = mid + Vector((0, -2.0, 0))
+    tgt.parent = arm
+    for e in eyes:
+        c = e.constraints.new('DAMPED_TRACK'); c.target = tgt; c.track_axis = 'TRACK_NEGATIVE_Y'
+    for pb in arm.pose.bones:
+        pb.rotation_mode = 'XYZ'
+    return arm
+
+
+def bone_rot(arm, bone, axis, deg, frame=None):
+    """Rotate a bone about an armature-space axis (as seen in the rest pose)."""
+    from mathutils import Quaternion
+    pb = arm.pose.bones[bone]
+    R = arm.data.bones[bone].matrix_local.to_3x3()
+    ax = Vector({'X': (1, 0, 0), 'Y': (0, 1, 0), 'Z': (0, 0, 1)}[axis]) if isinstance(axis, str) else Vector(axis)
+    q = Quaternion(R.inverted() @ ax, math.radians(deg))
+    pb.rotation_mode = 'QUATERNION'
+    pb.rotation_quaternion = q @ pb.rotation_quaternion
+    if frame is not None:
+        pb.keyframe_insert('rotation_quaternion', frame=frame)
+
+
+def reset_pose(arm):
+    for pb in arm.pose.bones:
+        pb.rotation_mode = 'QUATERNION'; pb.rotation_quaternion = (1, 0, 0, 0)
+
+
+def pose_preset(arm, kind):
+    reset_pose(arm)
+    if kind in ('sit', 'sit_desk'):
+        for s_ in 'lr':
+            bone_rot(arm, f'thigh_{s_}', 'X', 90)
+            bone_rot(arm, f'calf_{s_}', 'X', -90)
+    if kind in ('stand', 'sit', 'sit_desk', 'arms_down'):
+        bone_rot(arm, 'upperarm_l', 'Y', 72); bone_rot(arm, 'upperarm_r', 'Y', -72)
+    if kind == 'sit_desk':
+        for s_, sg in (('l', 1), ('r', -1)):
+            bone_rot(arm, f'upperarm_{s_}', 'X', 25)
+            bone_rot(arm, f'lowerarm_{s_}', 'X', 80)
+            bone_rot(arm, f'lowerarm_{s_}', 'Z', sg * 30)
+
+
+def look_at(arm, point, frame=None):
+    """Point the eyes at a world point (eyes are damped-tracked to the look empty)."""
+    tgt = [c for c in arm.children if c.name.endswith('_look')][0]
+    tgt.matrix_world.translation = Vector(point)
+    if frame is not None:
+        bpy.context.view_layer.update()
+        tgt.keyframe_insert('location', frame=frame)
 
 
 # ---------- scene ----------
@@ -773,12 +940,15 @@ if __name__ == '__main__':
     ap.add_argument('--samples', type=int, default=48)
     ap.add_argument('--shot', default='portrait')
     ap.add_argument('--expr', default='neutral')
+    ap.add_argument('--pose', default='arms_down')
     a = ap.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     w, h = map(int, a.res.split('x'))
     setup_scene((w, h), a.samples)
     root, info = build_person(a.preset)
     set_expression(root, a.expr)
+    if a.pose != 'none':
+        pose_preset(root, a.pose)
     eye_mid = (info['eye_l'] + info['eye_r']) / 2
     tgt = eye_mid + np.array([0, 0, -0.03])
     if a.shot == 'portrait':
@@ -792,7 +962,7 @@ if __name__ == '__main__':
         off = np.array([0.01, -0.14, 0.01])
         camera(tuple(foc + off), tuple(foc), lens=100, fstop=5.6, focus=float(np.linalg.norm(off)))
     else:
-        camera(tuple(tgt + np.array([0.3, -2.2, -0.3])), tuple(tgt + np.array([0, 0, -0.35])), lens=50)
+        camera(tuple(tgt + np.array([1.6, -2.6, -0.5])), tuple(tgt + np.array([0, 0, -0.7])), lens=35)
     blue_backdrop(tgt)
     studio_lights(tgt)
     bpy.context.scene.render.filepath = a.out
