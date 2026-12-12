@@ -1,17 +1,17 @@
 {
- "date": "2026-12-10",
- "markets_recorded": 369,
- "signals_today": 9,
+ "date": "2026-12-11",
+ "markets_recorded": 370,
+ "signals_today": 7,
  "bot_signals": 7,
- "shadow_signals": 2,
+ "shadow_signals": 0,
  "alerts": [
-  "Unusual move: UMA +26.1% (7.0x its normal daily move)",
-  "Unusual move: xyz:GME -12.8% (5.1x its normal daily move)",
-  "Unusual move: xyz:EUR -1.2% (4.3x its normal daily move)",
-  "Volume spike: UMA traded 79.6x its usual volume (+26.1%)",
-  "Volume spike: xyz:MUU traded 6.0x its usual volume (-11.8%)",
-  "Volume spike: xyz:GME traded 5.6x its usual volume (-12.8%)",
-  "Volume spike: PONS traded 4.8x its usual volume (-26.9%)",
-  "Volume spike: xyz:NATGAS traded 4.0x its usual volume (+4.2%)"
+  "Volume spike: xyz:EWJ traded 14.1x its usual volume (+0.1%)",
+  "Volume spike: HEMI traded 5.5x its usual volume (+5.3%)",
+  "Volume spike: xyz:EWZ traded 5.2x its usual volume (+0.7%)",
+  "Volume spike: xyz:EWT traded 5.2x its usual volume (-0.5%)",
+  "Volume spike: io:EWY traded 4.7x its usual volume (+0.1%)",
+  "Volume spike: xyz:ORCL traded 4.7x its usual volume (+2.5%)",
+  "Volume spike: xyz:NOW traded 4.1x its usual volume (-4.9%)",
+  "Volume spike: para:CIFR traded 4.0x its usual volume (-11.2%)"
  ]
 }
