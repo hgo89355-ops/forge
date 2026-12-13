@@ -353,3 +353,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   faces just above it, or bent/fallen poses show a skin gap at the waist.
 - 2026-12-13: Full 14 s realistic Short = ~6 h CPU wall time incl. a 48-frame re-render; check a few full-quality frames of EVERY shot
   (esp. poses that bend/fall) before the full render, not after.
+- 2026-12-13: Girls' tops showed chest points. Laplacian smooth on the open shirt mesh wrecked the neckline/sleeves. What worked: blur the depth of the hidden body's chest (Gaussian over x/z), plus a light smooth of interior shirt verts only (boundary pinned), a higher neckline and a 10 mm push.
+- 2026-12-13: Send the owner a frame sheet before every multi-hour render. Start the render at the same time and stop it if the owner vetoes a shot.

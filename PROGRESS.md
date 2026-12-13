@@ -360,3 +360,4 @@
 - 2026-12-12: Crush Short built two ways for the owner to compare (yt videos/15 - crush short/): A = our code animation, Zack-style pace
   (Kokoro Puck 1.2×, 14.3 s, 10 shots); B = ViewMax remix of A (only Mia restyled — 21 of 26 bought credits used, 5 left until Dec 24).
   Airplane long v16 file sent. Next: owner picks A or B (or full remix after Dec 24 refill) and records his voice.
+- 2026-12-13: Crush v4 check sheet (13 frames) sent to owner; full render restarted (2×2 threads, ~5 h) into /tmp/claude-0/crushv4 → then `videos/crush-short/v4/assemble.sh /tmp/claude-0/crushv4 "yt videos/15 - crush short/crush_v4_zack.mp4"`, review, send for ✓. Stop the render if the owner vetoes a shot.
