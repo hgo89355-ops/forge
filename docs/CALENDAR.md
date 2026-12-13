@@ -121,3 +121,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-11 (later): airplane long → v15 (new one-idea opening), lock picking Short → v14 (new start). Crush Short waits for the owner's voice recording.
 - 2026-12-12: Crush Short A/B versions sent (waiting for owner ✓, row 13 in UPLOAD_QUEUE). Airplane long = v16 (original opening).
 - 2026-12-12 (later): Crush Short v3 (Blender, realistic Zack-style people) rendering; replaces A/B for owner review. Channel rename proposed ("So That's How"), owner decides.
+- 2026-12-13: Crush Short v3 (realistic Blender 3D, Zack-style) finished → yt videos/15 - crush short/crush_v3_zack.mp4, waiting for owner ✓ (not scheduled).

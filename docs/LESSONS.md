@@ -351,3 +351,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   Keep one background "waiter" command running (loop until N frames exist, max 2 h, then start a new one). Renders skip existing
   frames, so a restart just resumes. Clothes cut from body faces: let the shirt reach ~10 cm below the pelvis and stop the pants'
   faces just above it, or bent/fallen poses show a skin gap at the waist.
+- 2026-12-13: Full 14 s realistic Short = ~6 h CPU wall time incl. a 48-frame re-render; check a few full-quality frames of EVERY shot
+  (esp. poses that bend/fall) before the full render, not after.
