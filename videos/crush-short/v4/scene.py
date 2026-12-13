@@ -20,7 +20,7 @@ from scene import (FPS, build_room, place_seated, place_standing, head_world, ke
                    laugh, hold_expr, cam, aim)
 
 END = 387                       # 12.9 s
-SH = dict(trip=0, wide=44, me1=66, eye=96, mia=125, tri=160, pair=195, g2=228, me2=262, jake=295, jake2=318, me3=362)
+SH = dict(trip=0, wide=44, me1=66, eye=96, mia=125, tri=160, blue1=195, blue2=228, me2=262, jake=295, jake2=318, me3=362)
 IMPACT = 24                     # frame the teacher hits the floor
 DROP = float(os.environ.get('DROP', 0.78))
 
@@ -106,11 +106,17 @@ def build(args):
     # ---- tri (160-195): "She's looking at Jake" - she turns to Jake; me blurred behind her
     turn_head(mia, 8, 162); turn_head(mia, 62, 178, -4)
     H.look_at(mia, floor_hit, frame=163); H.look_at(mia, HW['jake'], frame=176)
-    # ---- pair (195-228) + g2 (228-262): "when something's funny, you look at the person you like first"
-    H.look_at(b2, floor_hit, frame=196); H.look_at(b2, HW['g2'], frame=210)
-    H.look_at(g2, floor_hit, frame=196); H.look_at(g2, HW['b2'], frame=236)
-    turn_head(b2, 0, 198); turn_head(b2, 55, 212, -3)
-    turn_head(g2, 0, 230); turn_head(g2, -50, 244, -3)
+    # ---- Zack-style explainer beat on the sky-blue backdrop (the classroom is hidden behind a gradient card):
+    # blue1 (195-228) me laughing, my eyes slide to her; blue2 (228-262) Mia laughing, her eyes on Jake
+    turn_head(me, -8, 195, -8); turn_head(me, 0, 200, 0)
+    H.look_at(me, HW['me'] + Vector((0.0, -0.6, 0.0)), frame=196); H.look_at(me, HW['mia'] + Vector((0.15, 0, 0)), frame=212)
+    def card(center, dist, f0, f1):
+        bd = H.blue_backdrop(center, dist, 4)
+        for f, hide in ((0, True), (f0, False), (f1, True)):
+            bd.hide_render = hide; bd.keyframe_insert('hide_render', frame=f)
+        return bd
+    card(HW['me'] + Vector((0, 0, -0.1)), 0.55, 195, 228)
+    card(HW['mia'] + Vector((0, 0, -0.1)), 0.42, 228, 262)
     # ---- me2 (262-295): I'm still looking at her, soft smile
     hold_expr(me, 262, 'smile', 0.8); hold_expr(me, 292, 'smile', 0.7)
     H.look_at(me, HW['mia'], frame=262); H.look_at(me, HW['mia'], frame=295)
@@ -160,14 +166,14 @@ def build(args):
     tri_tgt = (mT * 0.55 + meT * 0.45) + Vector((0, 0, -0.03))
     dm = (mT - tri_loc).length
     aim(c, tri_loc, tri_tgt, 160, dm); aim(c, tri_loc + Vector((0.02, 0.06, 0)), tri_tgt, 195, dm)
-    c = cam('c_pair', 45, 2.8); cams['pair'] = c                       # b2 (front left) turns to g2 (back right)
-    bB = HWf('b2', 215)
-    aim(c, bB + Vector((-0.35, -0.75, 0.02)), bB + Vector((0.25, 0.3, -0.05)), 195, 0.85)
-    aim(c, bB + Vector((-0.31, -0.68, 0.02)), bB + Vector((0.25, 0.3, -0.05)), 228, 0.8)
-    c = cam('c_g2', 75, 2.4); cams['g2'] = c
-    gB = HWf('g2', 248)
-    aim(c, gB + Vector((-0.30, -0.55, 0.0)), gB + Vector((0, 0, -0.03)), 228)
-    aim(c, gB + Vector((-0.26, -0.47, 0.0)), gB + Vector((0, 0, -0.03)), 262)
+    c = cam('c_blue1', 70, 4.0); cams['blue1'] = c
+    mE = HWf('me', 210)
+    aim(c, mE + Vector((0.06, -0.62, 0.0)), mE + Vector((0, 0, -0.05)), 195)
+    aim(c, mE + Vector((0.05, -0.54, 0.0)), mE + Vector((0, 0, -0.05)), 228)
+    c = cam('c_blue2', 70, 4.0); cams['blue2'] = c
+    mM = HWf('mia', 245)
+    aim(c, mM + Vector((0.22, -0.60, 0.0)), mM + Vector((0, 0, -0.05)), 228)
+    aim(c, mM + Vector((0.19, -0.52, 0.0)), mM + Vector((0, 0, -0.05)), 262)
     c = cam('c_me2', 85, 2.2); cams['me2'] = c
     aim(c, HW['me'] + Vector((-0.20, -0.62, -0.02)), HW['me'] + Vector((0, 0, -0.04)), 262)
     aim(c, HW['me'] + Vector((-0.17, -0.53, -0.02)), HW['me'] + Vector((0, 0, -0.03)), 295)

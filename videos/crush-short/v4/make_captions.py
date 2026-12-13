@@ -35,7 +35,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter Display Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,60,60,560,1
+Style: Cap,Inter Display ExtraBold,70,&H00FFFFFF,&H00FFFFFF,&H50000000,&H78000000,-1,0,0,0,100,100,0,0,1,1.2,3,2,60,60,420,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -47,11 +47,9 @@ for i, c in enumerate(chunks):
     en = min(en, c[-1]['e'] + 0.6)
     parts = []
     for w in c:
-        t = re.sub(r'[,.]$', '', w['t']).upper()
-        if re.sub(r'\W', '', w['t']).lower() in KEY:
-            t = '{\\c&H00D7FF&}' + t + '{\\c&HFFFFFF&}'
+        t = re.sub(r'[,.?]$', '', w['t']).lower()   # Zack: plain lowercase, all white
         parts.append(t)
-    pop = '{\\fscx80\\fscy80\\t(0,90,\\fscx106\\fscy106)\\t(90,160,\\fscx100\\fscy100)}'
+    pop = ''   # Zack's captions just cut on, no pop
     out.append(f'Dialogue: 0,{ts(st)},{ts(en)},Cap,,0,0,0,,{pop}{" ".join(parts)}\n')
 open(os.path.join(HERE, 'captions.ass'), 'w').write(''.join(out))
 print(len(chunks), 'chunks')

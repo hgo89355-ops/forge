@@ -394,6 +394,8 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
             'nose/nose-scale-vert-incr': 0.35, 'nose/nose-scale-depth-incr': 0.35, 'nose/nose-volume-incr': 0.25,
             'cheek/l-cheek-bones-incr': 0.4, 'cheek/r-cheek-bones-incr': 0.4,
             'mouth/mouth-upperlip-volume-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.5}
+    if P['gender'] < 0.5:      # teens in loose tops: no anatomy showing through the cloth
+        face.update({'breast/nipple-point-decr': 1.0, 'breast/nipple-size-decr': 1.0, 'breast/breast-point-decr': 0.6})
     face.update(P.get('face', {}))
     for tp, tw in face.items():
         apply(V, tp, tw)
@@ -419,6 +421,19 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         Vb = ec + (Vb - ec) * f_[:, None]
         s_head = s_head * f_
 
+    if P['gender'] < 0.5:
+        # girls: soften the chest of the (hidden) body itself so the top drapes smoothly - no points show through
+        pz_ = group_center(Vb, groups, 'joint-pelvis')[0][2]; sz2 = group_center(Vb, groups, 'joint-l-clavicle')[0][2]
+        R_ = np.where((Vb[:, 2] > pz_ + 0.06) & (Vb[:, 2] < sz2 - 0.03) & (np.abs(Vb[:, 0]) < 0.2)
+                      & (Vb[:, 1] < neck_c[1] - 0.02))[0]
+        if len(R_):
+            Q_ = Vb[R_]
+            dd = (Q_[:, None, 0] - Q_[None, :, 0]) ** 2 + (Q_[:, None, 2] - Q_[None, :, 2]) ** 2
+            Wq = np.exp(-dd / (2 * 0.04 ** 2))
+            yq = (Wq @ Q_[:, 1]) / Wq.sum(1)
+            eq = np.clip((Q_[:, 2] - pz_ - 0.06) / 0.05, 0, 1) * np.clip((sz2 - 0.03 - Q_[:, 2]) / 0.05, 0, 1) \
+                 * np.clip((0.2 - np.abs(Q_[:, 0])) / 0.05, 0, 1) * np.clip((neck_c[1] - 0.02 - Q_[:, 1]) / 0.03, 0, 1)
+            Vb[R_, 1] = Q_[:, 1] + (yq - Q_[:, 1]) * eq
     body_faces = [f for f in F if f[2] == 'body']
     body, bremap = mesh_from(name + '_body', Vb, body_faces, VT)
     # facial expression units (CC0 targets) as shape keys, so scenes can animate laughs/looks
@@ -521,8 +536,9 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     so, _ = mesh_from(name + '_shirt', Vb, shirt_faces)
     bm = bmesh.new(); bm.from_mesh(so.data)
     nc = np.array(neck_c)
-    co = Vector((nc[0], nc[1] - 0.02, nc[2] - 0.035))
-    nn = Vector((0, -0.45, 1)).normalized()      # front of the collar sits lower
+    girl_ = P['gender'] < 0.5
+    co = Vector((nc[0], nc[1] - 0.02, nc[2] - (0.012 if girl_ else 0.035)))
+    nn = Vector((0, -0.3 if girl_ else -0.45, 1)).normalized()      # front of the collar sits lower
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=nn, clear_outer=True)
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, 0, pelvis_z - 0.08)),
                            plane_no=Vector((0, 0, -1)), clear_outer=True)
@@ -531,10 +547,28 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     for sg_ in (1, -1):
         bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((sg_ * sleeve_x, 0, sz_)),
                                plane_no=Vector((sg_ * ad_.x, 0, ad_.z)), clear_outer=True)
+    if P['gender'] < 0.5:      # cloth hides anatomy: smooth only the inner chest verts (edges stay put)
+        chest = [v for v in bm.verts if not v.is_boundary and abs(v.co.x) < 0.17
+                 and pelvis_z + 0.08 < v.co.z < shoulder_z - 0.04 and v.co.y < 0.02]
+        for _ in range(30):
+            bmesh.ops.smooth_vert(bm, verts=chest, factor=0.6, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        # broad blur of the depth (y) over the chest: removes any small bump, keeps the overall torso shape
+        C_ = np.array([v.co[:] for v in chest])
+        if len(C_):
+            dxz = ((C_[:, None, 0] - C_[None, :, 0]) ** 2 + (C_[:, None, 2] - C_[None, :, 2]) ** 2)
+            W_ = np.exp(-dxz / (2 * 0.045 ** 2))
+            yb = (W_ @ C_[:, 1]) / W_.sum(1)
+            yn = np.minimum(yb, C_[:, 1]) - 0.002        # never pull cloth into the body
+            ew = np.clip((C_[:, 2] - pelvis_z - 0.08) / 0.05, 0, 1) * np.clip((shoulder_z - 0.04 - C_[:, 2]) / 0.05, 0, 1) \
+                 * np.clip((0.17 - np.abs(C_[:, 0])) / 0.04, 0, 1)
+            bm.normal_update()
+            ew = ew * np.clip((-np.array([v.normal.y for v in chest]) - 0.55) / 0.3, 0, 1)   # front-facing only
+            for v, y0_, y1_, e_ in zip(chest, C_[:, 1], yn, ew):
+                v.co.y = y0_ + (y1_ - y0_) * e_
     bm.to_mesh(so.data); bm.free()
     so.data.materials.append(fabric_mat(name + '_shirtmat', P['shirt']))
     sol = so.modifiers.new('thick', 'SOLIDIFY'); sol.thickness = 0.006; sol.offset = 1; sol.use_rim = True
-    disp = so.modifiers.new('push', 'DISPLACE'); disp.strength = 0.006; disp.mid_level = 0
+    disp = so.modifiers.new('push', 'DISPLACE'); disp.strength = 0.006 if P['gender'] >= 0.5 else 0.010; disp.mid_level = 0
     so.modifiers.new('sub', 'SUBSURF').levels = 1
 
     # ---- hair (strands we generate ourselves)
