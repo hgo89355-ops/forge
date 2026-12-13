@@ -478,11 +478,12 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
             on_arm = abs(zc - armz) < 0.1
         else:
             on_arm = False
-        if zc > pelvis_z - 0.06 and ((xc < 0.2) or (on_arm and xc < sleeve_x + 0.03)):
+        # shirt hangs over the waistband (overlap) so no skin shows when arms go up
+        if zc > pelvis_z - 0.10 and ((xc < 0.2) or (on_arm and xc < sleeve_x + 0.03)):
             shirt_faces.append(f)
-        elif ankle_z + 0.025 < zc < pelvis_z + 0.04 and xc < 0.3:
+        if ankle_z + 0.025 < zc < pelvis_z + 0.05 and xc < 0.3 and not on_arm:
             pant_faces.append(f)
-        elif zc <= ankle_z + 0.025:
+        if zc <= ankle_z + 0.025:
             shoe_faces.append(f)
     clothes = []
     for nm_, fl, colr, th, push in (('_pants', pant_faces, P.get('pants', (0.06, 0.08, 0.14)), 0.005, 0.005),
@@ -499,7 +500,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     co = Vector((nc[0], nc[1] - 0.02, nc[2] - 0.035))
     nn = Vector((0, -0.45, 1)).normalized()      # front of the collar sits lower
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=nn, clear_outer=True)
-    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, 0, pelvis_z - 0.03)),
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=Vector((0, 0, pelvis_z - 0.08)),
                            plane_no=Vector((0, 0, -1)), clear_outer=True)
     ad_ = Vector((abs(wr_j[0]) - abs(sh_j[0]), 0, wr_j[2] - sh_j[2])).normalized()
     sz_ = sh_j[2] + (sleeve_x - abs(sh_j[0])) * ad_.z / max(ad_.x, 1e-6)
