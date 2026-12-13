@@ -10,8 +10,8 @@ Open the detail files below **only when the task needs them**.
 ## The channel
 - Faceless YouTube channel: **how things work** (owner 2026-12-13: broader than machines; it still revolves around
   how things work) — machines (escalators, airplanes, locks…), plus the body, the brain and everyday stuff, always as
-  "here's how it actually works", shown big and accurate in 3D. New name pending (pick: "So That's How";
-  docs/CHANNEL_REAUDIT_2026-12-12.md).
+  "here's how it actually works", shown big and accurate in 3D. New name pending: owner wants a plain, made-up
+  brand name (like "Zozin"), NOT a descriptive one ("So That's How" rejected 2026-12-13).
 - Formats: Shorts (9:16, 25–45 s) and long videos (16:9) with chapters: **aim ~5–6 min, never padded, never over
   10 min** (owner 2026-11-28: shorter is fine; percentage watched matters more than length).
 - Every week's Shorts tease the NEXT long videos; each teaser Short gets its long video set as its

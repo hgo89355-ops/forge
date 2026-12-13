@@ -1,0 +1,9 @@
+[
+ {"id": "l1", "say": "Everyone's laughing,", "voice": "am_puck", "speed": 1.2, "gap": 0.05},
+ {"id": "l2", "say": "and you look straight at your crush of three years.", "voice": "am_puck", "speed": 1.2, "gap": 0.15},
+ {"id": "l3", "say": "But she's not looking at you.", "voice": "am_puck", "speed": 1.2, "gap": 0.08},
+ {"id": "l4", "say": "She's looking at Jake.", "voice": "am_puck", "speed": 1.2, "gap": 0.2},
+ {"id": "l5", "say": "Because when something's funny, you usually look at the person you like first.", "voice": "am_puck", "speed": 1.2, "gap": 0.2},
+ {"id": "l6", "say": "And Jake?", "voice": "am_puck", "speed": 1.2, "gap": 0.12},
+ {"id": "l7", "say": "Jake's looking right back at her.", "voice": "am_puck", "speed": 1.2, "gap": 0.0}
+]

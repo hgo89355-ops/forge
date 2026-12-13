@@ -13,3 +13,6 @@ videos/*/v1/audio/mix.wav
 __pycache__/
 videos/crush-short/v3/mix.wav
 videos/crush-short/v3/music.wav
+videos/crush-short/v4/mix.wav
+videos/crush-short/v4/music.wav
+videos/crush-short/v4/sfx.wav
