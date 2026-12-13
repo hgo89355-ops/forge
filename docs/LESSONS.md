@@ -347,3 +347,7 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   (never run the MPFB add-on's code). Gotchas: sRGB skin tone must be raised to 2.2; strand hair needs clumping + low normal factor; helper
   lower lashes look like eyeliner (use upper only); brows need short, dense, slightly lifted strands. Cost: ~20–90 s/frame at 540×960
   on 4 CPU cores (eye macro shots are the slowest), so a 14 s Short takes ~4 h. Two processes × 2 threads with interleaved frames.
+- 2026-12-13: The cloud container restarts when the session sits idle (~30 min with no running command), killing background renders.
+  Keep one background "waiter" command running (loop until N frames exist, max 2 h, then start a new one). Renders skip existing
+  frames, so a restart just resumes. Clothes cut from body faces: let the shirt reach ~10 cm below the pelvis and stop the pants'
+  faces just above it, or bent/fallen poses show a skin gap at the waist.
