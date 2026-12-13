@@ -122,3 +122,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-12: Crush Short A/B versions sent (waiting for owner ✓, row 13 in UPLOAD_QUEUE). Airplane long = v16 (original opening).
 - 2026-12-12 (later): Crush Short v3 (Blender, realistic Zack-style people) rendering; replaces A/B for owner review. Channel rename proposed ("So That's How"), owner decides.
 - 2026-12-13: Crush Short v3 (realistic Blender 3D, Zack-style) finished → yt videos/15 - crush short/crush_v3_zack.mp4, waiting for owner ✓ (not scheduled).
+- 2026-12-13: Owner confirmed: channel stays centred on HOW THINGS WORK (broadened beyond hidden machines). Name still to pick.

@@ -8,8 +8,10 @@ Open the detail files below **only when the task needs them**.
 - I decide on money, publishing exceptions, and style changes. Ask me only for real decisions.
 
 ## The channel
-- Faceless YouTube channel: **hidden engineering, visualized** — how everyday machines really work
-  (escalators, tanks, airplanes, locks…), shown as big, accurate 3D cutaways with one cartoon guide.
+- Faceless YouTube channel: **how things work** (owner 2026-12-13: broader than machines; it still revolves around
+  how things work) — machines (escalators, airplanes, locks…), plus the body, the brain and everyday stuff, always as
+  "here's how it actually works", shown big and accurate in 3D. New name pending (pick: "So That's How";
+  docs/CHANNEL_REAUDIT_2026-12-12.md).
 - Formats: Shorts (9:16, 25–45 s) and long videos (16:9) with chapters: **aim ~5–6 min, never padded, never over
   10 min** (owner 2026-11-28: shorter is fine; percentage watched matters more than length).
 - Every week's Shorts tease the NEXT long videos; each teaser Short gets its long video set as its
