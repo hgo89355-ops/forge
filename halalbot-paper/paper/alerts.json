@@ -1,17 +1,13 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "markets_recorded": 370,
  "signals_today": 7,
  "bot_signals": 7,
  "shadow_signals": 0,
  "alerts": [
-  "Volume spike: xyz:EWJ traded 14.1x its usual volume (+0.1%)",
-  "Volume spike: HEMI traded 5.5x its usual volume (+5.3%)",
-  "Volume spike: xyz:EWZ traded 5.2x its usual volume (+0.7%)",
-  "Volume spike: xyz:EWT traded 5.2x its usual volume (-0.5%)",
-  "Volume spike: io:EWY traded 4.7x its usual volume (+0.1%)",
-  "Volume spike: xyz:ORCL traded 4.7x its usual volume (+2.5%)",
-  "Volume spike: xyz:NOW traded 4.1x its usual volume (-4.9%)",
-  "Volume spike: para:CIFR traded 4.0x its usual volume (-11.2%)"
+  "Volume spike: DYM traded 23.1x its usual volume (+9.7%)",
+  "Volume spike: TNSR traded 10.6x its usual volume (+7.5%)",
+  "Volume spike: xyz:EWT traded 8.0x its usual volume (-1.4%)",
+  "Volume spike: io:EWY traded 6.5x its usual volume (-1.1%)"
  ]
 }
