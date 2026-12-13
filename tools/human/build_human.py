@@ -10,6 +10,8 @@ Or import and call build_person(preset) from a scene script.
 import bpy, bmesh, gzip, math, random, sys, os, argparse
 from mathutils import Vector, Matrix
 import numpy as np
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 
 DATA = '/home/user/mpfb2/src/mpfb/data'
 SCALE = 0.1  # obj units are decimetres -> metres
@@ -112,7 +114,7 @@ def img(path, noncolor=True):
     return im
 
 
-def skin_material(name, tone=(0.80, 0.56, 0.44), seed=0):
+def skin_material(name, tone=(0.80, 0.56, 0.44), seed=0, maps=None):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
     out = node(nt, 'ShaderNodeOutputMaterial', (900, 0))
@@ -128,6 +130,8 @@ def skin_material(name, tone=(0.80, 0.56, 0.44), seed=0):
     nt.links.new(tc.outputs['Object'], n1.inputs['Vector'])
     ramp = node(nt, 'ShaderNodeValToRGB', (-350, 200))
     r = tuple(c ** 2.2 for c in tone)  # presets are sRGB, shader wants linear
+    ly = 0.3 * r[0] + 0.59 * r[1] + 0.11 * r[2]
+    r = tuple(0.8 * c + 0.2 * ly for c in r)      # less orange, more like real skin
     ramp.color_ramp.elements[0].color = (r[0] * 0.80, r[1] * 0.68, r[2] * 0.66, 1)
     ramp.color_ramp.elements[1].color = (min(1, r[0] * 1.05), r[1] * 1.02, r[2] * 1.0, 1)
     nt.links.new(n1.outputs['Fac'], ramp.inputs['Fac'])
@@ -148,13 +152,24 @@ def skin_material(name, tone=(0.80, 0.56, 0.44), seed=0):
         nt.links.new(col, mix.inputs['A'])
         mix.inputs['B'].default_value = tint
         col = mix.outputs['Result']
+    if maps:      # baked face maps: colour zones, wrinkles, shine, pore strength
+        def mt(key, loc):
+            t_ = nt.nodes.new('ShaderNodeTexImage'); t_.location = loc; t_.image = maps[key]
+            t_.interpolation = 'Cubic'
+            nt.links.new(uv.outputs['UV'], t_.inputs['Vector']); return t_
+        cm = mt('color', (-350, -1300))
+        mm = nt.nodes.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'MULTIPLY'; mm.location = (100, -300)
+        mm.inputs['Factor'].default_value = 1.0
+        nt.links.new(col, mm.inputs['A']); nt.links.new(cm.outputs['Color'], mm.inputs['B'])
+        col = mm.outputs['Result']
     nt.links.new(col, bsdf.inputs['Base Color'])
-    nt.links.new(col, bsdf.inputs['Subsurface Radius']) if False else None
     # roughness variation + pores bump
     n2 = node(nt, 'ShaderNodeTexNoise', (-600, 500), Scale=60.0, Detail=4.0)
     nt.links.new(tc.outputs['Object'], n2.inputs['Vector'])
     rr = node(nt, 'ShaderNodeMapRange', (-350, 500)); rr.inputs['To Min'].default_value = 0.30; rr.inputs['To Max'].default_value = 0.55
     nt.links.new(n2.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs['Result'], bsdf.inputs['Roughness'])
+    if maps:
+        rm = mt('rough', (-350, -1550)); nt.links.new(rm.outputs['Color'], bsdf.inputs['Roughness'])
     pores = node(nt, 'ShaderNodeTexVoronoi', (-600, 800), Scale=900.0)
     nt.links.new(tc.outputs['Object'], pores.inputs['Vector'])
     fine = node(nt, 'ShaderNodeTexNoise', (-600, 1050), Scale=300.0, Detail=8.0)
@@ -177,7 +192,18 @@ def skin_material(name, tone=(0.80, 0.56, 0.44), seed=0):
     add = node(nt, 'ShaderNodeMath', (-150, 950)); add.operation = 'ADD'
     nt.links.new(add0.outputs[0], add.inputs[0]); nt.links.new(lm.outputs[0], add.inputs[1])
     bump = node(nt, 'ShaderNodeBump', (300, 600), Strength=0.75, Distance=0.0009)
-    nt.links.new(add.outputs[0], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    hgt = add.outputs[0]
+    if maps:
+        pm = mt('pore', (-350, -1800))
+        pmul = node(nt, 'ShaderNodeMath', (0, 1100)); pmul.operation = 'MULTIPLY'
+        nt.links.new(hgt, pmul.inputs[0]); nt.links.new(pm.outputs['Color'], pmul.inputs[1])
+        hm = mt('height', (-350, -2050))
+        hs = node(nt, 'ShaderNodeMath', (0, 1250)); hs.operation = 'MULTIPLY'; hs.inputs[1].default_value = 2.2
+        nt.links.new(hm.outputs['Color'], hs.inputs[0])
+        ha = node(nt, 'ShaderNodeMath', (150, 1150)); ha.operation = 'ADD'
+        nt.links.new(pmul.outputs[0], ha.inputs[0]); nt.links.new(hs.outputs[0], ha.inputs[1])
+        hgt = ha.outputs[0]
+    nt.links.new(hgt, bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
     bsdf.inputs['Specular IOR Level'].default_value = 0.45
     bsdf.inputs['Coat Weight'].default_value = 0.08
     bsdf.inputs['Coat Roughness'].default_value = 0.3
@@ -228,14 +254,38 @@ def eye_material(name, iris=(0.25, 0.14, 0.06)):
     e = cr.elements
     e[0].position = 0.0; e[0].color = (0.005, 0.005, 0.005, 1)          # pupil
     e[1].position = 1.0; e[1].color = (0.92, 0.88, 0.84, 1)            # sclera
-    for pos, c in [(0.19, (0.005, 0.005, 0.005, 1)), (0.225, (*iris, 1)), (0.40, (iris[0] * 1.6, iris[1] * 1.5, iris[2] * 1.3, 1)),
-                   (0.49, (iris[0] * 0.45, iris[1] * 0.45, iris[2] * 0.45, 1)), (0.53, (0.78, 0.68, 0.64, 1)), (0.80, (0.90, 0.85, 0.81, 1))]:
+    il = [c_ ** 2.2 for c_ in iris]; gy = sum(il) / 3
+    il = [0.45 * c_ + 0.55 * gy for c_ in il]                       # real irises are less saturated
+    amber = (0.20, 0.11, 0.035)
+    e[1].color = (0.56, 0.49, 0.46, 1)
+    for pos, c in [(0.175, (0.004, 0.004, 0.004, 1)), (0.21, (*[0.5 * a + 0.5 * b for a, b in zip(il, amber)], 1)),
+                   (0.30, (*[c_ * 1.5 for c_ in il], 1)), (0.42, (*[c_ * 1.1 for c_ in il], 1)),
+                   (0.475, (*[c_ * 0.35 for c_ in il], 1)), (0.505, (0.03, 0.03, 0.03, 1)), (0.55, (0.55, 0.46, 0.43, 1)),
+                   (0.80, (0.56, 0.49, 0.46, 1))]:
         el = cr.elements.new(pos); el.color = c
     nt.links.new(r2.outputs[0], ramp.inputs['Fac'])
     mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.location = (350, 0)
     mix.blend_type = 'OVERLAY'; mix.inputs['Factor'].default_value = 0.7
     nt.links.new(ramp.outputs['Color'], mix.inputs['A']); nt.links.new(fib.outputs['Color'], mix.inputs['B'])
-    nt.links.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
+    # pinker, veiny corners of the white
+    ax = node(nt, 'ShaderNodeMath', (-450, -450)); ax.operation = 'ABSOLUTE'
+    nt.links.new(sep.outputs['X'], ax.inputs[0])
+    axr = node(nt, 'ShaderNodeMapRange', (-300, -450)); axr.inputs['From Min'].default_value = 0.45; axr.inputs['From Max'].default_value = 0.95
+    nt.links.new(ax.outputs[0], axr.inputs['Value'])
+    vein = node(nt, 'ShaderNodeTexNoise', (-300, -650), Scale=14.0, Detail=12.0, Roughness=0.75)
+    nt.links.new(tc.outputs['Object'], vein.inputs['Vector'])
+    vr = node(nt, 'ShaderNodeMapRange', (-150, -650)); vr.inputs['From Min'].default_value = 0.55; vr.inputs['From Max'].default_value = 0.75
+    nt.links.new(vein.outputs['Fac'], vr.inputs['Value'])
+    vm_ = node(nt, 'ShaderNodeMath', (0, -550)); vm_.operation = 'MULTIPLY'
+    nt.links.new(vr.outputs['Result'], vm_.inputs[0]); nt.links.new(axr.outputs['Result'], vm_.inputs[1])
+    pk = node(nt, 'ShaderNodeMath', (0, -400)); pk.operation = 'MULTIPLY'; pk.inputs[1].default_value = 0.55
+    nt.links.new(axr.outputs['Result'], pk.inputs[0])
+    pkt = node(nt, 'ShaderNodeMath', (100, -450)); pkt.operation = 'ADD'
+    nt.links.new(pk.outputs[0], pkt.inputs[0]); nt.links.new(vm_.outputs[0], pkt.inputs[1])
+    pmix = nt.nodes.new('ShaderNodeMix'); pmix.data_type = 'RGBA'; pmix.location = (480, -200)
+    nt.links.new(pkt.outputs[0], pmix.inputs['Factor']); nt.links.new(mix.outputs['Result'], pmix.inputs['A'])
+    pmix.inputs['B'].default_value = (0.62, 0.30, 0.28, 1)
+    nt.links.new(pmix.outputs['Result'], bsdf.inputs['Base Color'])
     nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
     return m
 
@@ -389,7 +439,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     name = name or preset
     V, VT, F = load_obj()
     macro(V, P['gender'], P['years'], P['muscle'], P['weight'])
-    face = {'eyes/l-eye-scale-incr': 1.4, 'eyes/r-eye-scale-incr': 1.4,
+    face = {'eyes/l-eye-scale-incr': 0.6, 'eyes/r-eye-scale-incr': 0.6,
             'eyes/l-eye-height2-incr': 0.5, 'eyes/r-eye-height2-incr': 0.5,
             'nose/nose-scale-vert-incr': 0.35, 'nose/nose-scale-depth-incr': 0.35, 'nose/nose-volume-incr': 0.25,
             'cheek/l-cheek-bones-incr': 0.4, 'cheek/r-cheek-bones-incr': 0.4,
@@ -417,7 +467,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         er = np.linalg.norm(epts - ec, axis=1).mean()
         d = np.linalg.norm(Vb - ec, axis=1)
         w_ = np.clip(1 - (d - er * 1.2) / (er * 1.6), 0, 1); w_ = w_ * w_ * (3 - 2 * w_)
-        f_ = 1 + (P.get('eye_grow', 1.16) - 1) * w_
+        f_ = 1 + (P.get('eye_grow', 1.06) - 1) * w_
         Vb = ec + (Vb - ec) * f_[:, None]
         s_head = s_head * f_
 
@@ -451,7 +501,34 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
                 db = np.array([d[0], -d[2], d[1]]) * SCALE * s_head[int(i)]
                 co[j] += db
         sk.data.foreach_set('co', co.ravel())
-    body.data.materials.append(skin_material(name + '_skin', P['tone'], seed))
+    maps = None
+    if P.get('detail', True):
+        import face_maps as FM
+        ecs = [group_center(Vb, groups, f'helper-{sd}-eye')[0] for sd in 'lr']
+        em_ = (ecs[0] + ecs[1]) / 2
+        cand = np.where((np.abs(Vb[:, 0] - em_[0]) < 0.012) & (Vb[:, 2] < em_[2] - 0.01) & (Vb[:, 2] > em_[2] - 0.09))[0]
+        cand = [i for i in cand if i < len(Vb) and any(True for _ in [0])]
+        bset = {i for f in body_faces for i in f[0]}
+        cand = [i for i in cand if i in bset]
+        ntip = Vb[min(cand, key=lambda i: Vb[i, 1])]
+        lm = dict(eye_l=ecs[0], eye_r=ecs[1], nose_tip=ntip, mouth=group_center(Vb, groups, 'joint-mouth')[0],
+                  neck_z=neck_c[2])
+        age = P.get('age_look', float(np.clip((P['years'] - 18) / 45, 0, 1)))
+        beard = P.get('beard', 0.8 if (P['gender'] > 0.5 and P['years'] > 25) else (0.12 if P['gender'] > 0.5 else 0.0))
+        res_ = P.get('map_res', 2048)
+        Mx = FM.bake(Vb, body_faces, VT, lm, age=age, male=P['gender'], beard=beard, res=res_, seed=seed)
+        maps = {}
+        for key in ('color', 'height', 'rough', 'pore'):
+            arr = Mx[key]
+            if arr.ndim == 2:
+                arr = np.repeat(arr[..., None], 3, axis=2)
+            rgba = np.concatenate([arr, np.ones(arr.shape[:2] + (1,), np.float32)], axis=2)
+            im_ = bpy.data.images.new(f'{name}_{key}', res_, res_, alpha=False, float_buffer=True)
+            im_.colorspace_settings.name = 'Non-Color'
+            im_.pixels.foreach_set(rgba.astype(np.float32).ravel())
+            im_.pack()
+            maps[key] = im_
+    body.data.materials.append(skin_material(name + '_skin', P['tone'], seed, maps))
     sub = body.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
 
     # eyes: fit spheres to the helper eye geometry
@@ -767,14 +844,14 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         bt = btris[sel]
         if len(bt) == 0:
             continue
-        p2, n2 = sample_surface(Vb, bt, 450 if P['gender'] > 0.5 else 300, rng)
+        p2, n2 = sample_surface(Vb, bt, 1300 if P['gender'] > 0.5 else 850, rng)
         n2 = n2 * np.sign(((p2 - ec) * n2).sum(1))[:, None]
         for p, nm in zip(p2, n2):
             uu = (p[0] - ec[0]) * sx
             dirx = np.array([sx, 0, 0.35 if uu < eye_r * 0.5 else -0.25])
             dirx -= nm * (dirx @ nm); dirx /= np.linalg.norm(dirx)
-            d = dirx * 0.9 + nm * 0.12
-            ln = eye_r * (0.24 + 0.14 * rng.random())
+            d = dirx * 0.95 + nm * 0.06
+            ln = eye_r * (0.20 + 0.16 * rng.random())
             arr = [p.copy()]
             q = p.copy()
             for k in range(1, 5):
@@ -783,7 +860,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
                 arr.append(q.copy())
             bstr.append(np.array(arr))
     if bstr:
-        curves_object(name + '_brows', bstr, 0.00016, 0.00004, hair_mat(name + '_browmat', min(1, P['hair_mel'] + 0.2), 0.05, 0.4))
+        curves_object(name + '_brows', bstr, 0.00009, 0.00002, hair_mat(name + '_browmat', min(1, P['hair_mel'] + 0.2), 0.05, 0.4))
     # painted brows under the strands (Zack's brows read as a solid, textured shape, not loose hairs)
     bvals = np.zeros(len(used), dtype=np.float32)
     bw = 1.0 if P['gender'] > 0.5 else 0.7
@@ -813,7 +890,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     m1 = nt.nodes.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; m1.location = (300, 800)
     m1.use_clamp = True
     nt.links.new(ab.outputs['Fac'], m1.inputs[0]); nt.links.new(st.outputs['Fac'], m1.inputs[1])
-    m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.location = (450, 800); m2.inputs[1].default_value = 2.4
+    m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.location = (450, 800); m2.inputs[1].default_value = 1.1
     m2.use_clamp = True
     nt.links.new(m1.outputs[0], m2.inputs[0])
     mb = nt.nodes.new('ShaderNodeMix'); mb.data_type = 'RGBA'; mb.location = (500, 500)
@@ -1006,7 +1083,7 @@ def studio_lights(target):
         d = t - L.location; L.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
         return L
     bpy.ops.object.light_add(type='AREA', location=t + Vector((-0.15, -1.2, 0.25)))
-    E = bpy.context.active_object; E.name = 'eyelight'; E.data.energy = 6; E.data.size = 0.25
+    E = bpy.context.active_object; E.name = 'eyelight'; E.data.energy = 3; E.data.size = 0.25
     d = t - E.location; E.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     area('key', t + Vector((-1.1, -0.75, 0.5)), 85, 0.6, (1.0, 0.93, 0.85))
     area('fill', t + Vector((1.1, -0.9, 0.0)), 5, 1.5, (0.85, 0.92, 1.0))
@@ -1038,10 +1115,13 @@ if __name__ == '__main__':
     ap.add_argument('--shot', default='portrait')
     ap.add_argument('--expr', default='neutral')
     ap.add_argument('--pose', default='arms_down')
+    ap.add_argument("--detail", type=int, default=1)
     a = ap.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     w, h = map(int, a.res.split('x'))
     setup_scene((w, h), a.samples)
+    if os.environ.get('NODENOISE'):
+        bpy.context.scene.cycles.use_denoising = False
     root, info = build_person(a.preset)
     set_expression(root, a.expr)
     if a.pose != 'none':
@@ -1050,6 +1130,8 @@ if __name__ == '__main__':
     tgt = eye_mid + np.array([0, 0, -0.03])
     if a.shot == 'portrait':
         camera(tuple(tgt + np.array([0.12, -0.75, 0.02])), tuple(tgt), lens=70, fstop=2.8)
+    elif a.shot == 'face':
+        camera(tuple(tgt + np.array([0.10, -0.80, 0.0])), tuple(tgt + np.array([0, 0, -0.03])), lens=110, fstop=11)
     elif a.shot == 'tq':
         camera(tuple(tgt + np.array([0.45, -0.62, 0.03])), tuple(tgt + np.array([0.0, 0.03, 0])), lens=70, fstop=2.8)
     elif a.shot == 'eyes':

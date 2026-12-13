@@ -361,3 +361,4 @@
   (Kokoro Puck 1.2×, 14.3 s, 10 shots); B = ViewMax remix of A (only Mia restyled — 21 of 26 bought credits used, 5 left until Dec 24).
   Airplane long v16 file sent. Next: owner picks A or B (or full remix after Dec 24 refill) and records his voice.
 - 2026-12-13: Crush v4 check sheet (13 frames) sent to owner; full render restarted (2×2 threads, ~5 h) into /tmp/claude-0/crushv4 → then `videos/crush-short/v4/assemble.sh /tmp/claude-0/crushv4 "yt videos/15 - crush short/crush_v4_zack.mp4"`, review, send for ✓. Stop the render if the owner vetoes a shot.
+- 2026-12-13 (later): Owner said the faces were mediocre (sent a Zack frame). The old-face v4 render was stopped at 201/387 frames. New face detail system works (before/after sent). Waiting on the owner: free Kaggle GPU account yes/no. With a GPU: re-render the crush Short sharp with the new faces. Without one: render faster settings (denoised, fewer samples) and accept softer close-ups.
