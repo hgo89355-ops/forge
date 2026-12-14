@@ -13,7 +13,7 @@ import numpy as np
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 
-DATA = '/home/user/mpfb2/src/mpfb/data'
+DATA = os.environ.get('MPFB_DATA', '/home/user/mpfb2/src/mpfb/data')
 SCALE = 0.1  # obj units are decimetres -> metres
 
 
@@ -1035,12 +1035,35 @@ def look_at(arm, point, frame=None):
 
 
 # ---------- scene ----------
+def use_gpu(sc, kind='GPU'):
+    """Render on NVIDIA cards (e.g. Kaggle's free T4/P100). kind: GPU (try OPTIX, then CUDA), OPTIX or CUDA.
+    CUDA_VISIBLE_DEVICES picks which card a process uses."""
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    for k in (['OPTIX', 'CUDA'] if kind == 'GPU' else [kind]):
+        try:
+            prefs.compute_device_type = k
+            prefs.refresh_devices()
+            devs = [d for d in prefs.devices if d.type == k]
+        except Exception:
+            devs = []
+        if devs:
+            for d in prefs.devices:
+                d.use = d.type == k
+            sc.cycles.device = 'GPU'
+            print('GPU render:', k, [d.name for d in devs], flush=True)
+            return k
+    print('WARNING: no GPU found, rendering on CPU', flush=True)
+    return None
+
+
 def setup_scene(res=(1080, 1920), samples=64):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
     sc.cycles.device = 'CPU'
+    if os.environ.get('CYCLES_DEVICE', 'CPU').upper() in ('CUDA', 'OPTIX', 'GPU'):
+        use_gpu(sc, os.environ['CYCLES_DEVICE'].upper())
     sc.cycles.samples = samples
-    sc.cycles.use_denoising = True
+    sc.cycles.use_denoising = not os.environ.get('NODENOISE')
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = 'AgX'

@@ -9,8 +9,9 @@ Same classroom, people and helpers as v3 (imported), new shot list timed to v4/a
   /home/user/bpyenv/bin/python videos/crush-short/v4/scene.py --render OUTDIR [--threads 2 --step 2 --offset 0]
 """
 import sys, os, math, argparse
-sys.path.insert(0, '/home/user/forge/tools/human')
-sys.path.insert(0, '/home/user/forge/videos/crush-short/v3')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_HERE, '..', '..', '..', 'tools', 'human'))
+sys.path.insert(0, os.path.join(_HERE, '..', 'v3'))
 import numpy as np
 import bpy
 from mathutils import Vector

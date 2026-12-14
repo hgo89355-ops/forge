@@ -43,3 +43,4 @@
 - [ ] Make a free Kaggle account (kaggle.com), verify your phone number (needed for the free graphics card), then Settings → API → "Create New Token". Tell Claude "done"; it will show a secure form for the key. Never paste the key in chat.
 - [ ] Decide: AI video for the people/story shots? It costs money (our free vidIQ credits are 4 now and 150 a month; one AI shot costs up to ~120), and it changes rule 5. Machines would stay in our own 3D either way.
 - [ ] Tell Claude whether you have a Windows PC with an NVIDIA graphics card (for the free MetaHuman option).
+- [ ] (2026-12-14) Kaggle: tell Claude your Kaggle **username** (shown on your Kaggle profile page / in the address kaggle.com/USERNAME). Verify your phone at kaggle.com/settings if you haven't. Kaggle says the account is "too new to run notebooks" for now, so try again in a day.

@@ -5,7 +5,8 @@
 Timings come from the existing voice (audio/lines_timing.json): same script, same voice as v2.
 """
 import sys, os, math, argparse
-sys.path.insert(0, '/home/user/forge/tools/human')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_HERE, '..', '..', '..', 'tools', 'human'))
 import numpy as np
 import bpy
 from mathutils import Vector, Euler
