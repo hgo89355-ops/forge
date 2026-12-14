@@ -50,7 +50,7 @@ Main setup,Bull flag,COP,closed,2026-10-26,,,,2026-11-03,stop_gap,-20.06,-1.16,n
 Main setup,Triple MA,SLB,closed,2026-10-26,,,,2026-11-05,signal,1.1,0.02,yes,65.1
 Setup 5,Triple MA,IEF,buy at next open,2026-12-14,91.82,90.31,,,,0.0,,,
 Setup 5,X Hammer tech,INTU,open,2026-12-11,274.47,272.51,,,,4.79,,,
-Setup 5,Triple MA,AAPL,closed,2026-12-10,,,,2026-12-11,signal,-0.29,-0.34,no,0.51
+Setup 5,Triple MA,AAPL,closed,2026-12-10,,,,2026-12-11,signal,-0.29,-0.34,no,0.52
 Setup 5,Triple MA,PFE,closed,2026-12-09,,,,2026-12-11,signal,-1.06,-0.35,no,1.84
 Setup 5,Triple MA,CVX,closed,2026-12-08,,,,2026-12-10,signal,-2.31,-0.09,no,7.62
 Setup 5,Triple MA,V,open,2026-12-07,435.44,409.09,,,,-9.42,,,
@@ -63,35 +63,35 @@ Setup 5,X RSI2 momentum,LINK-USD,closed,2026-11-28,,,,2026-12-04,signal,-5.05,-0
 Setup 5,Triple MA,AAPL,closed,2026-11-27,,,,2026-12-04,signal,-12.95,-0.35,no,19.25
 Setup 5,Triple MA,PG,sell at next open,2026-11-25,,,,,,,,,
 Setup 5,PB rest,MDT,closed,2026-11-24,,,,2026-11-24,stop,-1.29,-1.04,no,2.4
-Setup 5,X Hammer tech,IBM,open,2026-11-23,230.8,223.39,,,,124.23,,,
+Setup 5,X Hammer tech,IBM,open,2026-11-23,230.8,223.39,,,,124.22,,,
 Setup 5,X Stochastic reversal,META,open,2026-11-23,592.31,556.81,,,,43.12,,,
 Setup 5,X Stochastic reversal,MSFT,closed,2026-11-23,,,,2026-11-25,stop,-16.43,-1.02,no,12.34
-Setup 5,X Stochastic reversal,WFC,closed,2026-11-23,,,,2026-12-10,stop,-2.84,-1.02,no,5.91
-Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-21,,,,2026-12-04,stop,-16.31,-1.01,no,47.79
+Setup 5,X Stochastic reversal,WFC,closed,2026-11-23,,,,2026-12-10,stop,-2.82,-1.02,no,5.87
+Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-21,,,,2026-12-04,stop,-16.31,-1.01,no,47.83
 Setup 5,Triple MA,DIS,open,2026-11-20,121.15,112.37,,,,38.78,,,
 Setup 5,X Stochastic reversal,UNH,open,2026-11-20,338.1,315.05,,,,2.51,,,
-Setup 5,X Stochastic reversal,GS,closed,2026-11-20,,,,2026-11-25,stop_gap,-7.66,-1.13,no,5.26
+Setup 5,X Stochastic reversal,GS,closed,2026-11-20,,,,2026-11-25,stop_gap,-7.65,-1.13,no,5.26
 Setup 5,X Stochastic reversal,XOM,closed,2026-11-20,,,,2026-12-11,stop,-16.52,-1.02,no,33.01
-Setup 5,Breakout-retest,MA,open,2026-11-19,637.69,623.19,775.65,,,15.19,,,
+Setup 5,Breakout-retest,MA,open,2026-11-19,637.69,623.19,775.65,,,15.22,,,
 Setup 5,Dip after bull flag,LLY,open,2026-11-19,1370.75,1325.9,1804.16,,,1.96,,,
-Setup 5,Breakout-retest,LIN,closed,2026-11-18,,,,2026-11-20,stop,-1.67,-1.05,no,2.26
+Setup 5,Breakout-retest,LIN,closed,2026-11-18,,,,2026-11-20,stop,-1.68,-1.05,no,2.27
 Setup 5,Dip after bull flag,HD,open,2026-11-18,329.41,320.22,417.69,,,33.18,,,
 Setup 5,52-week high,PG,closed,2026-11-17,,,,2026-11-19,stop_gap,-13.74,-1.1,no,20.9
 Setup 5,X Stochastic reversal,ETH-USD,closed,2026-11-15,,,,2026-11-20,stop,-0.49,-1.01,no,0.74
 Setup 5,X Stochastic reversal,BTC-USD,closed,2026-11-14,,,,2026-11-14,stop,-0.32,-1.03,no,0.36
 Setup 5,Breakout-retest,EFA,closed,2026-11-12,,,,2026-11-16,stop,-0.52,-1.07,no,0.62
-Setup 5,Triple MA,AMZN,closed,2026-11-11,,,,2026-11-18,signal,-23.09,-0.5,no,11.55
+Setup 5,Triple MA,AMZN,closed,2026-11-11,,,,2026-11-18,signal,-23.14,-0.5,no,11.58
 Setup 5,PB tech,SNPS,closed,2026-11-10,,,,2026-11-16,stop,-29.11,-1.02,no,41.86
-Setup 5,PB tech,TXN,closed,2026-11-10,,,,2026-11-20,stop,-1.73,-1.02,no,6.91
-Setup 5,Breakout-retest,JNJ,closed,2026-11-09,,,,2026-11-19,stop_gap,-21.29,-1.16,no,55.0
+Setup 5,PB tech,TXN,closed,2026-11-10,,,,2026-11-20,stop,-1.69,-1.02,no,6.75
+Setup 5,Breakout-retest,JNJ,closed,2026-11-09,,,,2026-11-19,stop_gap,-21.29,-1.16,no,54.99
 Setup 5,Triple MA,GE,closed,2026-11-09,,,,2026-11-18,signal,-10.22,-0.16,no,30.87
 Setup 5,Triple MA,AAPL,closed,2026-11-09,,,,2026-11-20,signal,14.25,0.28,yes,35.06
-Setup 5,X Hammer tech,ADBE,closed,2026-11-09,,,,2026-11-09,stop,-2.82,-1.31,no,8.61
-Setup 5,X Stochastic reversal,XRP-USD,closed,2026-11-07,,,,2026-11-08,stop,-34.01,-1.02,no,27.11
-Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-07,,,,2026-11-10,stop,-33.99,-1.02,no,36.12
-Setup 5,Dip after bull flag,EOG,closed,2026-11-05,,,,2026-12-11,stop_gap,-4.4,-1.77,no,10.29
-Setup 5,Triple MA,DE,closed,2026-11-04,,,,2026-11-17,signal,-3.71,-0.42,no,7.78
-Setup 5,Triple MA,BRK-B,closed,2026-11-04,,,,2026-11-20,signal,7.03,0.26,yes,32.61
+Setup 5,X Hammer tech,ADBE,closed,2026-11-09,,,,2026-11-09,stop,-2.81,-1.31,no,8.6
+Setup 5,X Stochastic reversal,XRP-USD,closed,2026-11-07,,,,2026-11-08,stop,-34.01,-1.02,no,27.27
+Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-07,,,,2026-11-10,stop,-33.99,-1.02,no,36.19
+Setup 5,Dip after bull flag,EOG,closed,2026-11-05,,,,2026-12-11,stop_gap,-4.37,-1.77,no,10.22
+Setup 5,Triple MA,DE,closed,2026-11-04,,,,2026-11-17,signal,-3.72,-0.42,no,7.81
+Setup 5,Triple MA,BRK-B,closed,2026-11-04,,,,2026-11-20,signal,7.03,0.26,yes,32.62
 Setup 5,Bull flag,UPS,open,2026-11-03,107.9,105.49,130.87,,,8.85,,,
 Setup 5,Breakout-retest,COST,open,2026-11-02,989.1,972.11,1148.14,,,10.1,,,
 Setup 5,Breakout-retest,BMY,closed,2026-11-02,,,,2026-11-17,stop,-20.68,-1.03,no,46.88

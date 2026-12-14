@@ -1,13 +1,13 @@
 {
- "date": "2026-12-12",
- "markets_recorded": 370,
+ "date": "2026-12-13",
+ "markets_recorded": 371,
  "signals_today": 7,
  "bot_signals": 7,
  "shadow_signals": 0,
  "alerts": [
-  "Volume spike: DYM traded 23.1x its usual volume (+9.7%)",
-  "Volume spike: TNSR traded 10.6x its usual volume (+7.5%)",
-  "Volume spike: xyz:EWT traded 8.0x its usual volume (-1.4%)",
-  "Volume spike: io:EWY traded 6.5x its usual volume (-1.1%)"
+  "Volume spike: TNSR traded 22.7x its usual volume (-1.9%)",
+  "Volume spike: CFX traded 14.4x its usual volume (+1.2%)",
+  "Volume spike: ETC traded 10.5x its usual volume (+6.6%)",
+  "Volume spike: io:EWY traded 6.3x its usual volume (-0.6%)"
  ]
 }
