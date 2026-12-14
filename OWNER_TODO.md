@@ -38,3 +38,8 @@
 - The ViewMax account hit 0 credits while recording the escalator Short (the 3 lines needed were saved). New voice lines
   need credits again — your decision (rule: Claude spends no money). Until then: free local Kokoro voice, or wait for
   the plan's monthly credits.
+
+## 2026-12-14 — realistic faces (Zack D Films look)
+- [ ] Make a free Kaggle account (kaggle.com), verify your phone number (needed for the free graphics card), then Settings → API → "Create New Token". Tell Claude "done"; it will show a secure form for the key. Never paste the key in chat.
+- [ ] Decide: AI video for the people/story shots? It costs money (our free vidIQ credits are 4 now and 150 a month; one AI shot costs up to ~120), and it changes rule 5. Machines would stay in our own 3D either way.
+- [ ] Tell Claude whether you have a Windows PC with an NVIDIA graphics card (for the free MetaHuman option).
