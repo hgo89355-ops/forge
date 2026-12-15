@@ -386,3 +386,4 @@
   with Higgsfield + our characters (owner-approved exception to rule 5). Made 2 four-second hooks (Seedance 2.5, 480p draft,
   12 credits each, ~663 left): intros/introA_eye_slide.mp4 + introB_mid_fall.mp4; plan + reasons in videos/crush-short/INTROS.md.
   NEXT: owner picks A or B (or both for a test); finish the pick at 1080p if wanted; decide if more shots go through Higgsfield.
+- 2026-12-15 Crush intros round 2: stylised Jake/teacher/narrator refs (refs/*_style.png); intros A v2, B v2 and C (owner's heartbeat idea) drafted with sound; C finished at 1080p (intros/introC_heartbeat_FINAL.mp4). Voice is temp Kokoro. NEXT: owner picks intro + voice (own or Kokoro); then build the rest of the Short with the same stylised cast. Balance 621 cr.

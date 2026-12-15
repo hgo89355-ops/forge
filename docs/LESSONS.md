@@ -379,3 +379,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-15: Higgsfield Seedance 2.5 (omni_reference, our ref pictures as image_references, 9:16, 4 s, 480p draft, no audio)
   = 12 credits and ~1.5 min per clip; Mia came out on-model and Zack-like at once. Far closer to the target look than weeks
   of code-built faces. Realistic refs (Jake/teacher) come out semi-realistic: give each character a stylised ref first.
+- 2026-12-15 Higgsfield intros r2: stylise side characters by giving gpt_image_2_6 [Mia style ref + their photo] (1 cr each) → consistent cast; use the image JOB ids as Seedance image_references. Seedance sometimes refuses with a false "copyright" flag (both a 480p draft and a 1080p finish); refunded; plainer wording fixed the draft. Cheapest "finished" version = Topaz upscale of the approved 480p draft (3 cr vs 64 for a native 1080p re-render).
+- 2026-12-15 Sound: code SFX (intros/make_sfx.py) + clip's own generated audio as bed; "muffled" = double low-pass 600 Hz + small echo, bed needs ~+15 dB after that. ffmpeg sidechaincompress ends when the sidechain ends → apad the voice.
