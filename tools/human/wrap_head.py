@@ -309,7 +309,34 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
         wy = np.clip(((omouth[1] + oed * 1.6) - Vn[:, 1]) / (oed * 0.8), 0, 1)
         f = 1 + (widen - 1) * wz * wy * t
         Vn[:, 0] = mxo + (Vn[:, 0] - mxo) * f
-    # soften the cheeks: the eye-socket rim / cheek ridge made her look angular, like a doll. Taubin smoothing
+    # natural, not a Barbie (owner 2026-12-15): a wider, rounder chin/jaw and some soft 'baby fat' on the lower face
+    chin_w = float(os.environ.get('WRAP_CHIN', 0.35))
+    if chin_w:
+        zc = np.clip(((omouth[2] + oed * 0.25) - Vn[:, 2]) / (oed * 0.8), 0, 1); zc = zc * zc * (3 - 2 * zc)
+        wy_ = np.clip(((omouth[1] + oed * 1.5) - Vn[:, 1]) / (oed * 0.8), 0, 1)
+        Vn[:, 0] = mxo + (Vn[:, 0] - mxo) * (1 + chin_w * zc * wy_ * t)
+    fat = float(os.environ.get('WRAP_FAT', 0.003))
+    if fat:
+        Nn = vertex_normals(Vn, body_faces)
+        hc = np.array([mxo, omouth[1] + oed * 1.2, omouth[2] + oed * 0.6])
+        sel = (t > 0.5) & (Vn[:, 1] < omouth[1])
+        if (((Vn[sel] - hc) * Nn[sel]).sum(1)).mean() < 0:
+            Nn = -Nn                                                                     # make them point outward
+        de0 = np.minimum(np.linalg.norm(Vn - ecl, axis=1), np.linalg.norm(Vn - ecr, axis=1))
+        ezz = (ecl[2] + ecr[2]) / 2
+        wf = np.clip((de0 - er * 1.3) / (er * 0.8), 0, 1)                               # not on the lids
+        wf *= np.clip(((ezz - oed * 0.1) - Vn[:, 2]) / (oed * 0.9), 0, 1)                # below the eyes (slow fade)
+        wf *= np.clip((Vn[:, 2] - (omouth[2] - oed * 1.3)) / (oed * 0.4), 0, 1)          # down to under the chin
+        wf *= np.clip(((omouth[1] + oed * 1.6) - Vn[:, 1]) / (oed * 0.6), 0, 1)          # front/sides, not the back
+        wf *= 1 - np.exp(-((Vn[:, 0] - mxo) / (oed * 0.2)) ** 2) * (Vn[:, 2] > omouth[2] + oed * 0.15)   # not the nose
+        wf *= 1 - 0.7 * mfade                                                            # little on the lips
+        # smooth the weight itself (wide kNN) so the padding has no edges/lumps; smooth the normals too
+        kq = cKDTree(Vn); dd, jj = kq.query(Vn, k=40)
+        g_ = np.exp(-(dd / (oed * 0.25)) ** 2)
+        wf = (wf[jj] * g_).sum(1) / g_.sum(1)
+        Ns = (Nn[jj] * g_[..., None]).sum(1); Ns /= np.maximum(np.linalg.norm(Ns, axis=1, keepdims=True), 1e-9)
+        Vn += Ns * (fat * wf * t)[:, None]
+    # soften the face: Taubin smoothing (shrink-free) of the final positions over cheeks, jaw and chin
     # (shrink-free) of the final positions over the cheeks, keeping eyes, lips and nose as they are.
     cs = float(os.environ.get('WRAP_CHEEK_SMOOTH', 1.0))
     if cs > 0:
@@ -317,7 +344,7 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
         ez_ = (ecl[2] + ecr[2]) / 2
         wq = np.clip((de_ - er * float(os.environ.get('WRAP_CHEEK_IN', 1.15))) / (er * float(os.environ.get('WRAP_CHEEK_RAMP', 0.55))), 0, 1)
         wq *= (1 - mfade)
-        wq *= np.clip((Vb[:, 2] - (omouth[2] - oed * 0.6)) / (oed * 0.3), 0, 1) * np.clip(((ez_ + oed * 0.5) - Vb[:, 2]) / (oed * 0.3), 0, 1)
+        wq *= np.clip((Vb[:, 2] - (omouth[2] - oed * 1.4)) / (oed * 0.3), 0, 1) * np.clip(((ez_ + oed * 0.5) - Vb[:, 2]) / (oed * 0.3), 0, 1)
         wq *= np.clip(((omouth[1] + oed * 1.2) - Vb[:, 1]) / (oed * 0.4), 0, 1)
         wq *= 1 - np.exp(-((Vb[:, 0] - mxo) / (oed * 0.22)) ** 2) * (Vb[:, 2] > omouth[2] + oed * 0.25)
         wq *= t * cs
@@ -331,7 +358,7 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
                     nb.setdefault(a_, set()).add(b_); nb.setdefault(b_, set()).add(a_)
             nbl = [np.array(list(nb.get(i, {i}))) for i in idx]
             lw = wq[idx][:, None]
-            for it in range(int(os.environ.get('WRAP_CHEEK_IT', 24))):
+            for it in range(int(os.environ.get('WRAP_CHEEK_IT', 40))):
                 for fac in (0.5, -0.53):
                     avg = np.array([Vn[j].mean(0) for j in nbl])
                     Vn[idx] = Vn[idx] + (avg - Vn[idx]) * fac * lw
