@@ -101,3 +101,23 @@ what frame 0 shows, length, how it ends. Then write OUR hook — better, never c
 | Heist | 47.1% | — | opened on an empty window + a date |
 | IQ | 32.2% | first 7 s | off-niche + static frame 0 |
 | Burglar key | 16.7% | — | dark, unclear frame 0 |
+
+## Lessons from 3 owner-picked videos (2026-12-15)
+Sources: "How I FINALLY got out of Shorts Jail" (Creator Rant, youtu.be/DnMYPL927i8), "I Copied A YouTube Channel That Makes
+$100k/Mo" (Daniel Bitton, youtu.be/Td9z9Y5oyIU — copied Zack D Films' format, ~500k subs in 5 months), "I Tried Copying A YouTube
+Channel For 30 Days" (Luc Boulch, youtu.be/Wpy0bqFwBjQ).
+- **3 "jails"**: under 1k views = failed the 3-second test (no hook). 1k–10k = no emotion (viewers share REACTIONS, not information).
+  10k–100k = wrong FORMAT (presentation), fix by studying outlier formats, not just outlier ideas.
+- **Triple hook**: visual (frame 0 is already odd/curious) + spoken line + on-screen text caption that adds to the story
+  (subtitles don't count). One very strong hook can carry it alone; "a real person inside a 3D scene stops the scroll".
+- **Pick the reaction BEFORE writing** (LOL / WOW / WTF / AW / "so true"). Cut every line and every second that doesn't build to it
+  (no walking back in, no setup). Never pad for retention; a 15 s version beats a 40 s one on the same topic.
+- **Proven ideas beat new ideas**: Bitton's 2 original ideas (how Bluetooth / the internet work) flopped; the 3rd was an idea that had
+  already gone viral elsewhere (how muscles grow), done in their style → 10M views. Luc's team did the opposite late on (original ideas,
+  same niche) once 1:1 copies stalled. Our rule: outlier idea + our own angle/character. (Their extra edge was being "controversial"
+  — we skip that.)
+- **Patience**: big hits sat flat for 13–20 days before exploding. Don't judge a Short on day 1–3; one video is never enough volume.
+- **Momentum**: once one Short breaks out, older ones follow. Flat retention graph + high average view duration = views.
+- **Don't put "subscribe" bait early**: it caused a big drop at second 4. If used at all, make it a joke, late.
+- Shorts pay ~$0.11–0.15 per 1,000 views (Bitton). Same file can go to TikTok.
+- NOT for us: Luc's method re-used another channel's footage with captions erased (copying someone's video) — never do that.
