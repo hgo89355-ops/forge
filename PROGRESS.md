@@ -382,3 +382,7 @@
   laugh teeth, bigger laugh. Owner asked for new channel name + description ideas (8 made-up names offered; waiting on a shortlist).
 - 2026-12-15 v45: wider face (WRAP_WIDEN 1.18), softer cheeks (the "goggle" rim came from leaving too big a zone round the
   eyes unprojected: eye_keep 1.7 → 1.3; plus Taubin cheek smoothing), cleaner white teeth in a tight row. Sent to owner.
+- 2026-12-15 (night): Owner paused the face-wrap work (still "too thick", lines on cheeks) and asked for the perfect intro, made
+  with Higgsfield + our characters (owner-approved exception to rule 5). Made 2 four-second hooks (Seedance 2.5, 480p draft,
+  12 credits each, ~663 left): intros/introA_eye_slide.mp4 + introB_mid_fall.mp4; plan + reasons in videos/crush-short/INTROS.md.
+  NEXT: owner picks A or B (or both for a test); finish the pick at 1080p if wanted; decide if more shots go through Higgsfield.

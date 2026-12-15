@@ -376,3 +376,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   grey "clay" render (CLAY=1) to tell geometry problems from texture problems. The close "face" camera exaggerates width.
 - 2026-12-15: the doll-like "goggle" rim round Mia's eyes was geometry: the unprojected zone round each eye (eye_keep·er)
   was too big (1.7). 1.3 fixed most of it; smoothing offsets/positions could not. Check with a CLAY=1 render first.
+- 2026-12-15: Higgsfield Seedance 2.5 (omni_reference, our ref pictures as image_references, 9:16, 4 s, 480p draft, no audio)
+  = 12 credits and ~1.5 min per clip; Mia came out on-model and Zack-like at once. Far closer to the target look than weeks
+  of code-built faces. Realistic refs (Jake/teacher) come out semi-realistic: give each character a stylised ref first.
