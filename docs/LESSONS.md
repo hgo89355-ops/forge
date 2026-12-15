@@ -364,3 +364,10 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   `yt-dlp --skip-download --write-auto-subs --sub-langs en` gives the auto-transcript (.vtt) in seconds (no bot check for subs).
   The local watch-video skill can't (no yt-dlp, youtube.com blocked); free transcript websites are blocked too; Fiber transcript = paid (no).
   Video details: YouTube account "reverse-engineer-everything" hit its daily quota; the second account (youtube_chang-gerbe) worked.
+- 2026-12-15: Head wrap (tools/human/wrap_head.py) — what fixed the "staring eyes + torn mouth" (owner): a cartoon head has its eyes
+  wider apart and its nose/mouth at other heights than ours, so FIRST move our eyes/nose/mouth regions onto the scan's landmarks
+  (move_features; eyes also grow to fit its sockets, ~1.35×), THEN project skin. Keep our own lips (scan lips are red = not "skin",
+  projecting onto skin tore them apart) and our own eye sockets (≤1.7× eye radius). Relaxed upper lids at rest (REST_LID 0.3 of the
+  closure shape folded into every key) = no stare. Colour copy: skip the scan's eye whites/irises, lids and chin (its wrinkle lines);
+  where the bake missed use the scan's median skin colour (LINEARISED — image buffers are sRGB; using them raw gave pale "goggles").
+  Mesh-neighbour smoothing of offsets near the chin pulled a lump out under the jaw — use wide kNN smoothing of resolved offsets instead.

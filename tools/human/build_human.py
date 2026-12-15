@@ -520,6 +520,19 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
                 db = np.array([d[0], -d[2], d[1]]) * SCALE * s_head[int(i)]
                 co[j] += db
         sk.data.foreach_set('co', co.ravel())
+    # relaxed upper lids at rest (Zack-style faces never stare): fold a bit of the lid-closure shape into every key
+    rest_lid = float(os.environ.get('REST_LID', P.get('rest_lid', 0.3 if WX else 0.0)))
+    if rest_lid:
+        kb_ = body.data.shape_keys.key_blocks
+        n_ = len(kb_['Basis'].data)
+        base_ = np.empty(n_ * 3); kb_['Basis'].data.foreach_get('co', base_)
+        add_ = np.zeros(n_ * 3)
+        for side in ('left', 'right'):
+            c_ = np.empty(n_ * 3); kb_[f'eye-{side}-closure'].data.foreach_get('co', c_)
+            add_ += (c_ - base_) * rest_lid
+        for kb in kb_:
+            c_ = np.empty(n_ * 3); kb.data.foreach_get('co', c_); kb.data.foreach_set('co', c_ + add_)
+        body.data.update()
     maps = None
     if P.get('detail', True) and not WX:
         import face_maps as FM
@@ -556,13 +569,25 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
         for o, nidx in bremap.items():
             wv[nidx] = float(np.clip((wrapw[o] - 0.2) / 0.6, 0, 1))
         body.data.attributes.new('wrapw', 'FLOAT', 'POINT').data.foreach_set('value', wv)
+        ev = np.ones(len(used_), np.float32)
+        for o, nidx in bremap.items():
+            ev[nidx] = float(WX['eyefade'][o])
+        body.data.attributes.new('wrape', 'FLOAT', 'POINT').data.foreach_set('value', ev)
         nt_ = body.data.materials[0].node_tree; bs_ = nt_.nodes['Principled BSDF']
         src_ = bs_.inputs['Base Color'].links[0].from_socket
         ti_ = nt_.nodes.new('ShaderNodeTexImage'); ti_.image = scimg; ti_.location = (-200, 1100)
         aw_ = nt_.nodes.new('ShaderNodeAttribute'); aw_.attribute_name = 'wrapw'; aw_.location = (-200, 1300)
         mw_ = nt_.nodes.new('ShaderNodeMix'); mw_.data_type = 'RGBA'; mw_.location = (300, 1100)
+        # scan colour where the bake hit (alpha) and away from the lids (wrape); the scan's average skin elsewhere;
+        # our own procedural skin only where wrapw fades (lips/mouth zone, neck)
+        ae_ = nt_.nodes.new('ShaderNodeAttribute'); ae_.attribute_name = 'wrape'; ae_.location = (-200, 1500)
+        ma_ = nt_.nodes.new('ShaderNodeMath'); ma_.operation = 'MULTIPLY'; ma_.location = (100, 1500)
+        nt_.links.new(ae_.outputs['Fac'], ma_.inputs[0]); nt_.links.new(ti_.outputs['Alpha'], ma_.inputs[1])
+        mf_ = nt_.nodes.new('ShaderNodeMix'); mf_.data_type = 'RGBA'; mf_.location = (100, 1100)
+        mf_.inputs['A'].default_value = WX.get('skin_rgb', (0.8, 0.6, 0.5, 1))
+        nt_.links.new(ma_.outputs[0], mf_.inputs['Factor']); nt_.links.new(ti_.outputs['Color'], mf_.inputs['B'])
         nt_.links.new(aw_.outputs['Fac'], mw_.inputs['Factor']); nt_.links.new(src_, mw_.inputs['A'])
-        nt_.links.new(ti_.outputs['Color'], mw_.inputs['B']); nt_.links.new(mw_.outputs['Result'], bs_.inputs['Base Color'])
+        nt_.links.new(mf_.outputs['Result'], mw_.inputs['B']); nt_.links.new(mw_.outputs['Result'], bs_.inputs['Base Color'])
         WH.make_hair_piece(name + '_scanhair', WX)
     sub = body.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
 
@@ -1182,6 +1207,7 @@ if __name__ == '__main__':
     ap.add_argument('--expr', default='neutral')
     ap.add_argument('--pose', default='arms_down')
     ap.add_argument("--detail", type=int, default=1)
+    ap.add_argument('--shots', default='', help='several renders from one build, e.g. face:neutral,side:neutral,face:laugh')
     a = ap.parse_args(argv)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     w, h = map(int, a.res.split('x'))
@@ -1189,29 +1215,41 @@ if __name__ == '__main__':
     if os.environ.get('NODENOISE'):
         bpy.context.scene.cycles.use_denoising = False
     root, info = build_person(a.preset)
-    set_expression(root, a.expr)
-    if a.pose != 'none':
-        pose_preset(root, a.pose)
-    eye_mid = (info['eye_l'] + info['eye_r']) / 2
-    tgt = eye_mid + np.array([0, 0, -0.03])
-    if a.shot == 'portrait':
-        camera(tuple(tgt + np.array([0.12, -0.75, 0.02])), tuple(tgt), lens=70, fstop=2.8)
-    elif a.shot == 'face':
-        camera(tuple(tgt + np.array([0.10, -0.80, 0.0])), tuple(tgt + np.array([0, 0, -0.03])), lens=110, fstop=11)
-    elif a.shot == 'side':
-        camera(tuple(tgt + np.array([0.80, 0.0, 0.0])), tuple(tgt), lens=85, fstop=11)
-    elif a.shot == 'tq':
-        camera(tuple(tgt + np.array([0.45, -0.62, 0.03])), tuple(tgt + np.array([0.0, 0.03, 0])), lens=70, fstop=2.8)
-    elif a.shot == 'eyes':
-        el = info['eye_l'] if info['eye_l'][0] < info['eye_r'][0] else info['eye_r']
-        er = info['eye_radius']
-        foc = el + np.array([0.0, -er, 0.004])
-        off = np.array([0.01, -0.14, 0.01])
-        camera(tuple(foc + off), tuple(foc), lens=100, fstop=5.6, focus=float(np.linalg.norm(off)))
+    def shoot(shot, expr, out):
+        set_expression(root, expr)
+        a.shot = shot
+        if a.pose != 'none':
+            pose_preset(root, a.pose)
+        eye_mid = (info['eye_l'] + info['eye_r']) / 2
+        tgt = eye_mid + np.array([0, 0, -0.03])
+        if a.shot == 'portrait':
+            camera(tuple(tgt + np.array([0.12, -0.75, 0.02])), tuple(tgt), lens=70, fstop=2.8)
+        elif a.shot == 'face':
+            camera(tuple(tgt + np.array([0.10, -0.80, 0.0])), tuple(tgt + np.array([0, 0, -0.03])), lens=110, fstop=11)
+        elif a.shot == 'side':
+            camera(tuple(tgt + np.array([0.80, 0.0, 0.0])), tuple(tgt), lens=85, fstop=11)
+        elif a.shot == 'tq':
+            camera(tuple(tgt + np.array([0.45, -0.62, 0.03])), tuple(tgt + np.array([0.0, 0.03, 0])), lens=70, fstop=2.8)
+        elif a.shot == 'eyes':
+            el = info['eye_l'] if info['eye_l'][0] < info['eye_r'][0] else info['eye_r']
+            er = info['eye_radius']
+            foc = el + np.array([0.0, -er, 0.004])
+            off = np.array([0.01, -0.14, 0.01])
+            camera(tuple(foc + off), tuple(foc), lens=100, fstop=5.6, focus=float(np.linalg.norm(off)))
+        else:
+            camera(tuple(tgt + np.array([1.6, -2.6, -0.5])), tuple(tgt + np.array([0, 0, -0.7])), lens=35)
+        blue_backdrop(tgt)
+        studio_lights(tgt)
+        bpy.context.scene.render.filepath = out
+        bpy.ops.render.render(write_still=True)
+        print('WROTE', out)
+    if a.shots:
+        base, ext = os.path.splitext(a.out)
+        for k, sp in enumerate(a.shots.split(',')):
+            sh, ex = sp.split(':')
+            for ob in [o for o in bpy.data.objects if o.type in ('CAMERA', 'LIGHT') or o.name.startswith('backdrop')]:
+                bpy.data.objects.remove(ob)
+            shoot(sh, ex, f'{base}_{k}_{sh}_{ex}{ext}')
     else:
-        camera(tuple(tgt + np.array([1.6, -2.6, -0.5])), tuple(tgt + np.array([0, 0, -0.7])), lens=35)
-    blue_backdrop(tgt)
-    studio_lights(tgt)
-    bpy.context.scene.render.filepath = a.out
-    bpy.ops.render.render(write_still=True)
-    print('WROTE', a.out)
+        shoot(a.shot, a.expr, a.out)
+

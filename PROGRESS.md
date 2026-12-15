@@ -372,3 +372,6 @@
   characters only move pose→pose, nothing "alive" in between (no breathing, weight shift, eye darts, overlap) and the cameras move LINEAR →
   that's the robotic feel. NEXT (waiting for owner's OK): (1) mouth/chin fix on Mia's head, (2) a slightly more Zack look done in code (free),
   (3) a "never robotic" motion layer + a short test clip, (4) then 3D heads for the others (~12.5 Higgsfield credits each) + 9 h Kaggle render.
+- 2026-12-15 (night): Mia eyes + mouth fixed per owner (refs/3d/mia_wrap_test_v20.jpg): features moved to the cartoon's positions
+  before wrapping, our own lips + sockets kept, relaxed lids, clean colours. Test renders: build_human.py --shots face:neutral,side:neutral,face:laugh
+  (one build, several shots, ~1 min at 400x600/16 samples). Waiting on owner's verdict, then motion layer.
