@@ -1,6 +1,8 @@
 # Progress
 
 ## Now
+- **2026-12-15: airplane long final delivered to the owner** (2:08, chapters aligned to scenes). Thumbnail: later (vidIQ has 4 credits,
+  a thumbnail costs 22; refill Dec 30). Owner to decide the title wording ("crashed" vs "failed").
 - **2026-12-12 (later): Crush Short v3 = real Zack-style 3D (Blender, free).** Own human builder tools/human/build_human.py
   (MakeHuman CC0 body data + our own hair, eyes, teeth, clothes, rig, expressions), classroom scene videos/crush-short/v3/scene.py
   (10 shots, ~1 s cuts), captions (make_captions.py), code-made music bed with a sad 'womp' at the twist (music.py), assemble.sh.
