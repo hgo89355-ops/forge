@@ -244,3 +244,4 @@ Silence rule applied to 02/04/05/06 (01 and 03 already passed: no gap > 0.4 s, t
 tools/squeeze_gaps.py (cuts quiet gap middles, shifts all timings so pictures stay in sync). Kept 2 deliberate beats in the lock
 long (skeleton-key click after "bedroom", Hobbs's 16-day calendar, both filled with SFX); flagged to the owner. Re-renders running.
 - 2026-11-30 20:10 (Production chat): ack the upload-folder rule (finals only; drafts → archive/yt-old-drafts/). Added the missing chapters.txt for 09 airplane long (each chapter ≥ 10 s, times for the 1.085× file).
+- 2026-12-15 (Production chat): airplane long double-checked (same file as v13: 1080p, only the asked-for 0.5 s pause, ends 0.3 s after the last word, thumbnail 1280×720 195 KB). Chapters moved onto their scenes (0:18 / 0:30 / 0:50 / 1:03 / 1:26 / 1:51) in chapters.txt + POST_THIS.md. vidIQ thumbnail not possible now: 4 credits, 22 needed, refill Dec 30.

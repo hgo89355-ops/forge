@@ -10,12 +10,12 @@ A 400-ton jet flies on nothing but air. For 1,000 years, everyone who tried it c
 
 Chapters:
 0:00 Otto Tries to Fly
-0:17 Three Plans That Failed
-0:29 The Glider Man
-0:49 The $50,000 Splash
-1:02 Two Bike Mechanics
-1:25 How a Wing Really Works
-1:50 The Stall Pilots Train For
+0:18 Three Plans That Failed
+0:30 The Glider Man
+0:50 The $50,000 Splash
+1:03 Two Bike Mechanics
+1:26 How a Wing Really Works
+1:51 The Stall Pilots Train For
 
 How everyday machines really work, shown from the inside.
 #engineering #howitworks #history
