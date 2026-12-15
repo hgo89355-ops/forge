@@ -124,3 +124,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-13: Crush Short v3 (realistic Blender 3D, Zack-style) finished → yt videos/15 - crush short/crush_v3_zack.mp4, waiting for owner ✓ (not scheduled).
 - 2026-12-13: Owner confirmed: channel stays centred on HOW THINGS WORK (broadened beyond hidden machines). Name still to pick.
 - 2026-12-15 Crush Short: intro picked by Claude = C "heartbeat" (owner's idea), finished at 1080p; awaiting owner ✓.
+- 2026-12-15 Rebrand drafts ready (name HABART, 3 profile pics, 2 banners) — waiting for owner's pick before anything is changed on YouTube.

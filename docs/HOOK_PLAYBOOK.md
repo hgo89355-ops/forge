@@ -121,3 +121,13 @@ Channel For 30 Days" (Luc Boulch, youtu.be/Wpy0bqFwBjQ).
 - **Don't put "subscribe" bait early**: it caused a big drop at second 4. If used at all, make it a joke, late.
 - Shorts pay ~$0.11–0.15 per 1,000 views (Bitton). Same file can go to TikTok.
 - NOT for us: Luc's method re-used another channel's footage with captions erased (copying someone's video) — never do that.
+
+## 12. Our edge instead of controversy (owner asked 2026-12-15: "if we won't be controversial, what else?")
+No politics, no drama, no fake outrage. These pull comments and shares just as hard and stay college-application safe:
+1. **Myth-bust / "you've been wrong"** — "You've been using X wrong" / "Everyone believes X. It's false." Viewers argue in the comments (good debate, no politics).
+2. **Stakes / danger** — "What happens if you…", "Why this tiny part stops a plane crashing". Fear + curiosity.
+3. **Hidden genius** — "The 1 cent part that makes your X work". Engineering wow; the core of the brand.
+4. **"Would you notice?" challenges** — the viewer tests themselves (e.g. "Pause: which gear turns faster?"). Drives rewatches + comments with answers.
+5. **"So true" relatability** — everyday moments (crush, alarm clock, phone at 1%) explained with real science. Shares to friends.
+6. **A character with personality** — Mia (curious, sharp) + Rick (overconfident, deadpan). People come back for characters, not topics.
+Rule of thumb: every Short uses at least 2 of these. Engineering stays the backbone (good for the owner's college application); the topics are what anyone cares about.
