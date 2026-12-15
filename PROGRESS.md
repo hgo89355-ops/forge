@@ -378,3 +378,5 @@
 - 2026-12-15 (late): Mia saved as the recurring female character (docs/CHARACTER.md bottom). Wider face built in. Smile/laugh
   now from the CC0 muscle units (homemade 'grin' made cheek lumps). v39 sent. Open: cheek "mask edge" line, small/gappy
   laugh teeth, bigger laugh. Owner asked for new channel name + description ideas (8 made-up names offered; waiting on a shortlist).
+- 2026-12-15 v45: wider face (WRAP_WIDEN 1.18), softer cheeks (the "goggle" rim came from leaving too big a zone round the
+  eyes unprojected: eye_keep 1.7 → 1.3; plus Taubin cheek smoothing), cleaner white teeth in a tight row. Sent to owner.

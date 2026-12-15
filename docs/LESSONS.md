@@ -374,3 +374,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-15: On the wrapped head, the CC0 muscle units (mouth-corner-puller, mouth-upward-retraction) make far more natural
   smiles than a hand-built displacement field (blobs → folds; broad fields → the whole face moves, no visible smile). Use a
   grey "clay" render (CLAY=1) to tell geometry problems from texture problems. The close "face" camera exaggerates width.
+- 2026-12-15: the doll-like "goggle" rim round Mia's eyes was geometry: the unprojected zone round each eye (eye_keep·er)
+  was too big (1.7). 1.3 fixed most of it; smoothing offsets/positions could not. Check with a CLAY=1 render first.

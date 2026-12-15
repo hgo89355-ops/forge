@@ -627,7 +627,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
         lmat.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.45 if P['gender'] < 0.5 else 0.3
         lo.data.materials.append(lmat)
     # teeth: a row of rounded teeth along each helper arc (the helper itself is a crude slab)
-    tmat = simple_mat(name + '_teethmat', (0.66, 0.62, 0.52), 0.3, sss=0.3)
+    tmat = simple_mat(name + '_teethmat', (0.86, 0.84, 0.78), 0.25, sss=0.15)   # clean white (cartoon teeth)
     lower_teeth = []
     for gname, down in (('helper-upper-teeth', 1), ('helper-lower-teeth', -1)):
         _, tp = group_center(Vb, groups, gname)
@@ -636,16 +636,16 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
         xs = np.linspace(x.min() * 0.92, x.max() * 0.92, 10)
         for k, xx in enumerate(xs):
             front = 1 - abs(k - 4.5) / 4.5
-            w = (xs[1] - xs[0]) * 0.9
+            w = (xs[1] - xs[0]) * 1.04                  # touching: a neat row, no dark gaps
             hh = (0.0105 if down > 0 else 0.0085) * big_head * (0.75 + 0.25 * front)
             hh *= 0.93 + 0.12 * rng.random()
-            loc = (xx, np.polyval(cy, xx) + 0.0012, np.polyval(cz, xx) - down * hh * 0.1)
+            loc = (xx, np.polyval(cy, xx) + 0.0002, np.polyval(cz, xx) - down * hh * 0.1 - (0.0018 if down > 0 else 0))
             bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
             tooth = bpy.context.active_object; tooth.name = f'{name}_tooth_{gname[7]}{k}'
             tooth.scale = (w, w * 0.7, hh)
             slope = 2 * cy[0] * xx + cy[1]
             tooth.rotation_euler = (0, 0, math.atan(slope))
-            bv = tooth.modifiers.new('bev', 'BEVEL'); bv.width = w * 0.3; bv.segments = 4
+            bv = tooth.modifiers.new('bev', 'BEVEL'); bv.width = w * 0.2; bv.segments = 4
             tooth.modifiers.new('sub', 'SUBSURF').levels = 2
             tooth.data.materials.append(tmat)
             bpy.ops.object.shade_smooth()

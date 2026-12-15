@@ -167,7 +167,7 @@ def tri_object(name, ob, G2, T, mask, tri_uv):
     return o
 
 
-def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, icp=6, mouth_rx=0.62, mouth_rz=0.36, eye_scale_max=float(os.environ.get('WRAP_EYE_MAX', 1.3)), eye_keep=1.7, widen=1.1):
+def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, icp=6, mouth_rx=0.62, mouth_rz=0.36, eye_scale_max=float(os.environ.get('WRAP_EYE_MAX', 1.3)), eye_keep=1.3, widen=1.18):
     """returns (new Vb, per-vertex colour weight (0..1: how much of the scan's colour to use), info dict)."""
     ob, G, T, C = load_scan(glb)
     lm = landmarks(G, C, iris)
@@ -186,6 +186,7 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
     uvd = ob.data.uv_layers.active.data
     tri_uv = np.array([[uvd[l].uv[:] for l in lt.loops] for lt in ob.data.loop_triangles])
     # ours
+    eye_keep = float(os.environ.get('WRAP_EYE_KEEP', eye_keep))
     ecl, Pl = _group(Vb, groups, 'helper-l-eye'); ecr, Pr = _group(Vb, groups, 'helper-r-eye')
     er = np.linalg.norm(Pl - ecl, axis=1).mean()
     ofront = (ecl + ecr) / 2 - np.array([0, er, 0])
@@ -271,7 +272,9 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
     if ring.any():
         dd, jj = kd.query(Vb[ri[ring]], k=28)
         w = np.exp(-(dd / (oed * 0.16)) ** 2)
-        rd[ring] = (rd[jj] * w[..., None]).sum(1) / w.sum(1)[:, None]
+        sm = (rd[jj] * w[..., None]).sum(1) / w.sum(1)[:, None]
+        bl = np.clip((er * (eye_keep + 1.2) - dE[ring]) / (er * 1.0), 0, 1)[:, None]   # fade out: a hard edge made a 'goggle' rim
+        rd[ring] = rd[ring] * (1 - bl) + sm * bl
     chin = (me_[ri] < 3.2) & (Vb[ri, 2] < omouth[2])
     if chin.any():
         dd, jj = kd.query(Vb[ri[chin]], k=28)
@@ -302,10 +305,37 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
     widen = float(os.environ.get('WRAP_WIDEN', widen))
     if widen != 1.0:
         ez_ = (ecl[2] + ecr[2]) / 2
-        wz = np.clip((ez_ + oed * 0.2 - Vn[:, 2]) / (oed * 0.5), 0, 1) * np.clip((Vn[:, 2] - (omouth[2] - oed * 1.6)) / (oed * 0.4), 0, 1)
+        wz = np.clip((ez_ + oed * 0.35 - Vn[:, 2]) / (oed * 0.8), 0, 1) * np.clip((Vn[:, 2] - (omouth[2] - oed * 1.6)) / (oed * 0.4), 0, 1)
         wy = np.clip(((omouth[1] + oed * 1.6) - Vn[:, 1]) / (oed * 0.8), 0, 1)
         f = 1 + (widen - 1) * wz * wy * t
         Vn[:, 0] = mxo + (Vn[:, 0] - mxo) * f
+    # soften the cheeks: the eye-socket rim / cheek ridge made her look angular, like a doll. Taubin smoothing
+    # (shrink-free) of the final positions over the cheeks, keeping eyes, lips and nose as they are.
+    cs = float(os.environ.get('WRAP_CHEEK_SMOOTH', 1.0))
+    if cs > 0:
+        de_ = np.minimum(np.linalg.norm(Vn - ecl, axis=1), np.linalg.norm(Vn - ecr, axis=1))
+        ez_ = (ecl[2] + ecr[2]) / 2
+        wq = np.clip((de_ - er * float(os.environ.get('WRAP_CHEEK_IN', 1.15))) / (er * float(os.environ.get('WRAP_CHEEK_RAMP', 0.55))), 0, 1)
+        wq *= (1 - mfade)
+        wq *= np.clip((Vb[:, 2] - (omouth[2] - oed * 0.6)) / (oed * 0.3), 0, 1) * np.clip(((ez_ + oed * 0.5) - Vb[:, 2]) / (oed * 0.3), 0, 1)
+        wq *= np.clip(((omouth[1] + oed * 1.2) - Vb[:, 1]) / (oed * 0.4), 0, 1)
+        wq *= 1 - np.exp(-((Vb[:, 0] - mxo) / (oed * 0.22)) ** 2) * (Vb[:, 2] > omouth[2] + oed * 0.25)
+        wq *= t * cs
+        idx = np.where(wq > 0.01)[0]
+        if len(idx):
+            nb = {}
+            for f in body_faces:
+                q = list(f[0])
+                for k in range(len(q)):
+                    a_, b_ = q[k], q[(k + 1) % len(q)]
+                    nb.setdefault(a_, set()).add(b_); nb.setdefault(b_, set()).add(a_)
+            nbl = [np.array(list(nb.get(i, {i}))) for i in idx]
+            lw = wq[idx][:, None]
+            for it in range(int(os.environ.get('WRAP_CHEEK_IT', 24))):
+                for fac in (0.5, -0.53):
+                    avg = np.array([Vn[j].mean(0) for j in nbl])
+                    Vn[idx] = Vn[idx] + (avg - Vn[idx]) * fac * lw
+            print('wrap: cheek smoothing on', len(idx), 'verts')
     print('wrap: resolved', len(ri), 'of', int((t[bidx] > 0).sum()), 'head verts; hair tris', int(hair_t.sum()))
     ob.hide_render = True; ob.hide_set(True)
     src = tri_object('scan_bake_src', ob, G2, T, bake_t, tri_uv)
