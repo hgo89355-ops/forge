@@ -321,7 +321,7 @@ def hair_mat(name, melanin=0.85, red=0.15, rough=0.45):
     h.inputs['Melanin Redness'].default_value = red
     h.inputs['Roughness'].default_value = rough
     h.inputs['Random Roughness'].default_value = 0.3
-    h.inputs['Random Color'].default_value = 0.15
+    h.inputs['Random Color'].default_value = 0.25
     nt.links.new(h.outputs['BSDF'], out.inputs['Surface'])
     return m
 
@@ -417,10 +417,10 @@ def set_expression(root, expr, frame=None, amount=1.0):
 # ---------- presets ----------
 PRESETS = {
     'teen_boy':  dict(gender=1.0, years=15, muscle=0.5, weight=0.45, tone=(0.90, 0.62, 0.47), hair='short_messy',
-                      hair_mel=0.9, iris=(0.20, 0.12, 0.05), shirt=(0.10, 0.26, 0.16)),
+                      hair_mel=0.8, hair_red=0.22, iris=(0.20, 0.12, 0.05), shirt=(0.10, 0.26, 0.16)),
     'teen_girl': dict(gender=0.0, years=15, muscle=0.5, weight=0.45, tone=(0.89, 0.61, 0.48), hair='ponytail',
-                      hair_mel=0.86, hair_red=0.18, iris=(0.10, 0.30, 0.62), shirt=(0.85, 0.80, 0.72),
-                      face={'head/head-oval': 0.6, 'mouth/mouth-upperlip-volume-incr': 0.7, 'chin/chin-width-decr': 0.5}),
+                      hair_mel=0.72, hair_red=0.28, iris=(0.10, 0.30, 0.62), shirt=(0.85, 0.80, 0.72),
+                      face={'head/head-oval': 0.4, 'mouth/mouth-upperlip-volume-incr': 0.4, 'chin/chin-width-decr': 0.3}),
     'teacher':   dict(gender=1.0, years=48, muscle=0.5, weight=0.7, tone=(0.86, 0.56, 0.42), hair='balding', long_sleeves=True,
                       pants=(0.25, 0.22, 0.18), shoes=(0.12, 0.08, 0.05),
                       hair_mel=0.5, hair_red=0.03, iris=(0.14, 0.32, 0.60), shirt=(0.62, 0.66, 0.70)),
@@ -434,19 +434,32 @@ PRESETS = {
 }
 
 
-def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), name=None, hair_scale=1.0):
+def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), name=None, hair_scale=1.0):
     P = PRESETS[preset]; rng = np.random.default_rng(seed)
     name = name or preset
     V, VT, F = load_obj()
     macro(V, P['gender'], P['years'], P['muscle'], P['weight'])
-    face = {'eyes/l-eye-scale-incr': 0.6, 'eyes/r-eye-scale-incr': 0.6,
-            'eyes/l-eye-height2-incr': 0.5, 'eyes/r-eye-height2-incr': 0.5,
-            'nose/nose-scale-vert-incr': 0.35, 'nose/nose-scale-depth-incr': 0.35, 'nose/nose-volume-incr': 0.25,
-            'cheek/l-cheek-bones-incr': 0.4, 'cheek/r-cheek-bones-incr': 0.4,
-            'mouth/mouth-upperlip-volume-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.5}
+    # no 'mouse' look (owner 2026-12-15): the old big eyes + forward nose/upper lip + small chin read as a snout.
+    # Now: normal-size eyes a bit closer, mouth and nose pulled back, short upper lip, a real chin, slimmer cheeks.
+    face = {'eyes/l-eye-scale-incr': 0.35, 'eyes/r-eye-scale-incr': 0.35,
+            'eyes/l-eye-trans-in': 0.35, 'eyes/r-eye-trans-in': 0.35,
+            'eyes/l-eye-height2-incr': 0.3, 'eyes/r-eye-height2-incr': 0.3,
+            'nose/nose-trans-backward': 0.2,
+            'mouth/mouth-scale-depth-decr': 0.6, 'mouth/mouth-trans-backward': 0.4, 'mouth/mouth-trans-up': 0.5,
+            'mouth/mouth-upperlip-height-decr': 0.5, 'mouth/mouth-scale-horiz-incr': 0.2,
+            'chin/chin-prominent-incr': 0.7, 'chin/chin-height-incr': 0.2,
+            'forehead/forehead-trans-forward': 0.4,
+            'head/head-fat-decr': 0.4, 'head/head-scale-horiz-decr': 0.15,
+            'cheek/l-cheek-volume-decr': 0.4, 'cheek/r-cheek-volume-decr': 0.4,
+            'cheek/l-cheek-bones-incr': 0.3, 'cheek/r-cheek-bones-incr': 0.3,
+            'mouth/mouth-upperlip-volume-incr': 0.2, 'mouth/mouth-lowerlip-volume-incr': 0.4}
     if P['gender'] < 0.5:      # teens in loose tops: no anatomy showing through the cloth
         face.update({'breast/nipple-point-decr': 1.0, 'breast/nipple-size-decr': 1.0, 'breast/breast-point-decr': 0.6})
     face.update(P.get('face', {}))
+    if os.environ.get('FACE_TRY'):          # quick experiments: FACE_TRY='{"chin/chin-prominent-incr": 0.5}'
+        import json as _j
+        face.update(_j.loads(os.environ['FACE_TRY']))
+    big_head = float(os.environ.get('BIG_HEAD', big_head))
     for tp, tw in face.items():
         apply(V, tp, tw)
     Vb = to_blender(V)
@@ -467,7 +480,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         er = np.linalg.norm(epts - ec, axis=1).mean()
         d = np.linalg.norm(Vb - ec, axis=1)
         w_ = np.clip(1 - (d - er * 1.2) / (er * 1.6), 0, 1); w_ = w_ * w_ * (3 - 2 * w_)
-        f_ = 1 + (P.get('eye_grow', 1.06) - 1) * w_
+        f_ = 1 + (float(os.environ.get('EYE_GROW', P.get('eye_grow', 1.0))) - 1) * w_
         Vb = ec + (Vb - ec) * f_[:, None]
         s_head = s_head * f_
 
@@ -554,7 +567,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         lmat.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.45 if P['gender'] < 0.5 else 0.3
         lo.data.materials.append(lmat)
     # teeth: a row of rounded teeth along each helper arc (the helper itself is a crude slab)
-    tmat = simple_mat(name + '_teethmat', (0.80, 0.76, 0.66), 0.25, sss=0.15)
+    tmat = simple_mat(name + '_teethmat', (0.66, 0.62, 0.52), 0.3, sss=0.3)
     for gname, down in (('helper-upper-teeth', 1), ('helper-lower-teeth', -1)):
         _, tp = group_center(Vb, groups, gname)
         x = tp[:, 0]
@@ -562,16 +575,17 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         xs = np.linspace(x.min() * 0.92, x.max() * 0.92, 10)
         for k, xx in enumerate(xs):
             front = 1 - abs(k - 4.5) / 4.5
-            w = (xs[1] - xs[0]) * 0.97
+            w = (xs[1] - xs[0]) * 0.9
             hh = (0.0105 if down > 0 else 0.0085) * big_head * (0.75 + 0.25 * front)
-            loc = (xx, np.polyval(cy, xx) - 0.0005, np.polyval(cz, xx) - down * hh * 0.1)
+            hh *= 0.93 + 0.12 * rng.random()
+            loc = (xx, np.polyval(cy, xx) + 0.0012, np.polyval(cz, xx) - down * hh * 0.1)
             bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
             tooth = bpy.context.active_object; tooth.name = f'{name}_tooth_{gname[7]}{k}'
             tooth.scale = (w, w * 0.7, hh)
             slope = 2 * cy[0] * xx + cy[1]
             tooth.rotation_euler = (0, 0, math.atan(slope))
-            bv = tooth.modifiers.new('bev', 'BEVEL'); bv.width = w * 0.18; bv.segments = 3
-            tooth.modifiers.new('sub', 'SUBSURF').levels = 1
+            bv = tooth.modifiers.new('bev', 'BEVEL'); bv.width = w * 0.3; bv.segments = 4
+            tooth.modifiers.new('sub', 'SUBSURF').levels = 2
             tooth.data.materials.append(tmat)
             bpy.ops.object.shade_smooth()
     # ---- shirt: torso/arms part of the body pushed out
@@ -698,6 +712,9 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     pts, nrm = sample_surface(Vb, tris, int(n * 1.3 * hair_scale), rng)
     okm = np.array([scalp_ok(q) for q in pts])
     pts, nrm = pts[okm], nrm[okm]
+    marg = np.array([scalp_margin(q) for q in pts])
+    keep = rng.random(len(pts)) < np.clip(marg / 0.016, 0.06, 1.0)     # sparse, soft hairline
+    pts, nrm = pts[keep], nrm[keep]
     out_ = np.sign(((pts - C) * nrm).sum(1))[:, None]
     nrm = nrm * out_
     crown = C + np.array([0, 0.035, 0.10])
@@ -716,7 +733,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
                     dirv = a0
                 else:
                     dirv = (math.sin((1 - t_) * om) * a0 + math.sin(t_ * om) * a1) / math.sin(om)
-                rr = r0 + 0.002 + 0.005 * math.sin(math.pi * t_) + 0.002 * t_
+                rr = r0 + 0.004 + 0.008 * math.sin(math.pi * t_) + 0.003 * t_
                 arr.append(C + dirv * rr)
             return np.array(arr)
         flow = p - crown
@@ -728,7 +745,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         flow -= nm * (flow @ nm)
         fl = np.linalg.norm(flow)
         flow = flow / fl if fl > 1e-6 else np.array([0, 0, -1.0])
-        d = nm * (0.07 if style != 'long' else 0.12) + flow
+        d = nm * (0.16 if style == 'short_messy' else 0.07 if style != 'long' else 0.12) + flow
         d /= np.linalg.norm(d)
         q = p.copy(); arr = [q.copy()]
         for k in range(1, K):
@@ -738,7 +755,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
             d /= np.linalg.norm(d)
             q = q + d * ln / (K - 1)
             v = q - C; rv = np.linalg.norm(v)
-            minr = r0 + 0.002 + 0.004 * k / K
+            minr = r0 + 0.003 + 0.008 * k / K
             if rv < minr:
                 q = C + v / rv * minr
             if style == 'long' and q[2] < eye_z + 0.07 and q[1] < C[1] + 0.02:
@@ -769,6 +786,9 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         g = guides[j]
         child = g + off[None, :] * (1 - clump * tK) + rng.normal(0, 0.0006 if style != 'ponytail' else 0.0012, (K, 3)) * tK
         child[0] = p
+        if rng.random() < 0.04:            # flyaways: a few loose strands break the clean shell
+            child = child + rng.normal(0, 0.004, 3)[None, :] * tK ** 1.5
+            child[0] = p
         strands.append(child)
     if style == 'ponytail':
         # the tail itself, falling from the tie
@@ -807,7 +827,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         c = Vb[o]
         if c[2] > z0 + 0.02:
             m = scalp_margin(c)
-            vals[nidx] = float(np.clip(m / 0.005, 0, 1))
+            vals[nidx] = float(np.clip(m / 0.016, 0, 1)) ** 1.5
     ca = body.data.color_attributes.new('scalp', 'FLOAT', 'POINT')
     ca.data.foreach_set('value', vals) if hasattr(ca.data[0], 'value') else None
     if not hasattr(ca.data[0], 'value'):
@@ -844,7 +864,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
         bt = btris[sel]
         if len(bt) == 0:
             continue
-        p2, n2 = sample_surface(Vb, bt, 1300 if P['gender'] > 0.5 else 850, rng)
+        p2, n2 = sample_surface(Vb, bt, 2400 if P['gender'] > 0.5 else 1600, rng)
         n2 = n2 * np.sign(((p2 - ec) * n2).sum(1))[:, None]
         for p, nm in zip(p2, n2):
             uu = (p[0] - ec[0]) * sx
@@ -860,7 +880,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
                 arr.append(q.copy())
             bstr.append(np.array(arr))
     if bstr:
-        curves_object(name + '_brows', bstr, 0.00009, 0.00002, hair_mat(name + '_browmat', min(1, P['hair_mel'] + 0.2), 0.05, 0.4))
+        curves_object(name + '_brows', bstr, 0.00007, 0.000015, hair_mat(name + '_browmat', min(1, P['hair_mel'] + 0.2), 0.05, 0.4))
     # painted brows under the strands (Zack's brows read as a solid, textured shape, not loose hairs)
     bvals = np.zeros(len(used), dtype=np.float32)
     bw = 1.0 if P['gender'] > 0.5 else 0.7
@@ -883,14 +903,14 @@ def build_person(preset='teen_boy', seed=1, big_head=1.12, location=(0, 0, 0), n
     src = bsdf.inputs['Base Color'].links[0].from_socket
     ab = nt.nodes.new('ShaderNodeAttribute'); ab.attribute_name = 'brow'; ab.location = (100, 700)
     tcb = nt.nodes.new('ShaderNodeTexCoord'); tcb.location = (-300, 900)
-    mp = nt.nodes.new('ShaderNodeMapping'); mp.location = (-100, 900); mp.inputs['Scale'].default_value = (40, 40, 500)
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.location = (-100, 900); mp.inputs['Scale'].default_value = (160, 160, 160)
     nt.links.new(tcb.outputs['Object'], mp.inputs['Vector'])
     st = nt.nodes.new('ShaderNodeTexNoise'); st.location = (100, 900); st.inputs['Detail'].default_value = 3
     nt.links.new(mp.outputs['Vector'], st.inputs['Vector'])
     m1 = nt.nodes.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; m1.location = (300, 800)
     m1.use_clamp = True
     nt.links.new(ab.outputs['Fac'], m1.inputs[0]); nt.links.new(st.outputs['Fac'], m1.inputs[1])
-    m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.location = (450, 800); m2.inputs[1].default_value = 1.1
+    m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.location = (450, 800); m2.inputs[1].default_value = 0.6
     m2.use_clamp = True
     nt.links.new(m1.outputs[0], m2.inputs[0])
     mb = nt.nodes.new('ShaderNodeMix'); mb.data_type = 'RGBA'; mb.location = (500, 500)
@@ -1155,6 +1175,8 @@ if __name__ == '__main__':
         camera(tuple(tgt + np.array([0.12, -0.75, 0.02])), tuple(tgt), lens=70, fstop=2.8)
     elif a.shot == 'face':
         camera(tuple(tgt + np.array([0.10, -0.80, 0.0])), tuple(tgt + np.array([0, 0, -0.03])), lens=110, fstop=11)
+    elif a.shot == 'side':
+        camera(tuple(tgt + np.array([0.80, 0.0, 0.0])), tuple(tgt), lens=85, fstop=11)
     elif a.shot == 'tq':
         camera(tuple(tgt + np.array([0.45, -0.62, 0.03])), tuple(tgt + np.array([0.0, 0.03, 0])), lens=70, fstop=2.8)
     elif a.shot == 'eyes':
