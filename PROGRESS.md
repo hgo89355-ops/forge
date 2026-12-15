@@ -375,3 +375,6 @@
 - 2026-12-15 (night): Mia eyes + mouth fixed per owner (refs/3d/mia_wrap_test_v20.jpg): features moved to the cartoon's positions
   before wrapping, our own lips + sockets kept, relaxed lids, clean colours. Test renders: build_human.py --shots face:neutral,side:neutral,face:laugh
   (one build, several shots, ~1 min at 400x600/16 samples). Waiting on owner's verdict, then motion layer.
+- 2026-12-15 (late): Mia saved as the recurring female character (docs/CHARACTER.md bottom). Wider face built in. Smile/laugh
+  now from the CC0 muscle units (homemade 'grin' made cheek lumps). v39 sent. Open: cheek "mask edge" line, small/gappy
+  laugh teeth, bigger laugh. Owner asked for new channel name + description ideas (8 made-up names offered; waiting on a shortlist).

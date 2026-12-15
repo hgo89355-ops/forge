@@ -371,3 +371,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
   closure shape folded into every key) = no stare. Colour copy: skip the scan's eye whites/irises, lids and chin (its wrinkle lines);
   where the bake missed use the scan's median skin colour (LINEARISED — image buffers are sRGB; using them raw gave pale "goggles").
   Mesh-neighbour smoothing of offsets near the chin pulled a lump out under the jaw — use wide kNN smoothing of resolved offsets instead.
+- 2026-12-15: On the wrapped head, the CC0 muscle units (mouth-corner-puller, mouth-upward-retraction) make far more natural
+  smiles than a hand-built displacement field (blobs → folds; broad fields → the whole face moves, no visible smile). Use a
+  grey "clay" render (CLAY=1) to tell geometry problems from texture problems. The close "face" camera exaggerates width.
