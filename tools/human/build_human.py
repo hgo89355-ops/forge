@@ -392,16 +392,20 @@ EXPRESSION_UNITS = ['mouth-corner-puller', 'mouth-open', 'mouth-elevation', 'mou
 
 EXPRESSIONS = {
     'neutral': {},
-    'laugh': {'mouth-corner-puller': 1.0, 'mouth-open': 0.6, 'mouth-upward-retraction': 0.4, 'eye-left-slit': 0.6,
-              'eye-right-slit': 0.6, 'eyebrows-left-up': 0.3, 'eyebrows-right-up': 0.3, 'nose-left-elevation': 0.3,
-              'nose-right-elevation': 0.3},
-    'smile': {'mouth-corner-puller': 0.7, 'eye-left-slit': 0.25, 'eye-right-slit': 0.25},
+    # smile/laugh from the CC0 muscle units (natural on the wrapped head); 'grin' = our optional sculpted extra
+    'laugh': {'mouth-corner-puller': 1.1, 'mouth-upward-retraction': 0.55, 'mouth-open': 0.3, 'eye-left-slit': 0.5, 'eye-right-slit': 0.5, 'eyebrows-left-up': 0.2, 'eyebrows-right-up': 0.2},
+    'smile': {'mouth-corner-puller': 1.0, 'eye-left-slit': 0.3, 'eye-right-slit': 0.3},
     'shock': {'mouth-open': 0.7, 'eye-left-opened-up': 0.8, 'eye-right-opened-up': 0.8, 'eyebrows-left-up': 0.9,
               'eyebrows-right-up': 0.9},
     'sad': {'mouth-depression': 0.6, 'eyebrows-left-inner-up': 0.8, 'eyebrows-right-inner-up': 0.8},
     'embarrassed': {'mouth-corner-puller': 0.35, 'mouth-pursing': 0.3, 'eyebrows-left-inner-up': 0.6,
                     'eyebrows-right-inner-up': 0.6, 'eye-left-slit': 0.3, 'eye-right-slit': 0.3},
 }
+
+
+if os.environ.get('EXPR_EXTRA'):       # quick experiments: EXPR_EXTRA='{"l1": {"mouth-open": 0.3}}' then --shots face:l1
+    import json as _je
+    EXPRESSIONS.update(_je.loads(os.environ['EXPR_EXTRA']))
 
 
 def set_expression(root, expr, frame=None, amount=1.0):
@@ -456,6 +460,11 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
     if P['gender'] < 0.5:      # teens in loose tops: no anatomy showing through the cloth
         face.update({'breast/nipple-point-decr': 1.0, 'breast/nipple-size-decr': 1.0, 'breast/breast-point-decr': 0.6})
     face.update(P.get('face', {}))
+    if os.environ.get('WRAP_' + preset.upper(), P.get('wrap')):
+        # wrapped (cartoon) heads: round, full face (owner 2026-12-15: "her face is too narrow")
+        face.update({'head/head-fat-decr': 0, 'head/head-scale-horiz-decr': 0, 'cheek/l-cheek-volume-decr': 0,
+                     'cheek/r-cheek-volume-decr': 0, 'chin/chin-width-decr': 0, 'head/head-oval': 0,
+                     'cheek/l-cheek-volume-incr': 0.4, 'cheek/r-cheek-volume-incr': 0.4, 'head/head-round': 0.4})
     if os.environ.get('FACE_TRY'):          # quick experiments: FACE_TRY='{"chin/chin-prominent-incr": 0.5}'
         import json as _j
         face.update(_j.loads(os.environ['FACE_TRY']))
@@ -520,6 +529,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
                 db = np.array([d[0], -d[2], d[1]]) * SCALE * s_head[int(i)]
                 co[j] += db
         sk.data.foreach_set('co', co.ravel())
+    add_grin_key(body, float(os.environ.get('GRIN_AMT', 1.0)))
     # relaxed upper lids at rest (Zack-style faces never stare): fold a bit of the lid-closure shape into every key
     rest_lid = float(os.environ.get('REST_LID', P.get('rest_lid', 0.3 if WX else 0.0)))
     if rest_lid:
@@ -585,6 +595,9 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
         nt_.links.new(ae_.outputs['Fac'], ma_.inputs[0]); nt_.links.new(ti_.outputs['Alpha'], ma_.inputs[1])
         mf_ = nt_.nodes.new('ShaderNodeMix'); mf_.data_type = 'RGBA'; mf_.location = (100, 1100)
         mf_.inputs['A'].default_value = WX.get('skin_rgb', (0.8, 0.6, 0.5, 1))
+        if WX.get('avg_img') is not None:          # local average of the scan's skin (smooth, no seams)
+            tav_ = nt_.nodes.new('ShaderNodeTexImage'); tav_.image = WX['avg_img']; tav_.location = (-200, 900)
+            nt_.links.new(tav_.outputs['Color'], mf_.inputs['A'])
         nt_.links.new(ma_.outputs[0], mf_.inputs['Factor']); nt_.links.new(ti_.outputs['Color'], mf_.inputs['B'])
         nt_.links.new(aw_.outputs['Fac'], mw_.inputs['Factor']); nt_.links.new(src_, mw_.inputs['A'])
         nt_.links.new(mf_.outputs['Result'], mw_.inputs['B']); nt_.links.new(mw_.outputs['Result'], bs_.inputs['Base Color'])
@@ -615,6 +628,7 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
         lo.data.materials.append(lmat)
     # teeth: a row of rounded teeth along each helper arc (the helper itself is a crude slab)
     tmat = simple_mat(name + '_teethmat', (0.66, 0.62, 0.52), 0.3, sss=0.3)
+    lower_teeth = []
     for gname, down in (('helper-upper-teeth', 1), ('helper-lower-teeth', -1)):
         _, tp = group_center(Vb, groups, gname)
         x = tp[:, 0]
@@ -635,6 +649,35 @@ def build_person(preset='teen_boy', seed=1, big_head=1.02, location=(0, 0, 0), n
             tooth.modifiers.new('sub', 'SUBSURF').levels = 2
             tooth.data.materials.append(tmat)
             bpy.ops.object.shade_smooth()
+            if down < 0:
+                lower_teeth.append(tooth)
+    # lower teeth ride with the jaw: one object with a 'drop' shape key driven by the body's mouth-open value
+    if lower_teeth:
+        kb_ = body.data.shape_keys.key_blocks
+        n_ = len(kb_['Basis'].data)
+        b_ = np.empty(n_ * 3); kb_['Basis'].data.foreach_get('co', b_); b_ = b_.reshape(-1, 3)
+        o_ = np.empty(n_ * 3); kb_['mouth-open'].data.foreach_get('co', o_); o_ = o_.reshape(-1, 3)
+        dz_ = o_ - b_
+        top = np.argsort(dz_[:, 2])[:40]                      # the verts that drop most = lower lip / chin front
+        drop = dz_[top].mean(0) * 0.85
+        for o in bpy.context.view_layer.objects:
+            o.select_set(False)
+        for t_ in lower_teeth:
+            t_.select_set(True)
+        bpy.context.view_layer.objects.active = lower_teeth[0]
+        if len(lower_teeth) > 1:
+            bpy.ops.object.join()
+        lt = bpy.context.active_object; lt.name = f'{name}_teeth_lower'
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        lt.shape_key_add(name='Basis')
+        kd_ = lt.shape_key_add(name='drop', from_mix=False)
+        co_ = np.empty(len(lt.data.vertices) * 3); kd_.data.foreach_get('co', co_)
+        kd_.data.foreach_set('co', (co_.reshape(-1, 3) + drop).ravel())
+        fc_ = kd_.driver_add('value'); dv_ = fc_.driver; dv_.type = 'AVERAGE'
+        var_ = dv_.variables.new(); var_.type = 'SINGLE_PROP'
+        var_.targets[0].id_type = 'KEY'; var_.targets[0].id = body.data.shape_keys
+        var_.targets[0].data_path = 'key_blocks["mouth-open"].value'
+        print('lower teeth drop per mouth-open:', np.round(drop * 1000, 1), 'mm')
     # ---- shirt: torso/arms part of the body pushed out
     bidx = sorted({i for f in body_faces for i in f[0]})
     shoulder_z = group_center(Vb, groups, 'joint-l-clavicle')[0][2]
@@ -1124,6 +1167,63 @@ def use_gpu(sc, kind='GPU'):
     return None
 
 
+def add_grin_key(body, amt=1.0):
+    """our own smile shape key 'grin', sculpted from the face itself: mouth corners go out, up and back around
+    the face, the upper lip lifts a little to show the top teeth, the cheek 'apples' push up and out.
+    The corners are found as the vertices the CC0 corner-puller moves most."""
+    kb = body.data.shape_keys.key_blocks
+    n = len(kb['Basis'].data)
+    B = np.empty(n * 3); kb['Basis'].data.foreach_get('co', B); B = B.reshape(-1, 3)
+    C = np.empty(n * 3); kb['mouth-corner-puller'].data.foreach_get('co', C); C = C.reshape(-1, 3)
+    O = np.empty(n * 3); kb['mouth-open'].data.foreach_get('co', O); O = O.reshape(-1, 3)
+    dc = np.linalg.norm(C - B, axis=1)
+    mov = np.linalg.norm(O - B, axis=1)
+    lip = mov > mov.max() * 0.5                                   # lips/jaw front: move most when opening
+    mxc = np.median(B[lip, 0]); front_y = B[lip, 1].min()
+    corners = []
+    for sgn in (-1, 1):
+        side = (np.sign(B[:, 0] - mxc) == sgn) & (dc > dc.max() * 0.6)
+        corners.append(B[side][np.argmax(np.abs(B[side, 0] - mxc))])
+    cl, cr = corners
+    mz = (cl[2] + cr[2]) / 2
+    mhw = abs(cr[0] - cl[0]) / 2
+    # the corner-puller also moves cheek skin beyond the lips: take the lip corners from the lips themselves
+    lz = lip & (np.abs(B[:, 2] - mz) < 0.012) & (B[:, 1] < front_y + 0.02)
+    if lz.sum() > 4:
+        lw = np.percentile(np.abs(B[lz, 0] - mxc), 98)
+        print(f'grin: lip half-width from lips {lw * 1000:.1f} mm vs corner-puller {mhw * 1000:.1f} mm')
+        if os.environ.get('GRIN_LIPW', '1') != '0':
+            mhw = lw
+    D = np.zeros_like(B)
+    # one smooth field (no blobs, so no folds): the mouth line bends into a U (corners up), stretches wider,
+    # wraps back around the face at the corners; broad soft cheek lift; upper lip lifts a little for the top teeth.
+    xn = (B[:, 0] - mxc) / mhw; zr = (B[:, 2] - mz) / mhw
+    yfade = np.clip((front_y + mhw * 1.8 - B[:, 1]) / (mhw * 0.8), 0, 1)
+    su, sd = float(os.environ.get('GRIN_SU', 0.8)), float(os.environ.get('GRIN_SD', 0.7))
+    wz = np.where(zr > 0, np.exp(-(zr / su) ** 2), np.exp(-(zr / sd) ** 2))
+    ax = np.abs(xn)
+    wx = np.where(ax < 1, 1.0, np.exp(-((ax - 1) / 0.9) ** 2))
+    W = wz * wx * yfade
+    s_ = np.minimum(ax, 1.0) ** 2
+    k = float(os.environ.get('GRIN_UP', 0.34)); kx = float(os.environ.get('GRIN_WIDE', 0.20)); kb = float(os.environ.get('GRIN_BACK', 0.22))
+    D[:, 2] += W * s_ * k * mhw
+    D[:, 0] += W * np.clip(xn, -1.2, 1.2) * kx * mhw
+    D[:, 1] += W * s_ * kb * mhw
+    # cheek apples: wide gaussians, small amplitude
+    for sgn in (-1, 1):
+        ap = np.array([mxc + sgn * 1.2 * mhw, front_y + 0.5 * mhw, mz + 1.05 * mhw])
+        g = np.exp(-(np.linalg.norm(B - ap, axis=1) / (mhw * 1.05)) ** 2) * yfade
+        D += g[:, None] * np.array([sgn * 0.06, -0.15, 0.28]) * mhw * float(os.environ.get('GRIN_CHEEK', 1.0))
+    # upper lip: lift (top teeth show), most in the middle, only just above the mouth line
+    ul = (zr > -0.02) * np.exp(-(np.clip(zr, 0, None) / 0.45) ** 2) * np.clip(1 - ax ** 2, 0, 1) * yfade
+    D[:, 2] += ul * float(os.environ.get('GRIN_LIP', 0.10)) * mhw
+    sk = body.shape_key_add(name='grin', from_mix=False)
+    sk.data.foreach_set('co', (B + D * amt).ravel())
+    print(f'grin: mouth half-width {mhw * 1000:.1f} mm, corners {np.round(cl, 3)} {np.round(cr, 3)}, lip centre x {mxc:.3f} '
+          f'front_y {front_y:.3f}, max move {np.linalg.norm(D, axis=1).max() * 1000:.1f} mm, moved verts {(np.linalg.norm(D, axis=1) > 1e-4).sum()}')
+    return sk
+
+
 def setup_scene(res=(1080, 1920), samples=64):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
@@ -1137,6 +1237,11 @@ def setup_scene(res=(1080, 1920), samples=64):
     sc.view_settings.view_transform = 'AgX'
     sc.view_settings.look = 'AgX - Medium High Contrast'
     sc.cycles.max_bounces = 6
+    if os.environ.get('CLAY'):            # geometry check: everything plain grey
+        m = bpy.data.materials.new('clay'); m.use_nodes = True
+        m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.3, 0.3, 0.3, 1)
+        m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.6
+        bpy.context.view_layer.material_override = m
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
     w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.35, 0.62, 0.95, 1)
     w.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.25

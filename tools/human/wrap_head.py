@@ -167,7 +167,7 @@ def tri_object(name, ob, G2, T, mask, tri_uv):
     return o
 
 
-def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, icp=6, mouth_rx=0.62, mouth_rz=0.36, eye_scale_max=float(os.environ.get('WRAP_EYE_MAX', 1.3)), eye_keep=1.7):
+def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, icp=6, mouth_rx=0.62, mouth_rz=0.36, eye_scale_max=float(os.environ.get('WRAP_EYE_MAX', 1.3)), eye_keep=1.7, widen=1.1):
     """returns (new Vb, per-vertex colour weight (0..1: how much of the scan's colour to use), info dict)."""
     ob, G, T, C = load_scan(glb)
     lm = landmarks(G, C, iris)
@@ -247,8 +247,8 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
         n = Vector(N[i]); pv = Vector(p)
         best = None
         for d in (n, -n):
-            hit = bvh.ray_cast(pv, d, 0.035)
-            if hit[0] is not None and hit[1].dot(n) > 0.25:
+            hit = bvh.ray_cast(pv, d, float(os.environ.get('WRAP_RAY', 0.06)))
+            if hit[0] is not None and hit[1].dot(n) > 0.1:
                 dist = (hit[0] - pv).length
                 if best is None or dist < best[1]:
                     best = (hit[0], dist)
@@ -265,6 +265,13 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
     w = 1 / np.maximum(dd, 1e-4); rd_s = (rd[jj] * w[..., None]).sum(1) / w.sum(1)[:, None]
     rd = rd * 0.6 + rd_s * 0.4
     # the scan has wrinkles/creases on its chin: smooth the offsets there much more (wide neighbourhood, resolved only)
+    # ...and around our eye sockets (where our own socket skin meets the scan: a ridge showed under the eyes)
+    dE = np.minimum(np.linalg.norm(Vb[ri] - ecl, axis=1), np.linalg.norm(Vb[ri] - ecr, axis=1))
+    ring = dE < er * (eye_keep + 1.2)
+    if ring.any():
+        dd, jj = kd.query(Vb[ri[ring]], k=28)
+        w = np.exp(-(dd / (oed * 0.16)) ** 2)
+        rd[ring] = (rd[jj] * w[..., None]).sum(1) / w.sum(1)[:, None]
     chin = (me_[ri] < 3.2) & (Vb[ri, 2] < omouth[2])
     if chin.any():
         dd, jj = kd.query(Vb[ri[chin]], k=28)
@@ -274,8 +281,8 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
     D[ri] = rd
     others = np.setdiff1d(np.where(t > 0)[0], ri)
     if len(others):
-        dd, jj = kd.query(Vb[others], k=12)
-        w = 1 / np.maximum(dd, 1e-4) ** 2
+        dd, jj = kd.query(Vb[others], k=24)
+        w = np.exp(-(dd / np.maximum(dd[:, :1] * 2.5, oed * 0.08)) ** 2)      # smooth (no steps at the boundary)
         D[others] = (rd[jj] * w[..., None]).sum(1) / w.sum(1)[:, None]
     # smooth the offsets around the mouth/chin (where 'carried along' lips meet projected skin), else a crease shows
     band = np.where((me_ < 3.0) & (t > 0) & (Vb[:, 1] < omouth[1] + oed * 0.35) & (Vb[:, 2] > omouth[2] - oed * 0.75))[0]
@@ -291,6 +298,14 @@ def fit(Vb, groups, body_faces, glb, iris='blue', lid_r=1.45, neck_fade=0.05, ic
             avg = np.array([D[list(nb[i])].mean(0) if i in nb else D[i] for i in band])
             D[band] = D[band] * (1 - lam[:, None]) + avg * lam[:, None]
     Vn = Vb + D * t[:, None]
+    # optional: fuller/wider lower face (cheeks + jaw), fading out above the eyes and toward the back of the head
+    widen = float(os.environ.get('WRAP_WIDEN', widen))
+    if widen != 1.0:
+        ez_ = (ecl[2] + ecr[2]) / 2
+        wz = np.clip((ez_ + oed * 0.2 - Vn[:, 2]) / (oed * 0.5), 0, 1) * np.clip((Vn[:, 2] - (omouth[2] - oed * 1.6)) / (oed * 0.4), 0, 1)
+        wy = np.clip(((omouth[1] + oed * 1.6) - Vn[:, 1]) / (oed * 0.8), 0, 1)
+        f = 1 + (widen - 1) * wz * wy * t
+        Vn[:, 0] = mxo + (Vn[:, 0] - mxo) * f
     print('wrap: resolved', len(ri), 'of', int((t[bidx] > 0).sum()), 'head verts; hair tris', int(hair_t.sum()))
     ob.hide_render = True; ob.hide_set(True)
     src = tri_object('scan_bake_src', ob, G2, T, bake_t, tri_uv)
@@ -363,5 +378,13 @@ def bake(body, info, res=2048):
         a = (~ndimage.binary_dilation(miss, iterations=3)).astype(np.float32)
         px[..., 3] = np.clip(ndimage.gaussian_filter(a, res / 512), 0, 1)
         img.pixels.foreach_set(px.ravel())
+        hitf = (~miss).astype(np.float32); sg = res / 48
+        num = np.stack([ndimage.gaussian_filter(px[..., k] * hitf, sg) for k in range(3)], -1)
+        den = ndimage.gaussian_filter(hitf, sg)[..., None]
+        avg = np.where(den > 1e-3, num / np.maximum(den, 1e-3), np.array(info['skin_rgb'][:3]) ** (1 / 2.2))
+        a2 = np.concatenate([avg, np.ones((res, res, 1), np.float32)], -1).astype(np.float32)
+        avgimg = bpy.data.images.new(body.name + '_scanavg', res, res, alpha=False)
+        avgimg.pixels.foreach_set(a2.ravel()); avgimg.pack()
+        info['avg_img'] = avgimg
     img.pack()
     return img

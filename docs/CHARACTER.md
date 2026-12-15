@@ -29,3 +29,16 @@ headphones with yellow rings, blue gear tee, white arms, thick black legs, white
 
 ## Expressions he uses most
 suspicious · deadpan · annoyed · determined · smug (confident) · panic · proud · oops.
+
+---
+
+# Mia — our recurring female character (owner, 2026-12-15: "save this character as a consistent female character that we will keep for most videos")
+- **Build:** `tools/human/build_human.py --preset teen_girl` with `WRAP_TEEN_GIRL=videos/crush-short/refs/3d/mia_head.glb`
+  (the 3D head made from the owner-approved Higgsfield reference; wrapped onto our rig by tools/human/wrap_head.py).
+- **Look refs:** videos/crush-short/refs/mia.png, mia_style_front.png, mia_style_laugh.png (target smile/laugh).
+  Last owner-seen render: videos/crush-short/refs/3d/mia_wrap_test_v20.jpg ("close"); then: wider face (done).
+- **Look:** teen, brown ponytail with loose front strands, big blue eyes, freckles on nose/cheeks, cream tee.
+  Stylised (Zack D Films-like), never realistic. Never redesign her without the owner's ✓.
+- **Expressions:** neutral, smile (closed, corner-puller 1.0 + soft eye squint), laugh (corner-puller 1.1 +
+  upper-lip raise 0.55 + mouth-open 0.3 + eye squint 0.5) — built from the CC0 muscle units, not the old 'grin'.
+- **Open fixes:** a faint "mask edge" line on the cheeks; upper teeth look thin/gappy in the laugh.
