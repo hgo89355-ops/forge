@@ -1,12 +1,12 @@
 # Airplane long — ready to post (v16, 2026-12-12)
 File: How a 400-Ton Plane Stays in the Air.mp4 (2:08) · Thumbnail: thumbnail.jpg (owner's vidIQ "LIFT" design)
 
-**Title:** How a 400-Ton Plane Stays in the Air (Everyone Before 1903 Crashed)
+**Title:** How a 400-Ton Plane Stays in the Air (Everyone Before 1903 Failed)
 (Backup title: Why Everyone Failed to Fly (Until Two Bike Mechanics))
 
 **Description:**
 ```
-A 400-ton jet flies on nothing but air. For 1,000 years, everyone who tried it crashed, and a newspaper said it might take a million years. Then two bike mechanics saw what everyone missed… and found the one thing pilots still train for hours to avoid.
+A 400-ton jet flies on nothing but air. For 1,000 years, everyone who tried it failed, and a newspaper said it might take a million years. Then two bike mechanics saw what everyone missed… and found the one thing pilots still train for hours to avoid.
 
 Chapters:
 0:00 Otto Tries to Fly
