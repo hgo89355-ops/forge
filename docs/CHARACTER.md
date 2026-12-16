@@ -42,3 +42,11 @@ suspicious · deadpan · annoyed · determined · smug (confident) · panic · p
 - **Expressions:** neutral, smile (closed, corner-puller 1.0 + soft eye squint), laugh (corner-puller 1.1 +
   upper-lip raise 0.55 + mouth-open 0.3 + eye squint 0.5) — built from the CC0 muscle units, not the old 'grin'.
 - **Open fixes:** a faint "mask edge" line on the cheeks; upper teeth look thin/gappy in the laugh.
+
+## 2026-12-16 — NEW official look (owner ✓ "new b is good")
+- **Mia = videos/crush-short/refs/mia_v5_B.png** (Higgsfield job 5f8cc17a-9e34-4af1-bd4f-32a9552c70b4): mid-budget 3D-render look
+  (iClone / Character Creator style), auburn ponytail with loose wavy front strands, blue eyes, slightly rounded cheeks, white tee.
+  Use this image as the reference for every new Mia shot. Older Mia looks above are retired for the new realistic-3D style.
+- Built by editing the owner's reference frame, so change her face/hair a little more before publishing (originality).
+- Guy candidates (pending owner pick): refs/guy_A.png (job a4da6e46-aab8-48ee-8663-30f1ee4b2ee6, new light-brown-haired guy, plain grey tee)
+  and refs/guy_B_jake.png (job e0b1a00c-9260-4226-beae-288b00fc4662, Jake in the same look, red tee). Never put the reference's shirt text/logo on our guy.
