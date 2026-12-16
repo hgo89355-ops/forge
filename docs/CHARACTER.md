@@ -52,3 +52,4 @@ suspicious · deadpan · annoyed · determined · smug (confident) · panic · p
   and refs/guy_B_jake.png (job e0b1a00c-9260-4226-beae-288b00fc4662, Jake in the same look, red tee). Never put the reference's shirt text/logo on our guy.
 - 2026-12-16 owner: BOTH guys are cast. Guy A (refs/guy_A.png) = "the guy in the back" (name pending, placeholder Leo);
   guy B (refs/guy_B_jake.png) = Jake, Mia's crush. Guy A may be pushed slightly more realistic to match Mia.
+- 2026-12-16 ROLE SWAP (owner): in the crush Short, Jake is the sad guy in the back who likes Mia; guy A (light-brown hair) is Mia's crush.

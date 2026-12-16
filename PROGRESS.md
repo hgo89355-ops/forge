@@ -398,3 +398,4 @@
 - 2026-12-16: Crush script v3.1 (~21 s): sad-fade ending + emotional last line, 'make them laugh, watch their eyes' tip, title 'How To Tell If Someone Likes You 👀'. Still waiting: owner OK on the AI-people-clips rule + free LivePortrait test.
 - 2026-12-16: Crush storyboard v1 sent (11 stills, 13 credits incl. guy A realism + classroom; ~571 left). Clip budget est. ~170–240 credits. Waiting on owner: frame fixes, realism level, voice pick.
 - 2026-12-16: Crush storyboard v2 (room from code blockout + 3 character close-ups edited from approved pics) sent; 23 image credits used today, ~561 left. NEXT: owner OK → remaining 7 frames → animate.
+- 2026-12-16: Owner: v2 still too realistic, wants GTA-style game look; chaotic class; Jake = sad guy in back. Style test A/B/C sent (3 cr, ~558 left). NEXT: owner picks level → redo frames as edits from the picked lineup.

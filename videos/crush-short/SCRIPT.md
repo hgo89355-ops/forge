@@ -44,3 +44,9 @@ Pinned comment: "Who did YOU look at first? 👀"  Title: "If The Whole Class La
   design an original similar-feeling voice (ElevenLabs voice design from a text description) or pick a close library voice; owner picks from samples.
 - Method: approve cheap still frames first (1 credit each), then animate each approved still (image-to-video, Seedance 2.5 480p,
   3 credits/s), upscale finals (~3 cr each). Budget ≈ 170–250 credits of 584.
+
+## Owner changes (2026-12-16, after storyboard v2)
+- ROLE SWAP: **Jake (dark curly hair, red tee) is the sad guy in the back** (row 4, col 2) who looks at Mia.
+  Mia's crush, front row far left, is the light-brown-haired guy (guy A, name TBD).
+- The class is CHAOTIC: people standing up, moving around, laughing; not everyone neatly seated.
+- Look: still too realistic → more game-like CG (GTA-style video-game characters, like the owner's reference frames). Style test of 3 levels sent.

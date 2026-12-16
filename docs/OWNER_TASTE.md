@@ -285,3 +285,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - (2026-12-16) Workflow to avoid re-doing: ask the owner clarifying questions + send still frames for ✓ BEFORE spending video credits.
 - (2026-12-16) Classroom scenes: Zack-style simple, clean, NOT crowded (16 desks, 4×4). Crush cast seats: Jake front-left, Mia front-right, sad guy back row 2nd from left.
 - (2026-12-16) Characters must ALWAYS stay in the approved 3D-render look (Mia v5 B level), never photo-real, never Pixar.
+- (2026-12-16) Storyboard v2 was "still too real looking": characters should read clearly as video-game / CG characters (owner says "GTA 6 style"), like his reference screenshots. Not photo-real. Calibrate the level with a 3-level test before making a set of frames.
+- (2026-12-16) Laughing classroom scenes should feel chaotic and alive: people standing, moving, turning, not neat rows of seated people.

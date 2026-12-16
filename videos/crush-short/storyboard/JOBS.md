@@ -16,3 +16,6 @@ sad guy = row 4 col 2 (back row, 2nd from left). Simple Zack-style room. Map: SE
 - v3_guy_hook.png 78233df2-199f-4041-b025-d0801c2f41eb · v3_mia.png ca2028a1-2ef0-4c67-8c83-46f5e5555281 · v3_jake.png b8cc8a16-f50d-41c2-8101-368882f11870
 Method that keeps the approved 3D look: "Edit picture 1 (the approved character picture)… keep EXACTLY… change only background/expression".
 Generating characters fresh from a text prompt drifts to photo (gpt) or Pixar (nano).
+
+# Style test (2026-12-16) — owner said v2 still too real. 3 levels, all 3 cast members (STYLE_TEST.jpg)
+- A dad16382-2a70-4724-8a4a-40b8098866a8 (gpt, "copy CG look of refs") · B 30e74a63-da2d-49d5-984e-8ac207ea6c2d (gpt, "video game") · C 1cab296d-fb11-4ffa-8e49-54dc477cc11a (nano, smoothest/most game-like)
