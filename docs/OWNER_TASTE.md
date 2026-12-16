@@ -283,3 +283,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - (2026-12-16) Captions on character/story Shorts: small but readable, so the characters get the attention.
 - (2026-12-16) Narrator voice: soft, slightly sad, Zack-D-Films-like feel (owner dislikes his own voice for narration). Never a clone of a real creator.
 - (2026-12-16) Workflow to avoid re-doing: ask the owner clarifying questions + send still frames for ✓ BEFORE spending video credits.
+- (2026-12-16) Classroom scenes: Zack-style simple, clean, NOT crowded (16 desks, 4×4). Crush cast seats: Jake front-left, Mia front-right, sad guy back row 2nd from left.
+- (2026-12-16) Characters must ALWAYS stay in the approved 3D-render look (Mia v5 B level), never photo-real, never Pixar.

@@ -7,3 +7,12 @@
 - f8_guy_sad bea66494-00e8-450b-a114-7e2c104a80a1 · f9_twist 0fdfe7f5-d2e2-42a8-b8db-9e43aa981766
 Known fixes before animating: f1 has a red-haired girl behind him (reads as Mia), f3 looks at the camera instead of toward Mia, f7 Mia's hair odd from the front.
 Voice: ElevenLabs free characters used up until 2026-12-18 → free Kokoro samples in ../voice_samples/.
+
+# Storyboard v2 (2026-12-16) — owner rejected v1 (photo look, wrong layout, crowded)
+Owner layout: 16 desks (4 columns × 4 rows). Jake = row 1 col 1 (front, far left), Mia = row 1 col 4 (front, far right),
+sad guy = row 4 col 2 (back row, 2nd from left). Simple Zack-style room. Map: SEATING_MAP.png; exact layout built in code
+(../blockout/index.html, three.js) and uploaded as media b407946f-a0a7-4d9a-bfc1-7a8c8b037753, then rendered over it.
+- v3_room.png c859db5d-7507-439c-8f8b-25d0bed2bc5b (room from blockout) ✓ layout correct
+- v3_guy_hook.png 78233df2-199f-4041-b025-d0801c2f41eb · v3_mia.png ca2028a1-2ef0-4c67-8c83-46f5e5555281 · v3_jake.png b8cc8a16-f50d-41c2-8101-368882f11870
+Method that keeps the approved 3D look: "Edit picture 1 (the approved character picture)… keep EXACTLY… change only background/expression".
+Generating characters fresh from a text prompt drifts to photo (gpt) or Pixar (nano).
