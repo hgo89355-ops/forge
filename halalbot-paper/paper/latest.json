@@ -1,181 +1,186 @@
 {
- "run_time_utc": "2026-12-15 00:42",
+ "run_time_utc": "2026-12-16 00:43",
  "paper_start": "2026-10-26",
- "last_stock_candle": "2026-12-14",
- "last_crypto_candle": "2026-12-14",
- "markets_missing": [
-  "ETH-USD (stale)",
-  "XRP-USD (stale)"
- ],
+ "last_stock_candle": "2026-12-15",
+ "last_crypto_candle": "2026-12-15",
+ "markets_missing": [],
  "setups": {
   "main": {
-   "account_value": 9798.59,
-   "total_profit": -201.41,
-   "total_return_pct": -2.01,
-   "last_day": "2026-12-14",
-   "last_day_pnl": -18.06,
-   "main_bucket": 6670.48,
+   "account_value": 9698.26,
+   "total_profit": -301.74,
+   "total_return_pct": -3.02,
+   "last_day": "2026-12-15",
+   "last_day_pnl": -100.32,
+   "main_bucket": 6570.15,
    "high_reward_bucket": 3128.11,
-   "worst_drop_pct": -4.4,
-   "open_trades": 9,
+   "worst_drop_pct": -4.81,
+   "open_trades": 10,
    "orders_next_open": [
     {
-     "status": "BUY AT NEXT OPEN",
-     "symbol": "SNPS",
-     "strategy": "Pullback in trend",
-     "quantity": 1.469257,
-     "stop_loss": 432.4029,
-     "take_profit": 665.0204
-    },
-    {
-     "status": "BUY AT NEXT OPEN",
-     "symbol": "TLT",
+     "status": "SELL AT NEXT OPEN",
+     "symbol": "DIS",
      "strategy": "Triple MA",
-     "quantity": 8.093049,
-     "stop_loss": 80.0559,
+     "quantity": 5.512375,
+     "stop_loss": "",
      "take_profit": ""
     }
    ],
    "closed_trades_total": 40,
    "wins": 6,
-   "closed_last_day": [
-    {
-     "symbol": "LIN",
-     "engine": "Pullback in trend",
-     "reason": "stop",
-     "pnl_usd": -13.75
-    },
-    {
-     "symbol": "HON",
-     "engine": "Turtle breakout",
-     "reason": "stop",
-     "pnl_usd": -6.78
-    }
-   ],
+   "closed_last_day": [],
    "left_on_table_total": 1159.75,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "bought": [
      {
-      "symbol": "IEF",
-      "strategy": "Triple MA",
-      "price": 91.9909,
-      "value_usd": 669.14
-     }
-    ],
-    "sold": [
-     {
-      "symbol": "LIN",
+      "symbol": "SNPS",
       "strategy": "Pullback in trend",
-      "reason": "stop",
-      "pnl_usd": -13.75,
-      "left_on_table_usd": 42.2
+      "price": 455.5451,
+      "value_usd": 654.86
      },
      {
-      "symbol": "HON",
-      "strategy": "Turtle breakout",
-      "reason": "stop",
-      "pnl_usd": -6.78,
-      "left_on_table_usd": 13.1
+      "symbol": "TLT",
+      "strategy": "Triple MA",
+      "price": 82.1871,
+      "value_usd": 668.21
      }
     ],
+    "sold": [],
     "profit_from_winners": 0,
-    "loss_from_losers": -20.53,
-    "left_on_table": 55.3
+    "loss_from_losers": 0,
+    "left_on_table": 0
    }
   },
   "setup5": {
-   "account_value": 9606.02,
-   "total_profit": -393.98,
-   "total_return_pct": -3.94,
-   "last_day": "2026-12-14",
-   "last_day_pnl": -52.25,
-   "main_bucket": 6504.64,
+   "account_value": 9515.06,
+   "total_profit": -484.94,
+   "total_return_pct": -4.85,
+   "last_day": "2026-12-15",
+   "last_day_pnl": -90.5,
+   "main_bucket": 6413.69,
    "high_reward_bucket": 3101.38,
-   "worst_drop_pct": -7.23,
-   "open_trades": 14,
+   "worst_drop_pct": -7.49,
+   "open_trades": 12,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "SNPS",
-     "strategy": "Triple MA",
-     "quantity": 0.229928,
-     "stop_loss": 390.1089,
+     "symbol": "ADBE",
+     "strategy": "X Stochastic reversal",
+     "quantity": 1.174798,
+     "stop_loss": 184.6696,
+     "take_profit": ""
+    },
+    {
+     "status": "BUY AT NEXT OPEN",
+     "symbol": "QCOM",
+     "strategy": "X Stochastic reversal",
+     "quantity": 1.319799,
+     "stop_loss": 133.977,
+     "take_profit": ""
+    },
+    {
+     "status": "BUY AT NEXT OPEN",
+     "symbol": "BA",
+     "strategy": "X Stochastic reversal",
+     "quantity": 1.961551,
+     "stop_loss": 142.1459,
+     "take_profit": ""
+    },
+    {
+     "status": "BUY AT NEXT OPEN",
+     "symbol": "SLB",
+     "strategy": "X Stochastic reversal",
+     "quantity": 6.615646,
+     "stop_loss": 39.4081,
      "take_profit": ""
     },
     {
      "status": "SELL AT NEXT OPEN",
-     "symbol": "V",
+     "symbol": "DIS",
      "strategy": "Triple MA",
-     "quantity": 1.55594,
+     "quantity": 3.675917,
      "stop_loss": "",
      "take_profit": ""
     }
    ],
-   "closed_trades_total": 50,
+   "closed_trades_total": 53,
    "wins": 4,
    "closed_last_day": [
     {
-     "symbol": "PG",
+     "symbol": "V",
      "engine": "Triple MA",
      "reason": "signal",
-     "pnl_usd": 1.0
+     "pnl_usd": -11.24
+    },
+    {
+     "symbol": "INTU",
+     "engine": "X Hammer tech",
+     "reason": "stop",
+     "pnl_usd": -2.9
+    },
+    {
+     "symbol": "GOOG",
+     "engine": "X Hammer tech",
+     "reason": "stop",
+     "pnl_usd": -1.63
     }
    ],
-   "left_on_table_total": 1494.51,
+   "left_on_table_total": 1546.05,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "bought": [
      {
-      "symbol": "IEF",
+      "symbol": "SNPS",
       "strategy": "Triple MA",
-      "price": 91.9909,
-      "value_usd": 655.97
-     },
-     {
-      "symbol": "GOOG",
-      "strategy": "X Hammer tech",
-      "price": 266.266,
-      "value_usd": 65.19
+      "price": 455.5451,
+      "value_usd": 102.41
      }
     ],
     "sold": [
      {
-      "symbol": "PG",
+      "symbol": "V",
       "strategy": "Triple MA",
       "reason": "signal",
-      "pnl_usd": 1.0,
-      "left_on_table_usd": 4.99
+      "pnl_usd": -11.24,
+      "left_on_table_usd": 38.0
+     },
+     {
+      "symbol": "INTU",
+      "strategy": "X Hammer tech",
+      "reason": "stop",
+      "pnl_usd": -2.9,
+      "left_on_table_usd": 12.68
+     },
+     {
+      "symbol": "GOOG",
+      "strategy": "X Hammer tech",
+      "reason": "stop",
+      "pnl_usd": -1.63,
+      "left_on_table_usd": 2.72
      }
     ],
-    "profit_from_winners": 1.0,
-    "loss_from_losers": 0,
-    "left_on_table": 4.99
+    "profit_from_winners": 0,
+    "loss_from_losers": -15.77,
+    "left_on_table": 53.4
    }
   }
  },
  "data_ok": true,
- "expected_stock_candle": "2026-12-14",
+ "expected_stock_candle": "2026-12-15",
  "records": {
-  "date": "2026-12-14",
-  "markets_recorded": 369,
-  "signals_today": 22,
-  "bot_signals": 22,
-  "shadow_signals": 0,
+  "date": "2026-12-15",
+  "markets_recorded": 371,
+  "signals_today": 14,
+  "bot_signals": 11,
+  "shadow_signals": 3,
   "alerts": [
-   "Volume spike: io:EWY traded 40.1x its usual volume (-6.9%)",
-   "Volume spike: GMX traded 27.7x its usual volume (-5.8%)",
-   "Volume spike: xyz:EWT traded 15.0x its usual volume (-8.1%)",
-   "Volume spike: BSV traded 10.9x its usual volume (-6.7%)",
-   "Volume spike: xyz:EWY traded 8.0x its usual volume (-5.3%)",
-   "Volume spike: xyz:HIMS traded 7.9x its usual volume (-7.8%)",
-   "Volume spike: xyz:EWZ traded 7.6x its usual volume (-2.5%)",
-   "Volume spike: xyz:EWJ traded 6.5x its usual volume (-1.7%)",
-   "Volume spike: CFX traded 6.2x its usual volume (+0.5%)",
-   "Volume spike: xyz:TWST traded 5.1x its usual volume (+0.1%)",
-   "Signal skipped: SNPS (PB tech); its outcome will be tracked"
+   "Volume spike: io:EWY traded 11.0x its usual volume (-9.4%)",
+   "Volume spike: xyz:EWT traded 5.5x its usual volume (-5.2%)",
+   "Volume spike: SKR traded 5.3x its usual volume (-1.2%)",
+   "Volume spike: xyz:HIMS traded 4.5x its usual volume (-0.7%)",
+   "Volume spike: xyz:DKNG traded 4.3x its usual volume (+0.0%)"
   ]
  }
 }

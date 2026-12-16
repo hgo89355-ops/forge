@@ -1,20 +1,14 @@
 {
- "date": "2026-12-14",
- "markets_recorded": 369,
- "signals_today": 22,
- "bot_signals": 22,
- "shadow_signals": 0,
+ "date": "2026-12-15",
+ "markets_recorded": 371,
+ "signals_today": 14,
+ "bot_signals": 11,
+ "shadow_signals": 3,
  "alerts": [
-  "Volume spike: io:EWY traded 40.1x its usual volume (-6.9%)",
-  "Volume spike: GMX traded 27.7x its usual volume (-5.8%)",
-  "Volume spike: xyz:EWT traded 15.0x its usual volume (-8.1%)",
-  "Volume spike: BSV traded 10.9x its usual volume (-6.7%)",
-  "Volume spike: xyz:EWY traded 8.0x its usual volume (-5.3%)",
-  "Volume spike: xyz:HIMS traded 7.9x its usual volume (-7.8%)",
-  "Volume spike: xyz:EWZ traded 7.6x its usual volume (-2.5%)",
-  "Volume spike: xyz:EWJ traded 6.5x its usual volume (-1.7%)",
-  "Volume spike: CFX traded 6.2x its usual volume (+0.5%)",
-  "Volume spike: xyz:TWST traded 5.1x its usual volume (+0.1%)",
-  "Signal skipped: SNPS (PB tech); its outcome will be tracked"
+  "Volume spike: io:EWY traded 11.0x its usual volume (-9.4%)",
+  "Volume spike: xyz:EWT traded 5.5x its usual volume (-5.2%)",
+  "Volume spike: SKR traded 5.3x its usual volume (-1.2%)",
+  "Volume spike: xyz:HIMS traded 4.5x its usual volume (-0.7%)",
+  "Volume spike: xyz:DKNG traded 4.3x its usual volume (+0.0%)"
  ]
 }

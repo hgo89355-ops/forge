@@ -1,41 +1,32 @@
-# Paper trading report — 2026-12-15 00:42 UTC
+# Paper trading report — 2026-12-16 00:43 UTC
 
-Paper start: 2026-10-26 with $10,000 per setup. Last stock candle: 2026-12-14, last crypto candle: 2026-12-14.
-
-Markets that failed to download: ETH-USD (stale), XRP-USD (stale)
+Paper start: 2026-10-26 with $10,000 per setup. Last stock candle: 2026-12-15, last crypto candle: 2026-12-15.
 
 ## Alerts
 
-- Volume spike: io:EWY traded 40.1x its usual volume (-6.9%)
-- Volume spike: GMX traded 27.7x its usual volume (-5.8%)
-- Volume spike: xyz:EWT traded 15.0x its usual volume (-8.1%)
-- Volume spike: BSV traded 10.9x its usual volume (-6.7%)
-- Volume spike: xyz:EWY traded 8.0x its usual volume (-5.3%)
-- Volume spike: xyz:HIMS traded 7.9x its usual volume (-7.8%)
-- Volume spike: xyz:EWZ traded 7.6x its usual volume (-2.5%)
-- Volume spike: xyz:EWJ traded 6.5x its usual volume (-1.7%)
-- Volume spike: CFX traded 6.2x its usual volume (+0.5%)
-- Volume spike: xyz:TWST traded 5.1x its usual volume (+0.1%)
-- Signal skipped: SNPS (PB tech); its outcome will be tracked
+- Volume spike: io:EWY traded 11.0x its usual volume (-9.4%)
+- Volume spike: xyz:EWT traded 5.5x its usual volume (-5.2%)
+- Volume spike: SKR traded 5.3x its usual volume (-1.2%)
+- Volume spike: xyz:HIMS traded 4.5x its usual volume (-0.7%)
+- Volume spike: xyz:DKNG traded 4.3x its usual volume (+0.0%)
 
-Recorded 369 Liquid markets; 22 signals logged today (22 from the bot, 0 shadow signals on other markets).
+Recorded 371 Liquid markets; 14 signals logged today (11 from the bot, 3 shadow signals on other markets).
 
 ## Main setup
 
-- Account: $9,798.59 (-2.01% since start)
-- Last day (2026-12-14): -18.06 USD
-- Main bucket $6,670.48, high-reward bucket $3,128.11
-- Open trades: 9; closed so far: 40 (6 wins)
-- Worst drop so far: -4.4%; left on the table (closed trades): $1,159.75
-- Closed last day: LIN (Pullback in trend, stop) -13.75; HON (Turtle breakout, stop) -6.78
-- Orders for the next open: BUY SNPS (Pullback in trend), stop 432.4029; BUY TLT (Triple MA), stop 80.0559
+- Account: $9,698.26 (-3.02% since start)
+- Last day (2026-12-15): -100.32 USD
+- Main bucket $6,570.15, high-reward bucket $3,128.11
+- Open trades: 10; closed so far: 40 (6 wins)
+- Worst drop so far: -4.81%; left on the table (closed trades): $1,159.75
+- Orders for the next open: SELL DIS (Triple MA)
 
 ## Setup 5 (comparison)
 
-- Account: $9,606.02 (-3.94% since start)
-- Last day (2026-12-14): -52.25 USD
-- Main bucket $6,504.64, high-reward bucket $3,101.38
-- Open trades: 14; closed so far: 50 (4 wins)
-- Worst drop so far: -7.23%; left on the table (closed trades): $1,494.51
-- Closed last day: PG (Triple MA, signal) +1.00
-- Orders for the next open: BUY SNPS (Triple MA), stop 390.1089; SELL V (Triple MA)
+- Account: $9,515.06 (-4.85% since start)
+- Last day (2026-12-15): -90.50 USD
+- Main bucket $6,413.69, high-reward bucket $3,101.38
+- Open trades: 12; closed so far: 53 (4 wins)
+- Worst drop so far: -7.49%; left on the table (closed trades): $1,546.05
+- Closed last day: V (Triple MA, signal) -11.24; INTU (X Hammer tech, stop) -2.90; GOOG (X Hammer tech, stop) -1.63
+- Orders for the next open: BUY ADBE (X Stochastic reversal), stop 184.6696; BUY QCOM (X Stochastic reversal), stop 133.977; BUY BA (X Stochastic reversal), stop 142.1459; BUY SLB (X Stochastic reversal), stop 39.4081; SELL DIS (Triple MA)
