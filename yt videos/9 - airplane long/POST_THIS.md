@@ -20,7 +20,7 @@ Chapters:
 How everyday machines really work, shown from the inside.
 #engineering #howitworks #history
 ```
-**Tags:** how planes fly, how do planes stay in the air, lift, wright brothers, history of flight, stall, engineering explained
+**Tags:** how planes fly, how do planes stay in the air, how does a plane fly, how airplanes fly, lift, how wings work, airplane wing, wright brothers, first flight, kitty hawk 1903, history of flight, history of aviation, otto lilienthal, samuel langley, stall, aerodynamic stall, angle of attack, bernoulli, newton's third law, physics of flight, aviation, airplane, jumbo jet, boeing 747, turbulence, engineering explained, how things work, animated explainer, science explained
 **Pinned comment:** Be honest: would you have jumped off that tower? 👇
 **Settings:** altered/synthetic content = No (our own cartoon). Made for kids = No. End screen: the airplane Short.
 After it's live: set it as the Related video of the airplane Short.
