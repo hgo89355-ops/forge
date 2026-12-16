@@ -280,3 +280,6 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Prompts never name real creators or games (IP flags). Our guy never wears the reference's shirt text/logo.
 - (2026-12-16) Heartbreak/emotional endings: NO deadpan stare. Show the feeling (smile fades, looks down, one last hopeful glance)
   and end on one short emotional line ("you'll always look first… and they might never look back"). Slightly longer is fine if every beat earns it.
+- (2026-12-16) Captions on character/story Shorts: small but readable, so the characters get the attention.
+- (2026-12-16) Narrator voice: soft, slightly sad, Zack-D-Films-like feel (owner dislikes his own voice for narration). Never a clone of a real creator.
+- (2026-12-16) Workflow to avoid re-doing: ask the owner clarifying questions + send still frames for ✓ BEFORE spending video credits.

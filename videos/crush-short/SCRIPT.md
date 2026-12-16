@@ -33,3 +33,14 @@ Framing: an observation ("usually"), never "psychology proves" (SOURCES.md: no s
 | 6 | 9.5–11.5 s | Mia ↔ Jake: small shy smiles, cut back and forth | heartbeat stops | – |
 | 7 | 11.5–14 s | Guy A: his laugh dies; slow deadpan stare into the camera. Loops back to frame 1 | room back to normal volume, tiny "heh" | – |
 Pinned comment: "Who did YOU look at first? 👀"  Title: "If The Whole Class Laughs… Watch Their Eyes 👀"
+
+## Owner decisions (2026-12-16, before any video credits)
+- Laugh cause: not shown (start mid-laugh). Lighting: bright sunny daytime.
+- Twist: YES — after guy A gives up and looks away, Mia glances at him for a split second; he misses it (+1 clip).
+- Seating: Mia and Jake in the SAME row, 2–3 desks apart; guy A in the back, 4th row.
+- Guy A pushed to Mia's realism (1 credit). No music: room sounds + muffled room + heartbeat + thud only.
+- Captions: small but readable, so the characters get the attention (not our big yellow style).
+- Voice: owner wants a Zack-D-Films-LIKE voice: soft, slightly sad young male narrator. Never clone a real creator's voice →
+  design an original similar-feeling voice (ElevenLabs voice design from a text description) or pick a close library voice; owner picks from samples.
+- Method: approve cheap still frames first (1 credit each), then animate each approved still (image-to-video, Seedance 2.5 480p,
+  3 credits/s), upscale finals (~3 cr each). Budget ≈ 170–250 credits of 584.
