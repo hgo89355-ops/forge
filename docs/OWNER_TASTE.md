@@ -278,3 +278,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - **Length:** whatever the story needs, no padding; story Shorts ~13–20 s are fine.
 - **Before anything that takes a lot of time or credits, consult the owner first.**
 - Prompts never name real creators or games (IP flags). Our guy never wears the reference's shirt text/logo.
+- (2026-12-16) Heartbreak/emotional endings: NO deadpan stare. Show the feeling (smile fades, looks down, one last hopeful glance)
+  and end on one short emotional line ("you'll always look first… and they might never look back"). Slightly longer is fine if every beat earns it.
