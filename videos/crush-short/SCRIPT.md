@@ -1,21 +1,19 @@
-# Crush Short — script v2 (2026-12-11) — owner's own observation, owner's own voice
-Owner 2026-12-11: "the laughing room isn't actually a fact, it's just something I noticed and will say."
-So the video says it as HIS observation ("I noticed… usually"), never as science. No study claims (v1's study pivot → SCRIPT_v1.md).
-Style: Zack D Films-like realistic 3D (code-built), fast, deadpan story with an ironic twist. ~24 s, ~60 words.
+# Crush Short — v3 (2026-12-16): "the guy in the back" POV, realistic cast, NO arrows
+Owner's two hook ideas: (1) Mia's view: she looks back, sees the guy staring, looks away to her own crush; (2) the guy in the back's
+view: muffled room + heartbeat, he looks at his crush, she's looking at someone else. Picked: **(2) for this Short**, (1) = Part 2
+(same scene from Mia's side, re-uses the same set/shots → a mini series).
+Why (2): viewer = the guy ("you" form, like every 2026 crush winner in RESEARCH.md); reaction "ouch / so true" = what people share
+(we have 0 shares on ~6K views; Creator Rant: 1k–10k views = no emotion); tension held to the last second (airplane lesson);
+frame 0 already moving (our stayed-to-watch is 32–61%, decided in the first 2 s). Observation, not science (owner).
+Reaction we're building to: "OUCH… so true." Length ≈ 14 s.
 
-| # | Line (owner says) | Picture |
-|---|---|---|
-| 1 | When a whole class laughs… watch where everyone looks. | FRAME 0: classroom mid-laugh, big close-up of one pair of eyes sliding sideways. Text: "WATCH THEIR EYES 👀" |
-| 2 | I noticed something. | slow push past laughing faces |
-| 3 | The first person you look at… is usually your crush. | eyes-lines (dotted arrows) shoot from each student to someone |
-| 4 | So I tested it. | the narrator's desk, pencil down, deadpan stare at camera |
-| 5 | The teacher tripped. Everyone laughed. | teacher's foot catches the bin, papers fly, room explodes |
-| 6 | Jake looked straight at Mia. | arrow Jake → Mia |
-| 7 | Mia looked straight at Jake. | arrow Mia → Jake, little heart pop |
-| 8 | And I looked at Mia… | arrow narrator → Mia (hold, beat) |
-| 9 | …who was still looking at Jake. | Mia never turns; narrator's deadpan stare; the laugh dies out → cut to line 1 (loop) |
-
-Playbook check: topic + motion on frame 0 ✓ · "you" ✓ · hook 8 words ✓ · open loop "so I tested it" ✓ · story with an ironic
-twist (goal → test → it works on everyone except me) ✓ · no tension released before the last line ✓ · ends on the payoff, loops ✓ ·
-share/comment bait: pinned comment "Who did YOU look at first? 👀" ✓ · readable by a 7-year-old ✓.
-Title ideas: "Watch Who They Look At When Everyone Laughs 👀" / "The Laugh Test 👀 (Who Did You Look At?)".
+| # | Time | Picture (no arrows: eye close-up → cut to what they see) | Sound | Voice (owner) |
+|---|---|---|---|---|
+| 1 | 0–1.5 s | FRAME 0: guy A mid-laugh, close; the laugh muffles and his eyes snap sideways. Text: "WHO YOU LOOK AT FIRST 👀" | class laugh → muffled, heartbeat starts | "When everyone laughs…" |
+| 2 | 1.5–3 s | His view over his shoulder: laughing classmates blur, focus lands on Mia, laughing | heartbeat | "…you look at your crush." |
+| 3 | 3–5 s | Guy A: small hopeful smile | heartbeat faster | – |
+| 4 | 5–7 s | Mia stops laughing; her eyes start to slide… toward him? | heartbeat | "Which is fine…" |
+| 5 | 7–9.5 s | …past him. Cut to what she sees: Jake, already looking at her | one heavy thud | "…unless your crush looked at someone else first." |
+| 6 | 9.5–11.5 s | Mia ↔ Jake: small shy smiles, cut back and forth | heartbeat stops | – |
+| 7 | 11.5–14 s | Guy A: his laugh dies; slow deadpan stare into the camera. Loops back to frame 1 | room back to normal volume, tiny "heh" | – |
+Pinned comment: "Who did YOU look at first? 👀"  Title: "If The Whole Class Laughs… Watch Their Eyes 👀"

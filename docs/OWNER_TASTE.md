@@ -264,3 +264,17 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - Sell the MYSTERY, never the answer (no keys/locks/mechanisms; a bright unexplained glow worked best, Otto looking AT it): "locks aren't interesting; a 2,700-year-old secret is." No mechanism/cutaway on the
   thumbnail. Otto reacting to something hidden/glowing (awe, reaching for it), 2–3 huge words, dark vs glowing.
 - Only ONE public post per day; keep the next videos private (not unlisted) until their day (owner worries about bot flags).
+
+## Story Shorts with the realistic cast (owner, 2026-12-16) — apply to EVERY story video
+- **Cast:** 3 main characters: Mia + two guys (guy A = "the guy in the back", Jake = guy B). Pictures in docs/CHARACTER.md.
+  Always start from the approved pictures; never redesign them without the owner's ✓.
+- **Look:** realistic mid-budget 3D-render people (like the owner's reference screenshots), not Pixar, not photo, no big doll eyes.
+- **No arrows or diagram lines to show who looks at whom.** Make it clear with the camera: a close-up of eyes moving → cut to
+  what they see (point-of-view / over-the-shoulder), eye-lines that match. Like a film.
+- **Sound for feelings:** the room goes muffled + a loud heartbeat when someone looks at their crush; the heartbeat stops on the
+  heartbreak; normal volume returns at the end.
+- **Motion must never look robotic** (natural, human acting; the owner may act the motion on his phone).
+- **Hooks:** when the owner gives hook ideas, ALWAYS say which one I picked and why, using our data (HOOK_PLAYBOOK + ANALYTICS_NOTES).
+- **Length:** whatever the story needs, no padding; story Shorts ~13–20 s are fine.
+- **Before anything that takes a lot of time or credits, consult the owner first.**
+- Prompts never name real creators or games (IP flags). Our guy never wears the reference's shirt text/logo.

@@ -50,3 +50,5 @@ suspicious · deadpan · annoyed · determined · smug (confident) · panic · p
 - Built by editing the owner's reference frame, so change her face/hair a little more before publishing (originality).
 - Guy candidates (pending owner pick): refs/guy_A.png (job a4da6e46-aab8-48ee-8663-30f1ee4b2ee6, new light-brown-haired guy, plain grey tee)
   and refs/guy_B_jake.png (job e0b1a00c-9260-4226-beae-288b00fc4662, Jake in the same look, red tee). Never put the reference's shirt text/logo on our guy.
+- 2026-12-16 owner: BOTH guys are cast. Guy A (refs/guy_A.png) = "the guy in the back" (name pending, placeholder Leo);
+  guy B (refs/guy_B_jake.png) = Jake, Mia's crush. Guy A may be pushed slightly more realistic to match Mia.
