@@ -1,14 +1,15 @@
 {
- "date": "2026-12-15",
- "markets_recorded": 371,
- "signals_today": 14,
- "bot_signals": 11,
- "shadow_signals": 3,
+ "date": "2026-12-16",
+ "markets_recorded": 372,
+ "signals_today": 22,
+ "bot_signals": 22,
+ "shadow_signals": 0,
  "alerts": [
-  "Volume spike: io:EWY traded 11.0x its usual volume (-9.4%)",
-  "Volume spike: xyz:EWT traded 5.5x its usual volume (-5.2%)",
-  "Volume spike: SKR traded 5.3x its usual volume (-1.2%)",
-  "Volume spike: xyz:HIMS traded 4.5x its usual volume (-0.7%)",
-  "Volume spike: xyz:DKNG traded 4.3x its usual volume (+0.0%)"
+  "Volume spike: IMX traded 18.1x its usual volume (+6.4%)",
+  "Volume spike: SKR traded 6.0x its usual volume (+3.0%)",
+  "Volume spike: xyz:HIMS traded 5.6x its usual volume (+4.6%)",
+  "Volume spike: CFX traded 5.3x its usual volume (+14.5%)",
+  "Volume spike: xyz:GBP traded 4.2x its usual volume (-0.6%)",
+  "Signal skipped: XLRE (PB rest); its outcome will be tracked"
  ]
 }

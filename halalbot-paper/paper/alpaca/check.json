@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16 00:49 UTC",
+ "at": "2026-12-17 00:48 UTC",
  "mode": "--check",
  "ok": false,
  "error": "GET /account -> 401: {\"message\": \"unauthorized.\"}\n",
