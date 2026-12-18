@@ -4,6 +4,8 @@
 
 - 2026-12-18 Jake v3 made (buzz cut, older face, open grin, brighter light): refs/3d/JAKE3_SHEET.jpg + ZACK_VS_JAKE3.jpg. Waiting on owner thumbs-up; then same recipe for Mia and Leo.
 
+- 2026-12-18 Jake v3 9-second expression test rendered: refs/3d/JAKE3_EXPRESSIONS_9s.mp4 (silent, 720x1280). Next: owner verdict, then Mia + Leo with the same recipe.
+
 ## Now
 - **2026-12-15: airplane long final delivered to the owner** (2:08, chapters aligned to scenes). Thumbnail: later (vidIQ has 4 credits,
   a thumbnail costs 22; refill Dec 30). Owner to decide the title wording ("crashed" vs "failed").
