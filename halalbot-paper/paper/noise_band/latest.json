@@ -1,8 +1,18 @@
 {
- "account": 9927.55,
- "pnl": -72.45,
- "trades": 12,
- "wins": 4,
- "last_day": "2026-12-16",
- "today": []
+ "account": 10078.15,
+ "pnl": 78.15,
+ "trades": 13,
+ "wins": 5,
+ "last_day": "2026-12-17",
+ "today": [
+  {
+   "date": "2026-12-17",
+   "bought": "10:00",
+   "buy_price": 657.52,
+   "sold": "16:00 close",
+   "sell_price": 667.55,
+   "ret_pct": 1.517,
+   "why": "close"
+  }
+ ]
 }

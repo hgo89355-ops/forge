@@ -8,12 +8,12 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-10-22,AAPL,Strong on a red day,348.22,6.0836,finished,2,-1.115,stop,False
 2026-10-22,ADBE,Strong on a red day,270.55,8.6714,finished,2,-1.062,stop,False
 2026-10-22,BMY,Strong on a red day,63.0,2.0514,finished,4,-1.114,stop,False
-2026-10-22,BRK-B,Strong on a red day,546.97,6.3586,open,38,1.841,open,False
+2026-10-22,BRK-B,Strong on a red day,546.97,6.3586,open,39,3.17,open,False
 2026-10-22,COST,Strong on a red day,1018.21,15.8186,finished,2,-1.128,stop,False
 2026-10-22,CRM,Strong on a red day,250.29,8.6843,finished,4,-1.332,stop,False
 2026-10-22,DIS,Strong on a red day,113.13,2.0321,finished,2,-1.11,stop,False
 2026-10-22,HD,Strong on a red day,327.73,7.1493,finished,1,-1.091,stop,False
-2026-10-22,HON,Strong on a red day,218.31,4.905,open,38,0.065,open,False
+2026-10-22,HON,Strong on a red day,218.31,4.905,open,39,1.122,open,False
 2026-10-22,IEF,Strong on a red day,91.2,0.5121,finished,15,-1.356,stop,False
 2026-10-22,INTU,Strong on a red day,354.9,12.3964,finished,2,-1.057,stop,False
 2026-10-22,ISRG,Strong on a red day,443.85,13.1479,finished,18,-1.067,stop,False
@@ -23,14 +23,14 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-10-22,LLY,Strong on a red day,1306.6899,39.6179,finished,1,-1.066,stop,False
 2026-10-22,LOW,Strong on a red day,204.37,4.9063,finished,2,-1.082,stop,False
 2026-10-22,MA,Strong on a red day,633.21,10.4526,finished,2,-1.12,stop,False
-2026-10-22,MCD,Strong on a red day,252.63,4.3507,open,38,6.876,open,False
+2026-10-22,MCD,Strong on a red day,252.63,4.3507,open,39,7.034,open,False
 2026-10-22,MDT,Strong on a red day,96.59,2.6829,finished,4,-1.205,stop,False
 2026-10-22,NKE,Strong on a red day,38.32,1.0671,finished,18,-1.071,stop,False
 2026-10-22,NOW,Strong on a red day,157.0,6.0636,finished,4,-1.052,stop,False
 2026-10-22,PEP,Strong on a red day,138.83,3.0657,finished,1,-1.09,stop,False
 2026-10-22,PFE,Strong on a red day,30.42,0.5821,finished,3,-1.375,stop,False
 2026-10-22,PG,Strong on a red day,164.501,3.1321,finished,1,-1.105,stop,False
-2026-10-22,SBUX,Strong on a red day,101.91,2.6721,open,38,-0.142,open,False
+2026-10-22,SBUX,Strong on a red day,101.91,2.6721,open,39,0.675,open,False
 2026-10-22,TLT,Strong on a red day,81.74,0.8471,finished,4,-1.193,stop,False
 2026-10-22,UNH,Strong on a red day,424.98,13.2414,finished,2,-1.064,stop,False
 2026-10-22,UPS,Strong on a red day,101.52,1.9436,finished,29,9.896,target,False
@@ -71,7 +71,7 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-10-30,ABT,Strong on a red day,106.2,3.0192,finished,13,-1.127,stop,True
 2026-10-30,BMY,Strong on a red day,62.48,1.8879,finished,13,-1.066,stop,True
 2026-10-30,COP,Strong on a red day,154.03,3.555,finished,1,-1.085,stop,False
-2026-10-30,COST,Strong on a red day,1012.28,17.5797,open,32,1.37,open,True
+2026-10-30,COST,Strong on a red day,1012.28,17.5797,open,33,1.732,open,True
 2026-10-30,CVX,Strong on a red day,235.52,4.735,finished,1,-1.098,stop,False
 2026-10-30,DE,Strong on a red day,675.48,17.4479,finished,12,-1.077,stop,True
 2026-10-30,EOG,Strong on a red day,165.54,3.8338,finished,1,-1.085,stop,False
@@ -186,7 +186,7 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-11-20,JNJ,Strong on a red day,270.47,6.9843,finished,13,-1.077,stop,False
 2026-11-20,PEP,Strong on a red day,140.54,3.7464,finished,13,-1.074,stop,False
 2026-11-20,TLT,Strong on a red day,81.45,0.7836,finished,6,-1.207,stop,True
-2026-11-20,VZ,Strong on a red day,46.48,0.9779,open,17,1.501,open,True
+2026-11-20,VZ,Strong on a red day,46.48,0.9779,open,18,2.155,open,True
 2026-11-20,WMT,Strong on a red day,127.95,3.1471,finished,15,-1.08,stop,False
 2026-11-20,liquid:HMSTR,Strong on a red day,0.0001,0.0,finished,4,-1.02,stop,False
 2026-11-20,liquid:USUAL,Strong on a red day,0.0111,0.001,finished,13,-1.022,stop,False
@@ -200,21 +200,21 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-11-23,liquid:UNI,Inside-day breakout,4.8418,0.5009,finished,6,-1.019,stop,False
 2026-11-24,BRK-B,Inside-day breakout,577.21,10.4979,finished,11,-1.11,stop,True
 2026-11-24,CRM,Inside-day breakout,193.26,8.5203,finished,6,-2.148,stop,True
-2026-11-24,DHR,Inside-day breakout,229.09,6.1993,open,15,0.908,open,False
+2026-11-24,DHR,Inside-day breakout,229.09,6.1993,open,16,1.379,open,False
 2026-11-24,MRK,Inside-day breakout,141.57,4.4439,finished,13,-1.064,stop,True
 2026-11-24,PYPL,Inside-day breakout,56.17,1.7154,finished,14,-1.065,stop,True
 2026-11-24,XLF,Inside-day breakout,56.11,1.1064,finished,12,-1.104,stop,True
 2026-11-24,XLV,Inside-day breakout,184.72,3.905,finished,11,-1.094,stop,True
 2026-11-25,GM,Inside-day breakout,83.99,2.7814,finished,4,-1.061,stop,True
-2026-11-25,META,Inside-day breakout,609.89,24.3136,open,14,2.006,open,True
+2026-11-25,META,Inside-day breakout,609.89,24.3136,open,15,3.072,open,True
 2026-11-25,liquid:RUNE,Inside-day breakout,0.551,0.0407,finished,9,-1.027,stop,False
 2026-11-27,WFC,Inside-day breakout,82.28,1.9778,finished,4,-1.145,stop,True
 2026-11-27,liquid:ACE,Inside-day breakout,0.0924,0.0162,finished,1,-1.011,stop,False
 2026-11-29,liquid:LIT,Inside-day breakout,2.8615,0.3136,finished,4,-1.018,stop,False
-2026-11-29,liquid:xyz_PLTR,Inside-day breakout,174.32,7.9536,open,17,1.022,open,False
+2026-11-29,liquid:xyz_PLTR,Inside-day breakout,174.32,7.9536,open,18,2.331,open,False
 2026-11-30,liquid:REZ,Inside-day breakout,0.0026,0.0002,finished,4,-1.023,stop,False
 2026-12-01,BNB-USD,Inside-day breakout,565.0861,23.8153,finished,2,-1.96,stop,True
-2026-12-01,liquid:xyz_JPY,Quiet then breakout,160.65,0.7321,open,15,1.487,open,False
+2026-12-01,liquid:xyz_JPY,Quiet then breakout,160.65,0.7321,open,16,0.572,open,False
 2026-12-02,BNB-USD,Inside-day breakout,564.3,23.3098,finished,1,-1.048,stop,True
 2026-12-02,SBUX,Inside-day breakout,110.01,2.8372,finished,6,-1.077,stop,False
 2026-12-02,liquid:REZ,Inside-day breakout,0.0029,0.0002,finished,2,-1.023,stop,False
@@ -222,7 +222,7 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-12-03,liquid:NEAR,Big jump on volume,3.4914,0.3034,finished,1,-1.023,stop,False
 2026-12-03,liquid:ZEC,Big jump on volume,944.09,109.8436,finished,2,-1.017,stop,False
 2026-12-03,IBM,Gap and go,274.67,8.4893,finished,2,-1.065,stop,True
-2026-12-03,CSCO,Inside-day breakout,109.06,4.2964,open,9,2.698,open,True
+2026-12-03,CSCO,Inside-day breakout,109.06,4.2964,open,10,3.878,open,True
 2026-12-03,NQ=F,Inside-day breakout,27641.5,959.7321,finished,2,-1.056,stop,True
 2026-12-03,QQQ,Inside-day breakout,672.16,21.0229,finished,5,-1.063,stop,True
 2026-12-04,liquid:ALGO,Big jump on volume,0.1055,0.0081,finished,1,-1.026,stop,False
@@ -249,10 +249,10 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-12-05,liquid:MERL,Big jump on volume,0.0292,0.0022,finished,1,-1.027,stop,False
 2026-12-05,liquid:STRK,Big jump on volume,0.0634,0.0062,finished,1,-1.021,stop,False
 2026-12-05,liquid:STRK,Inside-day breakout,0.0634,0.0062,finished,1,-1.021,stop,False
-2026-12-06,liquid:BSV,Inside-day breakout,13.528,0.8951,open,10,0.243,open,False
+2026-12-06,liquid:BSV,Inside-day breakout,13.528,0.8951,open,11,0.576,open,False
 2026-12-07,liquid:ZETA,Big jump on volume,0.0427,0.0052,finished,2,-1.016,stop,False
-2026-12-07,liquid:GRASS,Inside-day breakout,0.2733,0.0374,open,9,0.213,open,False
-2026-12-07,liquid:INIT,Inside-day breakout,0.1192,0.0198,open,9,3.039,open,False
+2026-12-07,liquid:GRASS,Inside-day breakout,0.2733,0.0374,open,10,0.618,open,False
+2026-12-07,liquid:INIT,Inside-day breakout,0.1192,0.0198,open,10,6.086,open,False
 2026-12-08,liquid:BSV,Big jump on volume,15.605,1.0706,finished,2,-1.029,stop,False
 2026-12-08,liquid:ZETA,Big jump on volume,0.049,0.0089,finished,1,-1.011,stop,False
 2026-12-08,liquid:ENA,Inside-day breakout,0.1098,0.011,finished,1,-1.02,stop,False
@@ -261,19 +261,21 @@ date,market,prospect,close,atr,status,days,R,why,bot_also
 2026-12-09,liquid:AR,Inside-day breakout,1.9974,0.17,finished,5,-1.024,stop,False
 2026-12-09,liquid:MET,Inside-day breakout,0.1729,0.0195,finished,5,-1.018,stop,False
 2026-12-09,liquid:para_BTCD,Inside-day breakout,56.782,1.3069,finished,6,-1.186,stop,False
-2026-12-10,liquid:ALGO,Strong on a red day,0.0962,0.0143,open,6,0.015,open,False
+2026-12-10,liquid:ALGO,Strong on a red day,0.0962,0.0143,open,7,0.396,open,False
 2026-12-10,liquid:xyz_NATGAS,Strong on a red day,3.5102,0.148,finished,2,-1.047,stop,False
-2026-12-13,liquid:PUMP,Inside-day breakout,0.0024,0.0002,open,3,-0.016,open,False
+2026-12-13,liquid:PUMP,Inside-day breakout,0.0024,0.0002,open,4,0.428,open,False
 2026-12-13,liquid:VVV,Inside-day breakout,23.438,2.6493,finished,2,-1.018,stop,False
-2026-12-13,liquid:XMR,Inside-day breakout,358.42,40.5657,open,3,-0.378,open,False
+2026-12-13,liquid:XMR,Inside-day breakout,358.42,40.5657,open,4,-0.038,open,False
 2026-12-14,ISRG,Inside-day breakout,410.35,13.6351,finished,2,-1.061,stop,False
-2026-12-14,CSCO,Strong on a red day,119.01,4.7273,finished,1,-1.051,stop,False
+2026-12-14,CSCO,Strong on a red day,119.01,4.7273,finished,1,-1.051,stop,True
 2026-12-14,MCD,Strong on a red day,287.52,4.8647,finished,1,-1.118,stop,True
 2026-12-14,PEP,Strong on a red day,138.81,2.6939,finished,2,-1.655,stop,True
 2026-12-14,SBUX,Strong on a red day,104.43,2.3808,finished,2,-1.094,stop,False
-2026-12-14,SNPS,Strong on a red day,453.55,20.225,open,2,-0.241,open,True
-2026-12-14,VZ,Strong on a red day,48.54,1.0542,open,2,-0.214,open,False
-2026-12-14,liquid:STRK,Strong on a red day,0.0422,0.0117,open,2,-0.29,open,False
-2026-12-15,liquid:ALGO,Strong on a red day,0.0992,0.0158,open,1,-0.176,open,False
-2026-12-15,liquid:STRK,Strong on a red day,0.0436,0.0124,open,1,-0.387,open,False
-2026-12-15,liquid:VVV,Strong on a red day,23.064,2.6216,open,1,0.619,open,False
+2026-12-14,SNPS,Strong on a red day,453.55,20.225,open,3,0.906,open,True
+2026-12-14,VZ,Strong on a red day,48.54,1.0542,open,3,0.393,open,False
+2026-12-14,liquid:STRK,Strong on a red day,0.0422,0.0117,open,3,-0.138,open,False
+2026-12-15,liquid:ALGO,Strong on a red day,0.0992,0.0158,open,2,0.167,open,False
+2026-12-15,liquid:STRK,Strong on a red day,0.0436,0.0124,open,2,-0.242,open,False
+2026-12-15,liquid:VVV,Strong on a red day,23.064,2.6216,open,2,1.155,open,False
+2026-12-17,liquid:ARB,Inside-day breakout,0.1044,0.0098,open,0,,waiting for entry,False
+2026-12-17,liquid:xyz_PLTR,Quiet then breakout,193.2,7.3036,open,0,,waiting for entry,False
