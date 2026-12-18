@@ -1,0 +1,420 @@
+"""Jake (Higgsfield/Meshy rigged GLB) -> Blender test shots.
+Run:  ~/bpy-venv/bin/python jake_scene.py -- <glb> <shot> <out.png> [preview]
+shots: tpose_face | desk | laugh | glance
+Adds: per-part materials (skin SSS, matte cotton, denim, hair), real glossy eyeballs in cut eye holes,
+Zack-like light (warm soft key, fill, bright rim), simple classroom backdrop, seated poses, DOF camera.
+"""
+import bpy, bmesh, sys, math
+from mathutils import Vector, Matrix
+
+argv = sys.argv[sys.argv.index('--') + 1:]
+GLB, SHOT, OUT = argv[0], argv[1], argv[2]
+PREVIEW = len(argv) > 3 and argv[3] == 'preview'
+
+# measured on the front ortho render of jake2 (tools/jake3d/face_ortho.py): eye opening ellipses (world x, z, half w, half h)
+EYES = {'R': (-0.0402, 1.5077, 0.0180, 0.0071), 'L': (0.0393, 1.5077, 0.0180, 0.0071)}
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=GLB)
+for o in list(bpy.data.objects):
+    if o.name.startswith('Icosphere'):
+        bpy.data.objects.remove(o)
+arm = [o for o in bpy.data.objects if o.type == 'ARMATURE'][0]
+arm.animation_data_clear()   # the GLB ships a clip that would override our poses at render time
+for pb in arm.pose.bones:
+    pb.matrix_basis = Matrix.Identity(4)
+body = bpy.data.objects['char1']
+sc = bpy.context.scene
+vl = bpy.context.view_layer
+
+
+# ---------------------------------------------------------------- materials
+def body_material():
+    m = body.data.materials[0]
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    bsdf = N['Principled BSDF']
+    tex = [n for n in N if n.type == 'TEX_IMAGE' and n.image and n.image.name == 'Image_0'][0]
+    # drop metallic/roughness texture: we set them per part
+    for lk in list(bsdf.inputs['Metallic'].links) + list(bsdf.inputs['Roughness'].links):
+        L.remove(lk)
+    bsdf.inputs['Metallic'].default_value = 0.0
+    sep = N.new('ShaderNodeSeparateColor'); sep.mode = 'RGB'
+    L.new(tex.outputs['Color'], sep.inputs['Color'])
+    hsv = N.new('ShaderNodeSeparateColor'); hsv.mode = 'HSV'
+    L.new(tex.outputs['Color'], hsv.inputs['Color'])
+
+    def math(op, a, b=None, clamp=True):
+        n = N.new('ShaderNodeMath'); n.operation = op; n.use_clamp = clamp
+        for i, x in enumerate([a, b] if b is not None else [a]):
+            if isinstance(x, (int, float)): n.inputs[i].default_value = x
+            else: L.new(x, n.inputs[i])
+        return n.outputs[0]
+    R, G, B = sep.outputs[0], sep.outputs[1], sep.outputs[2]
+    S, V = hsv.outputs[1], hsv.outputs[2]
+    gr = math('DIVIDE', G, math('MAXIMUM', R, 0.001), clamp=False)
+    tee = math('LESS_THAN', gr, 0.16)                                  # red cotton
+    jeans = math('GREATER_THAN', B, math('MULTIPLY', R, 1.1, clamp=False))
+    hair = math('LESS_THAN', V, 0.035)                                  # hair + brows
+    white = math('MULTIPLY', math('LESS_THAN', S, 0.22), math('GREATER_THAN', V, 0.25))
+    cloth = math('MAXIMUM', tee, jeans)
+    skin = math('MULTIPLY', math('SUBTRACT', 1.0, math('MAXIMUM', cloth, math('MAXIMUM', hair, white))), 1.0)
+
+    def blend(base, pairs):
+        out = base
+        for mask, val in pairs:
+            mix = N.new('ShaderNodeMix'); mix.data_type = 'FLOAT'
+            L.new(mask, mix.inputs['Factor'])
+            if isinstance(out, (int, float)): mix.inputs['A'].default_value = out
+            else: L.new(out, mix.inputs['A'])
+            mix.inputs['B'].default_value = val
+            out = mix.outputs['Result']
+        return out
+    L.new(blend(0.62, [(tee, 0.93), (jeans, 0.82), (hair, 0.62), (white, 0.6)]), bsdf.inputs['Roughness'])
+    L.new(blend(0.0, [(skin, 0.06)]), bsdf.inputs['Subsurface Weight'])
+    bsdf.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.18)
+    bsdf.inputs['Subsurface Scale'].default_value = 0.003
+    L.new(blend(0.4, [(cloth, 0.15), (hair, 0.3)]), bsdf.inputs['Specular IOR Level'])
+    # hair: fuzzy strand-ish bump + sheen so the curls stop looking like clay
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 4
+    tcn = N.new('ShaderNodeTexCoord'); L.new(tcn.outputs['Object'], nz.inputs['Vector'])
+    bump = N.new('ShaderNodeBump'); bump.inputs['Distance'].default_value = 0.0008
+    L.new(hair, bump.inputs['Strength']); L.new(nz.outputs['Fac'], bump.inputs['Height'])
+    nm = bsdf.inputs['Normal'].links[0].from_socket if bsdf.inputs['Normal'].links else None
+    if nm: L.new(nm, bump.inputs['Normal'])
+    L.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    L.new(blend(0.0, [(cloth, 0.1), (hair, 0.12)]), bsdf.inputs['Sheen Weight'])
+    bsdf.inputs['Sheen Roughness'].default_value = 0.45
+    # tee: slightly deeper, less loud red
+    hs = N.new('ShaderNodeHueSaturation')
+    hs.inputs['Saturation'].default_value = 0.88; hs.inputs['Value'].default_value = 0.82
+    L.new(tee, hs.inputs['Fac']); L.new(tex.outputs['Color'], hs.inputs['Color'])
+    # skin: keep his real (deeper) tone; the lighting + SSS had lifted it toward orange
+    sk = N.new('ShaderNodeHueSaturation')
+    sk.inputs['Saturation'].default_value = 1.0; sk.inputs['Value'].default_value = 0.58
+    L.new(skin, sk.inputs['Fac']); L.new(hs.outputs['Color'], sk.inputs['Color'])
+    L.new(sk.outputs['Color'], bsdf.inputs['Base Color'])
+
+
+# ---------------------------------------------------------------- eyes
+def ray_front(x, z):
+    dg = bpy.context.evaluated_depsgraph_get()
+    hit, loc, *_ = sc.ray_cast(dg, Vector((x, -1.0, z)), Vector((0, 1, 0)))
+    return loc if hit else None
+
+
+def eye_material():
+    m = bpy.data.materials.new('Eyeball'); m.use_nodes = True
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    b = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord')
+    sxyz = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sxyz.inputs[0])
+    # angle from the eyeball's forward axis (-Y local, unit sphere)
+    neg = N.new('ShaderNodeMath'); neg.operation = 'MULTIPLY'; neg.inputs[1].default_value = -1.0
+    L.new(sxyz.outputs['Y'], neg.inputs[0])
+    ac = N.new('ShaderNodeMath'); ac.operation = 'ARCCOSINE'; L.new(neg.outputs[0], ac.inputs[0])
+    noise = N.new('ShaderNodeTexNoise'); noise.inputs['Scale'].default_value = 60
+    L.new(tc.outputs['Object'], noise.inputs['Vector'])
+    ramp = N.new('ShaderNodeValToRGB')
+    mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 1.0 / 1.6
+    L.new(ac.outputs[0], mul.inputs[0]); L.new(mul.outputs[0], ramp.inputs[0])
+    cr = ramp.color_ramp; cr.interpolation = 'EASE'
+    # stops in radians from the eye's forward axis: pupil, iris (lighter middle, dark limbal ring), sclera
+    stops = [(0.0, (0.004, 0.003, 0.003, 1)), (0.155, (0.006, 0.004, 0.003, 1)), (0.17, (0.055, 0.02, 0.007, 1)),
+             (0.34, (0.12, 0.05, 0.017, 1)), (0.44, (0.03, 0.011, 0.005, 1)), (0.47, (0.5, 0.45, 0.4, 1)),
+             (0.95, (0.44, 0.38, 0.33, 1)), (1.6, (0.3, 0.22, 0.2, 1))]
+    while len(cr.elements) < len(stops):
+        cr.elements.new(0.5)
+    for e, (p, c) in zip(cr.elements, stops):
+        e.position = p / 1.6; e.color = c
+    # subtle iris fibres
+    mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
+    mix.inputs['Factor'].default_value = 0.35
+    L.new(ramp.outputs['Color'], mix.inputs['A']); L.new(noise.outputs['Color'], mix.inputs['B'])
+    L.new(mix.outputs['Result'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.5
+    b.inputs['Coat Weight'].default_value = 0.45
+    b.inputs['Coat Roughness'].default_value = 0.03
+    b.inputs['Coat IOR'].default_value = 1.33
+    b.inputs['Subsurface Weight'].default_value = 0.1
+    return m
+
+
+def add_eyes():
+    me = body.data
+    mw = body.matrix_world; mwi = mw.inverted()
+    centers = {k: ray_front(x, z) for k, (x, z, a, b) in EYES.items()}
+    bm = bmesh.new(); bm.from_mesh(me)
+
+    def inside(f, scale):
+        c = mw @ f.calc_center_median()
+        if c.y > -0.05: return False
+        for (x, z, a, b) in EYES.values():
+            if ((c.x - x) / (a * scale)) ** 2 + ((c.z - z) / (b * scale)) ** 2 < 1: return True
+        return False
+    near = [f for f in bm.faces if inside(f, 2.2)]
+    edges = list({e for f in near for e in f.edges})
+    bmesh.ops.subdivide_edges(bm, edges=edges, cuts=2, use_grid_fill=True)
+    cut = [f for f in bm.faces if inside(f, 0.86)]
+    bmesh.ops.delete(bm, geom=cut, context='FACES')
+    bm.to_mesh(me); bm.free(); me.update()
+
+    mat = eye_material()
+    eyes = {}
+    for k, (x, z, a, b) in EYES.items():
+        r = 0.027
+        s = centers[k]
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=1.0)
+        e = bpy.context.active_object; e.name = 'Eye_' + k
+        bpy.ops.object.shade_smooth()
+        e.data.materials.append(mat)
+        e.scale = (r, r, r)
+        e.location = (x, s.y + r + 0.0028, z)
+        vl.update()
+        wm = e.matrix_world.copy()
+        e.parent = arm; e.parent_type = 'BONE'; e.parent_bone = 'Head'
+        vl.update(); e.matrix_world = wm
+        eyes[k] = e
+    return eyes
+
+
+# ---------------------------------------------------------------- face shape keys
+MOUTH = {'R': (-0.0375, 1.4405), 'L': (0.036, 1.4405)}
+
+
+def add_smile():
+    me = body.data; mw = body.matrix_world; mwi3 = mw.inverted().to_3x3()
+    if not me.shape_keys: body.shape_key_add(name='Basis')
+    k = body.shape_key_add(name='smile', from_mix=False)
+    for v in me.vertices:
+        p = mw @ v.co
+        if p.y > -0.03 or p.z < 1.38 or p.z > 1.50: continue
+        d = Vector((0, 0, 0))
+        for side, (x, z) in MOUTH.items():
+            sg = 1 if x > 0 else -1
+            r2 = (p.x - x) ** 2 + (p.z - z) ** 2
+            w = math.exp(-r2 / (2 * 0.011 ** 2))
+            d += Vector((sg * 0.005, 0.004, 0.0095)) * w               # corners: up, out, back
+            cx, cz = x + sg * 0.012, z + 0.022                            # cheek apples lift
+            wc = math.exp(-((p.x - cx) ** 2 + (p.z - cz) ** 2) / (2 * 0.013 ** 2))
+            d += Vector((sg * 0.0015, -0.002, 0.0045)) * wc
+        # lower lip stretches slightly wider/flatter
+        wl = math.exp(-((p.x / 0.03) ** 2 + ((p.z - 1.4325) / 0.006) ** 2))
+        d += Vector((0, 0.0008, 0.0012)) * wl
+        k.data[v.index].co = v.co + mwi3 @ d
+    return k
+
+
+def add_sad():
+    me = body.data; mw = body.matrix_world; mwi3 = mw.inverted().to_3x3()
+    if not me.shape_keys: body.shape_key_add(name='Basis')
+    k = body.shape_key_add(name='sad', from_mix=False)
+    for v in me.vertices:
+        p = mw @ v.co
+        if p.y > -0.03 or p.z < 1.38 or p.z > 1.58: continue
+        d = Vector((0, 0, 0))
+        for side, (x, z) in MOUTH.items():
+            sg = 1 if x > 0 else -1
+            w = math.exp(-((p.x - x) ** 2 + (p.z - z) ** 2) / (2 * 0.011 ** 2))
+            d += Vector((-sg * 0.0015, 0.001, -0.0045)) * w             # corners down, slightly in
+            bx, bz = sg * 0.017, 1.535                                    # inner brows up (worried)
+            wb = math.exp(-((p.x - bx) ** 2 + (p.z - bz) ** 2) / (2 * 0.009 ** 2))
+            d += Vector((-sg * 0.0008, 0.0, 0.0045)) * wb
+        k.data[v.index].co = v.co + mwi3 @ d
+    return k
+
+
+# ---------------------------------------------------------------- posing (world-space rotations about each bone's head)
+def rot(bone, axis, deg):
+    pb = arm.pose.bones[bone]
+    vl.update()
+    Mw = arm.matrix_world @ pb.matrix
+    h = Mw.to_translation()
+    R = Matrix.Translation(h) @ Matrix.Rotation(math.radians(deg), 4, axis) @ Matrix.Translation(-h)
+    pb.matrix = arm.matrix_world.inverted() @ (R @ Mw)
+    vl.update()
+
+
+def bone_head(name):
+    vl.update()
+    return arm.matrix_world @ arm.pose.bones[name].head
+
+
+def aim(bone, child, target):
+    """rotate `bone` so its child's head points at world point `target` (keeps bone length)"""
+    h = bone_head(bone); c = bone_head(child)
+    q = (c - h).normalized().rotation_difference((Vector(target) - h).normalized())
+    pb = arm.pose.bones[bone]
+    Mw = arm.matrix_world @ pb.matrix
+    R = Matrix.Translation(h) @ q.to_matrix().to_4x4() @ Matrix.Translation(-h)
+    pb.matrix = arm.matrix_world.inverted() @ (R @ Mw)
+    vl.update()
+
+
+def look(eyes, yaw, pitch):
+    """eyes turn: yaw + = toward character's left (+X), pitch + = up"""
+    for e in eyes.values():
+        vl.update()
+        Mw = e.matrix_world.copy(); h = Mw.to_translation()
+        R = Matrix.Rotation(math.radians(-yaw), 4, 'Z') @ Matrix.Rotation(math.radians(pitch), 4, 'X')
+        e.matrix_world = Matrix.Translation(h) @ R @ Matrix.Translation(-h) @ Mw
+
+
+SEAT_DROP = 0.43   # how far the body is lowered when sitting
+
+
+def sit():
+    arm.location.z -= SEAT_DROP
+    for side, s in (('Left', 1), ('Right', -1)):
+        rot(side + 'UpLeg', 'X', -88)
+        rot(side + 'Leg', 'X', 84)
+        rot(side + 'Foot', 'X', 4)
+
+
+DESK_TOP = 0.68
+
+
+def arms_on_desk(lean=10, elbow=(0.21, -0.20), hand=(0.07, -0.43), hand_r=None):
+    """forearms resting on the desk; elbow/hand = (x, y) for the left side, mirrored for the right"""
+    rot('Spine02', 'X', -lean * 0.4); rot('Spine01', 'X', -lean * 0.3); rot('Spine', 'X', -lean * 0.3)
+    z = DESK_TOP + 0.028
+    for side, s in (('Left', 1), ('Right', -1)):
+        hx, hy = (hand_r if (hand_r and s < 0) else hand)
+        aim(side + 'Arm', side + 'ForeArm', (s * elbow[0], elbow[1], z))
+        aim(side + 'ForeArm', side + 'Hand', (s * hx, hy, z))
+        e = bone_head(side + 'ForeArm'); hnd = bone_head(side + 'Hand')
+        aim(side + 'Hand', side + 'Hand', hnd + (hnd - e).normalized() * 0.1) if False else None
+
+
+def head(yaw=0, pitch=0, roll=0):
+    rot('neck', 'Z', yaw * 0.4); rot('Head', 'Z', yaw * 0.6)
+    rot('neck', 'X', -pitch * 0.4); rot('Head', 'X', -pitch * 0.6)
+    if roll: rot('Head', 'Y', roll)
+
+
+# ---------------------------------------------------------------- set: classroom corner
+def mat_simple(name, color, rough=0.6, metal=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*color, 1); b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal
+    return m
+
+
+def box(name, loc, size, mat):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    o = bpy.context.active_object; o.name = name; o.scale = size
+    bpy.ops.object.transform_apply(scale=True)
+    bev = o.modifiers.new('bev', 'BEVEL'); bev.width = min(0.006, min(size) * 0.3); bev.segments = 2
+    o.data.materials.append(mat)
+    return o
+
+
+def desk_and_chair(y_hip):
+    wood = mat_simple('wood', (0.55, 0.36, 0.2), 0.45)
+    metal = mat_simple('metal', (0.08, 0.09, 0.1), 0.35, 0.8)
+    seat_mat = mat_simple('seat', (0.12, 0.28, 0.45), 0.5)
+    # desk in front
+    dy = y_hip - 0.42
+    box('desk_top', (0, dy, 0.68), (0.75, 0.48, 0.025), wood)
+    for sx in (-0.34, 0.34):
+        for sy in (-0.2, 0.2):
+            box('desk_leg', (sx, dy + sy, 0.34), (0.025, 0.025, 0.68), metal)
+    box('desk_shelf', (0, dy, 0.55), (0.7, 0.4, 0.015), metal)
+    # chair under him
+    cy = y_hip - 0.12
+    box('chair_seat', (0, cy, 0.42), (0.42, 0.40, 0.03), seat_mat)
+    box('chair_back', (0, y_hip + 0.12, 0.68), (0.42, 0.025, 0.28), seat_mat)
+    for sx in (-0.19, 0.19):
+        for sy in (-0.17, 0.17):
+            box('chair_leg', (sx, cy + sy, 0.21), (0.022, 0.022, 0.42), metal)
+
+
+def room():
+    wall = mat_simple('wall', (0.55, 0.72, 0.66), 0.85)
+    floor = mat_simple('floor', (0.42, 0.3, 0.2), 0.5)
+    board = mat_simple('board', (0.06, 0.18, 0.12), 0.7)
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0)); bpy.context.active_object.data.materials.append(floor)
+    box('wall', (0, 2.6, 2), (12, 0.05, 4), wall)
+    box('board', (0.8, 2.56, 1.45), (2.6, 0.02, 1.1), board)
+    # other desks behind (blurred)
+    wood = bpy.data.materials['wood']; metal = bpy.data.materials['metal']
+    for x, y in ((-1.3, 1.4), (1.3, 1.4), (-1.3, 0.0), (1.4, -0.2)):
+        box('desk2', (x, y, 0.69), (0.75, 0.48, 0.025), wood)
+        for sx in (-0.34, 0.34):
+            box('leg2', (x + sx, y, 0.34), (0.025, 0.4, 0.68), metal)
+
+
+# ---------------------------------------------------------------- light + camera
+def light(name, kind, loc, target, power, size, color):
+    d = bpy.data.lights.new(name, kind); d.energy = power; d.color = color
+    if kind == 'AREA': d.size = size
+    o = bpy.data.objects.new(name, d); sc.collection.objects.link(o); o.location = loc
+    c = o.constraints.new('TRACK_TO'); c.target = target; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+    return o
+
+
+def setup_light_cam(focus, cam_loc, lens):
+    tgt = bpy.data.objects.new('focus', None); sc.collection.objects.link(tgt); tgt.location = focus
+    f = Vector(focus)
+    light('key', 'AREA', f + Vector((-1.1, -1.3, 0.9)), tgt, 90, 1.3, (1.0, 0.9, 0.8))
+    light('fill', 'AREA', f + Vector((1.4, -1.2, 0.2)), tgt, 22, 1.8, (0.85, 0.92, 1.0))
+    light('rim', 'AREA', f + Vector((0.9, 1.1, 0.9)), tgt, 130, 0.7, (1.0, 0.97, 0.94))
+    light('rim2', 'AREA', f + Vector((-0.9, 1.0, 0.6)), tgt, 50, 0.7, (0.9, 0.95, 1.0))
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+    w.node_tree.nodes['Background'].inputs[0].default_value = (0.62, 0.6, 0.55, 1)
+    w.node_tree.nodes['Background'].inputs[1].default_value = 0.2
+    cd = bpy.data.cameras.new('cam'); cd.lens = lens
+    cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 2.2
+    co = bpy.data.objects.new('cam', cd); sc.collection.objects.link(co); sc.camera = co
+    co.location = cam_loc
+    c = co.constraints.new('TRACK_TO'); c.target = tgt; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+
+
+def render(res=(720, 1280), samples=96):
+    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
+    sc.cycles.samples = 16 if PREVIEW else samples
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x, sc.render.resolution_y = res
+    sc.render.resolution_percentage = 50 if PREVIEW else 100
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.35
+    sc.render.filepath = OUT
+    bpy.ops.render.render(write_still=True)
+
+
+# ---------------------------------------------------------------- shots
+body_material()
+eyes = add_eyes()
+hip_y = 0.019
+
+if SHOT == 'tpose_face':
+    look(eyes, 0, 0)
+    setup_light_cam((0, -0.1, 1.53), (0.25, -0.95, 1.58), 85)
+    render((720, 720))
+else:
+    sit()
+    desk_and_chair(hip_y)
+    room()
+    if SHOT == 'desk':        # sad slump, looking ahead at Mia
+        k = add_sad(); k.slider_max = 2.5; k.value = 2.2
+        arms_on_desk(lean=14)
+        head(yaw=-12, pitch=-4)
+        look(eyes, -14, 2)
+        setup_light_cam((0, -0.08, 1.08), (-0.55, -1.25, 1.18), 50)
+    elif SHOT.startswith('dbg'):
+        arms_on_desk(lean=14); head(yaw=-12, pitch=-4)
+        cam = {'dbg_side': (-1.0, -0.25, 0.95), 'dbg_front': (0.3, -2.4, 1.1)}[SHOT]
+        setup_light_cam((0, -0.2, 0.75), cam, 35)
+    elif SHOT == 'laugh':     # big smile + chin up (open-mouth laugh needs a mouth inside: later)
+        add_smile().value = 1.0
+        arms_on_desk(lean=4)
+        rot('Spine02', 'X', 6)
+        head(yaw=10, pitch=5, roll=-5)
+        look(eyes, 6, 3)
+        setup_light_cam((0, -0.1, 1.12), (0.3, -1.05, 1.14), 70)
+    elif SHOT == 'glance':    # eyes lead: big eye turn, small head turn
+        arms_on_desk(lean=8)
+        head(yaw=10, pitch=-2)
+        look(eyes, 28, -2)
+        setup_light_cam((0.0, -0.1, 1.1), (-0.35, -0.85, 1.16), 70)
+    render()
+print('DONE', OUT)

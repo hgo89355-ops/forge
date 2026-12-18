@@ -407,3 +407,8 @@
   - In Blender (free): glossy real eyeballs and eyelids, soft skin material, matte fabric, hair fix, finger bones (Rigify), Zack-style lighting (soft key + rim, blurred background).
   - Animation: blinks, eye-leads-head turns, brows, breathing/weight shifts, smiles via shape keys or LivePortrait close-ups.
   - Waiting for the owner's thumbs up.
+- 2026-12-18: Jake v2 done (46 credits). Better picture (bigger eyes, defined curls) → meshy_v7 rigged model → Blender (tools/jake3d/jake_scene.py).
+  - Added: real glossy eyeballs in cut eye holes, per-part materials, Zack-like light, classroom set, seated poses aimed at desk points, smile + worried-brow shape keys.
+  - Sent JAKE2_BLENDER_TEST.jpg.
+  - Known gaps: hair still clay-like; the texture has a painted smile line, so sad faces read weak (next characters: ask for a straight neutral mouth); no blink or lid shapes yet; no finger bones.
+  - Waiting on the owner's verdict.

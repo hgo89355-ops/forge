@@ -26,3 +26,13 @@ Generating characters fresh from a text prompt drifts to photo (gpt) or Pixar (n
   - Result: 24-bone body skeleton (no finger bones), 0 face shapes, 1 built-in clip. Body very close to the picture; hair is lumpy blobs up close; eyes painted on.
   - meshy_v7_image_to_3d quoted 44 credits for the same settings (not used).
 - Sheet for owner: refs/3d/JAKE_3D_TEST.jpg
+
+## Jake v2 (2026-12-18, owner thumbs up)
+- New A-pose picture: gpt_image_2_6 edit of f5339675 with style refs da67bf78 (ref4) + cbc4fdce (ref2). 2 variants (2 credits):
+  - A 14791112-efbf-4ed1-8a1b-dfd5792fc7ad = picked (keeps skin tone). File refs/3d/jake2_A.png.
+  - B 64db97c8-1363-46bf-a236-d1365d9681d8 lightened his skin. File refs/3d/jake2_B.png.
+- 3D: meshy_v7_image_to_3d, textured+PBR, rigged A-pose, 30k triangles. Job 41145967-c3c7-4bce-9415-1e42a8b1b148, 44 credits. File refs/3d/jake2_rigged.glb.
+- Blender build: tools/jake3d/jake_scene.py (shots desk / laugh / glance / tpose_face).
+  - Renders: refs/3d/jake2_*.png.
+  - Sheet: refs/3d/JAKE2_BLENDER_TEST.jpg.
+- Total for v2: 46 credits.
