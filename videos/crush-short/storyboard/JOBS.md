@@ -19,3 +19,10 @@ Generating characters fresh from a text prompt drifts to photo (gpt) or Pixar (n
 
 # Style test (2026-12-16) — owner said v2 still too real. 3 levels, all 3 cast members (STYLE_TEST.jpg)
 - A dad16382-2a70-4724-8a4a-40b8098866a8 (gpt, "copy CG look of refs") · B 30e74a63-da2d-49d5-984e-8ac207ea6c2d (gpt, "video game") · C 1cab296d-fb11-4ffa-8e49-54dc477cc11a (nano, smoothest/most game-like)
+
+## 3D cast test (2026-12-18)
+- Jake A-pose picture: gpt_image_2_6 job f5339675-635d-4c3a-8705-60d3eb299373 (refs: guy_B_jake + style_B). 1 credit. File refs/3d/jake_apose.png
+- Jake 3D model: generate_3d image_to_3d (Meshy), textured+PBR, rigged, A-pose, 30k triangles. Job cf3ce9f1-38e9-40ff-8ce0-c1d2395632fc, 35 credits. File refs/3d/jake_rigged.glb
+  - Result: 24-bone body skeleton (no finger bones), 0 face shapes, 1 built-in clip. Body very close to the picture; hair is lumpy blobs up close; eyes painted on.
+  - meshy_v7_image_to_3d quoted 44 credits for the same settings (not used).
+- Sheet for owner: refs/3d/JAKE_3D_TEST.jpg
