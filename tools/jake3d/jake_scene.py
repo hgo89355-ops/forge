@@ -14,6 +14,14 @@ PREVIEW = len(argv) > 3 and argv[3] == 'preview'
 # measured on the front ortho render of jake2 (tools/jake3d/face_ortho.py): eye opening ellipses (world x, z, half w, half h)
 EYES = {'R': (-0.0402, 1.5077, 0.0180, 0.0071), 'L': (0.0393, 1.5077, 0.0180, 0.0071)}
 
+import json, os
+# per-character face points (measured with face_ortho.py), kept next to the GLB as <name>.face.json
+FACE = {'eyes': {'R': [-0.0402, 1.5080, 0.0172, 0.0070], 'L': [0.0393, 1.5080, 0.0172, 0.0070]},
+        'mouth': {'R': [-0.0375, 1.4405], 'L': [0.036, 1.4405]}, 'lower_lip_z': 1.4325, 'brow_z': 1.535,
+        'brow_x': 0.017, 'iris_r': 0.0085, 'pupil_r': 0.0034, 'smile_band': [1.38, 1.50], 'sad_band': [1.38, 1.58]}
+_fj = os.path.splitext(GLB)[0] + '.face.json'
+if os.path.exists(_fj): FACE.update(json.load(open(_fj)))
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
 for o in list(bpy.data.objects):
@@ -54,7 +62,7 @@ def body_material():
     gr = math('DIVIDE', G, math('MAXIMUM', R, 0.001), clamp=False)
     tee = math('LESS_THAN', gr, 0.16)                                  # red cotton
     jeans = math('GREATER_THAN', B, math('MULTIPLY', R, 1.1, clamp=False))
-    hair = math('LESS_THAN', V, 0.035)                                  # hair + brows
+    hair = math('LESS_THAN', V, FACE.get('hair_v', 0.035))              # hair + brows (per character)
     white = math('MULTIPLY', math('LESS_THAN', S, 0.22), math('GREATER_THAN', V, 0.25))
     cloth = math('MAXIMUM', tee, jeans)
     skin = math('MULTIPLY', math('SUBTRACT', 1.0, math('MAXIMUM', cloth, math('MAXIMUM', hair, white))), 1.0)
@@ -73,7 +81,7 @@ def body_material():
     L.new(blend(0.0, [(skin, 0.06)]), bsdf.inputs['Subsurface Weight'])
     bsdf.inputs['Subsurface Radius'].default_value = (1.0, 0.35, 0.18)
     bsdf.inputs['Subsurface Scale'].default_value = 0.003
-    L.new(blend(0.4, [(cloth, 0.15), (hair, 0.3)]), bsdf.inputs['Specular IOR Level'])
+    L.new(blend(0.4, [(cloth, 0.15), (hair, FACE.get('hair_spec', 0.3))]), bsdf.inputs['Specular IOR Level'])
     # hair: fuzzy strand-ish bump + sheen so the curls stop looking like clay
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 4
     tcn = N.new('ShaderNodeTexCoord'); L.new(tcn.outputs['Object'], nz.inputs['Vector'])
@@ -82,7 +90,7 @@ def body_material():
     nm = bsdf.inputs['Normal'].links[0].from_socket if bsdf.inputs['Normal'].links else None
     if nm: L.new(nm, bump.inputs['Normal'])
     L.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
-    L.new(blend(0.0, [(cloth, 0.1), (hair, 0.12)]), bsdf.inputs['Sheen Weight'])
+    L.new(blend(0.0, [(cloth, 0.1), (hair, FACE.get('hair_sheen', 0.12))]), bsdf.inputs['Sheen Weight'])   # sheen greys out a buzz cut
     bsdf.inputs['Sheen Roughness'].default_value = 0.45
     # tee: slightly deeper, less loud red
     hs = N.new('ShaderNodeHueSaturation')
@@ -92,7 +100,10 @@ def body_material():
     sk = N.new('ShaderNodeHueSaturation')
     sk.inputs['Saturation'].default_value = 1.0; sk.inputs['Value'].default_value = 0.58
     L.new(skin, sk.inputs['Fac']); L.new(hs.outputs['Color'], sk.inputs['Color'])
-    L.new(sk.outputs['Color'], bsdf.inputs['Base Color'])
+    hd = N.new('ShaderNodeHueSaturation')
+    hd.inputs['Saturation'].default_value = 0.8; hd.inputs['Value'].default_value = FACE.get('hair_value', 1.0)
+    L.new(hair, hd.inputs['Fac']); L.new(sk.outputs['Color'], hd.inputs['Color'])
+    L.new(hd.outputs['Color'], bsdf.inputs['Base Color'])
 
 
 # ---------------------------------------------------------------- eyes
@@ -140,8 +151,8 @@ def eye_material():
 
 
 # Painted-on but live eyes: drawn by the skin shader in rest-pose space, so they can't poke through the face
-EYE_DRAW = {'R': (-0.0402, 1.5080, 0.0172, 0.0070), 'L': (0.0393, 1.5080, 0.0172, 0.0070)}
-IRIS_R, PUPIL_R = 0.0085, 0.0034
+EYE_DRAW = {k: tuple(v) for k, v in FACE['eyes'].items()}
+IRIS_R, PUPIL_R = FACE['iris_r'], FACE['pupil_r']
 
 
 def shader_eyes():
@@ -252,7 +263,7 @@ def add_eyes():
 
 
 # ---------------------------------------------------------------- face shape keys
-MOUTH = {'R': (-0.0375, 1.4405), 'L': (0.036, 1.4405)}
+MOUTH = {k: tuple(v) for k, v in FACE['mouth'].items()}
 
 
 def add_smile():
@@ -261,7 +272,7 @@ def add_smile():
     k = body.shape_key_add(name='smile', from_mix=False)
     for v in me.vertices:
         p = mw @ v.co
-        if p.y > -0.03 or p.z < 1.38 or p.z > 1.50: continue
+        if p.y > -0.03 or p.z < FACE['smile_band'][0] or p.z > FACE['smile_band'][1]: continue
         d = Vector((0, 0, 0))
         for side, (x, z) in MOUTH.items():
             sg = 1 if x > 0 else -1
@@ -272,7 +283,7 @@ def add_smile():
             wc = math.exp(-((p.x - cx) ** 2 + (p.z - cz) ** 2) / (2 * 0.013 ** 2))
             d += Vector((sg * 0.0015, -0.002, 0.0045)) * wc
         # lower lip stretches slightly wider/flatter
-        wl = math.exp(-((p.x / 0.03) ** 2 + ((p.z - 1.4325) / 0.006) ** 2))
+        wl = math.exp(-((p.x / 0.03) ** 2 + ((p.z - FACE['lower_lip_z']) / 0.006) ** 2))
         d += Vector((0, 0.0008, 0.0012)) * wl
         k.data[v.index].co = v.co + mwi3 @ d
     return k
@@ -284,16 +295,93 @@ def add_sad():
     k = body.shape_key_add(name='sad', from_mix=False)
     for v in me.vertices:
         p = mw @ v.co
-        if p.y > -0.03 or p.z < 1.38 or p.z > 1.58: continue
+        if p.y > -0.03 or p.z < FACE['sad_band'][0] or p.z > FACE['sad_band'][1]: continue
         d = Vector((0, 0, 0))
         for side, (x, z) in MOUTH.items():
             sg = 1 if x > 0 else -1
             w = math.exp(-((p.x - x) ** 2 + (p.z - z) ** 2) / (2 * 0.011 ** 2))
             d += Vector((-sg * 0.0015, 0.001, -0.0045)) * w             # corners down, slightly in
-            bx, bz = sg * 0.017, 1.535                                    # inner brows up (worried)
+            bx, bz = sg * FACE['brow_x'], FACE['brow_z']                                    # inner brows up (worried)
             wb = math.exp(-((p.x - bx) ** 2 + (p.z - bz) ** 2) / (2 * 0.009 ** 2))
             d += Vector((-sg * 0.0008, 0.0, 0.0045)) * wb
         k.data[v.index].co = v.co + mwi3 @ d
+    return k
+
+
+# Painted open mouth (teeth + dark inside) for grins/laughs: the Meshy mesh has no mouth cavity, so the
+# opening is drawn by the skin shader in rest-pose space (moves with the smile/jaw shape keys). GRIN 0..1.
+def shader_mouth():
+    m = body.data.materials[0]; nt = m.node_tree; N = nt.nodes; L = nt.links
+    bsdf = N['Principled BSDF']
+
+    def M(op, a, b=None, clamp=False):
+        n = N.new('ShaderNodeMath'); n.operation = op; n.use_clamp = clamp
+        for i, x in enumerate([a, b] if b is not None else [a]):
+            if isinstance(x, (int, float)): n.inputs[i].default_value = x
+            else: L.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    def smooth(x, w):    # 0..1 ramp over width w, centred on 0
+        return M('ADD', M('MULTIPLY', x, 1.0 / w), 0.5, clamp=True)
+
+    G = N.new('ShaderNodeValue'); G.name = G.label = 'GRIN'; G.outputs[0].default_value = 0.0; G = G.outputs[0]
+    at = N.new('ShaderNodeAttribute'); at.attribute_name = 'rest_position'
+    sx = N.new('ShaderNodeSeparateXYZ'); L.new(at.outputs['Vector'], sx.inputs[0])
+    X, Y, Z = (M('MULTIPLY', sx.outputs[i], 0.01) for i in range(3))
+    (xr, zr), (xl, zl) = MOUTH['R'], MOUTH['L']
+    cx, cz, mw = (xr + xl) / 2, (zr + zl) / 2 + FACE.get('mouth_dz', 0.0), (xl - xr) / 2 * 0.92
+    u = M('DIVIDE', M('SUBTRACT', X, cx), mw); u2 = M('MULTIPLY', u, u)
+    side = M('SUBTRACT', 1.0, u2, clamp=True)                       # 1 in the middle, 0 at the corners
+    h = M('MULTIPLY', G, FACE.get('grin_h', 0.014))                  # how far the mouth opens
+    z_top = M('ADD', cz + 0.0008, M('MULTIPLY', u2, 0.0025))
+    z_bot = M('SUBTRACT', z_top, M('MULTIPLY', h, M('POWER', side, 0.7)))
+    inside = M('MULTIPLY', M('MULTIPLY', smooth(M('SUBTRACT', z_top, Z), 0.0007), smooth(M('SUBTRACT', Z, z_bot), 0.0007)),
+               M('MULTIPLY', M('LESS_THAN', u2, 1.0), M('LESS_THAN', Y, -0.03)))
+    inside = M('MULTIPLY', inside, M('GREATER_THAN', G, 0.02))
+    # upper teeth: band under the top lip, ~55% of the opening; faint gaps between teeth; darker to the corners
+    tooth_line = M('SUBTRACT', z_top, M('MULTIPLY', h, M('MULTIPLY', M('POWER', side, 0.7), 0.55)))
+    teeth = smooth(M('SUBTRACT', Z, tooth_line), 0.0006)
+    gaps = M('POWER', M('ABSOLUTE', M('COSINE', M('MULTIPLY', u, 3.14159 * 4.5))), 0.15)
+    shade = M('SUBTRACT', 1.0, M('MULTIPLY', M('POWER', M('ABSOLUTE', u), 2.5), 0.75), clamp=True)
+    tv = M('MULTIPLY', M('MULTIPLY', gaps, shade), M('ADD', 0.75, M('MULTIPLY', smooth(M('SUBTRACT', Z, M('ADD', tooth_line, 0.0015)), 0.002), 0.25)))
+    tc = N.new('ShaderNodeCombineColor')
+    for i, k in enumerate((0.78, 0.74, 0.66)): L.new(M('MULTIPLY', tv, k), tc.inputs[i])
+    # mouth inside: dark, a little tongue red at the bottom
+    tongue = smooth(M('SUBTRACT', M('ADD', z_bot, M('MULTIPLY', h, 0.3)), Z), 0.003)
+    ins = N.new('ShaderNodeMix'); ins.data_type = 'RGBA'; L.new(tongue, ins.inputs['Factor'])
+    ins.inputs['A'].default_value = (0.03, 0.008, 0.008, 1); ins.inputs['B'].default_value = (0.2, 0.04, 0.04, 1)
+    tm = N.new('ShaderNodeMix'); tm.data_type = 'RGBA'; L.new(teeth, tm.inputs['Factor'])
+    L.new(ins.outputs['Result'], tm.inputs['A']); L.new(tc.outputs[0], tm.inputs['B'])
+    color_in = bsdf.inputs['Base Color'].links[0].from_socket
+    mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(inside, mix.inputs['Factor'])
+    L.new(color_in, mix.inputs['A']); L.new(tm.outputs['Result'], mix.inputs['B'])
+    L.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
+    rough = bsdf.inputs['Roughness'].links[0].from_socket
+    rm = N.new('ShaderNodeMix'); rm.data_type = 'FLOAT'; L.new(inside, rm.inputs['Factor'])
+    L.new(rough, rm.inputs['A']); rm.inputs['B'].default_value = 0.3; L.new(rm.outputs['Result'], bsdf.inputs['Roughness'])
+    # no subsurface glow inside the mouth
+    for nm in ('Subsurface Weight',):
+        if bsdf.inputs[nm].links:
+            sw = M('MULTIPLY', bsdf.inputs[nm].links[0].from_socket, M('SUBTRACT', 1.0, inside)); L.new(sw, bsdf.inputs[nm])
+    return N['GRIN']
+
+
+def add_jaw():
+    """jaw drop: lower lip + chin move down (and a touch back) together with the painted opening"""
+    me = body.data; mw_ = body.matrix_world; mwi3 = mw_.inverted().to_3x3()
+    if not me.shape_keys: body.shape_key_add(name='Basis')
+    k = body.shape_key_add(name='jaw', from_mix=False)
+    (xr, zr), (xl, zl) = MOUTH['R'], MOUTH['L']
+    cx, cz, half = (xr + xl) / 2, (zr + zl) / 2, (xl - xr) / 2
+    drop = FACE.get('grin_h', 0.014) * 0.55
+    for v in me.vertices:
+        p = mw_ @ v.co
+        if p.y > -0.01 or p.z > cz + 0.002 or p.z < cz - 0.09: continue
+        wx = math.exp(-((p.x - cx) / (half * 1.9)) ** 4)
+        wz_top = min(1.0, max(0.0, (cz + 0.002 - p.z) / 0.004))          # lips part at the lip line
+        wz_bot = min(1.0, max(0.0, (p.z - (cz - 0.09)) / 0.04))          # fades out under the chin
+        w = wx * wz_top * wz_bot
+        k.data[v.index].co = v.co + mwi3 @ (Vector((0, 0.002, -drop)) * w)
     return k
 
 
@@ -401,7 +489,7 @@ def desk_and_chair(y_hip):
 
 
 def room():
-    wall = mat_simple('wall', (0.55, 0.72, 0.66), 0.85)
+    wall = mat_simple('wall', (0.45, 0.68, 0.82), 0.85)   # brighter sky-blue wall, more colour
     floor = mat_simple('floor', (0.42, 0.3, 0.2), 0.5)
     board = mat_simple('board', (0.06, 0.18, 0.12), 0.7)
     bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0)); bpy.context.active_object.data.materials.append(floor)
@@ -425,15 +513,17 @@ def light(name, kind, loc, target, power, size, color):
 
 
 def setup_light_cam(focus, cam_loc, lens):
+    dz = FACE['eyes']['R'][1] - 1.508          # shots were framed on jake2: follow a taller/shorter head
+    focus = (focus[0], focus[1], focus[2] + dz); cam_loc = (cam_loc[0], cam_loc[1], cam_loc[2] + dz)
     tgt = bpy.data.objects.new('focus', None); sc.collection.objects.link(tgt); tgt.location = focus
     f = Vector(focus)
-    light('key', 'AREA', f + Vector((-1.1, -1.3, 0.9)), tgt, 90, 1.3, (1.0, 0.9, 0.8))
-    light('fill', 'AREA', f + Vector((1.4, -1.2, 0.2)), tgt, 22, 1.8, (0.85, 0.92, 1.0))
+    light('key', 'AREA', f + Vector((-1.1, -1.3, 0.9)), tgt, 125, 1.5, (1.0, 0.93, 0.84))
+    light('fill', 'AREA', f + Vector((1.4, -1.2, 0.2)), tgt, 40, 2.0, (0.85, 0.92, 1.0))
     light('rim', 'AREA', f + Vector((0.9, 1.1, 0.9)), tgt, 130, 0.7, (1.0, 0.97, 0.94))
     light('rim2', 'AREA', f + Vector((-0.9, 1.0, 0.6)), tgt, 50, 0.7, (0.9, 0.95, 1.0))
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
     w.node_tree.nodes['Background'].inputs[0].default_value = (0.62, 0.6, 0.55, 1)
-    w.node_tree.nodes['Background'].inputs[1].default_value = 0.2
+    w.node_tree.nodes['Background'].inputs[1].default_value = 0.45
     cd = bpy.data.cameras.new('cam'); cd.lens = lens
     cd.dof.use_dof = True; cd.dof.focus_object = tgt; cd.dof.aperture_fstop = 2.2
     co = bpy.data.objects.new('cam', cd); sc.collection.objects.link(co); sc.camera = co
@@ -447,7 +537,7 @@ def render(res=(720, 1280), samples=96):
     sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.resolution_percentage = 50 if PREVIEW else 100
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.35
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.15
     sc.render.filepath = OUT
     bpy.ops.render.render(write_still=True)
 
@@ -455,10 +545,13 @@ def render(res=(720, 1280), samples=96):
 # ---------------------------------------------------------------- shots
 body_material()
 eyes = shader_eyes()
+grin = shader_mouth()
 hip_y = 0.019
 
-if SHOT == 'tpose_face':
+if SHOT in ('tpose_face', 'grin_face'):
     look(eyes, 0, 0)
+    if SHOT == 'grin_face':
+        add_smile().value = 1.0; add_jaw().value = 1.0; grin.outputs[0].default_value = 1.0
     setup_light_cam((0, -0.1, 1.53), (0.25, -0.95, 1.58), 85)
     render((720, 720))
 else:
@@ -475,8 +568,9 @@ else:
         arms_on_desk(lean=14); head(yaw=-12, pitch=-4)
         cam = {'dbg_side': (-1.0, -0.25, 0.95), 'dbg_front': (0.3, -2.4, 1.1)}[SHOT]
         setup_light_cam((0, -0.2, 0.75), cam, 35)
-    elif SHOT == 'laugh':     # big smile + chin up (open-mouth laugh needs a mouth inside: later)
+    elif SHOT == 'laugh':     # open-mouth grin + chin up
         add_smile().value = 1.0
+        add_jaw().value = 1.0; grin.outputs[0].default_value = 1.0
         arms_on_desk(lean=4)
         rot('Spine02', 'X', 6)
         head(yaw=10, pitch=5, roll=-5)

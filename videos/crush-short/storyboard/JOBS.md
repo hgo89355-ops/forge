@@ -37,3 +37,4 @@ Generating characters fresh from a text prompt drifts to photo (gpt) or Pixar (n
   - Sheet: refs/3d/JAKE2_BLENDER_TEST.jpg.
 - Total for v2: 46 credits.
 - ZACK_VS_JAKE.jpg: comparison sheet. Zack frames are thumbnails of youtube.com/shorts/R86MuZAmdM8 and youtube.com/shorts/O8W5uq0RzPg, kept for internal reference only and never used in a video.
+- Jake v3: picture job cda8ce2e-f631-40e1-8b82-225842b72801 (picked, = jake3_A.png; B = ee8e7640…), 3D meshy_v7 job 84dad50b-a1c1-4c51-9158-b0077d7a2eaf (44 cr) = jake3_rigged.glb. Total 46 credits.
