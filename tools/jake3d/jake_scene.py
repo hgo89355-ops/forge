@@ -10,6 +10,7 @@ from mathutils import Vector, Matrix
 argv = sys.argv[sys.argv.index('--') + 1:]
 GLB, SHOT, OUT = argv[0], argv[1], argv[2]
 PREVIEW = len(argv) > 3 and argv[3] == 'preview'
+ANIM_SAMPLES, ANIM_RES = 16, (576, 1024)
 
 # measured on the front ortho render of jake2 (tools/jake3d/face_ortho.py): eye opening ellipses (world x, z, half w, half h)
 EYES = {'R': (-0.0402, 1.5077, 0.0180, 0.0071), 'L': (0.0393, 1.5077, 0.0180, 0.0071)}
@@ -218,7 +219,7 @@ def shader_eyes():
         rm = N.new('ShaderNodeMix'); rm.data_type = 'FLOAT'; L.new(wet, rm.inputs['Factor'])
         L.new(rough, rm.inputs['A']); rm.inputs['B'].default_value = 0.25; rough = rm.outputs['Result']
     L.new(out_col, bsdf.inputs['Base Color'])
-    L.new(M('MULTIPLY', coat, 0.35), bsdf.inputs['Coat Weight'])
+    L.new(M('MULTIPLY', coat, 0.22), bsdf.inputs['Coat Weight'])
     bsdf.inputs['Coat Roughness'].default_value = 0.1
     L.new(rough, bsdf.inputs['Roughness'])
     return {'x': N['LOOK_X'], 'z': N['LOOK_Z'], 'blink': N['BLINK']}
@@ -542,6 +543,79 @@ def render(res=(720, 1280), samples=96):
     bpy.ops.render.render(write_still=True)
 
 
+# ---------------------------------------------------------------- 9-second expression test (24 fps)
+FPS = 24
+# frame: head(yaw, pitch, roll), eyes(yaw, pitch), smile, sad, jaw/grin
+KEYS = [
+    (1,   (0, 0, 0),    (0, 0),    0.0, 0.0, 0.0),   # neutral, at camera
+    (30,  (2, 1, 0),    (0, 0),    0.0, 0.0, 0.0),
+    (38,  (2, 1, 0),    (-26, 0),  0.0, 0.0, 0.0),   # eyes dart first...
+    (50,  (-14, 0, 2),  (-20, 0),  0.15, 0.0, 0.0),  # ...head follows
+    (66,  (-16, -1, 3), (-22, 1),  0.55, 0.0, 0.0),  # sly smirk at someone
+    (78,  (2, 3, -1),   (0, 0),    0.9, 0.0, 0.3),   # back to us, smile opens
+    (88,  (4, 9, -5),   (2, 6),    1.0, 0.0, 1.0),   # big laugh, head back
+    (96,  (3, 4, -3),   (2, 3),    1.0, 0.0, 0.85),
+    (104, (4, 9, -5),   (2, 6),    1.0, 0.0, 1.0),
+    (112, (3, 5, -3),   (1, 3),    1.0, 0.0, 0.85),
+    (122, (2, 3, -2),   (0, 2),    0.7, 0.0, 0.4),
+    (136, (6, -10, 2),  (4, -20),  0.0, 1.0, 0.0),   # laugh dies -> sad, looks down
+    (150, (8, -17, 4),  (6, -30),  0.0, 2.4, 0.0),
+    (168, (8, -18, 4),  (6, -30),  0.0, 2.4, 0.0),
+    (182, (0, 0, 0),    (0, 0),    0.0, 0.3, 0.0),   # slowly up: deadpan stare into the lens
+    (216, (0, 0.5, 0),  (0, 0),    0.0, 0.0, 0.0),
+]
+BLINKS = [(18, 4), (72, 4), (140, 5), (194, 10)]   # (start frame, length): the last one slow and deadpan
+# eyelid level between blinks: happy squint in the laugh, heavy lids when sad, half-lidded deadpan at the end
+LIDS = [(1, 0.0), (80, 0.0), (88, 0.32), (114, 0.32), (126, 0.0), (138, 0.22), (150, 0.34), (170, 0.34),
+        (184, 0.14), (216, 0.14)]
+
+
+def lid_at(f):
+    for (f0, v0), (f1, v1) in zip(LIDS, LIDS[1:]):
+        if f0 <= f <= f1: return v0 + (v1 - v0) * (f - f0) / (f1 - f0)
+    return LIDS[-1][1]
+
+
+def animate(eyes, grin, cam_obj):
+    ks = {'smile': add_smile(), 'sad': add_sad(), 'jaw': add_jaw()}
+    ks['sad'].slider_max = 2.5
+    vl.update()
+    base = {b: arm.pose.bones[b].matrix_basis.copy() for b in ('neck', 'Head')}
+    for f, (yw, pt, rl), (ex, ez), sm, sd, gr in KEYS:
+        for b, m in base.items(): arm.pose.bones[b].matrix_basis = m.copy()
+        vl.update(); head(yw, pt, rl)
+        for b in base:
+            pb = arm.pose.bones[b]; pb.rotation_mode = 'QUATERNION'; pb.keyframe_insert('rotation_quaternion', frame=f)
+        look(eyes, ex, ez)
+        eyes['x'].outputs[0].keyframe_insert('default_value', frame=f)
+        eyes['z'].outputs[0].keyframe_insert('default_value', frame=f)
+        for k, v in (('smile', sm), ('sad', sd), ('jaw', gr)):
+            ks[k].value = v; ks[k].keyframe_insert('value', frame=f)
+        grin.outputs[0].default_value = gr; grin.outputs[0].keyframe_insert('default_value', frame=f)
+    bl = eyes['blink'].outputs[0]
+    keys = {f: v for f, v in LIDS}
+    for f0, n in BLINKS:
+        for f in list(keys):
+            if f0 - 1 <= f <= f0 + n: del keys[f]
+        keys[f0 - 1] = lid_at(f0 - 1); keys[f0 + n // 2] = 1.0; keys[f0 + n] = lid_at(f0 + n)
+    for f, v in sorted(keys.items()):
+        bl.default_value = v; bl.keyframe_insert('default_value', frame=f)
+    # slow push-in so the frame never sits dead still
+    # focus rides on the head (at the eyes) so the face stays sharp while he moves
+    vl.update()
+    ef = bpy.data.objects.new('eye_focus', None); sc.collection.objects.link(ef)
+    ex_, ez_ = (FACE['eyes']['R'][0] + FACE['eyes']['L'][0]) / 2, FACE['eyes']['R'][1]
+    rest_eye = Vector((ex_, -0.08, ez_))
+    hb = arm.pose.bones['Head']; arm_rest = arm.data.bones['Head'].matrix_local
+    world_eye = arm.matrix_world @ (hb.matrix @ (arm_rest.inverted() @ (arm.matrix_world.inverted() @ rest_eye)))
+    ef.parent = arm; ef.parent_type = 'BONE'; ef.parent_bone = 'Head'
+    vl.update(); ef.matrix_world = Matrix.Translation(world_eye)
+    cam_obj.data.dof.focus_object = ef; cam_obj.data.dof.aperture_fstop = 4.0
+    c0 = cam_obj.location.copy(); tgt = bpy.data.objects['focus'].location
+    cam_obj.keyframe_insert('location', frame=1)
+    cam_obj.location = c0 + (tgt - c0) * 0.08; cam_obj.keyframe_insert('location', frame=216)
+
+
 # ---------------------------------------------------------------- shots
 body_material()
 eyes = shader_eyes()
@@ -576,6 +650,22 @@ else:
         head(yaw=10, pitch=5, roll=-5)
         look(eyes, 6, 3)
         setup_light_cam((0, -0.1, 1.12), (0.3, -1.05, 1.14), 70)
+    elif SHOT == 'anim':      # 9 s expression test; argv[3] = 'f<start>-<end>' (and optional 'preview' after it)
+        arms_on_desk(lean=6)
+        setup_light_cam((0.0, -0.1, 1.10), (0.12, -0.98, 1.15), 62)
+        animate(eyes, grin, sc.camera)
+        sc.render.fps = FPS
+        fs, fe = (int(x) for x in argv[3][1:].split('-'))
+        PREVIEW = 'preview' in argv[4:]
+        sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 8 if PREVIEW else ANIM_SAMPLES
+        sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+        sc.render.resolution_x, sc.render.resolution_y = ANIM_RES; sc.render.resolution_percentage = 100
+        sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.15
+        sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
+        sc.frame_start, sc.frame_end = fs, fe
+        sc.render.filepath = OUT
+        bpy.ops.render.render(animation=True)
+        print('DONE', OUT); sys.exit(0)
     elif SHOT == 'glance':    # eyes lead: big eye turn, small head turn
         arms_on_desk(lean=8)
         head(yaw=10, pitch=-2)

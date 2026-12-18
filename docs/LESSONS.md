@@ -398,3 +398,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-18 Open-mouth grin without a mouth cavity: paint teeth + dark inside in the skin shader (rest_position space, GRIN value) + a small jaw-drop shape key. Looks right at Short sizes.
 - 2026-12-18 Face points per character live in refs/3d/<model>.face.json (eyes, mouth, brows, hair threshold); measure them on face_ortho.py renders. Texture colours in the shader are LINEAR (sRGB 0.13 ≈ linear 0.016) — set masks with that in mind.
 - 2026-12-18 Short dark hair turned grey under rim light because of Sheen: hair_sheen 0 for buzz cuts.
+- 2026-12-18 Expression clip: keyframe head bones + shape keys + shader values (LOOK, BLINK, GRIN) in one script (jake_scene.py `anim`). Eyelid level between blinks does the acting: squint on the laugh, heavy lids when sad, half lids for deadpan. Focus empty parented to the Head bone keeps the face sharp. 576x1024, 16 samples + OIDN ≈ 9 s/frame on 4 CPU cores.
