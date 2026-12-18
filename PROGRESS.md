@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-18 Jake eyes fixed (shader-drawn eyes, low gloss): refs/3d/JAKE2_EYES_FIX.jpg. Next: Zack side-by-side (needs i.ytimg.com allowed), then hair.
+
 ## Now
 - **2026-12-15: airplane long final delivered to the owner** (2:08, chapters aligned to scenes). Thumbnail: later (vidIQ has 4 credits,
   a thumbnail costs 22; refill Dec 30). Owner to decide the title wording ("crashed" vs "failed").

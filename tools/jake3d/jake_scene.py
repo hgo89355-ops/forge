@@ -139,6 +139,80 @@ def eye_material():
     return m
 
 
+# Painted-on but live eyes: drawn by the skin shader in rest-pose space, so they can't poke through the face
+EYE_DRAW = {'R': (-0.0402, 1.5080, 0.0172, 0.0070), 'L': (0.0393, 1.5080, 0.0172, 0.0070)}
+IRIS_R, PUPIL_R = 0.0085, 0.0034
+
+
+def shader_eyes():
+    body.add_rest_position_attribute = True
+    m = body.data.materials[0]; nt = m.node_tree; N = nt.nodes; L = nt.links
+    bsdf = N['Principled BSDF']
+
+    def M(op, a, b=None, clamp=False):
+        n = N.new('ShaderNodeMath'); n.operation = op; n.use_clamp = clamp
+        for i, x in enumerate([a, b] if b is not None else [a]):
+            if isinstance(x, (int, float)): n.inputs[i].default_value = x
+            else: L.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    def val(name, v):
+        n = N.new('ShaderNodeValue'); n.name = n.label = name; n.outputs[0].default_value = v
+        return n.outputs[0]
+    LX, LZ, BL = val('LOOK_X', 0.0), val('LOOK_Z', 0.0), val('BLINK', 0.0)
+    at = N.new('ShaderNodeAttribute'); at.attribute_name = 'rest_position'
+    sx = N.new('ShaderNodeSeparateXYZ'); L.new(at.outputs['Vector'], sx.inputs[0])
+    X, Y, Z = M('MULTIPLY', sx.outputs[0], 0.01), M('MULTIPLY', sx.outputs[1], 0.01), M('MULTIPLY', sx.outputs[2], 0.01)
+    front = M('LESS_THAN', Y, -0.05)
+
+    color_in = bsdf.inputs['Base Color'].links[0].from_socket
+    out_col = color_in; coat = 0.0; rough = bsdf.inputs['Roughness'].links[0].from_socket
+    skin_lid = (0.075, 0.03, 0.016, 1)
+    for k, (cx, cz, a, b) in EYE_DRAW.items():
+        ex = M('DIVIDE', M('SUBTRACT', X, cx), a); ez = M('DIVIDE', M('SUBTRACT', Z, cz), b)
+        r2 = M('ADD', M('MULTIPLY', ex, ex), M('MULTIPLY', ez, ez))
+        opening = M('MULTIPLY', M('SUBTRACT', 1.0, M('DIVIDE', M('SUBTRACT', r2, 0.82), 0.18), clamp=True), front)
+        # iris centre follows LOOK_X/Z (sits a little high, tucked under the upper lid like real eyes)
+        ix = M('ADD', cx, M('MULTIPLY', LX, a * 0.5)); iz = M('ADD', cz + b * 0.12, M('MULTIPLY', LZ, b * 0.45))
+        dx = M('SUBTRACT', X, ix); dz = M('SUBTRACT', Z, iz)
+        d = M('DIVIDE', M('SQRT', M('ADD', M('MULTIPLY', dx, dx), M('MULTIPLY', dz, dz))), IRIS_R)
+        ramp = N.new('ShaderNodeValToRGB'); L.new(M('MULTIPLY', d, 1 / 1.3), ramp.inputs[0])
+        cr = ramp.color_ramp; cr.interpolation = 'EASE'
+        stops = [(0.0, (0.003, 0.002, 0.002, 1)), (PUPIL_R / IRIS_R, (0.004, 0.003, 0.002, 1)),
+                 (PUPIL_R / IRIS_R + 0.04, (0.11, 0.045, 0.015, 1)), (0.8, (0.075, 0.03, 0.01, 1)),
+                 (0.94, (0.02, 0.008, 0.004, 1)), (1.0, (0.5, 0.45, 0.4, 1)), (1.3, (0.46, 0.4, 0.35, 1))]
+        while len(cr.elements) < len(stops): cr.elements.new(0.5)
+        for e, (p, c) in zip(cr.elements, stops): e.position = p / 1.3; e.color = c
+        # iris fibres
+        nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3000; L.new(at.outputs['Vector'], nz.inputs['Vector'])
+        fib = N.new('ShaderNodeMix'); fib.data_type = 'RGBA'; fib.blend_type = 'MULTIPLY'
+        L.new(M('MULTIPLY', M('LESS_THAN', d, 0.95), 0.35), fib.inputs['Factor'])
+        L.new(ramp.outputs['Color'], fib.inputs['A']); L.new(nz.outputs['Color'], fib.inputs['B'])
+        # upper-lid shadow + darker corners
+        shade = M('SUBTRACT', 1.0, M('ADD', M('MULTIPLY', M('POWER', M('MAXIMUM', ez, 0.0), 1.6), 0.5),
+                                        M('MULTIPLY', M('SUBTRACT', M('ABSOLUTE', ex), 0.55, clamp=True), 0.6)), clamp=True)
+        sh = N.new('ShaderNodeMix'); sh.data_type = 'RGBA'; sh.blend_type = 'MULTIPLY'
+        sh.inputs['Factor'].default_value = 1.0; L.new(fib.outputs['Result'], sh.inputs['A'])
+        cs = N.new('ShaderNodeCombineColor'); [L.new(shade, cs.inputs[i]) for i in range(3)]
+        L.new(cs.outputs[0], sh.inputs['B'])
+        # blink: lid comes down from the top
+        lid = M('GREATER_THAN', ez, M('SUBTRACT', 1.0, M('MULTIPLY', BL, 2.1)))
+        lc = N.new('ShaderNodeMix'); lc.data_type = 'RGBA'; L.new(lid, lc.inputs['Factor'])
+        L.new(sh.outputs['Result'], lc.inputs['A']); lc.inputs['B'].default_value = skin_lid
+        mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(opening, mix.inputs['Factor'])
+        L.new(out_col, mix.inputs['A']); L.new(lc.outputs['Result'], mix.inputs['B'])
+        out_col = mix.outputs['Result']
+        wet = M('MULTIPLY', opening, M('SUBTRACT', 1.0, lid))
+        coat = wet if coat == 0.0 else M('MAXIMUM', coat, wet)
+        rm = N.new('ShaderNodeMix'); rm.data_type = 'FLOAT'; L.new(wet, rm.inputs['Factor'])
+        L.new(rough, rm.inputs['A']); rm.inputs['B'].default_value = 0.25; rough = rm.outputs['Result']
+    L.new(out_col, bsdf.inputs['Base Color'])
+    L.new(M('MULTIPLY', coat, 0.35), bsdf.inputs['Coat Weight'])
+    bsdf.inputs['Coat Roughness'].default_value = 0.1
+    L.new(rough, bsdf.inputs['Roughness'])
+    return {'x': N['LOOK_X'], 'z': N['LOOK_Z'], 'blink': N['BLINK']}
+
+
 def add_eyes():
     me = body.data
     mw = body.matrix_world; mwi = mw.inverted()
@@ -251,12 +325,9 @@ def aim(bone, child, target):
 
 
 def look(eyes, yaw, pitch):
-    """eyes turn: yaw + = toward character's left (+X), pitch + = up"""
-    for e in eyes.values():
-        vl.update()
-        Mw = e.matrix_world.copy(); h = Mw.to_translation()
-        R = Matrix.Rotation(math.radians(-yaw), 4, 'Z') @ Matrix.Rotation(math.radians(pitch), 4, 'X')
-        e.matrix_world = Matrix.Translation(h) @ R @ Matrix.Translation(-h) @ Mw
+    """yaw + = toward the character's left (+X), pitch + = up; ~30 deg = fully to the side"""
+    eyes['x'].outputs[0].default_value = max(-1, min(1, yaw / 30))
+    eyes['z'].outputs[0].default_value = max(-1, min(1, pitch / 30))
 
 
 SEAT_DROP = 0.43   # how far the body is lowered when sitting
@@ -383,7 +454,7 @@ def render(res=(720, 1280), samples=96):
 
 # ---------------------------------------------------------------- shots
 body_material()
-eyes = add_eyes()
+eyes = shader_eyes()
 hip_y = 0.019
 
 if SHOT == 'tpose_face':
