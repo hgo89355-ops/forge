@@ -36,3 +36,4 @@ Generating characters fresh from a text prompt drifts to photo (gpt) or Pixar (n
   - Renders: refs/3d/jake2_*.png.
   - Sheet: refs/3d/JAKE2_BLENDER_TEST.jpg.
 - Total for v2: 46 credits.
+- ZACK_VS_JAKE.jpg: comparison sheet. Zack frames are thumbnails of youtube.com/shorts/R86MuZAmdM8 and youtube.com/shorts/O8W5uq0RzPg, kept for internal reference only and never used in a video.
