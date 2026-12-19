@@ -12,3 +12,4 @@ date,bought,buy_price,sold,sell_price,ret_pct,why
 2026-12-11,11:00,640.21,15:00,641.13,0.134,fell below band/VWAP
 2026-12-14,10:00,647.01,11:00,645.48,-0.246,fell below band/VWAP
 2026-12-17,10:00,657.52,16:00 close,667.55,1.517,close
+2026-12-18,12:00,675.4,16:00 close,677.8,0.345,close
