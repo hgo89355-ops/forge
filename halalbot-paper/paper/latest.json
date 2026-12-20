@@ -1,19 +1,19 @@
 {
- "run_time_utc": "2026-12-19 00:42",
+ "run_time_utc": "2026-12-20 00:43",
  "paper_start": "2026-10-26",
  "last_stock_candle": "2026-12-18",
- "last_crypto_candle": "2026-12-18",
+ "last_crypto_candle": "2026-12-19",
  "markets_missing": [
-  "AVAX-USD (stale)"
+  "XRP-USD (stale)"
  ],
  "setups": {
   "main": {
-   "account_value": 9768.42,
-   "total_profit": -231.58,
-   "total_return_pct": -2.32,
-   "last_day": "2026-12-18",
-   "last_day_pnl": 35.16,
-   "main_bucket": 6640.32,
+   "account_value": 9773.46,
+   "total_profit": -226.54,
+   "total_return_pct": -2.27,
+   "last_day": "2026-12-19",
+   "last_day_pnl": -0.01,
+   "main_bucket": 6645.35,
    "high_reward_bucket": 3128.11,
    "worst_drop_pct": -5.08,
    "open_trades": 11,
@@ -22,15 +22,15 @@
      "status": "BUY AT NEXT OPEN",
      "symbol": "BRK-B",
      "strategy": "Pullback in trend",
-     "quantity": 0.06094,
-     "stop_loss": 567.1367,
-     "take_profit": 666.5027
+     "quantity": 0.069675,
+     "stop_loss": 567.1224,
+     "take_profit": 666.6455
     },
     {
      "status": "SELL AT NEXT OPEN",
      "symbol": "IEF",
      "strategy": "Triple MA",
-     "quantity": 7.270793,
+     "quantity": 7.297527,
      "stop_loss": "",
      "take_profit": ""
     },
@@ -38,7 +38,7 @@
      "status": "SELL AT NEXT OPEN",
      "symbol": "TLT",
      "strategy": "Triple MA",
-     "quantity": 8.11571,
+     "quantity": 8.148676,
      "stop_loss": "",
      "take_profit": ""
     }
@@ -49,15 +49,8 @@
    "left_on_table_total": 1331.99,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-18",
-    "bought": [
-     {
-      "symbol": "AVGO",
-      "strategy": "Triple MA",
-      "price": 385.7854,
-      "value_usd": 63.09
-     }
-    ],
+    "date": "2026-12-19",
+    "bought": [],
     "sold": [],
     "profit_from_winners": 0,
     "loss_from_losers": 0,
@@ -65,110 +58,87 @@
    }
   },
   "setup5": {
-   "account_value": 9658.75,
-   "total_profit": -341.25,
-   "total_return_pct": -3.41,
-   "last_day": "2026-12-18",
-   "last_day_pnl": 59.29,
-   "main_bucket": 6557.37,
+   "account_value": 9666.42,
+   "total_profit": -333.58,
+   "total_return_pct": -3.34,
+   "last_day": "2026-12-19",
+   "last_day_pnl": 7.11,
+   "main_bucket": 6565.05,
    "high_reward_bucket": 3101.38,
-   "worst_drop_pct": -7.48,
-   "open_trades": 16,
+   "worst_drop_pct": -7.49,
+   "open_trades": 19,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "ETH-USD",
+     "symbol": "BTC-USD",
      "strategy": "X RSI2 momentum",
-     "quantity": 0.102939,
-     "stop_loss": 1199.4646,
-     "take_profit": ""
-    },
-    {
-     "status": "BUY AT NEXT OPEN",
-     "symbol": "ADA-USD",
-     "strategy": "X RSI2 momentum",
-     "quantity": 1064.692848,
-     "stop_loss": 0.1054,
+     "quantity": 0.000151,
+     "stop_loss": 38047.3228,
      "take_profit": ""
     },
     {
      "status": "SELL AT NEXT OPEN",
      "symbol": "IEF",
      "strategy": "Triple MA",
-     "quantity": 7.128373,
+     "quantity": 7.15288,
      "stop_loss": "",
      "take_profit": ""
     }
    ],
    "closed_trades_total": 57,
    "wins": 7,
-   "closed_last_day": [
-    {
-     "symbol": "UNH",
-     "engine": "X Stochastic reversal",
-     "reason": "time",
-     "pnl_usd": 6.18
-    }
-   ],
-   "left_on_table_total": 1647.39,
+   "closed_last_day": [],
+   "left_on_table_total": 1650.66,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "bought": [
      {
-      "symbol": "AVGO",
-      "strategy": "Triple MA",
-      "price": 385.7854,
-      "value_usd": 243.09
-     }
-    ],
-    "sold": [
+      "symbol": "ETH-USD",
+      "strategy": "X RSI2 momentum",
+      "price": 1517.9736,
+      "value_usd": 160.99
+     },
      {
-      "symbol": "UNH",
-      "strategy": "X Stochastic reversal",
-      "reason": "time",
-      "pnl_usd": 6.18,
-      "left_on_table_usd": 16.01
+      "symbol": "ADA-USD",
+      "strategy": "X RSI2 momentum",
+      "price": 0.1313,
+      "value_usd": 144.37
      }
     ],
-    "profit_from_winners": 6.18,
+    "sold": [],
+    "profit_from_winners": 0,
     "loss_from_losers": 0,
-    "left_on_table": 16.01
+    "left_on_table": 0
    }
   }
  },
  "data_ok": true,
  "expected_stock_candle": "2026-12-18",
  "records": {
-  "date": "2026-12-18",
-  "markets_recorded": 370,
-  "signals_today": 83,
-  "bot_signals": 80,
-  "shadow_signals": 3,
+  "date": "2026-12-19",
+  "markets_recorded": 368,
+  "signals_today": 80,
+  "bot_signals": 78,
+  "shadow_signals": 2,
   "alerts": [
-   "Unusual move: xyz:BB +15.3% (4.0x its normal daily move)",
-   "Volume spike: xyz:HO traded 10.1x its usual volume (-0.1%)",
-   "Volume spike: GALA traded 8.8x its usual volume (-11.2%)",
-   "Volume spike: xyz:XLE traded 8.5x its usual volume (+1.5%)",
-   "Volume spike: io:MU traded 5.4x its usual volume (+1.2%)",
-   "Volume spike: io:GOOGL traded 5.3x its usual volume (+3.1%)",
-   "Volume spike: xyz:PANW traded 5.0x its usual volume (+4.3%)",
-   "Volume spike: IOTA traded 4.4x its usual volume (-2.3%)",
-   "Signal skipped: DIS (Pullback in trend); its outcome will be tracked",
-   "Signal skipped: GM (Pullback in trend); its outcome will be tracked",
-   "Signal skipped: TSLA (Pullback in trend); its outcome will be tracked",
-   "Signal skipped: XLY (Pullback in trend); its outcome will be tracked",
+   "Volume spike: GALA traded 4.7x its usual volume (+0.7%)",
+   "Volume spike: INIT traded 4.7x its usual volume (+2.3%)",
+   "Signal skipped: BRK-B (PB rest); its outcome will be tracked",
+   "Signal skipped: DIS (PB rest); its outcome will be tracked",
+   "Signal skipped: GM (PB rest); its outcome will be tracked",
+   "Signal skipped: TSLA (PB rest); its outcome will be tracked",
+   "Signal skipped: XLY (PB rest); its outcome will be tracked",
    "Signal skipped: AMZN (Triple MA); its outcome will be tracked",
    "Signal skipped: TMO (Triple MA); its outcome will be tracked",
    "Signal skipped: VZ (Triple MA); its outcome will be tracked",
    "Signal skipped: GM (Triple MA); its outcome will be tracked",
    "Signal skipped: XLC (Triple MA); its outcome will be tracked",
    "Signal skipped: XLRE (Triple MA); its outcome will be tracked",
-   "Signal skipped: BRK-B (PB rest); its outcome will be tracked",
-   "Signal skipped: DIS (PB rest); its outcome will be tracked",
-   "Signal skipped: GM (PB rest); its outcome will be tracked",
-   "Signal skipped: TSLA (PB rest); its outcome will be tracked",
-   "Signal skipped: XLY (PB rest); its outcome will be tracked"
+   "Signal skipped: DIS (Pullback in trend); its outcome will be tracked",
+   "Signal skipped: GM (Pullback in trend); its outcome will be tracked",
+   "Signal skipped: TSLA (Pullback in trend); its outcome will be tracked",
+   "Signal skipped: XLY (Pullback in trend); its outcome will be tracked"
   ]
  }
 }
