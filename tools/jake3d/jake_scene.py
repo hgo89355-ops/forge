@@ -33,6 +33,14 @@ arm.animation_data_clear()   # the GLB ships a clip that would override our pose
 for pb in arm.pose.bones:
     pb.matrix_basis = Matrix.Identity(4)
 body = bpy.data.objects['char1']
+ARM_LOC0 = arm.location.copy()
+
+
+def rest_mw():
+    """body matrix as when standing: face shape keys are placed in standing coordinates even after sit()"""
+    cur = arm.location.copy(); arm.location = ARM_LOC0; bpy.context.view_layer.update()
+    m = body.matrix_world.copy(); arm.location = cur; bpy.context.view_layer.update()
+    return m
 sc = bpy.context.scene
 vl = bpy.context.view_layer
 
@@ -172,6 +180,8 @@ def shader_eyes():
         n = N.new('ShaderNodeValue'); n.name = n.label = name; n.outputs[0].default_value = v
         return n.outputs[0]
     LX, LZ, BL = val('LOOK_X', 0.0), val('LOOK_Z', 0.0), val('BLINK', 0.0)
+    LO = val('LOWER', 0.0)                                   # lower lids up: happy / laughing crescent eyes
+    SIDE = {'L': val('LID_L', 0.0), 'R': val('LID_R', 0.0)}  # extra upper lid per eye (smirk, suspicious)
     at = N.new('ShaderNodeAttribute'); at.attribute_name = 'rest_position'
     sx = N.new('ShaderNodeSeparateXYZ'); L.new(at.outputs['Vector'], sx.inputs[0])
     X, Y, Z = M('MULTIPLY', sx.outputs[0], 0.01), M('MULTIPLY', sx.outputs[1], 0.01), M('MULTIPLY', sx.outputs[2], 0.01)
@@ -207,8 +217,13 @@ def shader_eyes():
         sh.inputs['Factor'].default_value = 1.0; L.new(fib.outputs['Result'], sh.inputs['A'])
         cs = N.new('ShaderNodeCombineColor'); [L.new(shade, cs.inputs[i]) for i in range(3)]
         L.new(cs.outputs[0], sh.inputs['B'])
-        # blink: lid comes down from the top
-        lid = M('GREATER_THAN', ez, M('SUBTRACT', 1.0, M('MULTIPLY', BL, 2.1)))
+        # upper lid comes down from the top (blink + per-eye squint); lower lid rises in a crescent (smile)
+        bl_k = M('ADD', BL, SIDE[k])
+        t_up = M('ADD', M('SUBTRACT', 1.0, M('MULTIPLY', bl_k, 2.1)), M('MULTIPLY', M('MULTIPLY', ex, ex), M('MULTIPLY', bl_k, 0.5)))
+        lid_up = M('ADD', M('MULTIPLY', M('SUBTRACT', ez, t_up), 12.0), 0.5, clamp=True)
+        t_lo = M('SUBTRACT', M('ADD', -1.0, M('MULTIPLY', LO, 2.0)), M('MULTIPLY', M('MULTIPLY', ex, ex), M('MULTIPLY', LO, 0.9)))
+        lid_lo = M('ADD', M('MULTIPLY', M('SUBTRACT', t_lo, ez), 12.0), 0.5, clamp=True)
+        lid = M('MAXIMUM', lid_up, lid_lo)
         lc = N.new('ShaderNodeMix'); lc.data_type = 'RGBA'; L.new(lid, lc.inputs['Factor'])
         L.new(sh.outputs['Result'], lc.inputs['A']); lc.inputs['B'].default_value = skin_lid
         mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(opening, mix.inputs['Factor'])
@@ -222,7 +237,7 @@ def shader_eyes():
     L.new(M('MULTIPLY', coat, 0.22), bsdf.inputs['Coat Weight'])
     bsdf.inputs['Coat Roughness'].default_value = 0.1
     L.new(rough, bsdf.inputs['Roughness'])
-    return {'x': N['LOOK_X'], 'z': N['LOOK_Z'], 'blink': N['BLINK']}
+    return {'x': N['LOOK_X'], 'z': N['LOOK_Z'], 'blink': N['BLINK'], 'lower': N['LOWER'], 'lid_L': N['LID_L'], 'lid_R': N['LID_R']}
 
 
 def add_eyes():
@@ -268,7 +283,7 @@ MOUTH = {k: tuple(v) for k, v in FACE['mouth'].items()}
 
 
 def add_smile():
-    me = body.data; mw = body.matrix_world; mwi3 = mw.inverted().to_3x3()
+    me = body.data; mw = rest_mw(); mwi3 = mw.inverted().to_3x3()
     if not me.shape_keys: body.shape_key_add(name='Basis')
     k = body.shape_key_add(name='smile', from_mix=False)
     for v in me.vertices:
@@ -291,7 +306,7 @@ def add_smile():
 
 
 def add_sad():
-    me = body.data; mw = body.matrix_world; mwi3 = mw.inverted().to_3x3()
+    me = body.data; mw = rest_mw(); mwi3 = mw.inverted().to_3x3()
     if not me.shape_keys: body.shape_key_add(name='Basis')
     k = body.shape_key_add(name='sad', from_mix=False)
     for v in me.vertices:
@@ -334,8 +349,8 @@ def shader_mouth():
     u = M('DIVIDE', M('SUBTRACT', X, cx), mw); u2 = M('MULTIPLY', u, u)
     side = M('SUBTRACT', 1.0, u2, clamp=True)                       # 1 in the middle, 0 at the corners
     h = M('MULTIPLY', G, FACE.get('grin_h', 0.014))                  # how far the mouth opens
-    z_top = M('ADD', cz + 0.0008, M('MULTIPLY', u2, 0.0025))
-    z_bot = M('SUBTRACT', z_top, M('MULTIPLY', h, M('POWER', side, 0.7)))
+    z_top = M('ADD', M('ADD', cz + 0.0008, M('MULTIPLY', u2, 0.0012)), M('MULTIPLY', G, 0.0018))
+    z_bot = M('SUBTRACT', z_top, M('MULTIPLY', h, M('POWER', side, 0.4)))
     inside = M('MULTIPLY', M('MULTIPLY', smooth(M('SUBTRACT', z_top, Z), 0.0007), smooth(M('SUBTRACT', Z, z_bot), 0.0007)),
                M('MULTIPLY', M('LESS_THAN', u2, 1.0), M('LESS_THAN', Y, -0.03)))
     inside = M('MULTIPLY', inside, M('GREATER_THAN', G, 0.02))
@@ -369,7 +384,7 @@ def shader_mouth():
 
 def add_jaw():
     """jaw drop: lower lip + chin move down (and a touch back) together with the painted opening"""
-    me = body.data; mw_ = body.matrix_world; mwi3 = mw_.inverted().to_3x3()
+    me = body.data; mw_ = rest_mw(); mwi3 = mw_.inverted().to_3x3()
     if not me.shape_keys: body.shape_key_add(name='Basis')
     k = body.shape_key_add(name='jaw', from_mix=False)
     (xr, zr), (xl, zl) = MOUTH['R'], MOUTH['L']
@@ -384,6 +399,105 @@ def add_jaw():
         w = wx * wz_top * wz_bot
         k.data[v.index].co = v.co + mwi3 @ (Vector((0, 0.002, -drop)) * w)
     return k
+
+
+# ---------------------------------------------------------------- face rig v2: big, readable shapes (owner: v1 read as no expression)
+def g2(p, cx, cz, sx, sz=None):
+    sz = sz or sx
+    return math.exp(-(((p.x - cx) / sx) ** 2 + ((p.z - cz) / sz) ** 2) / 2)
+
+
+def add_face_rig():
+    """shape keys: smile_L/R (corner + cheek + lower-lid push), frown, pout, jaw, brow_sad, brow_up_L/R, brow_down"""
+    me = body.data; mw_ = rest_mw(); mwi3 = mw_.inverted().to_3x3()
+    if not me.shape_keys: body.shape_key_add(name='Basis')
+    (xr, zr), (xl, zl) = MOUTH['R'], MOUTH['L']
+    cz = (zr + zl) / 2
+    ez_ = FACE['eyes']['R'][1]; zb = FACE['brow_z']; bi = FACE['brow_x']
+    pts = [(v.index, v.co.copy(), mw_ @ v.co) for v in me.vertices]
+    pts = [t for t in pts if t[2].y < -0.02 and cz - 0.07 < t[2].z < zb + 0.05 and abs(t[2].x) < 0.08]
+    keys = {}
+
+    def make(name, fn):
+        k = body.shape_key_add(name=name, from_mix=False); k.slider_max = 2.0
+        for i, co, p in pts:
+            d = fn(p)
+            if d is not None: k.data[i].co = co + mwi3 @ d
+        keys[name] = k
+
+    def brow_v(p):       # vertical weight around the brow line, kept off the eye below
+        w = math.exp(-(((p.z - zb) / 0.014) ** 2) / 2)
+        if p.z < zb - 0.006: w *= math.exp(-(((p.z - (zb - 0.006)) / 0.0035) ** 2) / 2)
+        return w
+
+    for side, sg, (cx0, cz0) in (('L', 1, MOUTH['L']), ('R', -1, MOUTH['R'])):
+        def smile(p, sg=sg, cx0=cx0, cz0=cz0):
+            d = Vector((sg * 0.0065, 0.004, 0.0125)) * g2(p, cx0, cz0, 0.010)            # corner up + out + back
+            d += Vector((sg * 0.002, 0.001, 0.005)) * g2(p, cx0 - sg * 0.012, cz0 + 0.002, 0.008, 0.006)  # upper lip side lifts
+            d += Vector((sg * 0.002, -0.004, 0.0075)) * g2(p, sg * 0.033, cz0 + 0.03, 0.015)  # cheek apple up + forward
+            d += Vector((0, -0.001, 0.0035)) * g2(p, sg * 0.036, ez_ - 0.013, 0.012, 0.005)   # pushes the lower lid up
+            d += Vector((0, 0.001, -0.002)) * g2(p, sg * 0.01, cz0 - 0.012, 0.012, 0.006)     # lower lip side stretches
+            return d
+        def smile_safe(p, f=smile):
+            d = f(p)
+            nose = math.exp(-(((p.x) / 0.016) ** 2) / 2) * (1.0 if p.z > cz + 0.008 else 0.0)
+            return d * (1.0 - nose)
+        make('smile_' + side, smile_safe)
+
+        def brow_up(p, sg=sg):
+            return Vector((0, 0, 0.0085)) * math.exp(-(((p.x - sg * 0.037) / 0.024) ** 2) / 2) * brow_v(p)
+        make('brow_up_' + side, brow_up)
+
+    def frown(p):
+        d = Vector((0, 0, 0))
+        for sg, (cx0, cz0) in ((1, MOUTH['L']), (-1, MOUTH['R'])):
+            d += Vector((-sg * 0.001, 0.002, -0.008)) * g2(p, cx0, cz0, 0.010)           # corners pulled down
+            d += Vector((0, 0, -0.002)) * g2(p, sg * 0.028, cz0 - 0.02, 0.012)          # sag beside the chin
+        return d
+    make('frown', frown)
+
+    def pout(p):        # lower lip pushed up and out, chin bunches: the "about to cry" mouth
+        d = Vector((0, -0.0025, 0.0035)) * g2(p, 0, FACE['lower_lip_z'] - 0.002, 0.014, 0.006)
+        d += Vector((0, -0.0015, 0.003)) * g2(p, 0, cz - 0.035, 0.014, 0.01)
+        return d
+    make('pout', pout)
+
+    def brow_sad(p):    # inner ends shoot up and together, outer ends drop: unmistakable worry/sad
+        w = brow_v(p); d = Vector((0, 0, 0))
+        for sg in (1, -1):
+            d += Vector((-sg * 0.0018, -0.0005, 0.0105)) * math.exp(-(((p.x - sg * (bi + 0.004)) / 0.011) ** 2) / 2) * w
+            d += Vector((0, 0, -0.0035)) * math.exp(-(((p.x - sg * 0.058) / 0.012) ** 2) / 2) * w
+        d += Vector((0, -0.0006, 0.004)) * math.exp(-((p.x / 0.008) ** 2) / 2) * w     # skin between brows bunches up
+        return d
+    make('brow_sad', brow_sad)
+
+    def brow_down(p):   # inner ends down + together: annoyed / suspicious
+        w = brow_v(p); d = Vector((0, 0, 0))
+        for sg in (1, -1):
+            d += Vector((-sg * 0.0025, -0.001, -0.0065)) * math.exp(-(((p.x - sg * (bi + 0.006)) / 0.013) ** 2) / 2) * w
+            d += Vector((0, 0, 0.0015)) * math.exp(-(((p.x - sg * 0.058) / 0.012) ** 2) / 2) * w
+        return d
+    make('brow_down', brow_down)
+    keys['jaw'] = add_jaw(); keys['jaw'].slider_max = 2.0
+    return keys
+
+
+EXPR = {   # still-test poses: shape keys, grin, eyes (blink, lower, lid_L, lid_R, look x, look z), head (yaw, pitch, roll)
+    'neutral': ({}, 0.0, (0, 0, 0, 0, 0, 0), (0, 0, 0)),
+    'smirk':   ({'smile_L': 1.15, 'brow_up_R': 1.1, 'brow_down': 0.3}, 0.0, (0.18, 0.25, 0.2, 0.05, -18, 0), (-8, -3, 4)),
+    'laugh':   ({'smile_L': 1.0, 'smile_R': 1.0, 'jaw': 1.25, 'brow_up_L': 0.5, 'brow_up_R': 0.5}, 1.0, (0.3, 0.62, 0, 0, 0, 0), (4, 10, -6)),
+    'sad':     ({'frown': 1.4, 'pout': 1.0, 'brow_sad': 1.3}, 0.0, (0.3, 0.0, 0, 0, 4, -22), (6, -14, 4)),
+    'deadpan': ({'brow_down': 0.35}, 0.0, (0.34, 0.08, 0, 0, 0, 0), (0, 0, 0)),
+}
+
+
+def set_expr(keys, eyes, grin, name):
+    sk, gr, (bl, lo, l_l, l_r, lx, lz), _ = EXPR[name]
+    for k, kb in keys.items(): kb.value = sk.get(k, 0.0)
+    grin.outputs[0].default_value = gr
+    eyes['blink'].outputs[0].default_value = bl; eyes['lower'].outputs[0].default_value = lo
+    eyes['lid_L'].outputs[0].default_value = l_l; eyes['lid_R'].outputs[0].default_value = l_r
+    look(eyes, lx, lz)
 
 
 # ---------------------------------------------------------------- posing (world-space rotations about each bone's head)
@@ -543,64 +657,77 @@ def render(res=(720, 1280), samples=96):
     bpy.ops.render.render(write_still=True)
 
 
-# ---------------------------------------------------------------- 9-second expression test (24 fps)
+# ---------------------------------------------------------------- 9-second expression test (24 fps), face rig v2
 FPS = 24
-# frame: head(yaw, pitch, roll), eyes(yaw, pitch), smile, sad, jaw/grin
+
+
+def P(name, head_=None, spine=0.0, **over):
+    """a key pose = an EXPR entry with optional overrides (shape-key values, grin=, eyes=, look=)"""
+    sk, gr, eyes_, hd = EXPR[name]
+    sk = dict(sk); eyes_ = list(eyes_)
+    for k, v in over.items():
+        if k == 'grin': gr = v
+        elif k == 'look': eyes_[4], eyes_[5] = v
+        elif k == 'lids': eyes_[0], eyes_[1] = v
+        else: sk[k] = v
+    return sk, gr, tuple(eyes_), head_ if head_ is not None else hd, spine
+
+
 KEYS = [
-    (1,   (0, 0, 0),    (0, 0),    0.0, 0.0, 0.0),   # neutral, at camera
-    (30,  (2, 1, 0),    (0, 0),    0.0, 0.0, 0.0),
-    (38,  (2, 1, 0),    (-26, 0),  0.0, 0.0, 0.0),   # eyes dart first...
-    (50,  (-14, 0, 2),  (-20, 0),  0.15, 0.0, 0.0),  # ...head follows
-    (66,  (-16, -1, 3), (-22, 1),  0.55, 0.0, 0.0),  # sly smirk at someone
-    (78,  (2, 3, -1),   (0, 0),    0.9, 0.0, 0.3),   # back to us, smile opens
-    (88,  (4, 9, -5),   (2, 6),    1.0, 0.0, 1.0),   # big laugh, head back
-    (96,  (3, 4, -3),   (2, 3),    1.0, 0.0, 0.85),
-    (104, (4, 9, -5),   (2, 6),    1.0, 0.0, 1.0),
-    (112, (3, 5, -3),   (1, 3),    1.0, 0.0, 0.85),
-    (122, (2, 3, -2),   (0, 2),    0.7, 0.0, 0.4),
-    (136, (6, -10, 2),  (4, -20),  0.0, 1.0, 0.0),   # laugh dies -> sad, looks down
-    (150, (8, -17, 4),  (6, -30),  0.0, 2.4, 0.0),
-    (168, (8, -18, 4),  (6, -30),  0.0, 2.4, 0.0),
-    (182, (0, 0, 0),    (0, 0),    0.0, 0.3, 0.0),   # slowly up: deadpan stare into the lens
-    (216, (0, 0.5, 0),  (0, 0),    0.0, 0.0, 0.0),
+    (1,   P('neutral', (0, 0, 0))),
+    (26,  P('neutral', (2, 1, 0))),
+    (32,  P('neutral', (2, 1, 0), look=(-24, 0))),                    # eyes dart to someone first...
+    (44,  P('smirk', (-10, -3, 4))),                                   # ...then the sly one-sided smirk
+    (66,  P('smirk', (-13, -4, 6), smile_L=1.3, brow_up_R=1.25)),
+    (78,  P('laugh', (2, 6, -3), jaw=0.6, grin=0.6, spine=1.0)),       # it turns into a laugh
+    (85,  P('laugh', (4, 12, -6), spine=-2.5)),                        # head back
+    (91,  P('laugh', (3, 5, -3), jaw=0.9, spine=1.5)),                 # ha
+    (97,  P('laugh', (4, 12, -7), spine=-2.5)),                        # ha
+    (103, P('laugh', (3, 5, -3), jaw=0.9, spine=1.5)),                 # ha
+    (109, P('laugh', (4, 11, -6), spine=-2.0)),
+    (118, P('laugh', (2, 4, -2), jaw=0.35, grin=0.35, smile_L=0.8, smile_R=0.8, lids=(0.12, 0.25), spine=0.5)),
+    (130, P('sad', (4, -6, 2), frown=0.8, pout=0.5, brow_sad=0.9, look=(2, -10))),   # it hits him: sad
+    (146, P('sad', (7, -16, 4))),
+    (168, P('sad', (8, -17, 4), brow_sad=1.45, frown=1.5)),
+    (186, P('deadpan', (0, 0, 0))),                                    # slowly up: deadpan stare into the lens
+    (216, P('deadpan', (0, 0.5, 0), brow_down=0.45)),
 ]
-BLINKS = [(18, 4), (72, 4), (140, 5), (194, 10)]   # (start frame, length): the last one slow and deadpan
-# eyelid level between blinks: happy squint in the laugh, heavy lids when sad, half-lidded deadpan at the end
-LIDS = [(1, 0.0), (80, 0.0), (88, 0.32), (114, 0.32), (126, 0.0), (138, 0.22), (150, 0.34), (170, 0.34),
-        (184, 0.14), (216, 0.14)]
+BLINKS = [(18, 4), (60, 4), (140, 5), (196, 10)]   # (start frame, length): the last one slow and deadpan
 
 
-def lid_at(f):
-    for (f0, v0), (f1, v1) in zip(LIDS, LIDS[1:]):
-        if f0 <= f <= f1: return v0 + (v1 - v0) * (f - f0) / (f1 - f0)
-    return LIDS[-1][1]
+def blink_base(f):
+    for (f0, k0), (f1, k1) in zip(KEYS, KEYS[1:]):
+        if f0 <= f <= f1: return k0[2][0] + (k1[2][0] - k0[2][0]) * (f - f0) / (f1 - f0)
+    return KEYS[-1][1][2][0]
 
 
 def animate(eyes, grin, cam_obj):
-    ks = {'smile': add_smile(), 'sad': add_sad(), 'jaw': add_jaw()}
-    ks['sad'].slider_max = 2.5
+    keys = add_face_rig()
     vl.update()
-    base = {b: arm.pose.bones[b].matrix_basis.copy() for b in ('neck', 'Head')}
-    for f, (yw, pt, rl), (ex, ez), sm, sd, gr in KEYS:
+    bones = ('neck', 'Head', 'Spine02')
+    base = {b: arm.pose.bones[b].matrix_basis.copy() for b in bones}
+    for f, (sk, gr, (bl, lo, l_l, l_r, lx, lz), (yw, pt, rl), spine) in KEYS:
         for b, m in base.items(): arm.pose.bones[b].matrix_basis = m.copy()
         vl.update(); head(yw, pt, rl)
-        for b in base:
+        if spine: rot('Spine02', 'X', -spine)
+        for b in bones:
             pb = arm.pose.bones[b]; pb.rotation_mode = 'QUATERNION'; pb.keyframe_insert('rotation_quaternion', frame=f)
-        look(eyes, ex, ez)
+        for k, kb in keys.items():
+            kb.value = sk.get(k, 0.0); kb.keyframe_insert('value', frame=f)
+        grin.outputs[0].default_value = gr; grin.outputs[0].keyframe_insert('default_value', frame=f)
+        for nm, v in (('lower', lo), ('lid_L', l_l), ('lid_R', l_r)):
+            eyes[nm].outputs[0].default_value = v; eyes[nm].outputs[0].keyframe_insert('default_value', frame=f)
+        look(eyes, lx, lz)
         eyes['x'].outputs[0].keyframe_insert('default_value', frame=f)
         eyes['z'].outputs[0].keyframe_insert('default_value', frame=f)
-        for k, v in (('smile', sm), ('sad', sd), ('jaw', gr)):
-            ks[k].value = v; ks[k].keyframe_insert('value', frame=f)
-        grin.outputs[0].default_value = gr; grin.outputs[0].keyframe_insert('default_value', frame=f)
     bl = eyes['blink'].outputs[0]
-    keys = {f: v for f, v in LIDS}
+    bkeys = {f: k[2][0] for f, k in KEYS}
     for f0, n in BLINKS:
-        for f in list(keys):
-            if f0 - 1 <= f <= f0 + n: del keys[f]
-        keys[f0 - 1] = lid_at(f0 - 1); keys[f0 + n // 2] = 1.0; keys[f0 + n] = lid_at(f0 + n)
-    for f, v in sorted(keys.items()):
+        for f in list(bkeys):
+            if f0 - 1 <= f <= f0 + n: del bkeys[f]
+        bkeys[f0 - 1] = blink_base(f0 - 1); bkeys[f0 + n // 2] = 1.0; bkeys[f0 + n] = blink_base(f0 + n)
+    for f, v in sorted(bkeys.items()):
         bl.default_value = v; bl.keyframe_insert('default_value', frame=f)
-    # slow push-in so the frame never sits dead still
     # focus rides on the head (at the eyes) so the face stays sharp while he moves
     vl.update()
     ef = bpy.data.objects.new('eye_focus', None); sc.collection.objects.link(ef)
@@ -621,6 +748,16 @@ body_material()
 eyes = shader_eyes()
 grin = shader_mouth()
 hip_y = 0.019
+
+if SHOT == 'expr_sheet':      # standing close-ups of each expression, one render each (argv[2] = output prefix)
+    keys = add_face_rig()
+    setup_light_cam((0, -0.1, 1.53), (0.2, -0.95, 1.57), 85)
+    vl.update(); base = {b: arm.pose.bones[b].matrix_basis.copy() for b in ('neck', 'Head')}
+    for name in (argv[3].split(',') if len(argv) > 3 and argv[3] != 'preview' else EXPR):
+        for b, m in base.items(): arm.pose.bones[b].matrix_basis = m.copy()
+        vl.update(); head(*EXPR[name][3]); set_expr(keys, eyes, grin, name)
+        OUT0 = OUT; OUT = OUT0 + name + '.png'; render((720, 720), 48); OUT = OUT0
+    print('DONE'); sys.exit(0)
 
 if SHOT in ('tpose_face', 'grin_face'):
     look(eyes, 0, 0)
@@ -654,6 +791,11 @@ else:
         arms_on_desk(lean=6)
         setup_light_cam((0.0, -0.1, 1.10), (0.12, -0.98, 1.15), 62)
         animate(eyes, grin, sc.camera)
+        if os.environ.get('DBG'):
+            for f in (66, 97, 168):
+                sc.frame_set(f)
+                print('DBG', f, {k.name: round(k.value, 2) for k in body.data.shape_keys.key_blocks if k.value}, 'grin', round(grin.outputs[0].default_value, 2))
+            sys.exit(0)
         sc.render.fps = FPS
         fs, fe = (int(x) for x in argv[3][1:].split('-'))
         PREVIEW = 'preview' in argv[4:]
