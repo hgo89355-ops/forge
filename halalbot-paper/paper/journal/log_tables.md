@@ -59,40 +59,39 @@
 | Main setup | Bull flag | EOG | closed | 2026-10-26 | – | – | – | 2026-11-02 | stop | -18.35 | -1.04 | no | 34.04 |
 | Main setup | Bull flag | COP | closed | 2026-10-26 | – | – | – | 2026-11-03 | stop_gap | -20.06 | -1.16 | no | 45.46 |
 | Main setup | Triple MA | SLB | closed | 2026-10-26 | – | – | – | 2026-11-05 | signal | 1.1 | 0.02 | yes | 65.1 |
-| Setup 5 | X RSI2 momentum | BTC-USD | buy at next open | 2026-12-20 | 47130.59 | 38047.32 | – | – | – | 0.0 | – | – | – |
-| Setup 5 | X RSI2 momentum | ETH-USD | open | 2026-12-19 | 1517.97 | 1199.5 | – | – | – | 4.7 | – | – | – |
-| Setup 5 | X RSI2 momentum | ADA-USD | open | 2026-12-19 | 0.13 | 0.11 | – | – | – | 2.41 | – | – | – |
-| Setup 5 | Triple MA | AVGO | open | 2026-12-18 | 385.98 | 327.52 | – | – | – | 3.05 | – | – | – |
+| Setup 5 | X RSI2 momentum | BTC-USD | open | 2026-12-20 | 47130.59 | 38048.53 | – | – | – | -0.11 | – | – | – |
+| Setup 5 | X RSI2 momentum | ETH-USD | open | 2026-12-19 | 1517.97 | 1199.55 | – | – | – | 2.36 | – | – | – |
+| Setup 5 | X RSI2 momentum | ADA-USD | open | 2026-12-19 | 0.13 | 0.11 | – | – | – | 1.3 | – | – | – |
+| Setup 5 | Triple MA | AVGO | open | 2026-12-18 | 385.98 | 327.52 | – | – | – | 3.12 | – | – | – |
 | Setup 5 | PB rest | DHR | open | 2026-12-17 | 234.15 | 227.96 | 293.56 | – | – | -2.7 | – | – | – |
-| Setup 5 | PB rest | PG | open | 2026-12-17 | 170.73 | 167.77 | 198.42 | – | – | 6.7 | – | – | – |
+| Setup 5 | PB rest | PG | open | 2026-12-17 | 170.73 | 167.77 | 198.42 | – | – | 6.73 | – | – | – |
 | Setup 5 | Triple MA | MU | open | 2026-12-17 | 817.47 | 631.91 | – | – | – | -1.92 | – | – | – |
-| Setup 5 | X Stochastic reversal | ADBE | open | 2026-12-16 | 196.4 | 182.75 | – | – | – | 10.21 | – | – | – |
+| Setup 5 | X Stochastic reversal | ADBE | open | 2026-12-16 | 196.4 | 182.75 | – | – | – | 10.22 | – | – | – |
 | Setup 5 | X Stochastic reversal | QCOM | open | 2026-12-16 | 150.85 | 138.7 | – | – | – | 23.75 | – | – | – |
-| Setup 5 | X Stochastic reversal | BA | open | 2026-12-16 | 149.65 | 141.48 | – | – | – | 13.12 | – | – | – |
+| Setup 5 | X Stochastic reversal | BA | open | 2026-12-16 | 149.65 | 141.48 | – | – | – | 13.13 | – | – | – |
 | Setup 5 | X Stochastic reversal | SLB | open | 2026-12-16 | 42.04 | 39.62 | – | – | – | 18.38 | – | – | – |
-| Setup 5 | X Stochastic reversal | BLK | open | 2026-12-16 | 1058.98 | 1012.36 | – | – | – | 0.26 | – | – | – |
-| Setup 5 | Triple MA | SNPS | open | 2026-12-15 | 455.55 | 391.64 | – | – | – | 5.84 | – | – | – |
+| Setup 5 | Triple MA | SNPS | open | 2026-12-15 | 455.55 | 391.64 | – | – | – | 5.82 | – | – | – |
 | Setup 5 | Triple MA | IEF | sell at next open | 2026-12-14 | – | – | – | – | – | – | – | – | – |
-| Setup 5 | X Hammer tech | GOOG | closed | 2026-12-14 | – | – | – | 2026-12-15 | stop | -1.89 | -1.04 | no | 3.16 |
-| Setup 5 | X Hammer tech | INTU | closed | 2026-12-11 | – | – | – | 2026-12-15 | stop | -2.89 | -1.14 | no | 12.65 |
-| Setup 5 | Triple MA | AAPL | closed | 2026-12-10 | – | – | – | 2026-12-11 | signal | -3.96 | -0.34 | no | 6.96 |
+| Setup 5 | X Hammer tech | GOOG | closed | 2026-12-14 | – | – | – | 2026-12-15 | stop | -1.75 | -1.04 | no | 2.93 |
+| Setup 5 | X Hammer tech | INTU | closed | 2026-12-11 | – | – | – | 2026-12-15 | stop | -2.9 | -1.14 | no | 12.67 |
+| Setup 5 | Triple MA | AAPL | closed | 2026-12-10 | – | – | – | 2026-12-11 | signal | -3.85 | -0.34 | no | 6.76 |
 | Setup 5 | Triple MA | PFE | closed | 2026-12-09 | – | – | – | 2026-12-11 | signal | -1.03 | -0.35 | no | 1.79 |
-| Setup 5 | Triple MA | CVX | closed | 2026-12-08 | – | – | – | 2026-12-10 | signal | -2.27 | -0.09 | no | 7.49 |
-| Setup 5 | Triple MA | COP | closed | 2026-12-07 | – | – | – | 2026-12-09 | signal | -4.05 | -0.25 | no | 5.21 |
+| Setup 5 | Triple MA | CVX | closed | 2026-12-08 | – | – | – | 2026-12-10 | signal | -2.27 | -0.09 | no | 7.5 |
+| Setup 5 | Triple MA | COP | closed | 2026-12-07 | – | – | – | 2026-12-09 | signal | -3.94 | -0.25 | no | 5.08 |
 | Setup 5 | Triple MA | V | closed | 2026-12-07 | – | – | – | 2026-12-15 | signal | -11.24 | -0.27 | no | 38.01 |
-| Setup 5 | Triple MA | CSCO | open | 2026-12-04 | 108.45 | 96.03 | – | – | – | 4.14 | – | – | – |
-| Setup 5 | PB rest | TMO | closed | 2026-12-03 | – | – | – | 2026-12-10 | stop | -2.3 | -1.03 | no | 4.66 |
-| Setup 5 | Triple MA | TSLA | closed | 2026-12-02 | – | – | – | 2026-12-07 | stop | -67.38 | -1.01 | no | 72.74 |
-| Setup 5 | Triple MA | HON | closed | 2026-12-02 | – | – | – | 2026-12-11 | signal | -1.41 | -0.3 | no | 2.43 |
-| Setup 5 | X RSI2 momentum | LINK-USD | closed | 2026-11-28 | – | – | – | 2026-12-04 | signal | -4.73 | -0.43 | no | 11.34 |
+| Setup 5 | Triple MA | CSCO | open | 2026-12-04 | 108.45 | 96.03 | – | – | – | 4.17 | – | – | – |
+| Setup 5 | PB rest | TMO | closed | 2026-12-03 | – | – | – | 2026-12-10 | stop | -2.3 | -1.03 | no | 4.67 |
+| Setup 5 | Triple MA | TSLA | closed | 2026-12-02 | – | – | – | 2026-12-07 | stop | -67.38 | -1.01 | no | 72.75 |
+| Setup 5 | Triple MA | HON | closed | 2026-12-02 | – | – | – | 2026-12-11 | signal | -1.42 | -0.3 | no | 2.44 |
+| Setup 5 | X RSI2 momentum | LINK-USD | closed | 2026-11-28 | – | – | – | 2026-12-04 | signal | -4.75 | -0.43 | no | 11.36 |
 | Setup 5 | Triple MA | AAPL | closed | 2026-11-27 | – | – | – | 2026-12-04 | signal | -12.95 | -0.35 | no | 19.26 |
 | Setup 5 | Triple MA | PG | closed | 2026-11-25 | – | – | – | 2026-12-14 | signal | 1.01 | 0.11 | yes | 4.99 |
 | Setup 5 | PB rest | MDT | closed | 2026-11-24 | – | – | – | 2026-11-24 | stop | -1.35 | -1.04 | no | 2.52 |
 | Setup 5 | X Hammer tech | IBM | open | 2026-11-23 | 230.8 | 223.39 | – | – | – | 127.89 | – | – | – |
 | Setup 5 | X Stochastic reversal | MSFT | closed | 2026-11-23 | – | – | – | 2026-11-25 | stop | -16.44 | -1.02 | no | 12.35 |
-| Setup 5 | X Stochastic reversal | META | closed | 2026-11-23 | – | – | – | 2026-12-17 | target | 27.06 | 2.91 | yes | 2.26 |
-| Setup 5 | X Stochastic reversal | SOL-USD | closed | 2026-11-21 | – | – | – | 2026-12-04 | stop | -16.32 | -1.01 | no | 48.57 |
-| Setup 5 | X Stochastic reversal | XRP-USD | closed | 2026-11-21 | – | – | – | 2026-12-04 | stop | -16.34 | -1.01 | no | 55.25 |
+| Setup 5 | X Stochastic reversal | META | closed | 2026-11-23 | – | – | – | 2026-12-17 | target | 27.98 | 2.91 | yes | 2.34 |
+| Setup 5 | X Stochastic reversal | SOL-USD | closed | 2026-11-21 | – | – | – | 2026-12-04 | stop | -16.32 | -1.01 | no | 48.73 |
+| Setup 5 | X Stochastic reversal | XRP-USD | closed | 2026-11-21 | – | – | – | 2026-12-04 | stop | -16.33 | -1.01 | no | 53.57 |
 | Setup 5 | Triple MA | DIS | closed | 2026-11-20 | – | – | – | 2026-12-16 | signal | 23.39 | 0.72 | yes | 26.36 |
 | Setup 5 | X Stochastic reversal | GS | closed | 2026-11-20 | – | – | – | 2026-11-25 | stop_gap | -7.63 | -1.13 | no | 5.24 |
 | Setup 5 | X Stochastic reversal | XOM | closed | 2026-11-20 | – | – | – | 2026-12-11 | stop | -16.52 | -1.02 | no | 33.01 |
@@ -102,7 +101,7 @@
 | Setup 5 | Breakout-retest | LIN | closed | 2026-11-18 | – | – | – | 2026-11-20 | stop | -1.68 | -1.05 | no | 2.27 |
 | Setup 5 | Dip after bull flag | HD | open | 2026-11-18 | 329.41 | 320.22 | 417.69 | – | – | 5.57 | – | – | – |
 | Setup 5 | 52-week high | PG | closed | 2026-11-17 | – | – | – | 2026-11-19 | stop_gap | -13.73 | -1.1 | no | 20.88 |
-| Setup 5 | X Stochastic reversal | AVAX-USD | closed | 2026-11-15 | – | – | – | 2026-11-21 | stop | -0.71 | -1.01 | no | 0.59 |
+| Setup 5 | X Stochastic reversal | AVAX-USD | closed | 2026-11-15 | – | – | – | 2026-11-21 | stop | -0.7 | -1.01 | no | 0.59 |
 | Setup 5 | X Stochastic reversal | BTC-USD | closed | 2026-11-14 | – | – | – | 2026-11-14 | stop | -0.33 | -1.03 | no | 0.37 |
 | Setup 5 | Breakout-retest | EFA | closed | 2026-11-12 | – | – | – | 2026-11-16 | stop | -0.51 | -1.07 | no | 0.61 |
 | Setup 5 | Triple MA | AMZN | closed | 2026-11-11 | – | – | – | 2026-11-18 | signal | -23.68 | -0.5 | no | 11.85 |
@@ -113,7 +112,7 @@
 | Setup 5 | Triple MA | AAPL | closed | 2026-11-09 | – | – | – | 2026-11-20 | signal | 14.26 | 0.28 | yes | 35.09 |
 | Setup 5 | X Hammer tech | ADBE | closed | 2026-11-09 | – | – | – | 2026-11-09 | stop | -0.74 | -1.31 | no | 2.26 |
 | Setup 5 | X Stochastic reversal | XRP-USD | closed | 2026-11-07 | – | – | – | 2026-11-09 | stop | -34.03 | -1.02 | no | 33.14 |
-| Setup 5 | X Stochastic reversal | SOL-USD | closed | 2026-11-07 | – | – | – | 2026-11-10 | stop | -34.01 | -1.02 | no | 36.55 |
+| Setup 5 | X Stochastic reversal | SOL-USD | closed | 2026-11-07 | – | – | – | 2026-11-10 | stop | -34.01 | -1.02 | no | 36.79 |
 | Setup 5 | Dip after bull flag | EOG | closed | 2026-11-05 | – | – | – | 2026-12-11 | stop_gap | -4.34 | -1.77 | no | 10.16 |
 | Setup 5 | Triple MA | DE | closed | 2026-11-04 | – | – | – | 2026-11-17 | signal | -3.72 | -0.42 | no | 7.81 |
 | Setup 5 | Triple MA | BRK-B | closed | 2026-11-04 | – | – | – | 2026-11-20 | signal | 7.03 | 0.26 | yes | 32.62 |
@@ -159,86 +158,88 @@
 | X Heikin Ashi reversal | 0 | 0 | 0 | – | 5966 | 37.7 | 37.7 | – | 0.01 |
 | X IBS on index futures | 0 | 0 | 0 | – | 380 | 68.4 | 68.4 | – | 0.05 |
 | X MA cross 20/60 | 1 | 0 | 0 | – | 1726 | 38.1 | 38.1 | – | 0.42 |
-| X RSI2 momentum | 2 | 1 | 0 | 0.0 | 7969 | 40.1 | 40.1 | -0.43 | 0.11 |
-| X Stochastic reversal | 5 | 15 | 2 | 13.3 | 4386 | 40.1 | 40.0 | -0.68 | 0.13 |
+| X RSI2 momentum | 3 | 1 | 0 | 0.0 | 7969 | 40.1 | 40.1 | -0.43 | 0.11 |
+| X Stochastic reversal | 4 | 15 | 2 | 13.3 | 4386 | 40.1 | 40.0 | -0.68 | 0.13 |
 | X Swing contraction | 0 | 0 | 0 | – | 3709 | 37.5 | 37.5 | – | 0.17 |
 
 ### Days
 
 | date | setup | account | day_pnl | winning_day |
 | --- | --- | --- | --- | --- |
+| 2026-12-20 | Main setup | 9773.45 | -0.01 | no |
+| 2026-12-20 | Setup 5 | 9663.93 | -3.61 | no |
 | 2026-12-19 | Main setup | 9773.46 | -0.01 | no |
-| 2026-12-19 | Setup 5 | 9666.42 | 7.11 | yes |
+| 2026-12-19 | Setup 5 | 9667.54 | 7.11 | yes |
 | 2026-12-18 | Main setup | 9773.47 | 40.21 | yes |
-| 2026-12-18 | Setup 5 | 9659.31 | 61.52 | yes |
+| 2026-12-18 | Setup 5 | 9660.43 | 61.55 | yes |
 | 2026-12-17 | Main setup | 9733.26 | 62.24 | yes |
-| 2026-12-17 | Setup 5 | 9597.79 | 76.75 | yes |
+| 2026-12-17 | Setup 5 | 9598.88 | 76.85 | yes |
 | 2026-12-16 | Main setup | 9671.02 | -27.2 | no |
-| 2026-12-16 | Setup 5 | 9521.04 | 6.26 | yes |
+| 2026-12-16 | Setup 5 | 9522.03 | 6.31 | yes |
 | 2026-12-15 | Main setup | 9698.22 | -100.36 | no |
-| 2026-12-15 | Setup 5 | 9514.78 | -90.71 | no |
+| 2026-12-15 | Setup 5 | 9515.72 | -90.65 | no |
 | 2026-12-14 | Main setup | 9798.58 | -18.07 | no |
-| 2026-12-14 | Setup 5 | 9605.49 | -51.85 | no |
+| 2026-12-14 | Setup 5 | 9606.37 | -52.04 | no |
 | 2026-12-13 | Main setup | 9816.65 | 0.0 | no |
-| 2026-12-13 | Setup 5 | 9657.34 | 0.0 | no |
+| 2026-12-13 | Setup 5 | 9658.41 | 0.0 | no |
 | 2026-12-12 | Main setup | 9816.65 | 0.0 | no |
-| 2026-12-12 | Setup 5 | 9657.34 | 0.0 | no |
+| 2026-12-12 | Setup 5 | 9658.41 | 0.0 | no |
 | 2026-12-11 | Main setup | 9816.65 | -53.03 | no |
-| 2026-12-11 | Setup 5 | 9657.34 | -31.18 | no |
+| 2026-12-11 | Setup 5 | 9658.41 | -30.82 | no |
 | 2026-12-10 | Main setup | 9869.68 | -159.03 | no |
-| 2026-12-10 | Setup 5 | 9688.52 | -136.27 | no |
+| 2026-12-10 | Setup 5 | 9689.23 | -136.2 | no |
 | 2026-12-09 | Main setup | 10028.71 | -2.28 | no |
-| 2026-12-09 | Setup 5 | 9824.79 | -21.57 | no |
+| 2026-12-09 | Setup 5 | 9825.43 | -21.61 | no |
 | 2026-12-08 | Main setup | 10030.99 | -23.98 | no |
-| 2026-12-08 | Setup 5 | 9846.36 | 44.23 | yes |
+| 2026-12-08 | Setup 5 | 9847.04 | 44.3 | yes |
 | 2026-12-07 | Main setup | 10054.97 | -14.99 | no |
-| 2026-12-07 | Setup 5 | 9802.13 | -74.26 | no |
+| 2026-12-07 | Setup 5 | 9802.74 | -73.95 | no |
 | 2026-12-06 | Main setup | 10069.96 | -0.05 | no |
-| 2026-12-06 | Setup 5 | 9876.39 | 0.0 | no |
+| 2026-12-06 | Setup 5 | 9876.69 | 0.0 | no |
 | 2026-12-05 | Main setup | 10070.01 | -0.05 | no |
-| 2026-12-05 | Setup 5 | 9876.39 | 0.0 | no |
+| 2026-12-05 | Setup 5 | 9876.69 | 0.0 | no |
 | 2026-12-04 | Main setup | 10070.06 | 25.0 | yes |
-| 2026-12-04 | Setup 5 | 9876.39 | -13.28 | no |
+| 2026-12-04 | Setup 5 | 9876.69 | -13.51 | no |
 | 2026-12-03 | Main setup | 10045.06 | -29.23 | no |
-| 2026-12-03 | Setup 5 | 9889.67 | 19.93 | yes |
+| 2026-12-03 | Setup 5 | 9890.2 | 20.09 | yes |
 | 2026-12-02 | Main setup | 10074.29 | 72.16 | yes |
-| 2026-12-02 | Setup 5 | 9869.74 | 74.28 | yes |
+| 2026-12-02 | Setup 5 | 9870.11 | 74.36 | yes |
 | 2026-12-01 | Main setup | 10002.13 | 0.3 | yes |
-| 2026-12-01 | Setup 5 | 9795.46 | 4.26 | yes |
+| 2026-12-01 | Setup 5 | 9795.75 | 4.36 | yes |
 | 2026-11-30 | Main setup | 10001.83 | -1.29 | no |
-| 2026-11-30 | Setup 5 | 9791.2 | -18.48 | no |
+| 2026-11-30 | Setup 5 | 9791.39 | -18.38 | no |
 | 2026-11-29 | Main setup | 10003.12 | -0.03 | no |
-| 2026-11-29 | Setup 5 | 9809.68 | 2.57 | yes |
+| 2026-11-29 | Setup 5 | 9809.77 | 2.52 | yes |
 | 2026-11-28 | Main setup | 10003.15 | -0.03 | no |
-| 2026-11-28 | Setup 5 | 9807.11 | -6.43 | no |
+| 2026-11-28 | Setup 5 | 9807.25 | -6.42 | no |
 | 2026-11-27 | Main setup | 10003.18 | 56.06 | yes |
-| 2026-11-27 | Setup 5 | 9813.54 | 56.09 | yes |
+| 2026-11-27 | Setup 5 | 9813.67 | 56.22 | yes |
 | 2026-11-26 | Main setup | 9947.12 | -0.02 | no |
 | 2026-11-26 | Setup 5 | 9757.45 | 2.38 | yes |
 | 2026-11-25 | Main setup | 9947.14 | 88.88 | yes |
-| 2026-11-25 | Setup 5 | 9755.07 | 49.1 | yes |
+| 2026-11-25 | Setup 5 | 9755.07 | 49.2 | yes |
 | 2026-11-24 | Main setup | 9858.26 | 74.72 | yes |
-| 2026-11-24 | Setup 5 | 9705.97 | 105.57 | yes |
+| 2026-11-24 | Setup 5 | 9705.87 | 105.61 | yes |
 | 2026-11-23 | Main setup | 9783.54 | 43.13 | yes |
-| 2026-11-23 | Setup 5 | 9600.4 | 51.26 | yes |
+| 2026-11-23 | Setup 5 | 9600.26 | 51.12 | yes |
 | 2026-11-22 | Main setup | 9740.41 | 0.0 | no |
-| 2026-11-22 | Setup 5 | 9549.14 | 0.23 | yes |
+| 2026-11-22 | Setup 5 | 9549.14 | 0.38 | yes |
 | 2026-11-21 | Main setup | 9740.41 | 0.0 | no |
-| 2026-11-21 | Setup 5 | 9548.91 | 6.74 | yes |
+| 2026-11-21 | Setup 5 | 9548.76 | 6.59 | yes |
 | 2026-11-20 | Main setup | 9740.41 | -65.99 | no |
 | 2026-11-20 | Setup 5 | 9542.17 | -14.46 | no |
 | 2026-11-19 | Main setup | 9806.4 | -74.28 | no |
-| 2026-11-19 | Setup 5 | 9556.63 | -85.76 | no |
+| 2026-11-19 | Setup 5 | 9556.63 | -85.77 | no |
 | 2026-11-18 | Main setup | 9880.68 | -63.18 | no |
-| 2026-11-18 | Setup 5 | 9642.39 | -42.06 | no |
+| 2026-11-18 | Setup 5 | 9642.4 | -42.05 | no |
 | 2026-11-17 | Main setup | 9943.86 | -38.34 | no |
 | 2026-11-17 | Setup 5 | 9684.45 | -61.85 | no |
 | 2026-11-16 | Main setup | 9982.2 | -69.37 | no |
 | 2026-11-16 | Setup 5 | 9746.3 | -78.34 | no |
 | 2026-11-15 | Main setup | 10051.57 | 0.0 | no |
-| 2026-11-15 | Setup 5 | 9824.64 | 0.14 | yes |
+| 2026-11-15 | Setup 5 | 9824.64 | 0.13 | yes |
 | 2026-11-14 | Main setup | 10051.57 | 0.0 | no |
-| 2026-11-14 | Setup 5 | 9824.5 | -0.36 | no |
+| 2026-11-14 | Setup 5 | 9824.51 | -0.35 | no |
 | 2026-11-13 | Main setup | 10051.57 | 27.34 | yes |
 | 2026-11-13 | Setup 5 | 9824.86 | 39.43 | yes |
 | 2026-11-12 | Main setup | 10024.23 | -32.93 | no |
