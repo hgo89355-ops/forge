@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-22 (night) Jake's 9 s video v3 with the friendly laugh DONE and sent: refs/3d/JAKE3_EXPRESSIONS_9s_v3.mp4. Mia + Leo are now built FROM JAKE'S OWN MODEL (owner's decision, free, no credits): tools/jake3d/cast.py, sheet refs/3d/CAST3_SHEET.jpg. The realistic pictures (CAST_PICK, mia6, leo) and the image-to-3D plan are DROPPED. Next: owner verdict on Mia + Leo, then classroom stills for the crush Short, then the Kaggle render.
+
 - 2026-12-22 Jake's laugh fixed (friendly squint, softer mouth): refs/3d/JAKE3_LAUGH_FIX.jpg (full 9 s v3 video still rendering). Sad face approved by the owner, do not change. Next: owner verdict on the laugh, then Mia + Leo.
 
 - 2026-12-18 Jake eyes fixed (shader-drawn eyes, low gloss): refs/3d/JAKE2_EYES_FIX.jpg. Next: Zack side-by-side (needs i.ytimg.com allowed), then hair.

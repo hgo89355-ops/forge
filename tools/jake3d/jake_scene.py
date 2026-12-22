@@ -24,6 +24,13 @@ FACE = {'eyes': {'R': [-0.0402, 1.5080, 0.0172, 0.0070], 'L': [0.0393, 1.5080, 0
 _fj = os.path.splitext(GLB)[0] + '.face.json'
 if os.path.exists(_fj): FACE.update(json.load(open(_fj)))
 
+CH = None
+if os.environ.get('CHAR', 'jake') != 'jake':          # Mia / Leo = Jake's model with other colours, hair and small face changes
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cast
+    CH = cast.CAST[os.environ['CHAR']]
+    for _e in FACE['eyes'].values(): _e[2] *= CH['eye_scale'][0]; _e[3] *= CH['eye_scale'][1]
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
 for o in list(bpy.data.objects):
@@ -114,6 +121,11 @@ def body_material():
     hd.inputs['Saturation'].default_value = 0.8; hd.inputs['Value'].default_value = FACE.get('hair_value', 1.0)
     L.new(hair, hd.inputs['Fac']); L.new(sk.outputs['Color'], hd.inputs['Color'])
     L.new(hd.outputs['Color'], bsdf.inputs['Base Color'])
+    if CH:
+        L.new(cast.recolor(m, tex, CH, FACE), bsdf.inputs['Base Color'])
+        L.new(blend(0.55, [(cloth, 0.93)]), bsdf.inputs['Roughness'])
+        L.remove(bump.inputs['Strength'].links[0]); bump.inputs['Strength'].default_value = 0.0   # no hair fuzz on brows
+        L.new(blend(0.0, [(skin, 0.10)]), bsdf.inputs['Subsurface Weight'])
 
 
 # ---------------------------------------------------------------- eyes
@@ -162,7 +174,7 @@ def eye_material():
 
 # Painted-on but live eyes: drawn by the skin shader in rest-pose space, so they can't poke through the face
 EYE_DRAW = {k: tuple(v) for k, v in FACE['eyes'].items()}
-IRIS_R, PUPIL_R = FACE['iris_r'], FACE['pupil_r']
+IRIS_R, PUPIL_R = (FACE[k] * (CH.get('iris_scale', 1.0) if CH else 1.0) for k in ('iris_r', 'pupil_r'))
 
 
 def shader_eyes():
@@ -191,6 +203,7 @@ def shader_eyes():
     color_in = bsdf.inputs['Base Color'].links[0].from_socket
     out_col = color_in; coat = 0.0; lidcov = 0.0; rough = bsdf.inputs['Roughness'].links[0].from_socket
     dark_lid, skin_lid = (0.075, 0.03, 0.016, 1), (0.235, 0.09, 0.045, 1)
+    if CH: dark_lid, skin_lid = (*CH['lid_dark'], 1), (*CH['lid_skin'], 1)
     # K: 0 = shaded half-lid (sad / deadpan, owner-approved look), 1 = skin-coloured lid + lash line (laugh squint, blinks)
     K = M('MAXIMUM', M('MULTIPLY', M('SUBTRACT', LO, 0.1), 4.0, clamp=True), M('MULTIPLY', M('SUBTRACT', BL, 0.4), 5.0, clamp=True))
     for k, (cx, cz, a, b) in EYE_DRAW.items():
@@ -204,7 +217,7 @@ def shader_eyes():
         ramp = N.new('ShaderNodeValToRGB'); L.new(M('MULTIPLY', d, 1 / 1.3), ramp.inputs[0])
         cr = ramp.color_ramp; cr.interpolation = 'EASE'
         stops = [(0.0, (0.003, 0.002, 0.002, 1)), (PUPIL_R / IRIS_R, (0.004, 0.003, 0.002, 1)),
-                 (PUPIL_R / IRIS_R + 0.04, (0.11, 0.045, 0.015, 1)), (0.8, (0.075, 0.03, 0.01, 1)),
+                 (PUPIL_R / IRIS_R + 0.04, (*(CH['iris'][0] if CH else (0.11, 0.045, 0.015)), 1)), (0.8, (*(CH['iris'][1] if CH else (0.075, 0.03, 0.01)), 1)),
                  (0.94, (0.02, 0.008, 0.004, 1)), (1.0, (0.5, 0.45, 0.4, 1)), (1.3, (0.46, 0.4, 0.35, 1))]
         while len(cr.elements) < len(stops): cr.elements.new(0.5)
         for e, (p, c) in zip(cr.elements, stops): e.position = p / 1.3; e.color = c
@@ -218,6 +231,10 @@ def shader_eyes():
                                         M('MULTIPLY', M('SUBTRACT', M('ABSOLUTE', ex), 0.55, clamp=True), 0.6)), clamp=True)
         sh = N.new('ShaderNodeMix'); sh.data_type = 'RGBA'; sh.blend_type = 'MULTIPLY'
         sh.inputs['Factor'].default_value = 1.0; L.new(fib.outputs['Result'], sh.inputs['A'])
+        # laughing squint (LOWER > 0.26, so never the sad/deadpan looks): whites get softer and darker toward the corners
+        soft = M('MULTIPLY', M('SUBTRACT', LO, 0.26, clamp=True), 12.0, clamp=True)
+        white_k = M('MULTIPLY', soft, M('ADD', 0.3, M('MULTIPLY', M('MULTIPLY', ex, ex), 0.45)))
+        shade = M('MULTIPLY', shade, M('SUBTRACT', 1.0, M('MULTIPLY', white_k, M('GREATER_THAN', d, 0.97)), clamp=True))
         cs = N.new('ShaderNodeCombineColor'); [L.new(shade, cs.inputs[i]) for i in range(3)]
         L.new(cs.outputs[0], sh.inputs['B'])
         # upper lid comes down from the top (blink + per-eye squint); lower lid rises in a crescent (smile)
@@ -243,6 +260,13 @@ def shader_eyes():
         lsh = N.new('ShaderNodeMix'); lsh.data_type = 'RGBA'; L.new(M('MULTIPLY', lash, 0.97), lsh.inputs['Factor'])
         L.new(lc.outputs['Result'], lsh.inputs['A']); lsh.inputs['B'].default_value = (0.012, 0.006, 0.004, 1)
         out_col = lsh.outputs['Result']
+        if CH and CH['lash']:                         # upper lashes: dark rim over the open eye, thicker at the outer corner
+            sg = 1.0 if cx > 0 else -1.0
+            rim = M('SUBTRACT', 1.0, M('DIVIDE', M('ABSOLUTE', M('SUBTRACT', r2, M('ADD', 1.0, M('MULTIPLY', M('MULTIPLY', ex, sg), 0.12)))), M('ADD', 0.40, M('MULTIPLY', M('MULTIPLY', ex, sg), 0.20))), clamp=True)
+            rim = M('MULTIPLY', rim, M('MULTIPLY', M('LESS_THAN', M('ABSOLUTE', ex), 1.35), M('LESS_THAN', ez, 1.4)))
+            rim = M('MULTIPLY', M('MULTIPLY', rim, 2.6, clamp=True), M('MULTIPLY', M('MULTIPLY', M('ADD', ez, 0.05), 3.0, clamp=True), M('MULTIPLY', front, M('SUBTRACT', 1.0, K))))
+            rl = N.new('ShaderNodeMix'); rl.data_type = 'RGBA'; L.new(M('MULTIPLY', rim, 0.93), rl.inputs['Factor'])
+            L.new(out_col, rl.inputs['A']); rl.inputs['B'].default_value = (0.02, 0.009, 0.006, 1); out_col = rl.outputs['Result']
         lidc = M('MULTIPLY', M('MULTIPLY', lid, cover), K); lidcov = lidc if lidcov == 0.0 else M('MAXIMUM', lidcov, lidc)
         wet = M('MULTIPLY', opening, M('SUBTRACT', 1.0, lid))
         coat = wet if coat == 0.0 else M('MAXIMUM', coat, wet)
@@ -507,7 +531,7 @@ def add_face_rig():
 EXPR = {   # still-test poses: shape keys, grin, eyes (blink, lower, lid_L, lid_R, look x, look z), head (yaw, pitch, roll)
     'neutral': ({}, 0.0, (0, 0, 0, 0, 0, 0), (0, 0, 0)),
     'smirk':   ({'smile_L': 1.15, 'brow_up_R': 1.1, 'brow_down': 0.3}, 0.0, (0.18, 0.25, 0.2, 0.05, -18, 0), (-8, -3, 4)),
-    'laugh':   ({'smile_L': 0.58, 'smile_R': 0.58, 'jaw': 1.15, 'brow_up_L': 0.5, 'brow_up_R': 0.5}, 0.9, (0.82, 0.62, 0, 0, 0, 0), (4, 10, -6)),
+    'laugh':   ({'smile_L': 0.62, 'smile_R': 0.62, 'jaw': 1.0, 'brow_up_L': 0.45, 'brow_up_R': 0.45}, 0.8, (0.18, 0.36, 0, 0, 0, 0), (4, 10, -6)),   # owner: friendly; eyes stay a little open
     'sad':     ({'frown': 1.4, 'pout': 1.0, 'brow_sad': 1.3}, 0.0, (0.3, 0.0, 0, 0, 4, -22), (6, -14, 4)),
     'deadpan': ({'brow_down': 0.35}, 0.0, (0.34, 0.08, 0, 0, 0, 0), (0, 0, 0)),
 }
@@ -659,7 +683,7 @@ def setup_light_cam(focus, cam_loc, lens):
     f = Vector(focus)
     light('key', 'AREA', f + Vector((-1.1, -1.3, 0.9)), tgt, 125, 1.5, (1.0, 0.93, 0.84))
     light('fill', 'AREA', f + Vector((1.4, -1.2, 0.2)), tgt, 40, 2.0, (0.85, 0.92, 1.0))
-    light('rim', 'AREA', f + Vector((0.9, 1.1, 0.9)), tgt, 130, 0.7, (1.0, 0.97, 0.94))
+    light('rim', 'AREA', f + Vector((0.9, 1.1, 0.9)), tgt, 26 if CH else 130, 0.7, (1.0, 0.97, 0.94))
     light('rim2', 'AREA', f + Vector((-0.9, 1.0, 0.6)), tgt, 50, 0.7, (0.9, 0.95, 1.0))
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
     w.node_tree.nodes['Background'].inputs[0].default_value = (0.62, 0.6, 0.55, 1)
@@ -725,7 +749,7 @@ KEYS = [
     (97,  P('laugh', (4, 12, -7), spine=-2.5)),                        # ha
     (103, P('laugh', (3, 5, -3), jaw=0.9, spine=1.5)),                 # ha
     (109, P('laugh', (4, 11, -6), spine=-2.0)),
-    (118, P('laugh', (2, 4, -2), jaw=0.3, grin=0.25, smile_L=0.45, smile_R=0.45, lids=(0.3, 0.3), spine=0.5)),
+    (118, P('laugh', (2, 4, -2), jaw=0.3, grin=0.25, smile_L=0.45, smile_R=0.45, lids=(0.12, 0.2), spine=0.5)),
     (130, P('sad', (4, -6, 2), frown=0.8, pout=0.5, brow_sad=0.9, look=(2, -10))),   # it hits him: sad
     (146, P('sad', (7, -16, 4))),
     (168, P('sad', (8, -17, 4), brow_sad=1.45, frown=1.5)),
@@ -788,6 +812,9 @@ body_material()
 eyes = shader_eyes()
 grin = shader_mouth()
 hip_y = 0.019
+if CH:
+    cast.reshape(body, rest_mw(), CH, FACE)
+    HAIR = cast.build_hair(body, arm, rest_mw(), CH)
 
 if SHOT == 'expr_sheet':      # standing close-ups of each expression, one render each (argv[2] = output prefix)
     keys = add_face_rig()
