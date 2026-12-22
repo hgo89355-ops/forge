@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-22 Jake's laugh fixed (friendly squint, softer mouth): refs/3d/JAKE3_LAUGH_FIX.jpg (full 9 s v3 video still rendering). Sad face approved by the owner, do not change. Next: owner verdict on the laugh, then Mia + Leo.
+
 - 2026-12-18 Jake eyes fixed (shader-drawn eyes, low gloss): refs/3d/JAKE2_EYES_FIX.jpg. Next: Zack side-by-side (needs i.ytimg.com allowed), then hair.
 
 - 2026-12-18 Jake v3 made (buzz cut, older face, open grin, brighter light): refs/3d/JAKE3_SHEET.jpg + ZACK_VS_JAKE3.jpg. Waiting on owner thumbs-up; then same recipe for Mia and Leo.

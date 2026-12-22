@@ -188,8 +188,10 @@ def shader_eyes():
     front = M('LESS_THAN', Y, -0.05)
 
     color_in = bsdf.inputs['Base Color'].links[0].from_socket
-    out_col = color_in; coat = 0.0; rough = bsdf.inputs['Roughness'].links[0].from_socket
-    skin_lid = (0.075, 0.03, 0.016, 1)
+    out_col = color_in; coat = 0.0; lidcov = 0.0; rough = bsdf.inputs['Roughness'].links[0].from_socket
+    dark_lid, skin_lid = (0.075, 0.03, 0.016, 1), (0.235, 0.09, 0.045, 1)
+    # K: 0 = shaded half-lid (sad / deadpan, owner-approved look), 1 = skin-coloured lid + lash line (laugh squint, blinks)
+    K = M('MAXIMUM', M('MULTIPLY', M('SUBTRACT', LO, 0.1), 4.0, clamp=True), M('MULTIPLY', M('SUBTRACT', BL, 0.4), 5.0, clamp=True))
     for k, (cx, cz, a, b) in EYE_DRAW.items():
         ex = M('DIVIDE', M('SUBTRACT', X, cx), a); ez = M('DIVIDE', M('SUBTRACT', Z, cz), b)
         r2 = M('ADD', M('MULTIPLY', ex, ex), M('MULTIPLY', ez, ez))
@@ -224,16 +226,35 @@ def shader_eyes():
         t_lo = M('SUBTRACT', M('ADD', -1.0, M('MULTIPLY', LO, 2.0)), M('MULTIPLY', M('MULTIPLY', ex, ex), M('MULTIPLY', LO, 0.9)))
         lid_lo = M('ADD', M('MULTIPLY', M('SUBTRACT', t_lo, ez), 12.0), 0.5, clamp=True)
         lid = M('MAXIMUM', lid_up, lid_lo)
-        lc = N.new('ShaderNodeMix'); lc.data_type = 'RGBA'; L.new(lid, lc.inputs['Factor'])
-        L.new(sh.outputs['Result'], lc.inputs['A']); lc.inputs['B'].default_value = skin_lid
         mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(opening, mix.inputs['Factor'])
-        L.new(out_col, mix.inputs['A']); L.new(lc.outputs['Result'], mix.inputs['B'])
-        out_col = mix.outputs['Result']
+        L.new(out_col, mix.inputs['A']); L.new(sh.outputs['Result'], mix.inputs['B'])
+        # skin lids reach a bit past the drawn eye (hides the texture's own eye white); the lash line sits where the
+        # lids meet, so a laugh squint reads as a happy upward arc
+        cover = M('MULTIPLY', M('SUBTRACT', 1.0, M('DIVIDE', M('SUBTRACT', r2, 1.25), 0.45), clamp=True), front)
+        area = M('ADD', M('MULTIPLY', opening, M('SUBTRACT', 1.0, K)), M('MULTIPLY', cover, K))
+        lcol = N.new('ShaderNodeMix'); lcol.data_type = 'RGBA'; L.new(K, lcol.inputs['Factor'])
+        lcol.inputs['A'].default_value = dark_lid; lcol.inputs['B'].default_value = skin_lid
+        lc = N.new('ShaderNodeMix'); lc.data_type = 'RGBA'; L.new(M('MULTIPLY', lid, area), lc.inputs['Factor'])
+        L.new(mix.outputs['Result'], lc.inputs['A']); L.new(lcol.outputs['Result'], lc.inputs['B'])
+        line = M('MAXIMUM', M('MAXIMUM', t_up, t_lo), M('ADD', -0.8, M('MULTIPLY', M('MULTIPLY', ex, ex), 0.6)))
+        edge = M('SUBTRACT', M('SUBTRACT', 1.9, M('MULTIPLY', M('POWER', M('ABSOLUTE', ex), 3.0), 1.7)), M('MULTIPLY', M('ABSOLUTE', M('SUBTRACT', ez, line)), 5.0), clamp=True)   # tapers to the corners
+        lash = M('MULTIPLY', M('MULTIPLY', edge, M('LESS_THAN', M('ABSOLUTE', ex), 1.0)), M('MULTIPLY', K, front))
+        lsh = N.new('ShaderNodeMix'); lsh.data_type = 'RGBA'; L.new(M('MULTIPLY', lash, 0.97), lsh.inputs['Factor'])
+        L.new(lc.outputs['Result'], lsh.inputs['A']); lsh.inputs['B'].default_value = (0.012, 0.006, 0.004, 1)
+        out_col = lsh.outputs['Result']
+        lidc = M('MULTIPLY', M('MULTIPLY', lid, cover), K); lidcov = lidc if lidcov == 0.0 else M('MAXIMUM', lidcov, lidc)
         wet = M('MULTIPLY', opening, M('SUBTRACT', 1.0, lid))
         coat = wet if coat == 0.0 else M('MAXIMUM', coat, wet)
         rm = N.new('ShaderNodeMix'); rm.data_type = 'FLOAT'; L.new(wet, rm.inputs['Factor'])
         L.new(rough, rm.inputs['A']); rm.inputs['B'].default_value = 0.25; rough = rm.outputs['Result']
     L.new(out_col, bsdf.inputs['Base Color'])
+    keep = M('SUBTRACT', 1.0, lidcov, clamp=True)   # flatten the model's built-in eye relief under a closed lid
+    for n in N:
+        if n.bl_idname == 'ShaderNodeNormalMap':
+            L.new(M('MULTIPLY', keep, n.inputs['Strength'].default_value), n.inputs['Strength'])
+        if n.bl_idname == 'ShaderNodeBump':
+            si = n.inputs['Strength']
+            L.new(M('MULTIPLY', keep, si.links[0].from_socket) if si.is_linked else M('MULTIPLY', keep, si.default_value), si)
     L.new(M('MULTIPLY', coat, 0.22), bsdf.inputs['Coat Weight'])
     bsdf.inputs['Coat Roughness'].default_value = 0.1
     L.new(rough, bsdf.inputs['Roughness'])
@@ -345,27 +366,27 @@ def shader_mouth():
     sx = N.new('ShaderNodeSeparateXYZ'); L.new(at.outputs['Vector'], sx.inputs[0])
     X, Y, Z = (M('MULTIPLY', sx.outputs[i], 0.01) for i in range(3))
     (xr, zr), (xl, zl) = MOUTH['R'], MOUTH['L']
-    cx, cz, mw = (xr + xl) / 2, (zr + zl) / 2 + FACE.get('mouth_dz', 0.0), (xl - xr) / 2 * 0.92
+    cx, cz, mw = (xr + xl) / 2, (zr + zl) / 2 + FACE.get('mouth_dz', 0.0), (xl - xr) / 2 * FACE.get('grin_w', 1.0)
     u = M('DIVIDE', M('SUBTRACT', X, cx), mw); u2 = M('MULTIPLY', u, u)
     side = M('SUBTRACT', 1.0, u2, clamp=True)                       # 1 in the middle, 0 at the corners
     h = M('MULTIPLY', G, FACE.get('grin_h', 0.014))                  # how far the mouth opens
     z_top = M('ADD', M('ADD', cz + 0.0008, M('MULTIPLY', u2, 0.0012)), M('MULTIPLY', G, 0.0018))
-    z_bot = M('SUBTRACT', z_top, M('MULTIPLY', h, M('POWER', side, 0.4)))
+    z_bot = M('SUBTRACT', z_top, M('MULTIPLY', h, M('POWER', side, 0.25)))
     inside = M('MULTIPLY', M('MULTIPLY', smooth(M('SUBTRACT', z_top, Z), 0.0007), smooth(M('SUBTRACT', Z, z_bot), 0.0007)),
                M('MULTIPLY', M('LESS_THAN', u2, 1.0), M('LESS_THAN', Y, -0.03)))
     inside = M('MULTIPLY', inside, M('GREATER_THAN', G, 0.02))
     # upper teeth: band under the top lip, ~55% of the opening; faint gaps between teeth; darker to the corners
-    tooth_line = M('SUBTRACT', z_top, M('MULTIPLY', h, M('MULTIPLY', M('POWER', side, 0.7), 0.55)))
+    tooth_line = M('SUBTRACT', z_top, M('MULTIPLY', h, M('MULTIPLY', M('POWER', side, 0.4), 0.36)))
     teeth = smooth(M('SUBTRACT', Z, tooth_line), 0.0006)
     gaps = M('POWER', M('ABSOLUTE', M('COSINE', M('MULTIPLY', u, 3.14159 * 4.5))), 0.15)
-    shade = M('SUBTRACT', 1.0, M('MULTIPLY', M('POWER', M('ABSOLUTE', u), 2.5), 0.75), clamp=True)
+    shade = M('SUBTRACT', 1.0, M('MULTIPLY', M('POWER', M('ABSOLUTE', u), 1.6), 0.85), clamp=True)
     tv = M('MULTIPLY', M('MULTIPLY', gaps, shade), M('ADD', 0.75, M('MULTIPLY', smooth(M('SUBTRACT', Z, M('ADD', tooth_line, 0.0015)), 0.002), 0.25)))
     tc = N.new('ShaderNodeCombineColor')
-    for i, k in enumerate((0.78, 0.74, 0.66)): L.new(M('MULTIPLY', tv, k), tc.inputs[i])
+    for i, k in enumerate((0.58, 0.54, 0.47)): L.new(M('MULTIPLY', tv, k), tc.inputs[i])
     # mouth inside: dark, a little tongue red at the bottom
     tongue = smooth(M('SUBTRACT', M('ADD', z_bot, M('MULTIPLY', h, 0.3)), Z), 0.003)
     ins = N.new('ShaderNodeMix'); ins.data_type = 'RGBA'; L.new(tongue, ins.inputs['Factor'])
-    ins.inputs['A'].default_value = (0.03, 0.008, 0.008, 1); ins.inputs['B'].default_value = (0.2, 0.04, 0.04, 1)
+    ins.inputs['A'].default_value = (0.022, 0.005, 0.005, 1); ins.inputs['B'].default_value = (0.13, 0.025, 0.025, 1)
     tm = N.new('ShaderNodeMix'); tm.data_type = 'RGBA'; L.new(teeth, tm.inputs['Factor'])
     L.new(ins.outputs['Result'], tm.inputs['A']); L.new(tc.outputs[0], tm.inputs['B'])
     color_in = bsdf.inputs['Base Color'].links[0].from_socket
@@ -374,7 +395,7 @@ def shader_mouth():
     L.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
     rough = bsdf.inputs['Roughness'].links[0].from_socket
     rm = N.new('ShaderNodeMix'); rm.data_type = 'FLOAT'; L.new(inside, rm.inputs['Factor'])
-    L.new(rough, rm.inputs['A']); rm.inputs['B'].default_value = 0.3; L.new(rm.outputs['Result'], bsdf.inputs['Roughness'])
+    L.new(rough, rm.inputs['A']); rm.inputs['B'].default_value = 0.75; L.new(rm.outputs['Result'], bsdf.inputs['Roughness'])
     # no subsurface glow inside the mouth
     for nm in ('Subsurface Weight',):
         if bsdf.inputs[nm].links:
@@ -432,7 +453,7 @@ def add_face_rig():
 
     for side, sg, (cx0, cz0) in (('L', 1, MOUTH['L']), ('R', -1, MOUTH['R'])):
         def smile(p, sg=sg, cx0=cx0, cz0=cz0):
-            d = Vector((sg * 0.0065, 0.004, 0.0125)) * g2(p, cx0, cz0, 0.010)            # corner up + out + back
+            d = Vector((sg * 0.0045, 0.004, 0.0115)) * g2(p, cx0, cz0, 0.010)            # corner up + out + back
             d += Vector((sg * 0.002, 0.001, 0.005)) * g2(p, cx0 - sg * 0.012, cz0 + 0.002, 0.008, 0.006)  # upper lip side lifts
             d += Vector((sg * 0.002, -0.004, 0.0075)) * g2(p, sg * 0.033, cz0 + 0.03, 0.015)  # cheek apple up + forward
             d += Vector((0, -0.001, 0.0035)) * g2(p, sg * 0.036, ez_ - 0.013, 0.012, 0.005)   # pushes the lower lid up
@@ -485,10 +506,13 @@ def add_face_rig():
 EXPR = {   # still-test poses: shape keys, grin, eyes (blink, lower, lid_L, lid_R, look x, look z), head (yaw, pitch, roll)
     'neutral': ({}, 0.0, (0, 0, 0, 0, 0, 0), (0, 0, 0)),
     'smirk':   ({'smile_L': 1.15, 'brow_up_R': 1.1, 'brow_down': 0.3}, 0.0, (0.18, 0.25, 0.2, 0.05, -18, 0), (-8, -3, 4)),
-    'laugh':   ({'smile_L': 1.0, 'smile_R': 1.0, 'jaw': 1.25, 'brow_up_L': 0.5, 'brow_up_R': 0.5}, 1.0, (0.3, 0.62, 0, 0, 0, 0), (4, 10, -6)),
+    'laugh':   ({'smile_L': 0.58, 'smile_R': 0.58, 'jaw': 1.15, 'brow_up_L': 0.5, 'brow_up_R': 0.5}, 0.9, (0.82, 0.62, 0, 0, 0, 0), (4, 10, -6)),
     'sad':     ({'frown': 1.4, 'pout': 1.0, 'brow_sad': 1.3}, 0.0, (0.3, 0.0, 0, 0, 4, -22), (6, -14, 4)),
     'deadpan': ({'brow_down': 0.35}, 0.0, (0.34, 0.08, 0, 0, 0, 0), (0, 0, 0)),
 }
+
+
+if os.environ.get('EXPR_JSON'): EXPR.update(json.loads(os.environ['EXPR_JSON']))   # try variants without editing
 
 
 def set_expr(keys, eyes, grin, name):
@@ -685,7 +709,7 @@ KEYS = [
     (97,  P('laugh', (4, 12, -7), spine=-2.5)),                        # ha
     (103, P('laugh', (3, 5, -3), jaw=0.9, spine=1.5)),                 # ha
     (109, P('laugh', (4, 11, -6), spine=-2.0)),
-    (118, P('laugh', (2, 4, -2), jaw=0.35, grin=0.35, smile_L=0.8, smile_R=0.8, lids=(0.12, 0.25), spine=0.5)),
+    (118, P('laugh', (2, 4, -2), jaw=0.3, grin=0.25, smile_L=0.45, smile_R=0.45, lids=(0.3, 0.3), spine=0.5)),
     (130, P('sad', (4, -6, 2), frown=0.8, pout=0.5, brow_sad=0.9, look=(2, -10))),   # it hits him: sad
     (146, P('sad', (7, -16, 4))),
     (168, P('sad', (8, -17, 4), brow_sad=1.45, frown=1.5)),
@@ -804,7 +828,7 @@ else:
         sc.render.resolution_x, sc.render.resolution_y = ANIM_RES; sc.render.resolution_percentage = 100
         sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.15
         sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92
-        sc.frame_start, sc.frame_end = fs, fe
+        sc.frame_start, sc.frame_end = fs, fe; sc.frame_step = int(os.environ.get('STEP', 1))
         sc.render.filepath = OUT
         bpy.ops.render.render(animation=True)
         print('DONE', OUT); sys.exit(0)
