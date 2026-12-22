@@ -5,6 +5,7 @@
 - Dec 12–22 went into Mia/Jake/the crush Short; no Short came out of it. Our own competitor research says the winners are object first, no main character.
 - Editing: three looks on one channel (flat stickman, grey plastic 3D, realistic brass 3D). Recommended: the lock-picking look for everything.
 - Best next topic: falling elevator (script in videos/elevator-short, outlier evidence in HOOK_PLAYBOOK). Rewrite it object-first, facts to be sourced.
+- Live branding shows THREE names (checked Dec 22): channel name "REA", handle @reverseengineereverything, banner "Hidden Engineering"; picture and banner show Rick.
 - Name: Habart is acceptable, @habart showed "not found" on Dec 22 (likely free, not guaranteed). It is a real surname.
 - Picture: option 1 (H + gear). Not Mia. Banner A, with the escalator moved off the words.
 - College: the channel alone is weak evidence of engineering because the AI does the animation. Add things the owner does himself:
