@@ -3,16 +3,6 @@
  "pnl": 112.92,
  "trades": 14,
  "wins": 6,
- "last_day": "2026-12-18",
- "today": [
-  {
-   "date": "2026-12-18",
-   "bought": "12:00",
-   "buy_price": 675.4,
-   "sold": "16:00 close",
-   "sell_price": 677.8,
-   "ret_pct": 0.345,
-   "why": "close"
-  }
- ]
+ "last_day": "2026-12-21",
+ "today": []
 }
