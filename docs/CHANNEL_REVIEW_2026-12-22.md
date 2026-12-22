@@ -12,3 +12,4 @@
   own voice, choosing and testing ideas, taking a real object apart on camera, keeping an experiment log, being open about the AI.
 - Lock-why v1 must NOT be posted: it uses another channel's exact words (docs/IDEAS_50.md). MASTER_CHECKLIST 5.1 lists it by mistake.
 - Test proposed: 8 Shorts, one look, about 2 a week, judged on stayed-to-watch (goal 70%) and shares. Waiting for the owner's OK.
+- **Owner decided 2026-12-22:** finish the crush Short first in the realistic 3D style, then pivot.
