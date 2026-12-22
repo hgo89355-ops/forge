@@ -117,3 +117,22 @@ Lessons:
   kill the loop. (Lock picking Short already has none.)
 - Search terms are random ("owls are cats", "shadow slave") → YouTube hasn't matched us to a niche audience yet.
 - Old channel = "Ranknoroc" (50 subs). The extension's account switch was blocked; owner must switch accounts himself, then rerun Part 2.
+
+## 2026-12-22: full read for the channel review (YouTube Analytics API, free; data to Dec 20)
+| Video | Views | Engaged | Engaged ÷ views | Avg % viewed | Shares | Subs |
+|---|---|---|---|---|---|---|
+| Escalator | 2,004 | 1,025 | 51% | 95% | 0 | 1 |
+| Master key | 1,892 | 813 | 43% | 84% | 0 | 0 |
+| Airplane Short | 1,848 | 914 | 49% | 54% | 0 | 2 |
+| Lock picking (realistic 3D, no character; posted Dec 10 as "Why your lock is easier to open than you think") | 1,699 | 819 | 48% | **101%** | 0 | 1 |
+| 60 years lock clip | 1,170 | 667 | **57%** | 82% | 0 | 0 |
+| Heist clip | 769 | 387 | 50% | 57% | 0 | 1 |
+| AI IQ | 524 | 160 | 31% | 79% | 0 | 1 |
+| Lock long / burglar key / airplane long (public Dec 16) | 7 / 7 / 1 | | | | 0 | 0 |
+- Engaged ÷ views is only a stand-in for "stayed to watch" (Studio on Dec 9: escalator 58.8, 60 years 61, IQ 32.2). Ask the owner for the
+  lock-picking and master-key "stayed to watch" numbers.
+- **Nothing new reached viewers after Dec 10: 2,426 views that day → 0–3 a day from Dec 15.** Each Short lives 1–2 days, so not posting = zero views.
+- No breakout: the best five Shorts all stopped at 1.2–2.0K whatever the style. 9 Shorts is too few to call a style winner.
+- Lock picking held best to the end (loops), but about half still swiped at the start. **The opening second is the problem, not the middle.**
+- Long videos get no impressions yet. Don't build new ones until Shorts bring an audience.
+- Audience: 13–17 = 15%, 18–24 = 15%, 25–34 = 36%, 35–44 = 24%. Traffic: Shorts feed 96%.

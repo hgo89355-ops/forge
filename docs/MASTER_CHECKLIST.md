@@ -54,8 +54,8 @@ got 10M views. So: proven idea + our characters + our "how it works" twist.
 
 ## Phase 5: Clear the backlog (finished videos that are just sitting there)
 These are built. They only need your ✓ and a posting slot (yt videos/UPLOAD_QUEUE.md):
-- [ ] 5.1 YOU: ✓ or ✗ each: AI works Short · Next word Short · Lock picking Short · Escalator long · Airplane long ·
-      Lock-why Short. (~30 min to watch them all)
+- [ ] 5.1 YOU: ✓ or ✗ each: AI works Short · Next word Short · Lock picking Short · Escalator long · Airplane long.
+      (NOT Lock-why v1: it uses another channel's exact words.) (~30 min to watch them all)
 - [ ] 5.2 CLAUDE: check the master key + heist Shorts you scheduled actually went public (free check).
 - [ ] 5.3 CLAUDE: once a long video is public, remind you which Short to point to it (Related video).
 

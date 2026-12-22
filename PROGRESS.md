@@ -422,3 +422,4 @@
   - Sent JAKE2_BLENDER_TEST.jpg.
   - Known gaps: hair still clay-like; the texture has a painted smile line, so sad faces read weak (next characters: ask for a straight neutral mouth); no blink or lid shapes yet; no finger bones.
   - Waiting on the owner's verdict.
+- 2026-12-22: Full channel review written (docs/CHANNEL_REVIEW_2026-12-22.md). Recommendation: park the crush Short, make realistic machine Shorts, elevator first. Waiting for the owner's decision. Kaggle graphics-card test for Jake is running (tools/kaggle/push_jake.py).

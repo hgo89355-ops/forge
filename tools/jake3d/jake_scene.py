@@ -4,13 +4,14 @@ shots: tpose_face | desk | laugh | glance
 Adds: per-part materials (skin SSS, matte cotton, denim, hair), real glossy eyeballs in cut eye holes,
 Zack-like light (warm soft key, fill, bright rim), simple classroom backdrop, seated poses, DOF camera.
 """
-import bpy, bmesh, sys, math
+import bpy, bmesh, sys, math, os
 from mathutils import Vector, Matrix
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 GLB, SHOT, OUT = argv[0], argv[1], argv[2]
 PREVIEW = len(argv) > 3 and argv[3] == 'preview'
 ANIM_SAMPLES, ANIM_RES = 16, (576, 1024)
+if os.environ.get('ANIM_SET'): _w, _h, ANIM_SAMPLES = (int(x) for x in os.environ['ANIM_SET'].split('x')); ANIM_RES = (_w, _h)   # e.g. 1080x1920x64
 
 # measured on the front ortho render of jake2 (tools/jake3d/face_ortho.py): eye opening ellipses (world x, z, half w, half h)
 EYES = {'R': (-0.0402, 1.5077, 0.0180, 0.0071), 'L': (0.0393, 1.5077, 0.0180, 0.0071)}
@@ -670,8 +671,23 @@ def setup_light_cam(focus, cam_loc, lens):
     c = co.constraints.new('TRACK_TO'); c.target = tgt; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
 
 
+def use_device():
+    """CPU here; on Kaggle CYCLES_DEVICE=GPU switches to OptiX (or CUDA)"""
+    sc.cycles.device = 'CPU'
+    if os.environ.get('CYCLES_DEVICE') != 'GPU': return
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    for t in ('OPTIX', 'CUDA'):
+        try: prefs.compute_device_type = t; prefs.get_devices()
+        except Exception: continue
+        gpus = [d for d in prefs.devices if d.type == t]
+        if gpus:
+            for d in prefs.devices: d.use = d.type == t
+            sc.cycles.device = 'GPU'; print('DEVICE', t, [d.name for d in gpus], flush=True); return
+    print('DEVICE CPU (no GPU found)', flush=True)
+
+
 def render(res=(720, 1280), samples=96):
-    sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
+    sc.render.engine = 'CYCLES'; use_device()
     sc.cycles.samples = 16 if PREVIEW else samples
     sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = res
@@ -823,7 +839,7 @@ else:
         sc.render.fps = FPS
         fs, fe = (int(x) for x in argv[3][1:].split('-'))
         PREVIEW = 'preview' in argv[4:]
-        sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 8 if PREVIEW else ANIM_SAMPLES
+        sc.render.engine = 'CYCLES'; use_device(); sc.cycles.samples = 8 if PREVIEW else ANIM_SAMPLES
         sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
         sc.render.resolution_x, sc.render.resolution_y = ANIM_RES; sc.render.resolution_percentage = 100
         sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.15
