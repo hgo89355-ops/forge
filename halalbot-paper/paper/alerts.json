@@ -1,25 +1,17 @@
 {
- "date": "2026-12-21",
- "markets_recorded": 375,
- "signals_today": 45,
- "bot_signals": 42,
- "shadow_signals": 3,
+ "date": "2026-12-22",
+ "markets_recorded": 378,
+ "signals_today": 17,
+ "bot_signals": 15,
+ "shadow_signals": 2,
  "alerts": [
-  "Unusual move: xyz:HYUNDAI +14.7% (4.7x its normal daily move)",
-  "Unusual move: ONDO -21.4% (4.6x its normal daily move)",
-  "Volume spike: ONDO traded 13.6x its usual volume (-21.4%)",
-  "Volume spike: io:GOOGL traded 10.4x its usual volume (+2.4%)",
-  "Volume spike: para:CIEN traded 6.9x its usual volume (-0.9%)",
-  "Volume spike: xyz:PLTR traded 5.8x its usual volume (+0.8%)",
-  "Volume spike: para:VST traded 5.4x its usual volume (+5.1%)",
-  "Volume spike: xyz:HYUNDAI traded 5.4x its usual volume (+14.7%)",
-  "Volume spike: xyz:DKNG traded 5.1x its usual volume (+2.4%)",
-  "Volume spike: xyz:TWST traded 4.8x its usual volume (+5.7%)",
-  "Volume spike: RESOLV traded 4.2x its usual volume (-19.1%)",
-  "Volume spike: xyz:RDDT traded 4.0x its usual volume (+4.5%)",
-  "Signal skipped: AVGO (Squeeze breakout); its outcome will be tracked",
-  "Signal skipped: GE (Triple MA); its outcome will be tracked",
-  "Signal skipped: UPS (Pullback in trend); its outcome will be tracked",
-  "Signal skipped: UPS (PB rest); its outcome will be tracked"
+  "Unusual move: ZEC +28.4% (4.4x its normal daily move)",
+  "Volume spike: LAYER traded 10.2x its usual volume (+5.8%)",
+  "Volume spike: para:VAR traded 9.2x its usual volume (+1.1%)",
+  "Volume spike: ONDO traded 8.6x its usual volume (+6.6%)",
+  "Volume spike: INIT traded 5.5x its usual volume (+0.9%)",
+  "Volume spike: io:NVDL traded 4.5x its usual volume (-8.4%)",
+  "Volume spike: xyz:BIRD traded 4.5x its usual volume (-2.0%)",
+  "Signal skipped: MCD (Triple MA); its outcome will be tracked"
  ]
 }
