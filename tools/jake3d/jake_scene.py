@@ -404,8 +404,8 @@ def shader_mouth():
     inside = M('MULTIPLY', inside, M('GREATER_THAN', G, 0.02))
     # upper teeth: band under the top lip, ~55% of the opening; faint gaps between teeth; darker to the corners
     tooth_line = M('SUBTRACT', z_top, M('MULTIPLY', h, M('MULTIPLY', M('POWER', side, 0.4), FACE.get('teeth_h', 0.36))))
-    teeth = smooth(M('SUBTRACT', Z, tooth_line), 0.0006)
-    gaps = M('POWER', M('ABSOLUTE', M('COSINE', M('MULTIPLY', u, 3.14159 * 4.5))), 0.15)
+    teeth = smooth(M('SUBTRACT', Z, tooth_line), FACE.get('tooth_soft', 0.0006))
+    gaps = M('POWER', M('ABSOLUTE', M('COSINE', M('MULTIPLY', u, 3.14159 * 4.5))), FACE.get('tooth_gap', 0.15))
     shade = M('SUBTRACT', 1.0, M('MULTIPLY', M('POWER', M('ABSOLUTE', u), 1.6), 0.85), clamp=True)
     tv = M('MULTIPLY', M('MULTIPLY', gaps, shade), M('ADD', 0.75, M('MULTIPLY', smooth(M('SUBTRACT', Z, M('ADD', tooth_line, 0.0015)), 0.002), 0.25)))
     tc = N.new('ShaderNodeCombineColor')
@@ -417,6 +417,13 @@ def shader_mouth():
     tm = N.new('ShaderNodeMix'); tm.data_type = 'RGBA'; L.new(teeth, tm.inputs['Factor'])
     L.new(ins.outputs['Result'], tm.inputs['A']); L.new(tc.outputs[0], tm.inputs['B'])
     color_in = bsdf.inputs['Base Color'].links[0].from_socket
+    if CH and FACE.get('lip_ring'):     # cast: paint the lips around the open mouth (the stretched texture loses the upper lip and leaves dark corner dots)
+        w = 1.10; v = M('DIVIDE', u, w); sd = M('SUBTRACT', 1.0, M('MULTIPLY', v, v), clamp=True); lh = FACE['lip_ring']
+        bow = M('SUBTRACT', 1.0, M('MULTIPLY', 0.22, M('POWER', 2.718, M('MULTIPLY', M('MULTIPLY', u, u), -40.0))))       # small dip in the middle of the upper lip
+        up = M('ADD', z_top, M('MULTIPLY', M('MULTIPLY', M('POWER', sd, 0.55), bow), lh)); dn = M('SUBTRACT', M('SUBTRACT', z_top, M('MULTIPLY', h, M('POWER', sd, 0.25))), 0.0012)
+        ring = M('MULTIPLY', M('MULTIPLY', smooth(M('SUBTRACT', up, Z), 0.0014), smooth(M('SUBTRACT', Z, dn), 0.0014)), M('MULTIPLY', M('LESS_THAN', M('ABSOLUTE', v), 1.0), M('LESS_THAN', Y, -0.03)))
+        ring = M('MULTIPLY', ring, M('MULTIPLY', G, 4.0, clamp=True))
+        lm = N.new('ShaderNodeMix'); lm.data_type = 'RGBA'; L.new(ring, lm.inputs['Factor']); L.new(color_in, lm.inputs['A']); lm.inputs['B'].default_value = (*(c * 0.80 for c in CH['lips']), 1); color_in = lm.outputs['Result']
     mix = N.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L.new(inside, mix.inputs['Factor'])
     L.new(color_in, mix.inputs['A']); L.new(tm.outputs['Result'], mix.inputs['B'])
     L.new(mix.outputs['Result'], bsdf.inputs['Base Color'])

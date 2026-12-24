@@ -10,8 +10,8 @@ CAST = {
     'mia': dict(skin=(0.415, 0.205, 0.138), tee=(0.40, 0.335, 0.245), hair=(0.072, 0.0135, 0.0038), brow=(0.080, 0.024, 0.010),
                 iris=((0.10, 0.22, 0.42), (0.05, 0.12, 0.27)), lid_dark=(0.15, 0.065, 0.045), lid_skin=(0.39, 0.185, 0.125),
                 lips=(0.38, 0.110, 0.092), blush=0.42, lash=1.0, brow_soft=0.075, style='ponytail', body=0.955, eye_scale=(1.12, 1.24), iris_scale=1.16,
-                face=dict(teeth_h=0.62, grin_w=0.92),                 # owner 2026-12-24: her laugh = smaller mouth, more teeth, brighter eyes than Jake's
-                expr=dict(laugh=({'smile_L': 0.47, 'smile_R': 0.47, 'jaw': 0.66, 'brow_up_L': 0.4, 'brow_up_R': 0.4}, 0.62, (0.10, 0.25, 0, 0, 0, 0), (4, 5, -6))),
+                face=dict(teeth_h=0.52, grin_w=0.98, lip_ring=0.0050, tooth_gap=0.05, tooth_soft=0.0012),   # owner 2026-12-24: her laugh = painted lips around the opening, happy half-closed eyes
+                expr=dict(laugh=({'smile_L': 0.40, 'smile_R': 0.40, 'jaw': 0.82, 'brow_up_L': 0.4, 'brow_up_R': 0.4}, 0.76, (0.11, 0.32, 0, 0, 0, 0), (4, 5, -6))),
                 shape=dict(nose_w=0.36, nose_out=0.006, jaw=0.045, cheek=0.0036, chin_up=0.004, neck=0.13, shoulder=0.016, arm=0.24)),
     'leo': dict(skin=(0.395, 0.200, 0.130), tee=(0.135, 0.145, 0.165), hair=(0.040, 0.0165, 0.0062), brow=(0.075, 0.036, 0.016),
                 iris=((0.10, 0.20, 0.17), (0.05, 0.11, 0.095)), lid_dark=(0.14, 0.062, 0.042), lid_skin=(0.37, 0.18, 0.118),

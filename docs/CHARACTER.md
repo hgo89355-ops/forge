@@ -54,3 +54,4 @@ suspicious · deadpan · annoyed · determined · smug (confident) · panic · p
   guy B (refs/guy_B_jake.png) = Jake, Mia's crush. Guy A may be pushed slightly more realistic to match Mia.
 - 2026-12-16 ROLE SWAP (owner): in the crush Short, Jake is the sad guy in the back who likes Mia; guy A (light-brown hair) is Mia's crush.
 - 2026-12-22 owner: Mia and Leo must look like Jake's 3D model, not realistic pictures. New versions (pending the owner's OK): videos/crush-short/refs/3d/CAST3_SHEET.jpg. Mia = auburn ponytail, blue eyes, cream tee. Leo = light-brown short hair, green-blue eyes, grey tee.
+- 2026-12-24 owner: Mia and Leo APPROVED (3D versions built from Jake). Mia's laugh was "questionable" → new one: taller teeth, gentler smile, less wide mouth (cast.py). Girls also got slimmer arms.

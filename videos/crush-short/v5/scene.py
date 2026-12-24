@@ -292,7 +292,7 @@ J2M, M2J, M2L, L2M = heading(J, M), heading(M, J), heading(M, L), heading(L, M)
 
 def shot(name):
     """returns (frames, still frame); builds poses + camera"""
-    n = {'wide': 48, 's1': 36, 's2': 36, 's3': 36, 's4a': 24, 's4b': 24, 's4c': 30, 's5': 48, 's6': 60, 's7a': 28, 's7b': 24, 's8': 96, 's9': 30, 's10': 24}[name]
+    n = {'wide': 48, 's1': 36, 's2': 48, 's3': 36, 's4a': 24, 's4b': 24, 's4c': 30, 's5': 48, 's6': 60, 's7a': 28, 's7b': 24, 's8': 96, 's9': 30, 's10': 24}[name]
     A = cast_all(); acted = set()
     def act(a): acted.add(a); return A[a]
     def crowd():
