@@ -81,6 +81,9 @@ class Actor:
         self.place(home=True)
         for b, m in self.base.items(): self.arm.pose.bones[b].matrix_basis = m.copy()
         vl.update(); sk, gr, ey, _ = self.expr[mood]; sk = dict(sk); ey = list(ey); gr = over.pop('grin', gr); sk.update(over)
+        if self.face.get('lip_ring') and gr > 0:      # girls: the mouth opens by drawing (GRIN), not by stretching the jaw, so the teeth stay even
+            if mood == 'laugh': j = min(1.0, over.get('jaw', 1.0)); gr *= 0.45 + 0.55 * j; sk['jaw'] = 0.30 * j
+            else: sk['jaw'] = sk.get('jaw', 0.0) * 0.35
         yw = 0 if head[0] is None else (head[0] - self.yaw + 180) % 360 - 180
         tw = max(-30, min(30, yw * 0.35)) if twist is None else twist
         self.rot('Spine02', 'Z', tw * 0.5); self.rot('Spine01', 'Z', tw * 0.5)

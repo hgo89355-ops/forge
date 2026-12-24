@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-24 (later) Owner OK on the still draft; Mia's laugh redone (refs/3d/crush_v5/MIA_LAUGH_FIX_2.jpg). Moving preview of all 13 shots sent to Kaggle (kernel forge-class-render, 576x1024) + HD timing test. Next: download, assemble with v5/assemble.py, check motion, send to the owner, then the HD render.
+
 - 2026-12-24 Mia + Leo approved by the owner ("all is good", only Mia's laugh to fix → fixed). Crush Short v5 STARTED: 3D classroom scene (videos/crush-short/v5/scene.py, 13 shots), edit + sound + captions (v5/edit.py, 21.2 s), 3 voice options (v5/voice). Kaggle: tools/kaggle/push_class.py. Next: owner OK on the storyboard + voice, then the full render, then assembly. Never publish without the owner's ✓.
 
 - 2026-12-22 (night) Jake's 9 s video v3 with the friendly laugh DONE and sent: refs/3d/JAKE3_EXPRESSIONS_9s_v3.mp4. Mia + Leo are now built FROM JAKE'S OWN MODEL (owner's decision, free, no credits): tools/jake3d/cast.py, sheet refs/3d/CAST3_SHEET.jpg. The realistic pictures (CAST_PICK, mia6, leo) and the image-to-3D plan are DROPPED. Next: owner verdict on Mia + Leo, then classroom stills for the crush Short, then the Kaggle render.
