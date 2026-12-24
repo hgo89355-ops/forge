@@ -1,12 +1,14 @@
 """Put the Short together.  python assemble.py <dir> <out.mp4> [stills]
 stills mode: <dir>/<shot>.jpg with a slow push-in (a draft to judge story, timing, sound). Normal mode: <dir>/<shot>/f_####.jpg rendered frames. Run edit.py <voice> first."""
 import json, os, subprocess, sys
-H = os.path.dirname(os.path.abspath(__file__)); D, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); ST = len(sys.argv) > 3; os.chdir(H)
+H = os.path.dirname(os.path.abspath(__file__)); D, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); ST = 'stills' in sys.argv; R2 = 'step2' in sys.argv      # step2 = rough render of every 2nd frame; os.chdir(H)
 E = json.load(open('build/edl.json')); F = E['fps']; inp, fl = [], []
 for i, (k, n) in enumerate(E['shots']):
     if ST:
         p = f'{D}/{k}.jpg'; inp += ['-loop', '1', '-framerate', str(F), '-t', f'{n / F:.4f}', '-i', p]
         fl.append(f"[{i}:v]scale=2160:3840,zoompan=z='1+0.05*on/{n}':x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':d=1:s=1080x1920:fps={F},setsar=1,trim=end_frame={n},setpts=PTS-STARTPTS[v{i}]")
+    elif R2:
+        inp += ['-framerate', str(F / 2), '-pattern_type', 'glob', '-i', f'{D}/{k}/f_*.jpg']; fl.append(f'[{i}:v]scale=1080:1920:flags=lanczos,setsar=1,fps={F},trim=end_frame={n},setpts=PTS-STARTPTS[v{i}]')
     else:
         have = len([f for f in os.listdir(f'{D}/{k}') if f.endswith('.jpg')]); assert have >= n, f'{k}: {have} frames, needs {n}'
         inp += ['-framerate', str(F), '-i', f'{D}/{k}/f_%04d.jpg']; fl.append(f'[{i}:v]scale=1080:1920:flags=lanczos,setsar=1,trim=end_frame={n},setpts=PTS-STARTPTS[v{i}]')

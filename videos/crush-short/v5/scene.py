@@ -337,7 +337,9 @@ def shot(name):
         m.pose(26, 'soft', (M2J - 22, 0, -2), look=M2J - 8); m.pose(48, 'soft', (M2J - 16, 0, -2), look=M2J, smile_L=0.4, smile_R=0.4); m.blinks(21)
         crowd(); still = 36; close('mia', 30, M2J - 26, 0.86, 60, rim=22)
     elif name == 's6':      # ...past him, to Leo, who is already looking at her
-        l = act('leo'); l.pose(1, 'soft', (L2M + 6, 1, 3), look=L2M); l.pose(30, 'soft', (L2M + 4, 1, 4), look=L2M, smile_L=0.42); l.pose(60, 'soft', (L2M + 3, 2, 5), look=L2M, smile_L=0.5, brow_up_R=0.5); l.blinks(16)
+        l = act('leo'); l.pose(1, 'soft', (L2M - 4, -2, 2), look=L2M, smile_L=0.16, smile_R=0.14); l.pose(14, 'soft', (L2M - 1, 0, 3), look=L2M, smile_L=0.20, smile_R=0.18)
+        l.pose(30, 'soft', (L2M + 4, 3, 6), look=L2M, spine=-1.0, smile_L=0.42, smile_R=0.36, brow_up_L=0.35, brow_up_R=0.5); l.pose(44, 'soft', (L2M + 2, 0, 4), look=L2M, spine=0.5, smile_L=0.46, smile_R=0.40)
+        l.pose(60, 'soft', (L2M + 5, 2, 7), look=L2M, spine=-0.5, smile_L=0.48, smile_R=0.42, brow_up_R=0.45); l.blinks(22, 49)
         crowd(); still = 34; close('leo', 30, L2M + 24, 0.88, 60, rim=22)
     elif name == 's7a':
         m = act('mia'); m.pose(1, 'shy', (M2L + 14, -2, -5), look=M2L); m.pose(12, 'shy', (M2L + 16, -7, -6), look=(M2L + 6, -16), lids=(0.3, 0.12)); m.pose(28, 'shy', (M2L + 12, -3, -6), look=M2L, smile_L=0.46, smile_R=0.40)

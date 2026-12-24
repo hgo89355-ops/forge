@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-25 First MOVING version of the crush Short (rough, 288x512, 12 fps, rendered here in ~28 min): refs/3d/crush_v5/ROUGH_MOTION_1.mp4, sent to the owner for a motion check. Leo's shot s6 was too still: now his smile grows, head moves, two blinks (scene.py). NOTE: the run queued on Kaggle has the OLD s6, so re-render s6 with the final. Next: owner's motion notes, then the HD render.
+
 - 2026-12-24 (later) Owner OK on the still draft; Mia's laugh redone (refs/3d/crush_v5/MIA_LAUGH_FIX_2.jpg). Moving preview of all 13 shots sent to Kaggle (kernel forge-class-render, 576x1024) + HD timing test. Next: download, assemble with v5/assemble.py, check motion, send to the owner, then the HD render.
 
 - 2026-12-24 Mia + Leo approved by the owner ("all is good", only Mia's laugh to fix → fixed). Crush Short v5 STARTED: 3D classroom scene (videos/crush-short/v5/scene.py, 13 shots), edit + sound + captions (v5/edit.py, 21.2 s), 3 voice options (v5/voice). Kaggle: tools/kaggle/push_class.py. Next: owner OK on the storyboard + voice, then the full render, then assembly. Never publish without the owner's ✓.
