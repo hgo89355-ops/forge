@@ -30,6 +30,8 @@ if os.environ.get('CHAR', 'jake') != 'jake':          # Mia / Leo = Jake's model
     import cast
     CH = cast.CAST[os.environ['CHAR']]
     for _e in FACE['eyes'].values(): _e[2] *= CH['eye_scale'][0]; _e[3] *= CH['eye_scale'][1]
+    FACE.update(CH.get('face', {}))                    # e.g. a smaller laughing mouth for Mia
+if os.environ.get('FACE_JSON'): FACE.update(json.loads(os.environ['FACE_JSON']))   # try variants without editing
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
@@ -401,7 +403,7 @@ def shader_mouth():
                M('MULTIPLY', M('LESS_THAN', u2, 1.0), M('LESS_THAN', Y, -0.03)))
     inside = M('MULTIPLY', inside, M('GREATER_THAN', G, 0.02))
     # upper teeth: band under the top lip, ~55% of the opening; faint gaps between teeth; darker to the corners
-    tooth_line = M('SUBTRACT', z_top, M('MULTIPLY', h, M('MULTIPLY', M('POWER', side, 0.4), 0.36)))
+    tooth_line = M('SUBTRACT', z_top, M('MULTIPLY', h, M('MULTIPLY', M('POWER', side, 0.4), FACE.get('teeth_h', 0.36))))
     teeth = smooth(M('SUBTRACT', Z, tooth_line), 0.0006)
     gaps = M('POWER', M('ABSOLUTE', M('COSINE', M('MULTIPLY', u, 3.14159 * 4.5))), 0.15)
     shade = M('SUBTRACT', 1.0, M('MULTIPLY', M('POWER', M('ABSOLUTE', u), 1.6), 0.85), clamp=True)
@@ -537,6 +539,7 @@ EXPR = {   # still-test poses: shape keys, grin, eyes (blink, lower, lid_L, lid_
 }
 
 
+if CH: EXPR.update(CH.get('expr', {}))
 if os.environ.get('EXPR_JSON'): EXPR.update(json.loads(os.environ['EXPR_JSON']))   # try variants without editing
 
 
@@ -813,17 +816,24 @@ eyes = shader_eyes()
 grin = shader_mouth()
 hip_y = 0.019
 if CH:
-    cast.reshape(body, rest_mw(), CH, FACE)
+    cast.reshape(body, rest_mw(), CH, FACE, arm)
     HAIR = cast.build_hair(body, arm, rest_mw(), CH)
+
+if SHOT == 'export':          # save this character (materials, hair, face shapes) as a .blend that classroom scenes can load many times
+    add_face_rig(); body['expr'] = json.dumps(EXPR); body['face'] = json.dumps(FACE); body['mouth'] = json.dumps(MOUTH)
+    for c in list(sc.collection.objects):
+        if c.type in ('LIGHT', 'CAMERA'): bpy.data.objects.remove(c)
+    bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True); print('DONE', OUT); sys.exit(0)
 
 if SHOT == 'expr_sheet':      # standing close-ups of each expression, one render each (argv[2] = output prefix)
     keys = add_face_rig()
-    setup_light_cam((0, -0.1, 1.53), (0.2, -0.95, 1.57), 85)
+    _l, _r, _s = (int(x) for x in os.environ.get('SHEET', '85x720x48').split('x'))     # lens x size x samples
+    setup_light_cam((0, -0.1, 1.53 - (0.03 if _l > 100 else 0)), (0.2, -0.95, 1.57), _l)
     vl.update(); base = {b: arm.pose.bones[b].matrix_basis.copy() for b in ('neck', 'Head')}
     for name in (argv[3].split(',') if len(argv) > 3 and argv[3] != 'preview' else EXPR):
         for b, m in base.items(): arm.pose.bones[b].matrix_basis = m.copy()
         vl.update(); head(*EXPR[name][3]); set_expr(keys, eyes, grin, name)
-        OUT0 = OUT; OUT = OUT0 + name + '.png'; render((720, 720), 48); OUT = OUT0
+        OUT0 = OUT; OUT = OUT0 + name + '.png'; render((_r, _r), _s); OUT = OUT0
     print('DONE'); sys.exit(0)
 
 if SHOT in ('tpose_face', 'grin_face'):

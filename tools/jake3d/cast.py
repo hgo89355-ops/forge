@@ -9,13 +9,34 @@ from mathutils.bvhtree import BVHTree
 CAST = {
     'mia': dict(skin=(0.415, 0.205, 0.138), tee=(0.40, 0.335, 0.245), hair=(0.072, 0.0135, 0.0038), brow=(0.080, 0.024, 0.010),
                 iris=((0.10, 0.22, 0.42), (0.05, 0.12, 0.27)), lid_dark=(0.15, 0.065, 0.045), lid_skin=(0.39, 0.185, 0.125),
-                lips=(0.40, 0.085, 0.075), blush=0.42, lash=1.0, brow_soft=0.075, style='ponytail', body=0.955, eye_scale=(1.12, 1.24), iris_scale=1.16,
-                shape=dict(nose_w=0.36, nose_out=0.006, jaw=0.045, cheek=0.0036, chin_up=0.004, neck=0.13, shoulder=0.016)),
+                lips=(0.38, 0.110, 0.092), blush=0.42, lash=1.0, brow_soft=0.075, style='ponytail', body=0.955, eye_scale=(1.12, 1.24), iris_scale=1.16,
+                face=dict(teeth_h=0.62, grin_w=0.92),                 # owner 2026-12-24: her laugh = smaller mouth, more teeth, brighter eyes than Jake's
+                expr=dict(laugh=({'smile_L': 0.47, 'smile_R': 0.47, 'jaw': 0.66, 'brow_up_L': 0.4, 'brow_up_R': 0.4}, 0.62, (0.10, 0.25, 0, 0, 0, 0), (4, 5, -6))),
+                shape=dict(nose_w=0.36, nose_out=0.006, jaw=0.045, cheek=0.0036, chin_up=0.004, neck=0.13, shoulder=0.016, arm=0.24)),
     'leo': dict(skin=(0.395, 0.200, 0.130), tee=(0.135, 0.145, 0.165), hair=(0.040, 0.0165, 0.0062), brow=(0.075, 0.036, 0.016),
                 iris=((0.10, 0.20, 0.17), (0.05, 0.11, 0.095)), lid_dark=(0.14, 0.062, 0.042), lid_skin=(0.37, 0.18, 0.118),
                 lips=(0.33, 0.110, 0.085), blush=0.15, lash=0.0, style='short', body=1.0, eye_scale=(1.0, 1.05),
-                shape=dict(nose_w=0.15, nose_out=0.002, jaw=0.0, cheek=0.0, chin_up=0.0, neck=0.0, shoulder=0.0)),
+                shape=dict(nose_w=0.15, nose_out=0.002, jaw=0.0, cheek=0.0, chin_up=0.0, neck=0.0, shoulder=0.0, arm=0.0)),
 }
+
+
+def _kid(skin, tee, hair, brow, iris, style, girl, **k):
+    """classmates: same model again, light on hair strands because they are mostly blurred in the background"""
+    base = CAST['mia' if girl else 'leo']; d = {x: base[x] for x in base if x not in ('iris_scale',)}
+    d.update(skin=skin, tee=tee, hair=hair, brow=brow, iris=iris, style=style, strands=0.45, lid_skin=tuple(x * 0.93 for x in skin),
+             lid_dark=tuple(x * 0.34 for x in skin), lips=(skin[0] * 0.92, skin[1] * 0.55, skin[2] * 0.62), blush=0.2); d.update(k)
+    return d
+
+
+BROWN, BLUE, GREEN = ((0.11, 0.045, 0.015), (0.06, 0.025, 0.01)), ((0.09, 0.17, 0.30), (0.05, 0.10, 0.2)), ((0.09, 0.15, 0.08), (0.05, 0.08, 0.04))
+CAST.update(
+    ana=_kid((0.33, 0.150, 0.085), (0.23, 0.10, 0.36), (0.010, 0.006, 0.005), (0.018, 0.010, 0.007), BROWN, 'long', True),
+    zoe=_kid((0.44, 0.235, 0.165), (0.05, 0.30, 0.30), (0.150, 0.085, 0.032), (0.13, 0.070, 0.03), BLUE, 'long', True),
+    nina=_kid((0.150, 0.062, 0.034), (0.55, 0.36, 0.05), (0.007, 0.005, 0.004), (0.012, 0.007, 0.005), BROWN, 'ponytail', True),
+    sam=_kid((0.38, 0.195, 0.115), (0.06, 0.25, 0.10), (0.009, 0.007, 0.006), (0.015, 0.010, 0.008), BROWN, 'short', False),
+    max=_kid((0.43, 0.225, 0.155), (0.035, 0.07, 0.22), (0.130, 0.072, 0.028), (0.12, 0.065, 0.03), BLUE, 'short', False),
+    omar=_kid((0.230, 0.098, 0.052), (0.55, 0.17, 0.035), (0.010, 0.007, 0.006), (0.014, 0.008, 0.006), BROWN, 'buzz', False),
+)
 JAKE_SKIN = (0.434, 0.159, 0.078); JAKE_TEE = 0.479
 
 
@@ -79,13 +100,16 @@ def recolor(mat, tex, ch, face):
     # shirt: everything clearly red below the neck
     gr = M('DIVIDE', G, M('MAXIMUM', R, 0.001))
     tee = M('MULTIPLY', M('SUBTRACT', 1.0, M('DIVIDE', M('SUBTRACT', gr, 0.21), 0.11), clamp=True), M('LESS_THAN', Z, 1.43))
-    col = mix(tee, col, scale(ch['tee'], M('POWER', M('DIVIDE', R, JAKE_TEE), 0.55)))
+    tc = N.new('ShaderNodeRGB'); tc.name = tc.label = 'TEE'; tc.outputs[0].default_value = (*ch['tee'], 1)      # shirt colour can be changed per copy
+    tsep = N.new('ShaderNodeSeparateColor'); L.new(tc.outputs[0], tsep.inputs[0]); tcmb = N.new('ShaderNodeCombineColor'); fold = M('POWER', M('DIVIDE', R, JAKE_TEE), 0.55)
+    for i in range(3): L.new(M('MULTIPLY', fold, tsep.outputs[i]), tcmb.inputs[i])
+    col = mix(tee, col, tcmb.outputs[0])
     jeans = M('MULTIPLY', M('GREATER_THAN', B, M('MULTIPLY', R, 1.1)), M('LESS_THAN', Z, 1.05))
     white = M('LESS_THAN', Z, 0.10)
     return mix(M('MAXIMUM', jeans, white), col, tex.outputs['Color'])
 
 
-def reshape(body, mw, ch, face):
+def reshape(body, mw, ch, face, arm=None):
     """small changes to the shared head: softer nose/jaw/neck. Eyes and mouth stay where the face rig expects them"""
     s = ch['shape']; mwi = mw.inverted().to_3x3(); mz = face['mouth']['R'][1]
     sm = lambda x: max(0.0, min(1.0, x)) ** 2 * (3 - 2 * max(0.0, min(1.0, x)))
@@ -103,6 +127,20 @@ def reshape(body, mw, ch, face):
         d.x -= p.x * s['neck'] * wk; d.y -= (p.y - 0.045) * s['neck'] * 0.6 * wk
         if p.z < 1.40 and s['shoulder']: d.x -= math.copysign(s['shoulder'], p.x) * sm((abs(p.x) - 0.05) / 0.12)
         if d.length > 1e-6: v.co = v.co + mwi @ d
+    if arm and s.get('arm'):          # girls: slimmer arms and hands (pulled toward the arm bones)
+        aw = arm.matrix_world
+        for side in ('Left', 'Right'):
+            pts = [aw @ arm.data.bones[side + b].head_local for b in ('Arm', 'ForeArm', 'Hand')]; pts.append(pts[2] + (pts[2] - pts[1]).normalized() * 0.20)
+            gi = {body.vertex_groups[side + b].index for b in ('Arm', 'ForeArm', 'Hand') if side + b in body.vertex_groups}
+            for v in body.data.vertices:
+                w = sum(g.weight for g in v.groups if g.group in gi)
+                if w < 0.02: continue
+                p = mw @ v.co; best = None
+                for a, b in zip(pts, pts[1:]):
+                    t = max(0.0, min(1.0, (p - a).dot(b - a) / (b - a).length_squared)); q = a + (b - a) * t; d = (p - q).length
+                    if best is None or d < best[0]: best = (d, q)
+                far = sm(((p - pts[0]).length - 0.03) / 0.12)
+                v.co = v.co + mwi @ ((best[1] - p) * s['arm'] * w * far)
     body.data.update()
 
 
@@ -173,14 +211,15 @@ def lock(ctrl, k, r0, rng, n=22, wave=0.0, clumps=1, spread=None):
 
 
 def build_hair(body, arm, mw, ch):
-    rng = np.random.default_rng(7); mat = hair_material(ch, 'hair_' + ch['style']); objs = []
+    if ch['style'] == 'buzz': return []
+    rng = np.random.default_rng(7); mat = hair_material(ch, 'hair_' + ch['style']); objs = []; dens = ch.get('strands', 1.0); fat = dens ** -0.5
     bvh = BVHTree.FromPolygons([mw @ v.co for v in body.data.vertices], [p.vertices[:] for p in body.data.polygons])
     C = Vector((0, 0.022, 1.585))
 
     def skull(d):       # head surface point in direction d from the middle of the head
         hit = bvh.ray_cast(C + d * 0.165, -d); return hit[0] if hit[0] else C + d * 0.11
     if ch['style'] == 'ponytail':
-        T = Vector((0.006, 0.158, 1.662)); k = 26000; n = 14; roots, _ = scalp_roots(body, mw, k, rng, True); P = np.zeros((k, n, 3)); td = (T - C).normalized()
+        T = Vector((0.006, 0.158, 1.662)); k = int(26000 * dens); n = 14; roots, _ = scalp_roots(body, mw, k, rng, True); P = np.zeros((k, n, 3)); td = (T - C).normalized()
         g = rng.random((420, 3)) * [0.2, 0.26, 0.2] + [-0.1, -0.11, 1.5]    # clump centres: combed-back ridges
         cid = np.argmin(((roots[:, None] - g[None]) ** 2).sum(2), 1); lift_c = rng.random(420); lay = rng.random(k); roots = roots + rng.normal(size=roots.shape) * 0.0012
         for i, r in enumerate(roots):
@@ -190,7 +229,7 @@ def build_hair(body, arm, mw, ch):
                 t = j / (n - 1); s = t ** 0.92; h = 0.0006 + math.sin(math.pi * min(1, t * 1.05)) * (0.005 + 0.012 * front + 0.0035 * lift_c[cid[i]] + 0.004 * lay[i]) + 0.0015 * lay[i]
                 q = d0.slerp(td, s, None) if d0.angle(td) < 3.1 else d0; q = skull(q) + q * h
                 w = max(0.0, (t - 0.72) / 0.28) ** 1.6; P[i, j] = q * (1 - w) + e * w
-        objs.append(curves_object('hair_top', P, np.tile(np.interp(np.linspace(0, 1, n), [0, 0.15, 1], [0.00008, 0.00024, 0.00024]), (k, 1)), mat))
+        objs.append(curves_object('hair_top', P, np.tile(np.interp(np.linspace(0, 1, n), [0, 0.15, 1], [0.00008, 0.00024, 0.00024]) * fat, (k, 1)), mat))
         tail = lock([T, T + Vector((0.010, 0.040, 0.012)), (0.035, 0.222, 1.625), (0.062, 0.215, 1.545), (0.088, 0.175, 1.455), (0.102, 0.135, 1.375), (0.098, 0.115, 1.315)],
                     5200, 0.034, rng, n=26, wave=0.009, clumps=16, spread=([0, 0.12, 0.35, 0.7, 1], [0.34, 0.75, 1.0, 0.8, 0.12]))
         objs.append(curves_object('hair_tail', tail, np.tile(np.linspace(0.00028, 0.00013, 26), (len(tail), 1)), mat, origin=T))
@@ -204,8 +243,23 @@ def build_hair(body, arm, mw, ch):
         bpy.ops.mesh.primitive_torus_add(major_radius=0.0125, minor_radius=0.0042, location=T + Vector((0.001, 0.006, 0.002)), rotation=(math.radians(82), 0, 0))
         tie = bpy.context.active_object; tm = bpy.data.materials.new('tie'); tm.use_nodes = True; tm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.02, 0.05, 0.12, 1)
         tie.data.materials.append(tm); objs.append(tie)
+    elif ch['style'] == 'long':        # middle part, hair falls behind the face to the shoulders
+        k = int(26000 * dens); n = 18; roots, _ = scalp_roots(body, mw, k, rng, True); P = np.zeros((k, n, 3)); lay = rng.random(k)
+        g = rng.random((260, 3)) * [0.2, 0.26, 0.2] + [-0.1, -0.11, 1.5]; cid = np.argmin(((roots[:, None] - g[None]) ** 2).sum(2), 1); ph = rng.random(260) * 6.3; ln = rng.random(260)
+        for i, r in enumerate(roots):
+            d0 = (Vector(r) - C).normalized(); sg = 1.0 if r[0] >= 0 else -1.0
+            az = math.atan2(d0.x, -d0.y)                                              # 0 = front, +-pi = back
+            a = max(1.25, min(3.05, abs(az) * 0.75 + 0.95 + 0.25 * (lay[i] - 0.5))); td = Vector((sg * math.sin(a), -math.cos(a), -0.18)).normalized()
+            for j in range(n):
+                t = j / (n - 1); s = min(1.0, t / 0.5); q = skull(d0.slerp(td, s)); d_ = (q - C).normalized()
+                q = q + d_ * (0.001 + (0.010 + 0.006 * lay[i]) * math.sin(math.pi * 0.5 * s))
+                if t > 0.5:
+                    f = (t - 0.5) / 0.5; q = q + Vector((d_.x * 0.012, d_.y * 0.012 + 0.012 * f, 0)) * f; q.z -= f * (0.150 + 0.045 * ln[cid[i]])
+                    q.x += 0.005 * f * math.sin(f * 6 + ph[cid[i]])
+                P[i, j] = q
+        objs.append(curves_object('hair_top', P, np.tile(np.interp(np.linspace(0, 1, n), [0, 0.15, 0.7, 1], [0.0001, 0.00024, 0.00024, 0.0001]) * fat, (k, 1)), mat))
     else:
-        k = 20000; n = 9; roots, nor = scalp_roots(body, mw, k, rng); gi = rng.choice(k, 300, replace=False); G = roots[gi]
+        k = int(20000 * dens); n = 9; roots, nor = scalp_roots(body, mw, k, rng); gi = rng.choice(k, 300, replace=False); G = roots[gi]
         cid = np.argmin(((roots[:, None] - G[None]) ** 2).sum(2), 1); jit = rng.normal(size=(300, 3)) * 0.22; clen = 0.8 + 0.45 * rng.random(300)
 
         def strand(r, nr, c, own):
@@ -217,7 +271,7 @@ def build_hair(body, arm, mw, ch):
         gs = np.array([strand(G[c], nor[gi[c]], c, 1.0) for c in range(300)]); P = np.zeros((k, n, 3)); t = np.linspace(0, 1, n)[:, None]
         for i in range(k):
             top = min(1.0, max(0.0, (roots[i][2] - 1.628) / 0.032)); s = strand(roots[i], nor[i], cid[i], 0.85 + 0.3 * rng.random()); P[i] = s + (gs[cid[i]] - s) * (t ** 1.3) * 0.72 * top
-        objs.append(curves_object('hair_top', P, np.tile(np.linspace(0.00036, 0.00016, n), (k, 1)), mat))
+        objs.append(curves_object('hair_top', P, np.tile(np.linspace(0.00036, 0.00016, n) * fat, (k, 1)), mat))
     vl = bpy.context.view_layer; vl.update()
     for o in objs:
         w = o.matrix_world.copy(); o.parent = arm; o.parent_type = 'BONE'; o.parent_bone = 'Head'; vl.update(); o.matrix_world = w
