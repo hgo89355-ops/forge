@@ -1,17 +1,17 @@
 {
- "date": "2026-12-22",
- "markets_recorded": 378,
- "signals_today": 17,
- "bot_signals": 15,
- "shadow_signals": 2,
+ "date": "2026-12-23",
+ "markets_recorded": 381,
+ "signals_today": 29,
+ "bot_signals": 24,
+ "shadow_signals": 5,
  "alerts": [
-  "Unusual move: ZEC +28.4% (4.4x its normal daily move)",
-  "Volume spike: LAYER traded 10.2x its usual volume (+5.8%)",
-  "Volume spike: para:VAR traded 9.2x its usual volume (+1.1%)",
-  "Volume spike: ONDO traded 8.6x its usual volume (+6.6%)",
-  "Volume spike: INIT traded 5.5x its usual volume (+0.9%)",
-  "Volume spike: io:NVDL traded 4.5x its usual volume (-8.4%)",
-  "Volume spike: xyz:BIRD traded 4.5x its usual volume (-2.0%)",
-  "Signal skipped: MCD (Triple MA); its outcome will be tracked"
+  "Unusual move: io:GPRO +44.0% (9.9x its normal daily move)",
+  "Volume spike: io:GPRO traded 237.1x its usual volume (+44.0%)",
+  "Volume spike: xyz:USAR traded 7.1x its usual volume (-0.0%)",
+  "Volume spike: xyz:MAGS traded 4.8x its usual volume (+0.0%)",
+  "Volume spike: para:UNITREE traded 4.1x its usual volume (-3.3%)",
+  "Signal skipped: SBUX (PB rest); its outcome will be tracked",
+  "Signal skipped: TXN (Triple MA); its outcome will be tracked",
+  "Signal skipped: T (Triple MA); its outcome will be tracked"
  ]
 }

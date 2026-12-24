@@ -1,111 +1,92 @@
 {
- "run_time_utc": "2026-12-23 00:42",
+ "run_time_utc": "2026-12-24 00:43",
  "paper_start": "2026-10-26",
- "last_stock_candle": "2026-12-22",
- "last_crypto_candle": "2026-12-22",
+ "last_stock_candle": "2026-12-23",
+ "last_crypto_candle": "2026-12-23",
  "markets_missing": [],
  "setups": {
   "main": {
-   "account_value": 9754.98,
-   "total_profit": -245.02,
-   "total_return_pct": -2.45,
-   "last_day": "2026-12-22",
-   "last_day_pnl": -26.36,
-   "main_bucket": 6626.88,
+   "account_value": 9792.83,
+   "total_profit": -207.17,
+   "total_return_pct": -2.07,
+   "last_day": "2026-12-23",
+   "last_day_pnl": 37.85,
+   "main_bucket": 6664.73,
    "high_reward_bucket": 3128.11,
    "worst_drop_pct": -5.08,
-   "open_trades": 14,
+   "open_trades": 15,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "DIS",
-     "strategy": "Triple MA",
-     "quantity": 4.843313,
-     "stop_loss": 123.8567,
-     "take_profit": ""
+     "symbol": "SBUX",
+     "strategy": "Pullback in trend",
+     "quantity": 0.358732,
+     "stop_loss": 102.9253,
+     "take_profit": 130.1467
     }
    ],
    "closed_trades_total": 46,
    "wins": 7,
-   "closed_last_day": [
-    {
-     "symbol": "SNPS",
-     "engine": "Pullback in trend",
-     "reason": "stop",
-     "pnl_usd": -32.29
-    }
-   ],
+   "closed_last_day": [],
    "left_on_table_total": 1449.44,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "bought": [
      {
-      "symbol": "XLC",
-      "strategy": "Squeeze breakout",
-      "price": 115.7056,
-      "value_usd": 668.34
-     },
-     {
-      "symbol": "AMD",
+      "symbol": "DIS",
       "strategy": "Triple MA",
-      "price": 479.7793,
-      "value_usd": 296.05
-     },
-     {
-      "symbol": "IBM",
-      "strategy": "Triple MA",
-      "price": 280.28,
-      "value_usd": 380.5
+      "price": 133.6135,
+      "value_usd": 647.05
      }
     ],
-    "sold": [
-     {
-      "symbol": "SNPS",
-      "strategy": "Pullback in trend",
-      "reason": "stop",
-      "pnl_usd": -32.29,
-      "left_on_table_usd": 92.29
-     }
-    ],
+    "sold": [],
     "profit_from_winners": 0,
-    "loss_from_losers": -32.29,
-    "left_on_table": 92.29
+    "loss_from_losers": 0,
+    "left_on_table": 0
    }
   },
   "setup5": {
-   "account_value": 9740.57,
-   "total_profit": -259.43,
-   "total_return_pct": -2.59,
-   "last_day": "2026-12-22",
-   "last_day_pnl": 13.16,
-   "main_bucket": 6639.19,
+   "account_value": 9713.0,
+   "total_profit": -287.0,
+   "total_return_pct": -2.87,
+   "last_day": "2026-12-23",
+   "last_day_pnl": 15.91,
+   "main_bucket": 6611.62,
    "high_reward_bucket": 3101.38,
-   "worst_drop_pct": -7.22,
-   "open_trades": 20,
+   "worst_drop_pct": -7.49,
+   "open_trades": 22,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "V",
+     "symbol": "DIS",
+     "strategy": "52-week high",
+     "quantity": 0.117784,
+     "stop_loss": 132.1384,
+     "take_profit": 162.9563
+    },
+    {
+     "status": "SELL AT NEXT OPEN",
+     "symbol": "SNPS",
      "strategy": "Triple MA",
-     "quantity": 0.029977,
-     "stop_loss": 414.3499,
+     "quantity": 0.23003,
+     "stop_loss": "",
      "take_profit": ""
     }
    ],
-   "closed_trades_total": 57,
+   "closed_trades_total": 58,
    "wins": 7,
    "closed_last_day": [],
-   "left_on_table_total": 1604.53,
+   "left_on_table_total": 1658.53,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "bought": [
      {
-      "symbol": "XLC",
-      "strategy": "Squeeze breakout",
-      "price": 115.7056,
-      "value_usd": 602.34
+      "symbol": "V",
+      "strategy": "Triple MA",
+      "price": 441.0906,
+      "value_usd": 16.4
      }
     ],
     "sold": [],
@@ -116,22 +97,22 @@
   }
  },
  "data_ok": true,
- "expected_stock_candle": "2026-12-22",
+ "expected_stock_candle": "2026-12-23",
  "records": {
-  "date": "2026-12-22",
-  "markets_recorded": 378,
-  "signals_today": 17,
-  "bot_signals": 15,
-  "shadow_signals": 2,
+  "date": "2026-12-23",
+  "markets_recorded": 381,
+  "signals_today": 29,
+  "bot_signals": 24,
+  "shadow_signals": 5,
   "alerts": [
-   "Unusual move: ZEC +28.4% (4.4x its normal daily move)",
-   "Volume spike: LAYER traded 10.2x its usual volume (+5.8%)",
-   "Volume spike: para:VAR traded 9.2x its usual volume (+1.1%)",
-   "Volume spike: ONDO traded 8.6x its usual volume (+6.6%)",
-   "Volume spike: INIT traded 5.5x its usual volume (+0.9%)",
-   "Volume spike: io:NVDL traded 4.5x its usual volume (-8.4%)",
-   "Volume spike: xyz:BIRD traded 4.5x its usual volume (-2.0%)",
-   "Signal skipped: MCD (Triple MA); its outcome will be tracked"
+   "Unusual move: io:GPRO +44.0% (9.9x its normal daily move)",
+   "Volume spike: io:GPRO traded 237.1x its usual volume (+44.0%)",
+   "Volume spike: xyz:USAR traded 7.1x its usual volume (-0.0%)",
+   "Volume spike: xyz:MAGS traded 4.8x its usual volume (+0.0%)",
+   "Volume spike: para:UNITREE traded 4.1x its usual volume (-3.3%)",
+   "Signal skipped: SBUX (PB rest); its outcome will be tracked",
+   "Signal skipped: TXN (Triple MA); its outcome will be tracked",
+   "Signal skipped: T (Triple MA); its outcome will be tracked"
   ]
  }
 }
