@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-25 (3) ROUGH_MOTION_2.mp4 made and sent (refs/3d/crush_v5). Waiting for the owner's notes; then the full-quality render (re-push to Kaggle, the queued run is old).
+
 - 2026-12-25 (2) Owner on ROUGH_MOTION_1: beeping sounds bad; random faces, make it clear WHO he looks at; laughs demonic. Fixed: real recorded heartbeat + crowd laughs (voice/sfx, vidIQ free library), shots rebuilt (s1 s2 s3 s4a s4b s5 s6 s7 s8 s9 s10; over-the-shoulder and two-in-one-frame), Leo now sits beside Mia, laughs = eyes squeezed shut. New rough render running locally -> ROUGH_MOTION_2. The run queued on Kaggle is OLD: re-push before using it.
 
 - 2026-12-25 First MOVING version of the crush Short (rough, 288x512, 12 fps, rendered here in ~28 min): refs/3d/crush_v5/ROUGH_MOTION_1.mp4, sent to the owner for a motion check. Leo's shot s6 was too still: now his smile grows, head moves, two blinks (scene.py). NOTE: the run queued on Kaggle has the OLD s6, so re-render s6 with the final. Next: owner's motion notes, then the HD render.
