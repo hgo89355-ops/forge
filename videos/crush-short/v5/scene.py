@@ -60,6 +60,7 @@ class Actor:
         if tee and 'TEE' in N: N['TEE'].outputs[0].default_value = (*tee, 1)
         self.expr = {k: v for k, v in json.loads(self.body['expr']).items()}; self.expr.update(MOODS)
         self.face = json.loads(self.body['face'])
+        if who == 'mia': self.polish(N)
         self.expr['laugh'] = LAUGH_GIRL if self.face.get('lip_ring') else LAUGH_BOY
         for pb in self.arm.pose.bones: pb.rotation_mode = 'QUATERNION'
         self.pos, self.yaw, self.stand = Vector(pos), yaw, stand
@@ -75,6 +76,18 @@ class Actor:
         for b in SHOULDERS: self.arm.pose.bones[b].rotation_mode = 'QUATERNION'
         self.inv = {b: (self.arm.matrix_world @ self.arm.pose.bones[b].matrix).to_3x3().normalized().inverted() for b in self.bones + SHOULDERS}
         self.place()
+
+    def polish(self, N):
+        """2026-12-25, seen only at full size: the wet layer mirrored the room (slit pupils), and the lip colour stayed flat under a smile's raised corners"""
+        L = N.id_data.links; bs = N['Principled BSDF']; bs.inputs['Coat Roughness'].default_value = 0.42
+        for n in N:
+            if n.type == 'MIX' and n.data_type == 'FLOAT' and abs(n.inputs['B'].default_value - 0.25) < 1e-4: n.inputs['B'].default_value = 0.6
+        cut = [n for n in N if n.type == 'MATH' and n.operation == 'LESS_THAN' and any(not i.is_linked and abs(i.default_value - 0.97) < 1e-4 for i in n.inputs[:2])][0]
+        u = cut.inputs[0].links[0].from_node.inputs[0].links[0].from_socket
+        mid = [n for n in N if n.type == 'MATH' and n.operation == 'SUBTRACT' and not n.inputs[1].is_linked and abs(n.inputs[1].default_value - (sum(self.face['mouth'][k][1] for k in 'LR') / 2 - 0.0035)) < 2e-5][0]
+        sq = N.new('ShaderNodeMath'); sq.operation = 'MULTIPLY'; L.new(u, sq.inputs[0]); L.new(u, sq.inputs[1])
+        up = N.new('ShaderNodeMath'); up.operation = 'MULTIPLY_ADD'; L.new(sq.outputs[0], up.inputs[0]); up.inputs[1].default_value = 0.0045; up.inputs[2].default_value = mid.inputs[1].default_value
+        L.new(up.outputs[0], mid.inputs[1])
 
     def place(self, home=False):
         self.root.location = (0, 0, 0) if home else self.pos; self.root.rotation_euler = (0, 0, 0 if home else math.radians(self.yaw))
@@ -493,6 +506,7 @@ sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.resolution_perc
 sc.render.use_motion_blur = os.environ.get('BLUR', '1') == '1'; sc.render.motion_blur_shutter = 0.5
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.15
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92; sc.render.filepath = OUT
+if os.environ.get('CROP'): sc.render.use_border = sc.render.use_crop_to_border = True; sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = (float(v) for v in os.environ['CROP'].split(','))
 if MODE == 'still': sc.frame_set(int(fr) if fr else still); bpy.ops.render.render(write_still=True)
 else:
     a, b = (int(x) for x in argv[4].split('-')) if len(argv) > 4 else (1, n)

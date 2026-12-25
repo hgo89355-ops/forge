@@ -54,14 +54,14 @@ air = air[:N]
 voice = voice / np.abs(voice).max(); duck = np.interp(tt, np.concatenate([[w['s'] - .12, w['s'], w['e'], w['e'] + .12] for w in words]) if 0 else [0, 1], [1, 1])
 speaking = np.zeros(N)
 for w in words: speaking[int(max(0, w['s'] - .1) * SR):int((w['e'] + .15) * SR)] = 1
-speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.62 * speaking) + hum * 0.008 + heart * 0.42 * (1 - 0.35 * speaking) + air * 0.20
+speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.62 * speaking) + hum * 0.016 + heart * 0.42 * (1 - 0.35 * speaking) + air * 0.20
 np.clip(mix / max(1, np.abs(mix).max()) * 0.95, -1, 1).astype(np.float32).tofile('build/mix.f32')
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'build/mix.f32', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', 'build/mix.wav'], check=True); os.remove('build/mix.f32')
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'build/mix.f32', '-af', 'acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=4,alimiter=limit=0.84:level=false,loudnorm=I=-11.5:TP=-1.2:LRA=4', '-ar', '48000', 'build/mix.wav'], check=True); os.remove('build/mix.f32')
 # captions: small, readable, 1-4 words, low on the screen but above YouTube's buttons
 def ts(t): return f'0:{int(t // 60):02d}:{t % 60:05.2f}'
 out = ['[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
-       'Style: Cap,Inter Display ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,120,120,520,1\nStyle: Hook,Inter Display Black,118,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,9,3,8,60,60,210,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n',
-       f'Dialogue: 0,{ts(0)},{ts(T["s3"])},Hook,,0,0,0,,HOW TO SPOT\\NA {{\\c&H28D2FF&}}CRUSH\n', f'Dialogue: 0,{ts(T["s9"] + 21 / FPS)},{ts(END)},Hook,,0,0,0,,{{\\fscx70\\fscy70\\t(0,110,\\fscx104\\fscy104)\\t(110,190,\\fscx100\\fscy100)}}SHE JUST {{\\c&H28D2FF&}}DID.\n']
+       'Style: Cap,Inter Display ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,120,120,520,1\nStyle: Hook,Inter Display Black,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,9,3,8,30,30,165,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n',
+       f'Dialogue: 0,{ts(0)},{ts(T["s3"])},Hook,,0,0,0,,HOW TO SPOT A {{\\c&H28D2FF&}}CRUSH\n']
 ch = []; cur = []
 for w in words:
     cur.append(w)
