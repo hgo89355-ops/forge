@@ -1,28 +1,36 @@
 {
- "run_time_utc": "2026-12-24 00:43",
+ "run_time_utc": "2026-12-25 00:42",
  "paper_start": "2026-10-26",
- "last_stock_candle": "2026-12-23",
- "last_crypto_candle": "2026-12-23",
+ "last_stock_candle": "2026-12-24",
+ "last_crypto_candle": "2026-12-24",
  "markets_missing": [],
  "setups": {
   "main": {
-   "account_value": 9792.83,
-   "total_profit": -207.17,
-   "total_return_pct": -2.07,
-   "last_day": "2026-12-23",
-   "last_day_pnl": 37.85,
-   "main_bucket": 6664.73,
+   "account_value": 9860.32,
+   "total_profit": -139.68,
+   "total_return_pct": -1.4,
+   "last_day": "2026-12-24",
+   "last_day_pnl": 66.38,
+   "main_bucket": 6732.22,
    "high_reward_bucket": 3128.11,
    "worst_drop_pct": -5.08,
    "open_trades": 15,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "SBUX",
-     "strategy": "Pullback in trend",
-     "quantity": 0.358732,
-     "stop_loss": 102.9253,
-     "take_profit": 130.1467
+     "symbol": "TMO",
+     "strategy": "52-week high",
+     "quantity": 0.09105,
+     "stop_loss": 709.8682,
+     "take_profit": 912.288
+    },
+    {
+     "status": "SELL AT NEXT OPEN",
+     "symbol": "MU",
+     "strategy": "Triple MA",
+     "quantity": 0.085215,
+     "stop_loss": "",
+     "take_profit": ""
     }
    ],
    "closed_trades_total": 46,
@@ -31,13 +39,13 @@
    "left_on_table_total": 1449.44,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "bought": [
      {
-      "symbol": "DIS",
-      "strategy": "Triple MA",
-      "price": 133.6135,
-      "value_usd": 647.05
+      "symbol": "SBUX",
+      "strategy": "Pullback in trend",
+      "price": 105.8658,
+      "value_usd": 39.26
      }
     ],
     "sold": [],
@@ -47,72 +55,98 @@
    }
   },
   "setup5": {
-   "account_value": 9713.0,
-   "total_profit": -287.0,
-   "total_return_pct": -2.87,
-   "last_day": "2026-12-23",
-   "last_day_pnl": 15.91,
-   "main_bucket": 6611.62,
+   "account_value": 9784.28,
+   "total_profit": -215.72,
+   "total_return_pct": -2.16,
+   "last_day": "2026-12-24",
+   "last_day_pnl": 70.41,
+   "main_bucket": 6682.9,
    "high_reward_bucket": 3101.38,
    "worst_drop_pct": -7.49,
    "open_trades": 22,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "DIS",
+     "symbol": "TMO",
      "strategy": "52-week high",
-     "quantity": 0.117784,
-     "stop_loss": 132.1384,
-     "take_profit": 162.9563
+     "quantity": 0.240372,
+     "stop_loss": 709.8682,
+     "take_profit": 912.288
     },
     {
      "status": "SELL AT NEXT OPEN",
-     "symbol": "SNPS",
+     "symbol": "MU",
      "strategy": "Triple MA",
-     "quantity": 0.23003,
+     "quantity": 0.172992,
      "stop_loss": "",
      "take_profit": ""
     }
    ],
-   "closed_trades_total": 58,
+   "closed_trades_total": 59,
    "wins": 7,
-   "closed_last_day": [],
-   "left_on_table_total": 1658.53,
+   "closed_last_day": [
+    {
+     "symbol": "SNPS",
+     "engine": "Triple MA",
+     "reason": "signal",
+     "pnl_usd": -7.9
+    }
+   ],
+   "left_on_table_total": 1672.58,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "bought": [
      {
-      "symbol": "V",
-      "strategy": "Triple MA",
-      "price": 441.0906,
-      "value_usd": 16.4
+      "symbol": "DIS",
+      "strategy": "52-week high",
+      "price": 135.6155,
+      "value_usd": 17.07
      }
     ],
-    "sold": [],
+    "sold": [
+     {
+      "symbol": "SNPS",
+      "strategy": "Triple MA",
+      "reason": "signal",
+      "pnl_usd": -7.9,
+      "left_on_table_usd": 13.67
+     }
+    ],
     "profit_from_winners": 0,
-    "loss_from_losers": 0,
-    "left_on_table": 0
+    "loss_from_losers": -7.9,
+    "left_on_table": 13.67
    }
   }
  },
  "data_ok": true,
- "expected_stock_candle": "2026-12-23",
+ "expected_stock_candle": "2026-12-24",
  "records": {
-  "date": "2026-12-23",
-  "markets_recorded": 381,
-  "signals_today": 29,
-  "bot_signals": 24,
+  "date": "2026-12-24",
+  "markets_recorded": 383,
+  "signals_today": 32,
+  "bot_signals": 27,
   "shadow_signals": 5,
   "alerts": [
-   "Unusual move: io:GPRO +44.0% (9.9x its normal daily move)",
-   "Volume spike: io:GPRO traded 237.1x its usual volume (+44.0%)",
-   "Volume spike: xyz:USAR traded 7.1x its usual volume (-0.0%)",
-   "Volume spike: xyz:MAGS traded 4.8x its usual volume (+0.0%)",
-   "Volume spike: para:UNITREE traded 4.1x its usual volume (-3.3%)",
-   "Signal skipped: SBUX (PB rest); its outcome will be tracked",
-   "Signal skipped: TXN (Triple MA); its outcome will be tracked",
-   "Signal skipped: T (Triple MA); its outcome will be tracked"
+   "Volume spike: para:TOTAL2 traded 19.9x its usual volume (+1.8%)",
+   "Volume spike: io:GPRO traded 17.4x its usual volume (+4.4%)",
+   "Volume spike: io:CRCL traded 7.2x its usual volume (+2.6%)",
+   "Volume spike: para:OTHERS traded 6.1x its usual volume (+1.8%)",
+   "Volume spike: para:UNITREE traded 6.0x its usual volume (+7.4%)",
+   "Volume spike: para:CIEN traded 5.9x its usual volume (-1.5%)",
+   "Volume spike: para:VAR traded 5.6x its usual volume (-5.6%)",
+   "Volume spike: GALA traded 4.3x its usual volume (+18.9%)",
+   "Signal skipped: F (Turtle breakout); its outcome will be tracked",
+   "Signal skipped: TMO (Turtle breakout); its outcome will be tracked",
+   "Signal skipped: XLRE (Turtle breakout); its outcome will be tracked",
+   "Signal skipped: VZ (52-week high); its outcome will be tracked",
+   "Signal skipped: COST (Pullback in trend); its outcome will be tracked",
+   "Signal skipped: WMT (Pullback in trend); its outcome will be tracked",
+   "Signal skipped: COST (PB rest); its outcome will be tracked",
+   "Signal skipped: WMT (PB rest); its outcome will be tracked",
+   "Signal skipped: F (TU rest); its outcome will be tracked",
+   "Signal skipped: TMO (TU rest); its outcome will be tracked",
+   "Signal skipped: XLRE (TU rest); its outcome will be tracked"
   ]
  }
 }
