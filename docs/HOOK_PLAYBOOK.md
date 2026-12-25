@@ -131,3 +131,12 @@ No politics, no drama, no fake outrage. These pull comments and shares just as h
 5. **"So true" relatability** — everyday moments (crush, alarm clock, phone at 1%) explained with real science. Shares to friends.
 6. **A character with personality** — Mia (curious, sharp) + Rick (overconfident, deadpan). People come back for characters, not topics.
 Rule of thumb: every Short uses at least 2 of these. Engineering stays the backbone (good for the owner's college application); the topics are what anyone cares about.
+
+## The story loop: check every script against it (owner's reel, 2026-12-25)
+1. **Stakes**: someone to root for, something they can lose, and a clock. It only has to matter to our viewer, not be life or death.
+2. **Big question**: enough context that the viewer asks one thing in their head.
+3. **Head fake**: they expect A, we show B.
+4. **Rehook**: open the next question the moment one is answered. Several short loops beat one long one.
+Machine videos: what breaks or who gets hurt if this part fails (stakes) -> how does it stop that (question) -> it's not the part you think (head fake) -> but then what if... (rehook).
+Crush Short v5: question yes, head fake yes (they look at someone else), rehook yes (she looks back); stakes are thin (Jake only shows he cares near the end).
+The reel's "scientifically impossible to skip" is hype, and its skill/auto-poster is not needed.
