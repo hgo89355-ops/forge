@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-25 (7) ROUGH_MOTION_4.mp4 made and sent (refs/3d/crush_v5): 18.2 s, every frame, 0% still time (ROUGH_3 was 59%, half of that from doubled frames). Waiting for the owner's notes; then full quality (Kaggle run is still queued and holds OLD shots: re-push first). Owner installed a Blender connector on their computer; it is not reachable from this cloud session.
+
 - 2026-12-25 (6) Owner on ROUGH_MOTION_3: close, but the end is weird, movement blocky, dead space near the end, make the hook strong (all 3 hooks: picture, words said, words on screen). Rebuilt in crush v5: 18.2 s (was 21.2), 9 flowing shots, springy movement (Actor.life), flying / whip camera + motion blur, hook = fly in on Jake laughing + text HOW TO SPOT A CRUSH, ending = Jake sad in front while Mia turns and looks at him + SHE JUST DID. Fourth rough render (every frame) running -> ROUGH_MOTION_4.
 
 - 2026-12-25 (5) ROUGH_MOTION_3.mp4 made and sent (refs/3d/crush_v5). Waiting for the owner's notes; then the full-quality render (re-push to Kaggle, the queued run is old).
