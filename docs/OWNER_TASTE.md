@@ -289,3 +289,4 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - (2026-12-16) Laughing classroom scenes should feel chaotic and alive: people standing, moving, turning, not neat rows of seated people.
 
 - (2026-12-25) No beepy / synthetic sounds. Always make it clear who a character is looking at (both in one frame); no strings of random faces. Laughs must look warm: eyes shut, never staring.
+- (2026-12-25) Main characters always stand out: vibrant solid clothes on them, everyone else darker and muted in a calm, darker room. Give characters who relate to each other real distance in the space.

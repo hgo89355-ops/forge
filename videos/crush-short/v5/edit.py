@@ -20,17 +20,14 @@ for l in L:
     if m < len(seg): print('WARNING voice runs past the end', l)
 for x, y in zip(words, words[1:]):
     if y['s'] < x['e'] - 0.06: print('WARNING overlapping words', x, y)
-# class laugh: real crowd laughter + the four single laughs at natural pitch (owner 2026-12-25: slowed / muffled laughs sounded demonic, so never pitch down)
+# class laugh: real crowd laughter at natural pitch (owner 2026-12-25: slowed / muffled laughs sounded demonic, so never pitch down)
 rng = np.random.default_rng(5); room = np.zeros(N + SR * 12)
 def lay(a, at, g):
     i = int(at * SR); room[i:i + len(a)] += a[:len(room) - i] * g
 def norm(a): return a / np.abs(a).max()
 def natural(p): return norm(load(p))
-c1, c3 = natural('voice/sfx/crowd1.wav')[int(0.9 * SR):], natural('voice/sfx/crowd3.wav')[int(0.3 * SR):]
-for at in (0.0, T['s4a'] - 0.2, T['s4b'] - 0.15): lay(c3, at, 0.9); lay(c1, at, 0.55)
-for p, off in (('m1', .35), ('m2', .4), ('f1', .35), ('f2', .4)):
-    a = natural(f'voice/laughs/{p}.mp3')[int(off * SR):]
-    for at in (0.0, T['s4a']): lay(a, at + rng.uniform(0, .25), rng.uniform(.18, .3))
+c3, c4 = natural('voice/sfx/crowd3.wav')[int(0.25 * SR):], natural('voice/sfx/crowd4.wav')[int(0.12 * SR):]      # two real crowds only; single voices sounded weird
+for at in (0.0, 2.3, T['s4a'] - 0.1, T['s4b'] - 0.35): lay(c3, at, 0.75); lay(c4, at + 0.18, 0.85)
 for d, g in ((0.031, .22), (0.047, .16)): i = int(d * SR); room[i:] += room[:-i] * g
 room = norm(room[:N])
 hum = norm(lp(load('voice/sfx/murmur.wav')[:int(8.4 * SR)], 3000)); hum = np.tile(hum, 4)[:N]          # quiet empty-room air

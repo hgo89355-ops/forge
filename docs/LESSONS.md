@@ -417,3 +417,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-25 Never build heartbeats / thuds from sine tones: phone speakers play the overtones as BEEPS. Use recordings (vidiq_sound_effect_search is free; download with curl -L). Never slow down or low-pass laughs: they turn demonic.
 - 2026-12-25 A laugh with half-open staring eyes looks demonic. Laugh = eyes squeezed shut in upward arcs (blink .55, lower .75), inner brows slightly up, smaller mouth.
 - 2026-12-25 A look needs its target: never cut single faces one after another. Show looker + target in ONE frame (over the shoulder, or the target in front and the looker behind) before any close-up.
+- 2026-12-25 Laugh MOTION: no big nods. Slow head drift + tiny shoulder shake every 3 frames (chuckle() in crush v5/scene.py), soft shut-eye giggle, some classmates only smile.

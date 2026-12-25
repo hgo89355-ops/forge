@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-25 (4) Owner on ROUGH_MOTION_2: better, but Mia and Leo way more spaced out; laughs a bit weird; classmates darker / faded, our three in vibrant colours. Done in scene.py: Leo on seat (1,2) with an empty desk between, Jake red / Mia yellow / Leo blue, fade() on classmates, darker neutral room, softer giggle + shoulder shake (chuckle()), camera swings Mia -> Leo (s6), two real crowd laughs only. Third rough render running -> ROUGH_MOTION_3.
+
 - 2026-12-25 (3) ROUGH_MOTION_2.mp4 made and sent (refs/3d/crush_v5). Waiting for the owner's notes; then the full-quality render (re-push to Kaggle, the queued run is old).
 
 - 2026-12-25 (2) Owner on ROUGH_MOTION_1: beeping sounds bad; random faces, make it clear WHO he looks at; laughs demonic. Fixed: real recorded heartbeat + crowd laughs (voice/sfx, vidIQ free library), shots rebuilt (s1 s2 s3 s4a s4b s5 s6 s7 s8 s9 s10; over-the-shoulder and two-in-one-frame), Leo now sits beside Mia, laughs = eyes squeezed shut. New rough render running locally -> ROUGH_MOTION_2. The run queued on Kaggle is OLD: re-push before using it.
