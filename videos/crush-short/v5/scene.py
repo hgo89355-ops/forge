@@ -5,7 +5,8 @@ env: ANIM_SET=WxHxSAMPLES, STEP=n, CYCLES_DEVICE=GPU
 Room: students face -Y (the board). Seen from the back, column 1 is on the left (= +X, windows), column 4 on the right (door).
 Owner's plan: Leo row 1 col 1, Mia row 1 col 4, Jake row 4 col 2, 16 desks. All angles are world headings: 0 = facing the board, +90 = facing the windows."""
 import bpy, sys, os, math, json, random
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, Quaternion
+import numpy as np
 argv = sys.argv[sys.argv.index('--') + 1:]
 BL, MODE, WHAT, OUT = argv[:4]
 W, H, SAMPLES = (int(x) for x in os.environ.get('ANIM_SET', '576x1024x16').split('x'))
@@ -25,6 +26,26 @@ def heading(a, b):
 
 
 # ================================================================ characters
+SHOULDERS = ('LeftShoulder', 'RightShoulder')
+def spring(u, hz, zeta, dt=1 / 24, sub=6):
+    """follow u (frames x dims) like a weight on a spring: soft start, small overshoot, settle"""
+    w = 2 * math.pi * hz; x = u[0].copy(); v = np.zeros_like(x); out = np.empty_like(u); h = dt / sub
+    for i in range(len(u)):
+        for _ in range(sub): v += (w * w * (u[i] - x) - 2 * zeta * w * v) * h; x = x + v * h
+        out[i] = x
+    return out
+
+
+def shift(u, k):      # k > 0: earlier by k frames
+    i = np.clip(np.arange(len(u)) + k, 0, len(u) - 1); return u[i]
+
+
+def dense(fc, F, v):
+    p = fc.keyframe_points; p.clear(); p.add(len(F)); p.foreach_set('co', np.stack([F, v], 1).astype(np.float32).ravel())
+    for k in p: k.interpolation = 'LINEAR'
+    fc.update()
+
+
 class Actor:
     def __init__(self, who, pos, yaw=0, stand=False, arms='desk', tee=None, size=1.0, lean=6, name=None):
         with bpy.data.libraries.load(f'{BL}/{who}.blend') as (src, dst): dst.objects = list(src.objects)
@@ -50,7 +71,9 @@ class Actor:
         self.root = bpy.data.objects.new('root_' + self.name, None); sc.collection.objects.link(self.root)
         self.arm.parent = self.root; self.size = size; vl.update()
         self.bones = ('Spine02', 'Spine01', 'neck', 'Head', 'LeftArm', 'LeftForeArm', 'RightArm', 'RightForeArm')
-        self.base = {b: self.arm.pose.bones[b].matrix_basis.copy() for b in self.bones}
+        self.base = {b: self.arm.pose.bones[b].matrix_basis.copy() for b in self.bones}; self.shake = []
+        for b in SHOULDERS: self.arm.pose.bones[b].rotation_mode = 'QUATERNION'
+        self.inv = {b: (self.arm.matrix_world @ self.arm.pose.bones[b].matrix).to_3x3().normalized().inverted() for b in self.bones + SHOULDERS}
         self.place()
 
     def place(self, home=False):
@@ -121,6 +144,40 @@ class Actor:
             fc = [c for c in fcurves(act) if 'BLINK' in c.data_path][0]
             a, b = fc.evaluate(f - 2), fc.evaluate(f + 3); fc.keyframe_points.insert(f - 2, a); fc.keyframe_points.insert(f, 1.0); fc.keyframe_points.insert(f + 3, b)
 
+    def life(self, n, seed):
+        """owner 2026-12-25 "movement is blocky": every part used to start and stop on the same frame. Eyes now lead, the head follows, the back
+        drags behind and settles (springs), brows move before the mouth; plus breathing, tiny drift, eye darts, and a real ha-ha-ha shake for laughs."""
+        F = np.arange(-12, n + 7); t = F / FPS; rg = np.random.default_rng(seed); X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+        def wob(*hz): return sum(np.sin(2 * math.pi * h * t + rg.uniform(0, 6.28)) / (1 + i) for i, h in enumerate(hz))
+        ha, lean = np.zeros(len(F)), np.zeros(len(F)); off = rg.uniform(0, 0.5)
+        for f0, f1, k in self.shake:
+            c = (t - f0 / FPS + (off if f0 < 2 else 0)) % 1.65; on = np.clip((F - f0) / 4, 0, 1) * np.clip((f1 - F) / 6, 0, 1) * k
+            burst = np.where(c < 1.15, np.clip(c / 0.08, 0, 1) * (1 - 0.55 * c / 1.15), 0); ha += on * burst * np.sin(2 * math.pi * 4.6 * c); lean += on * np.where(c >= 1.15, np.sin((c - 1.15) / 0.5 * math.pi) * 1.0, -0.55 * burst)
+        breath = wob(0.27); D = {'Spine02': (0.5 * breath + 1.5 * lean + 0.9 * ha, 0.7 * wob(0.21, 0.5), 0.6 * wob(0.17, 0.4)), 'Spine01': (0.5 * breath + 1.2 * lean + 0.9 * ha, 0.4 * wob(0.3), 0),
+             'neck': (0.4 * wob(0.31, 0.8), 0.5 * wob(0.23), 0.7 * wob(0.26, 0.7)), 'Head': (0.6 * wob(0.37, 0.9) + 1.6 * lean - 0.7 * ha, 0.8 * wob(0.29, 0.6), 0.9 * wob(0.33, 0.8)), 'LeftShoulder': (0, -0.7 * breath - 2.4 * ha, 0), 'RightShoulder': (0, 0.7 * breath + 2.4 * ha, 0)}
+        act = self.arm.animation_data.action; by = {}
+        for b in SHOULDERS: self.arm.pose.bones[b].keyframe_insert('rotation_quaternion', frame=1)
+        for c in fcurves(act):
+            if c.data_path.endswith('rotation_quaternion'): by.setdefault(c.data_path.split('"')[1], {})[c.array_index] = c
+        lag = {'Head': (2, 2.7, .62), 'neck': (1, 2.4, .66), 'Spine01': (-1, 1.9, .7), 'Spine02': (-2, 1.7, .72)}
+        for b, cs in by.items():
+            q = np.stack([[cs[i].evaluate(f) for i in range(4)] for f in F])
+            for i in range(1, len(q)):
+                if q[i] @ q[i - 1] < 0: q[i] *= -1
+            k, hz, ze = lag.get(b, (0, 2.0, .78)); q = spring(shift(q, k), hz, ze); q /= np.linalg.norm(q, axis=1, keepdims=True)
+            if b in D:
+                dx, dy, dz = (np.broadcast_to(np.radians(-v if j == 0 else v), len(F)) for j, v in enumerate(D[b])); ax = [self.inv[b] @ a for a in (X, Y, Z)]
+                q = np.array([Quaternion(q[i]) @ Quaternion(ax[0], dx[i]) @ Quaternion(ax[1], dy[i]) @ Quaternion(ax[2], dz[i]) for i in range(len(F))])
+            for i in range(4): dense(cs[i], F, q[:, i])
+        for c in fcurves(self.body.data.shape_keys.animation_data.action):
+            nm = c.data_path.split('"')[1]; u = np.array([[c.evaluate(f)] for f in F]); k = 3 if nm.startswith('brow') else 1 if nm == 'smile_R' else 2
+            v = np.maximum(0, spring(shift(u, k), 3.2, .8)[:, 0]); v = v * (1 + 0.16 * ha) if nm == 'jaw' else v * (1 + 0.05 * lean) if nm.startswith('smile') else v; dense(c, F, v)
+        for c in fcurves(self.N.id_data.animation_data.action):
+            nm = c.data_path.split('"')[1]
+            if nm in ('LOOK_X', 'LOOK_Z'):
+                u = shift(np.array([c.evaluate(f) for f in F]), 3); hold = np.repeat(rg.uniform(-1, 1, len(F) // 11 + 1), 11)[:len(F)]; dense(c, F, np.clip(u + hold * (0.03 if nm == 'LOOK_X' else 0.02), -1, 1))
+            elif nm == 'GRIN': u = np.array([[c.evaluate(f)] for f in F]); dense(c, F, np.maximum(0, spring(shift(u, 2), 3.2, .85)[:, 0]) * (1 + 0.08 * ha))
+
     def eye(self):
         vl.update(); (xr, z, *_), (xl, *_) = self.face['eyes']['R'], self.face['eyes']['L']
         r = Vector(((xr + xl) / 2, -0.08, z)); hb = self.arm.pose.bones['Head']
@@ -151,18 +208,17 @@ MOODS = {
 }
 
 
-def chuckle(a, f0, f1, head, look=None, seed=1, mood='laugh', k=1.0):
-    """natural laugh (owner 2026-12-25: big nodding laughs looked weird): the head drifts slowly, the shoulders shake quickly and only a little"""
-    r = random.Random(seed); p1, p2 = r.uniform(0, 6), r.uniform(0, 6); f = f0; up = r.random() < 0.5; girl = bool(a.face.get('lip_ring'))
-    while f <= f1:
-        t = f / FPS; s = 1 if up else -1; h = head + 4 * math.sin(1.7 * t + p1)
-        j = {} if mood != 'laugh' else dict(jaw=(0.92 + 0.08 * s) if girl else 0.30 + 0.03 * s)
-        a.pose(f, mood, (h, 2.5 + 3 * math.sin(2.1 * t + p2) + 0.9 * s * k, -2 + 3 * math.sin(1.3 * t + p1)), look=(head if look is None else look), spine=1.0 * s * k, **j); f += 3; up = not up
+def chuckle(a, f0, f1, head, look=None, seed=1, mood='laugh', k=1.0, arms=None, spine=0.0, pitch=2.5, **over):
+    """natural laugh: only the slow drift is posed here, the ha-ha-ha shake of chest and shoulders is added in life()"""
+    r = random.Random(seed); p1, p2 = r.uniform(0, 6), r.uniform(0, 6); fs = list(range(f0, f1, 7)) + [f1]
+    for f in fs:
+        t = f / FPS; a.pose(f, mood, (head + 5 * math.sin(1.7 * t + p1), pitch + 3 * math.sin(2.1 * t + p2), -2 + 4 * math.sin(1.3 * t + p1)), look=(head if look is None else look), spine=spine, arms=arms, **over)
+    a.shake.append((f0 if f0 > 1 else -12, f1 if f1 <= 200 else 999, k))
 
 
 def laughing(a, n, look_h, seed, pitch=5):
     """classmates: most chuckle, every third one only smiles along"""
-    chuckle(a, -(seed % 3), n + 4, look_h, seed=seed, mood='soft' if seed % 3 == 0 else 'laugh', k=0.35 if seed % 3 == 0 else 1.0)
+    chuckle(a, -(seed % 3), n + 6, look_h, seed=seed, mood='soft' if seed % 3 == 0 else 'laugh', k=0.35 if seed % 3 == 0 else 1.0)
 
 
 HERO = ('jake', 'mia', 'leo')
@@ -277,24 +333,37 @@ def face_light(at, cam, k=1.0, rim=40):
     light('AREA', p - d * 1.0 + r * 0.8 + u * 0.9, p, rim, 0.7, (1.0, 0.97, 0.94))
 
 
-def camera(at, loc, lens, fstop, move=None, n=1, focus=None):
-    cd = bpy.data.cameras.new('cam'); cd.lens = lens; cd.clip_start = 0.05; co = bpy.data.objects.new('cam', cd); sc.collection.objects.link(co); sc.camera = co
-    t = bpy.data.objects.new('tgt', None); sc.collection.objects.link(t); t.location = at; co.location = loc
-    c = co.constraints.new('TRACK_TO'); c.target = t; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
-    fo = t
-    if focus: fo = focus
-    cd.dof.use_dof = True; cd.dof.focus_object = fo; cd.dof.aperture_fstop = fstop
-    if move:       # slow push toward the target (fraction of the distance)
-        co.keyframe_insert('location', frame=1); co.location = Vector(loc) + (Vector(at) - Vector(loc)) * move; co.keyframe_insert('location', frame=n)
-    return co
+def camera(at, loc, lens, fstop, move=None, n=1, focus=None, keys=None, whip=(0, 0), hand=1.0):
+    """keys = [(frame, loc, at, lens)]: one flowing move with a little hand-held life. whip = (in, out) degrees: the shot starts / ends inside a
+    fast pan to the left, so two shots join in the blur. focus = object, point, or [(frame, point)] to pull focus."""
+    cd = bpy.data.cameras.new('cam'); cd.clip_start = 0.05; co = bpy.data.objects.new('cam', cd); sc.collection.objects.link(co); sc.camera = co
+    t = bpy.data.objects.new('tgt', None); sc.collection.objects.link(t); c = co.constraints.new('TRACK_TO'); c.target = t; c.track_axis = 'TRACK_NEGATIVE_Z'; c.up_axis = 'UP_Y'
+    if not keys: keys = [(1, loc, at, lens), (n, Vector(loc) + (Vector(at) - Vector(loc)) * (move or 0), at, lens)]
+    F = np.arange(-1, n + 3); fk = [k[0] for k in keys]; V = np.array([[*k[1], *k[2], k[3]] for k in keys], float); P = np.empty((len(F), 7))
+    for i, f in enumerate(F):
+        j = max(0, min(len(fk) - 2, sum(f >= x for x in fk) - 1)); u = max(0, min(1, (f - fk[j]) / (fk[j + 1] - fk[j]))); e = u * u * (3 - 2 * u); u = e * 0.75 + u * 0.25; P[i] = V[j] * (1 - u) + V[j + 1] * u
+    if len(keys) > 2: P = spring(shift(P, 3), 1.9, .95)
+    s = F / FPS; dist = np.linalg.norm(P[:, 3:6] - P[:, :3], axis=1); w = lambda h, p: np.sin(2 * math.pi * h * s + p) + 0.5 * np.sin(2 * math.pi * h * 2.3 * s + 2 * p)
+    for a, (h, p) in enumerate(((.45, 1), (.38, 2.5), (.52, 4))): P[:, a] += 0.004 * hand * w(h, p); P[:, 3 + a] += 0.0035 * hand * dist * w(h * 1.2, p + 1)
+    ang = np.radians(whip[1]) * np.clip((F - (n - 6)) / 6, 0, 1.4) ** 2.2 - np.radians(whip[0]) * np.clip(1 - (F - 1) / 8, 0, 1.3) ** 2.6
+    for i, f in enumerate(F):
+        l = Vector(P[i, :3]); co.location = l; t.location = l + Matrix.Rotation(ang[i], 3, 'Z') @ (Vector(P[i, 3:6]) - l); cd.lens = P[i, 6]
+        co.keyframe_insert('location', frame=int(f)); t.keyframe_insert('location', frame=int(f)); cd.keyframe_insert('lens', frame=int(f))
+    if focus is None: focus = [(1, keys[0][2]), (n, keys[-1][2])] if len(keys) > 2 else at
+    if isinstance(focus, (Vector, tuple)): focus = [(1, focus)]
+    if isinstance(focus, list):
+        fo = bpy.data.objects.new('fo', None); sc.collection.objects.link(fo)
+        for f, p in focus: fo.location = p; fo.keyframe_insert('location', frame=f)
+    else: fo = focus
+    cd.dof.use_dof = True; cd.dof.focus_object = fo; cd.dof.aperture_fstop = fstop; return co
 
 
 # ================================================================ cast + shots
 def cast_all(only=None):
-    A = {}
+    A = {}; away = name == 's9'
     def add(name, who, pos, **k):
         if only is None or name in only: A[name] = Actor(who, pos, name=name, **k)
-    add('jake', 'jake', seat(4, 2), tee=(0.80, 0.012, 0.018), arms='desk', lean=8)
+    add('jake', 'jake', seat(4, 2), yaw=40 if away else 0, tee=(0.80, 0.012, 0.018), arms='lap' if away else 'desk', lean=12 if away else 8)
     add('mia', 'mia', seat(1, 4), yaw=42, tee=(0.78, 0.37, 0.006), arms='lap', size=0.97, lean=3)
     add('leo', 'leo', seat(1, 2), yaw=-45, tee=(0.008, 0.20, 0.90), arms='lap', lean=3)
     add('zoe', 'zoe', seat(2, 1), yaw=0, arms='desk', size=0.97); add('sam', 'sam', seat(2, 3), yaw=40, arms='lap/belly')
@@ -318,14 +387,16 @@ J, M, L = seat(4, 2), seat(1, 4), seat(1, 2)
 J2M, M2J, M2L, L2M = heading(J, M), heading(M, J), heading(M, L), heading(L, M)
 
 
+SHOT_LEN = {'s1': 48, 's2': 40, 's3': 36, 's4': 82, 's5': 44, 's6': 56, 's7': 30, 's8': 58, 's9': 42}      # keep in step with edit.py
 def shot(name):
     """returns (frames, still frame); builds poses + camera"""
-    n = {'wide': 48, 's1': 36, 's2': 48, 's3': 36, 's4a': 42, 's4b': 36, 's5': 48, 's6': 60, 's7': 52, 's8': 96, 's9': 30, 's10': 24}[name]
+    n = SHOT_LEN.get(name, 48)
     A = cast_all(); acted = set()
     def act(a): acted.add(a); return A[a]
     def crowd():
         for i, (k, a) in enumerate(A.items()):
             if k not in acted: laughing(a, n, CROWD[k], 11 + i)
+            a.life(n, 31 + i)
     def close(a, f, az, dist, lens, up=0.04, fstop=2.8, push=0.05, drop=0.035, k=1.0, rim=40):
         """camera at world heading `az` as seen from the face"""
         sc.frame_set(f); e = A[a].eye(); hc = A[a].bone('Head') + Vector((0, 0, 0.10)); r = math.radians(az); e = Vector((*e.lerp(hc, 0.65).xy, e.z)); dist += 0.06; at = e + Vector((0, 0, -drop)); loc = e + Vector((math.sin(r) * dist, -math.cos(r) * dist, up))
@@ -339,76 +410,63 @@ def shot(name):
         hide('max2')
     def heroes_lit():
         for k in HERO: e = A[k].eye(); light('AREA', e + Vector((-0.5, -1.0, 0.9)), e, 26, 0.7, (1, 0.96, 0.9))
-    def behind(f, who, push, lens, side):
-        """over Jake's shoulder: the back of his head on one side, the one(s) he looks at sharp"""
-        hide('ana2', 'nina2'); sc.frame_set(f); je, me, le = (A[k].eye() for k in ('jake', 'mia', 'leo')); tg = me if who == 'mia' else me.lerp(le, 0.5); d = (je - tg); d.z = 0; d.normalize(); r = Vector((-d.y, d.x, 0))
-        at = tg + r * (0.33 if who == 'mia' else 0.34) + Vector((0, 0, -0.16)); loc = je + d * 1.42 - r * (0.27 if who == 'mia' else 0.31) + Vector((0, 0, 0.15)); camera(at, loc, lens, 5.0, push, n, focus=spot(tg)); face_light(tg, je, 0.7 if who == 'mia' else 1.0, 25)
-    def front(f, lens, push):
-        """past Mia's shoulder: Jake sharp behind her, eyes on her"""
-        sc.frame_set(f); je, me = A['jake'].eye(), A['mia'].eye(); d = (me - je); d.z = 0; d.normalize(); r = Vector((-d.y, d.x, 0))
-        at = je + r * 0.10 + Vector((0, 0, -0.12)); loc = me + d * 1.75 + r * 0.125 + Vector((0, 0, 0.16)); camera(at, loc, lens, 5.0, push, n, focus=spot(je)); face_light(je, me, 1.0, 30); hide('max2')
-    def pair(f, k, lens, push):
-        """Mia and Leo from the front of the room; k = 1: from the line through Jake, so he sits in the gap"""
-        hide('max2'); sc.frame_set(f); je, me, le = (A[x].eye() for x in ('jake', 'mia', 'leo')); mid = me.lerp(le, 0.5); d = mid - je; d.z = 0; d.normalize(); d = (Vector((0, -1, 0)) * (1 - k) + d * k).normalized()
-        camera(mid + Vector((0, 0, -0.10)), mid + d * 1.95 + Vector((0, 0, 0.12)), lens, 5.0, push, n, focus=spot(me.lerp(le, 0.5))); face_light(mid, mid + d, 1.0, 30)
     still = n // 2
     if name == 'wide':
         crowd(); still = 12; sc.frame_set(12)
         for a, h in (('mia', None), ('leo', None)): pass
         camera((0.0, -1.2, 0.95), (0.35, 3.75, 2.15), 27, 8); light('AREA', (0, 1.5, 2.9), (0, -1.5, 0.8), 60, 3, (1, 0.96, 0.9))
-    elif name == 's1':      # hook: the whole class is laughing, Jake in the middle of them; his laugh fades and he turns to her
-        j = act('jake'); chuckle(j, 1, 14, 0, seed=4)
-        j.pose(20, 'grin', (-4, 4, -3), look=J2M, lids=(0.05, 0.12), jaw=0.3, grin=0.3); j.pose(28, 'soft', (-20, 2, -3), look=J2M); j.pose(36, 'soft', (-26, 1, -3), look=J2M)
-        crowd(); still = 5; sc.frame_set(5); e = A['jake'].eye(); at = e + Vector((-0.05, 0, -0.12)); hide('max2')      # starts on the whole class, glides in to him
-        camera(at, (-0.85, -4.2, 1.85), 36, 8, 0.56, n, focus=spot(e)); heroes_lit()
-    elif name == 's2':      # over his shoulder: he is turned to her, she is the sharp one
-        j = act('jake'); j.pose(1, 'soft', (J2M + 8, 1, -2), look=J2M); j.pose(48, 'hope', (J2M + 2, 2, -4), look=J2M)
-        m = act('mia'); chuckle(m, 1, 50, 100, seed=3)
-        crowd(); still = 13; behind(13, 'mia', 0.08, 92, 0.10)
-    elif name == 's3':      # the other way round: her in front (soft), him behind, looking straight at her
-        j = act('jake'); j.pose(1, 'soft', (J2M + 6, 1, -2), look=J2M); j.pose(14, 'hope', (J2M + 4, 2, -4), look=J2M); j.pose(36, 'hope', (J2M + 2, 3, -6), look=J2M, smile_L=0.5, smile_R=0.48); j.blinks(9)
-        m = act('mia'); chuckle(m, 1, 13, 102, seed=5); m.pose(36, 'soft', (98, 1, -2), look=95)
-        crowd(); hide('sam'); still = 24; front(24, 112, 0.05)
-    elif name == 's4a':     # everybody in one picture: Mia left, Leo right, Jake at the back can only look one way
-        j = act('jake'); j.pose(1, 'soft', (J2M + 4, 1, -3), look=J2M); j.pose(42, 'hope', (J2M + 2, 2, -5), look=J2M); j.blinks(20)
-        chuckle(act('mia'), 1, 44, 20, seed=2); chuckle(act('leo'), 1, 44, -12, seed=6)
-        crowd(); still = 20; open_front(); at = Vector((-0.66, 0.5, 1.02)); loc = Vector((-0.72, -6.4, 1.75)); camera(at, loc, 26, 8, 0.07, n); heroes_lit()
-    elif name == 's4b':     # "make them laugh": Mia laughing in front, Jake behind her in red, watching
-        chuckle(act('mia'), 1, 38, -22, seed=9); j = act('jake'); j.pose(1, 'hope', (J2M, 1, -3), look=J2M); j.pose(36, 'hope', (J2M - 2, 3, -6), look=J2M, smile_L=0.5, smile_R=0.48); j.blinks(16)
-        crowd(); hide('max2', 'leo'); still = 13; sc.frame_set(13); je, me = A['jake'].eye(), A['mia'].eye(); d = (me - je); d.z = 0; d.normalize(); r = Vector((-d.y, d.x, 0))
-        loc = me + d * 1.45 + r * 0.34 + Vector((0, 0, 0.10)); at = me + r * 0.115 + Vector((0, 0, -0.09)); camera(at, loc, 46, 7.0, 0.06, n, focus=spot(me)); face_light(me, loc, 0.8, 30); face_light(je, me, 0.8, 25)
-    elif name == 's5':      # "watch their eyes": the laugh ends, her eyes open and slide to one side
-        m = act('mia'); chuckle(m, 1, 9, 20, seed=8); m.pose(15, 'grin', (21, 1, -3), look=20, jaw=0.3, grin=0.3, lids=(0.1, 0.15))
-        m.pose(22, 'soft', (22, 0, -2), look=20); m.pose(30, 'soft', (26, 0, -2), look=M2L - 24); m.pose(48, 'shy', (40, 0, -4), look=M2L - 10, smile_L=0.46, smile_R=0.42); m.blinks(19)
-        crowd(); still = 40; close('mia', 26, 30, 0.72, 66, rim=18, push=0.10, k=0.78)
-    elif name == 's6':      # she turns, and the camera swings along her look, past Jake at the back, to Leo smiling at her
-        j = act('jake'); j.pose(1, 'hope', (J2M + 6, 2, -4), look=J2M); j.pose(60, 'soft', (J2M + 8, 0, -1), look=J2M)
-        m = act('mia'); m.pose(1, 'soft', (18, 0, -2), look=30); m.pose(12, 'soft', (24, 0, -2), look=60); m.pose(28, 'shy', (62, 1, -5), look=M2L, smile_L=0.55, smile_R=0.5); m.pose(60, 'shy', (66, 2, -7), look=M2L, smile_L=0.6, smile_R=0.55); m.blinks(20)
-        l = act('leo'); l.pose(1, 'soft', (-30, 0, 2), look=-40); l.pose(20, 'soft', (-48, 1, 3), look=L2M); l.pose(38, 'grin', (-62, 3, 6), look=L2M, jaw=0.3, grin=0.35); l.pose(60, 'soft', (-64, 1, 5), look=L2M, smile_L=0.55, smile_R=0.5)
-        crowd(); still = 26; hide('max2'); sc.frame_set(1); me, le = A['mia'].eye(), A['leo'].eye(); loc = Vector((-0.62, -4.12, me.z + 0.06))
-        co = camera(me, loc, 47, 3.2); t = co.constraints[0].target; dn = Vector((0, 0, -0.08))          # the camera follows her look across the empty desk to him
-        for f, p in ((1, me), (20, me), (38, le), (60, le)): t.location = p + dn; t.keyframe_insert('location', frame=f)
-        face_light(me, loc, 0.9, 30); face_light(le, loc, 0.9, 30)
-    elif name == 's7':      # what Jake sees: the two of them, only looking at each other
-        m = act('mia'); m.pose(1, 'shy', (66, 1, -5), look=M2L, smile_L=0.58, smile_R=0.52); m.pose(20, 'shy', (62, -5, -6), look=(M2L - 8, -14), lids=(0.25, 0.12)); m.pose(38, 'shy', (68, 1, -7), look=M2L, smile_L=0.62, smile_R=0.56); m.pose(52, 'shy', (69, 1, -7), look=M2L, smile_L=0.62, smile_R=0.56); m.blinks(17)
-        l = act('leo'); l.pose(1, 'soft', (-62, 1, 4), look=L2M, smile_L=0.5, smile_R=0.46); l.pose(26, 'grin', (-66, 4, 7), look=L2M, jaw=0.35, grin=0.4); l.pose(52, 'soft', (-68, 1, 5), look=L2M, smile_L=0.55, smile_R=0.5)
-        j = act('jake'); j.pose(1, 'soft', (J2M + 14, 0, 0), look=J2M, smile_L=0.1, smile_R=0.1, brow_sad=0.4); j.pose(52, 'hurt', (J2M + 14, -3, 2), look=J2M)
-        crowd(); still = 34; hide('ana2', 'nina2', 'max2'); sc.frame_set(34); je, me, le = (A[k].eye() for k in ('jake', 'mia', 'leo'))      # Jake's head right between the two of them
-        loc = Vector((1.18, 3.62, je.z + 0.17)); at = Vector((-0.66, -2.0, me.z - 0.14)); camera(at, loc, 33.5, 5.0, 0.05, n, focus=spot(me.lerp(le, 0.5))); face_light(me, (0, -1, 1.2), 0.9, 30); face_light(le, (0, -1, 1.2), 0.9, 30)
-    elif name == 's8':      # the smile dies; down at the desk; one last look up; gives up
-        j = act('jake'); j.pose(1, 'hope', (-24, 2, -4), look=J2M); j.pose(16, 'soft', (-22, 1, -3), look=J2M, smile_L=0.2, smile_R=0.2, brow_sad=0.3); j.pose(34, 'hurt', (-20, -2, -2), look=J2M)
-        j.pose(52, 'sad', (-2, -16, 3), look=(0, -22)); j.pose(66, 'sad', (0, -17, 4), look=(0, -22)); j.pose(76, 'hurt', (-16, -8, 0), look=(J2M, 4), brow_sad=1.0); j.pose(84, 'hurt', (-16, -8, 0), look=(J2M, 4), brow_sad=1.1); j.pose(96, 'sad', (6, -15, 5), look=(10, -18)); j.blinks(44, 71)
-        crowd(); still = 60; close('jake', 34, 8, 0.90, 60, push=0.10, drop=0.06)
-    elif name == 's9':      # twist: he has looked away, and she glances at him
-        j = act('jake'); j.pose(1, 'sad', (22, -20, 5), look=(20, -18)); j.pose(30, 'sad', (24, -21, 6), look=(20, -18))
-        m = act('mia'); m.pose(1, 'soft', (M2L + 10, 0, -3), look=M2L); m.pose(9, 'soft', (M2J - 20, -1, -4), look=M2J); m.pose(21, 'shy', (M2J - 16, -2, -5), look=M2J); m.pose(28, 'soft', (M2L + 14, 0, -3), look=M2L)
-        [setattr(o, 'hide_render', True) for k in ('ana2', 'nina2') for o in A[k].objs]      # they would stand in front of the lens
-        crowd(); still = 16; sc.frame_set(16); me, je = A['mia'].eye(), A['jake'].eye(); d = (je - me).normalized(); r = Vector((-d.y, d.x, 0))
-        at = me + r * 0.52 + Vector((0, 0, -0.12)); fo = bpy.data.objects.new('fo', None); sc.collection.objects.link(fo); fo.location = me
-        camera(at, je + d * 1.45 - r * 0.27 + Vector((0, 0, 0.16)), 68, 5.6, 0.03, n, focus=fo); face_light(me, je, 0.9, 25)
-    elif name == 's10':     # a beat too late he looks up again: she has turned away
-        j = act('jake'); j.pose(1, 'sad', (4, -15, 4), look=(6, -18)); j.pose(10, 'hurt', (-18, -3, -2), look=J2M, brow_sad=0.9); j.pose(24, 'hurt', (-20, -2, -2), look=J2M)
-        crowd(); still = 18; close('jake', 18, 12, 0.92, 60)
+    elif name == 's1':      # HOOK: we fly in on Jake laughing with everybody; his laugh catches, his eyes snap to one side and the camera whips after them
+        A['ana2'].pos = Vector((1.10, 2.90, 0)); A['ana2'].yaw = -25; A['nina2'].pos = Vector((0.42, 3.15, 0)); A['nina2'].yaw = 25; [A[k].place() for k in ('ana2', 'nina2')]
+        for k, h, sd, ar in (('ana2', -15, 3, 'mouth/belly'), ('nina2', 20, 8, 'belly/point')): chuckle(act(k), 1, 54, h, seed=sd, k=1.4, arms=ar, spine=5)
+        j = act('jake'); chuckle(j, 1, 24, -8, seed=4, k=1.3, pitch=6, jaw=0.42, grin=0.5); j.pose(30, 'grin', (0, 4, -3), look=J2M, lids=(0.0, 0.05), jaw=0.3, grin=0.3); j.pose(37, 'soft', (-22, 2, -4), look=J2M, lids=(0, 0)); j.pose(48, 'soft', (-30, 1, -4), look=J2M, lids=(0, 0))
+        crowd(); still = 6; hide('max2'); sc.frame_set(12); e = A['jake'].eye(); dn = Vector((0, 0, -0.10))
+        camera(0, 0, 0, 4.5, n=n, whip=(0, 75), focus=e, keys=[(1, e + Vector((-0.62, -1.50, 0.26)), e + Vector((0.02, 0, -0.13)), 34), (18, e + Vector((-0.20, -1.05, 0.08)), e + dn, 36), (48, e + Vector((-0.10, -0.88, 0.05)), e + dn * 0.7, 38)])
+        face_light(e, e + Vector((-0.2, -1, 0.1)), 1.0, 45); [light('AREA', A[k].eye() + Vector((0, -1.0, 0.8)), A[k].eye(), 14, 0.8, (1, 0.96, 0.9)) for k in ('ana2', 'nina2')]
+    elif name == 's2':      # the whip lands on her, over his shoulder, and closes in: she is who he looks at
+        j = act('jake'); j.pose(1, 'soft', (J2M + 8, 1, -2), look=J2M); j.pose(40, 'hope', (J2M + 2, 2, -5), look=J2M)
+        m = act('mia'); chuckle(m, 1, 48, 96, seed=3, k=1.2)
+        crowd(); hide('ana2', 'nina2'); still = 26; sc.frame_set(16); je, me = A['jake'].eye(), A['mia'].eye(); d = je - me; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); loc = je + d * 1.42 - q * 0.27 + Vector((0, 0, 0.15))
+        camera(0, 0, 0, 5.0, n=n, whip=(75, 0), focus=me, keys=[(1, loc, me + q * 0.36 + Vector((0, 0, -0.18)), 72), (22, loc - d * 0.10, me + q * 0.20 + Vector((0, 0, -0.14)), 125), (40, loc - d * 0.16, me + q * 0.17 + Vector((0, 0, -0.12)), 140)]); face_light(me, je, 0.7, 25)
+    elif name == 's3':      # the other way round: past her, to him, already smiling at her
+        j = act('jake'); j.pose(1, 'soft', (J2M + 10, 0, -1), look=J2M); j.pose(12, 'soft', (J2M + 4, -2, -6), look=J2M, smile_L=0.4, smile_R=0.36, spine=3); j.pose(30, 'hope', (J2M, 4, -9), look=J2M, smile_L=0.56, smile_R=0.52, spine=5); j.blinks(9)
+        m = act('mia'); chuckle(m, 1, 42, 100, seed=5)
+        crowd(); hide('sam', 'max2'); still = 26; sc.frame_set(24); je, me = A['jake'].eye(), A['mia'].eye(); d = me - je; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); loc = me + d * 1.75 + q * 0.125 + Vector((0, 0, 0.16))
+        camera(0, 0, 0, 5.0, n=n, focus=je, keys=[(1, loc, je + q * 0.12 + Vector((0, 0, -0.14)), 88), (36, loc - d * 0.35, je + q * 0.05 + Vector((0, 0, -0.08)), 150)]); face_light(je, me, 1.0, 30)
+    elif name == 's4':      # one flight: the whole class (Mia left, Leo right, Jake far back) and in to Mia, who bursts out laughing at "make them laugh"; Jake behind her
+        j = act('jake'); j.pose(1, 'soft', (J2M + 4, 1, -3), look=J2M); j.pose(40, 'hope', (J2M + 2, 2, -5), look=J2M); j.pose(82, 'hope', (J2M - 2, 4, -8), look=J2M, smile_L=0.55, smile_R=0.5); j.blinks(20, 62)
+        m = act('mia'); m.pose(1, 'soft', (30, 0, -3), look=30); m.pose(24, 'soft', (12, 1, -5), look=4); m.pose(40, 'grin', (-4, 0, -4), look=-8, jaw=0.25, grin=0.25)
+        chuckle(m, 53, 90, -14, seed=9, k=1.4, spine=3, pitch=6); chuckle(act('leo'), 1, 90, -12, seed=6)
+        crowd(); still = 64; open_front(); sc.frame_set(64); je, me = A['jake'].eye(), A['mia'].eye(); d = me - je; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); end = me + d * 1.30 + q * 0.30 + Vector((0, 0, 0.09)); to = me + q * 0.10 + Vector((0, 0, -0.08))
+        camera(0, 0, 0, 7.0, n=n, focus=[(1, (-0.6, -1.5, 1)), (38, me)], keys=[(1, (-0.55, -6.3, 1.95), (-0.62, -0.6, 0.98), 27), (9, (-0.72, -5.95, 1.80), (-0.70, -0.6, 1.0), 28), (45, end + d * 0.12, to, 42), (82, end - d * 0.12, to, 46)])
+        heroes_lit(); face_light(me, end, 0.7, 25)
+    elif name == 's5':      # "then watch their eyes": the laugh runs out, her eyes open and slide away; the camera closes in on them
+        m = act('mia'); chuckle(m, 1, 10, 20, seed=8, k=1.2, pitch=4); m.pose(16, 'grin', (21, 1, -3), look=20, jaw=0.3, grin=0.3, lids=(0.05, 0.15))
+        m.pose(23, 'soft', (22, 0, -2), look=20); m.pose(28, 'soft', (24, 0, -2), look=M2L - 26); m.pose(44, 'shy', (36, 0, -5), look=M2L - 10, smile_L=0.46, smile_R=0.42); m.blinks(19)
+        crowd(); still = 34; sc.frame_set(26); e = A['mia'].eye(); az = math.radians(28); o = Vector((math.sin(az), -math.cos(az), 0))
+        camera(0, 0, 0, 3.2, n=n, focus=e, keys=[(1, e + o * 0.92 + Vector((0, 0, 0.05)), e + Vector((0, 0, -0.05)), 52), (18, e + o * 0.78 + Vector((0, 0, 0.04)), e + Vector((0, 0, -0.03)), 68), (44, e + o * 0.66 + Vector((0, 0, 0.02)), e + Vector((0, 0, -0.012)), 80)]); face_light(e, e + o, 0.78, 18)
+    elif name == 's6':      # "great..." she glows; "until..." the camera whips along her look, past Jake at the back, to Leo grinning at her
+        j = act('jake'); j.pose(1, 'hope', (J2M + 6, 2, -4), look=J2M); j.pose(56, 'soft', (J2M + 8, 0, -1), look=J2M)
+        m = act('mia'); m.pose(1, 'soft', (20, 0, -2), look=36); m.pose(10, 'shy', (30, -3, -6), look=(40, -8), smile_L=0.5, smile_R=0.45); m.pose(26, 'shy', (60, 2, -8), look=M2L, smile_L=0.6, smile_R=0.55, spine=4); m.pose(56, 'shy', (66, 2, -8), look=M2L, smile_L=0.6, smile_R=0.55); m.blinks(12)
+        l = act('leo'); l.pose(1, 'soft', (-30, 0, 2), look=-40); l.pose(32, 'soft', (-40, -1, 2), look=L2M); l.pose(41, 'grin', (-62, 5, 8), look=L2M, jaw=0.35, grin=0.4, spine=4); l.pose(56, 'soft', (-64, 1, 6), look=L2M, smile_L=0.6, smile_R=0.55, spine=2)
+        crowd(); still = 24; hide('max2'); sc.frame_set(16); me = A['mia'].eye(); sc.frame_set(46); le = A['leo'].eye(); c0 = Vector((-0.70, -4.05, me.z + 0.06)); dn = Vector((0, 0, -0.06))
+        camera(0, 0, 0, 3.2, n=n, focus=[(1, me), (31, me), (39, le)], keys=[(1, c0, me + dn, 52), (30, c0 + (me - c0) * 0.16, me + dn, 60), (39, c0 + (le - c0) * 0.16, le + dn, 58), (56, c0 + (le - c0) * 0.30, le + dn, 62)])
+        face_light(me, c0, 0.9, 30); face_light(le, c0, 0.9, 30)
+    elif name == 's7':      # what Jake sees: the two of them, only looking at each other, and his head sinking between them
+        m = act('mia'); m.pose(1, 'shy', (66, 1, -5), look=M2L, smile_L=0.58, smile_R=0.52); m.pose(30, 'shy', (69, 3, -9), look=M2L, smile_L=0.62, smile_R=0.56, spine=4)
+        l = act('leo'); l.pose(1, 'soft', (-62, 1, 4), look=L2M, smile_L=0.5, smile_R=0.46); l.pose(26, 'grin', (-68, 4, 8), look=L2M, jaw=0.35, grin=0.4, spine=5)
+        j = act('jake'); j.pose(1, 'soft', (J2M + 14, 3, 0), look=J2M, brow_sad=0.4); j.pose(12, 'hurt', (J2M + 14, 0, 2), look=J2M); j.pose(30, 'hurt', (J2M + 18, -12, 5), look=J2M, spine=7)
+        crowd(); still = 14; hide('ana2', 'nina2', 'max2'); sc.frame_set(14); je, me, le = (A[k].eye() for k in ('jake', 'mia', 'leo')); loc = Vector((1.18, 3.62, je.z + 0.17)); at = Vector((-0.66, -2.0, me.z - 0.14))
+        camera(0, 0, 0, 5.0, n=n, focus=me.lerp(le, 0.5), keys=[(1, loc + (at - loc) * 0.10, at, 37), (30, loc, at + Vector((0.03, 0, 0)), 32)]); face_light(me, (0, -1, 1.2), 0.9, 30); face_light(le, (0, -1, 1.2), 0.9, 30)
+    elif name == 's8':      # his smile dies, he looks down (the approved sad face), slumping
+        j = act('jake'); j.pose(1, 'hope', (-24, 2, -4), look=J2M); j.pose(9, 'soft', (-22, 1, -3), look=J2M, smile_L=0.2, smile_R=0.2, brow_sad=0.3); j.pose(20, 'hurt', (-20, -2, -2), look=J2M); j.pose(34, 'sad', (-2, -16, 3), look=(0, -22), spine=5); j.pose(58, 'sad', (2, -18, 5), look=(0, -22), spine=8); j.blinks(26)
+        crowd(); still = 40; close('jake', 34, 8, 0.98, 56, push=0.24, drop=0.06)
+    elif name == 's9':      # TWIST, in one picture: he has turned away, sad, close to us; far behind him she turns round and looks straight at him
+        j = act('jake'); j.pose(1, 'sad', (118, -15, 4), look=(112, -20), spine=6, twist=24); j.pose(42, 'sad', (120, -18, 6), look=(112, -22), spine=8, twist=24); j.blinks(12)
+        m = act('mia'); m.pose(1, 'soft', (M2L + 6, 0, -3), look=M2L); m.pose(8, 'soft', (M2L + 14, 0, -3), look=M2L + 20); m.pose(19, 'shy', (M2J - 14, 0, -5), look=M2J, twist=40, smile_L=0.4, smile_R=0.36); m.pose(42, 'shy', (M2J - 10, 1, -8), look=M2J, twist=42, smile_L=0.62, smile_R=0.56)
+        crowd(); hide('ana2', 'nina2', 'sam', 'omar2', 'max2'); still = 30; sc.frame_set(24); me, je = A['mia'].eye(), A['jake'].eye(); d = je - me; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); loc = je + d * 1.75 + Vector((0, 0, 0.16)); up = Vector((0, 0, -0.10))
+        mix = lambda k, w: loc + ((je - loc).normalized() * (1 - k) + (me - loc).normalized() * k + q * w).normalized() * 4
+        camera(0, 0, 0, 3.0, n=n, focus=[(1, je), (9, je), (19, me)], keys=[(1, loc - q * 0.10, mix(0.2, 0) + up, 62), (12, loc - q * 0.16, mix(0.5, 0) + up, 72), (42, loc - q * 0.24, mix(0.85, 0) + up, 118)])
+        face_light(je, loc, 0.8, 30); face_light(me, je, 1.0, 25)
     return n, still, A
 
 
@@ -427,10 +485,12 @@ def use_device():
 
 
 name, _, fr = WHAT.partition(':')
+if name == 's9': CHAIRS[(4, 2)] = 40
 build_room(CHAIRS); daylight(); n, still, A = shot(name)
 sc.render.engine = 'CYCLES'; use_device(); sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 2; sc.cycles.sample_clamp_indirect = 4
 sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.resolution_percentage = 100; sc.render.fps = FPS; sc.render.use_persistent_data = MODE == 'anim'
+sc.render.use_motion_blur = os.environ.get('BLUR', '1') == '1'; sc.render.motion_blur_shutter = 0.5
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.15
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92; sc.render.filepath = OUT
 if MODE == 'still': sc.frame_set(int(fr) if fr else still); bpy.ops.render.render(write_still=True)

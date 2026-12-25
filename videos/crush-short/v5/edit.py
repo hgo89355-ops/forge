@@ -3,7 +3,7 @@ Sound: recorded class laughter at natural pitch, a soft recorded heartbeat only 
 import os, sys, json, subprocess, wave, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); os.makedirs('build', exist_ok=True)
 V = sys.argv[1] if len(sys.argv) > 1 else 'liam_soft'; SR = 48000; FPS = 24
-SHOTS = [('s1', 36), ('s2', 48), ('s3', 36), ('s4a', 42), ('s4b', 36), ('s5', 48), ('s6', 60), ('s7', 52), ('s8', 96), ('s9', 30), ('s10', 24)]
+SHOTS = [('s1', 48), ('s2', 40), ('s3', 36), ('s4', 82), ('s5', 44), ('s6', 56), ('s7', 30), ('s8', 58), ('s9', 42)]
 T = {}; t = 0
 for k, n in SHOTS: T[k] = t / FPS; t += n
 END = t / FPS
@@ -27,35 +27,41 @@ def lay(a, at, g):
 def norm(a): return a / np.abs(a).max()
 def natural(p): return norm(load(p))
 c3, c4 = natural('voice/sfx/crowd3.wav')[int(0.25 * SR):], natural('voice/sfx/crowd4.wav')[int(0.12 * SR):]      # two real crowds only; single voices sounded weird
-for at in (0.0, 2.3, T['s4a'] - 0.1, T['s4b'] - 0.35): lay(c3, at, 0.75); lay(c4, at + 0.18, 0.85)
+for at in (0.0, 2.3, T['s4'] - 0.1, T['s4'] + 1.9): lay(c3, at, 0.75); lay(c4, at + 0.18, 0.85)
 for d, g in ((0.031, .22), (0.047, .16)): i = int(d * SR); room[i:] += room[:-i] * g
 room = norm(room[:N])
 hum = norm(lp(load('voice/sfx/murmur.wav')[:int(8.4 * SR)], 3000)); hum = np.tile(hum, 4)[:N]          # quiet empty-room air
 tt = np.arange(N) / SR
 def env(pts): return np.interp(tt, [p[0] for p in pts], [p[1] for p in pts])
-look = T['s6'] + 28 / FPS          # the moment she turns to Leo
-clear = env([(0, .55), (T['s2'], .50), (T['s3'], .22), (T['s3'] + .8, .10), (T['s4a'], .30), (T['s4b'], .45), (T['s5'] + .2, .28), (T['s5'] + .9, 0), (END, 0)])
+look = T['s6'] + 33 / FPS          # the moment she turns to Leo
+clear = env([(0, .62), (T['s2'] - .1, .50), (T['s2'] + .3, .26), (T['s3'] + .8, .10), (T['s4'], .28), (T['s4'] + 2.2, .50), (T['s5'] + .2, .28), (T['s5'] + .9, 0), (END, 0)])
 # heartbeat: one recorded thump used as lub-dub, soft, only while he looks at her; stops when she turns to Leo
 hb = load('voice/sfx/heart1.wav'); k0 = int(.44 * SR); k0 += int(np.argmax(np.abs(hb[k0:k0 + int(.35 * SR)]))) - int(.012 * SR); th = hb[k0:k0 + int(.26 * SR)].copy(); n0 = int(.004 * SR); th[:n0] *= np.linspace(0, 1, n0); th *= np.exp(-np.maximum(0, np.arange(len(th)) / SR - .12) * 22); th = norm(th)
 heart = np.zeros(N + SR)
 def beat(at, g):
     for dt, a in ((0, 1.0), (.27, .55)): i = int((at + dt) * SR); heart[i:i + len(th)] += th * a * g
 t = T['s2'] + 0.1
-while t < T['s4a'] - .3: beat(t, .75); t += .86
+while t < T['s4'] - .3: beat(t, .75); t += .86
 t = T['s5'] + 0.35
 while t < look - .45: beat(t, .85); t += .74
+beat(T['s9'] + 19 / FPS, .9)          # one beat when she looks at him
 heart = heart[:N]; drop = look
+# real air whooshes under the two camera whips
+air = np.zeros(N + SR * 2); sw = norm(load('voice/sfx/swish.wav')); lowair = norm(load('voice/sfx/lowair.wav'))
+for c, g in ((T['s2'], .8), (T['s6'] + 34 / FPS, .7)):
+    for a, k in ((sw, 1.0), (lowair, .6)): i = max(0, int(c * SR) - int(np.abs(a).argmax())); air[i:i + len(a)] += a[:len(air) - i] * g * k
+air = air[:N]
 voice = voice / np.abs(voice).max(); duck = np.interp(tt, np.concatenate([[w['s'] - .12, w['s'], w['e'], w['e'] + .12] for w in words]) if 0 else [0, 1], [1, 1])
 speaking = np.zeros(N)
 for w in words: speaking[int(max(0, w['s'] - .1) * SR):int((w['e'] + .15) * SR)] = 1
-speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.62 * speaking) + hum * 0.008 + heart * 0.42 * (1 - 0.35 * speaking)
+speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.62 * speaking) + hum * 0.008 + heart * 0.42 * (1 - 0.35 * speaking) + air * 0.20
 np.clip(mix / max(1, np.abs(mix).max()) * 0.95, -1, 1).astype(np.float32).tofile('build/mix.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'build/mix.f32', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', 'build/mix.wav'], check=True); os.remove('build/mix.f32')
 # captions: small, readable, 1-4 words, low on the screen but above YouTube's buttons
 def ts(t): return f'0:{int(t // 60):02d}:{t % 60:05.2f}'
 out = ['[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
-       'Style: Cap,Inter Display ExtraBold,66,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,120,120,520,1\nStyle: Hook,Inter Display Black,84,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,7,3,8,60,60,250,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n',
-       f'Dialogue: 0,{ts(0)},{ts(T["s2"])},Hook,,0,0,0,,THE CRUSH TEST\n']
+       'Style: Cap,Inter Display ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,5,2,2,120,120,520,1\nStyle: Hook,Inter Display Black,118,&H00FFFFFF,&H00FFFFFF,&H00101010,&H78000000,0,0,0,0,100,100,0,0,1,9,3,8,60,60,210,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n',
+       f'Dialogue: 0,{ts(0)},{ts(T["s3"])},Hook,,0,0,0,,HOW TO SPOT\\NA {{\\c&H28D2FF&}}CRUSH\n', f'Dialogue: 0,{ts(T["s9"] + 21 / FPS)},{ts(END)},Hook,,0,0,0,,{{\\fscx70\\fscy70\\t(0,110,\\fscx104\\fscy104)\\t(110,190,\\fscx100\\fscy100)}}SHE JUST {{\\c&H28D2FF&}}DID.\n']
 ch = []; cur = []
 for w in words:
     cur.append(w)
