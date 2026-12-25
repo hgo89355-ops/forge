@@ -287,3 +287,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - (2026-12-16) Characters must ALWAYS stay in the approved 3D-render look (Mia v5 B level), never photo-real, never Pixar.
 - (2026-12-16) Storyboard v2 was "still too real looking": characters should read clearly as video-game / CG characters (owner says "GTA 6 style"), like his reference screenshots. Not photo-real. Calibrate the level with a 3-level test before making a set of frames.
 - (2026-12-16) Laughing classroom scenes should feel chaotic and alive: people standing, moving, turning, not neat rows of seated people.
+
+- (2026-12-25) No beepy / synthetic sounds. Always make it clear who a character is looking at (both in one frame); no strings of random faces. Laughs must look warm: eyes shut, never staring.

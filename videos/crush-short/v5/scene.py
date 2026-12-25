@@ -16,7 +16,8 @@ COLX = {1: 1.875, 2: 0.625, 3: -0.625, 4: -1.875}; ROWY = {1: -2.0, 2: -0.65, 3:
 DROP, TOP = 0.43, 0.68
 
 
-def seat(r, c): return Vector((COLX[c], ROWY[r], 0))
+NUDGE = {(1, 3): -0.27, (1, 4): 0.10}      # Mia's and Leo's desks pushed together
+def seat(r, c): return Vector((COLX[c] + NUDGE.get((r, c), 0), ROWY[r], 0))
 
 
 def heading(a, b):
@@ -38,6 +39,7 @@ class Actor:
         if tee and 'TEE' in N: N['TEE'].outputs[0].default_value = (*tee, 1)
         self.expr = {k: v for k, v in json.loads(self.body['expr']).items()}; self.expr.update(MOODS)
         self.face = json.loads(self.body['face'])
+        self.expr['laugh'] = LAUGH_GIRL if self.face.get('lip_ring') else LAUGH_BOY
         for pb in self.arm.pose.bones: pb.rotation_mode = 'QUATERNION'
         self.pos, self.yaw, self.stand = Vector(pos), yaw, stand
         if not stand:
@@ -82,7 +84,7 @@ class Actor:
         for b, m in self.base.items(): self.arm.pose.bones[b].matrix_basis = m.copy()
         vl.update(); sk, gr, ey, _ = self.expr[mood]; sk = dict(sk); ey = list(ey); gr = over.pop('grin', gr); sk.update(over)
         if self.face.get('lip_ring') and gr > 0:      # girls: the mouth opens by drawing (GRIN), not by stretching the jaw, so the teeth stay even
-            if mood == 'laugh': j = min(1.0, over.get('jaw', 1.0)); gr *= 0.45 + 0.55 * j; sk['jaw'] = 0.30 * j
+            if mood == 'laugh': j = min(1.0, over.get('jaw', 1.0)); gr *= 0.45 + 0.55 * j; sk['jaw'] = 0.16 * j
             else: sk['jaw'] = sk.get('jaw', 0.0) * 0.35
         yw = 0 if head[0] is None else (head[0] - self.yaw + 180) % 360 - 180
         tw = max(-30, min(30, yw * 0.35)) if twist is None else twist
@@ -137,6 +139,9 @@ ARMS = {   # (elbow, hand) for the left side when seated, mirrored for the right
     'belly': ((0.29, -0.05, 0.75), (0.05, -0.22, 0.76)), 'hang': ((0.23, 0.03, 0.70), (0.25, -0.05, 0.44)),
     'mouth': ((0.17, -0.25, 0.80), (0.05, -0.20, 1.02)), 'fold': ((0.24, -0.16, TOP + 0.03), (-0.06, -0.34, TOP + 0.03)),
 }
+# owner 2026-12-25: staring half-open eyes + wide mouth looked demonic. A real laugh squeezes the eyes shut, soft brows, smaller mouth.
+LAUGH_GIRL = ({'smile_L': 0.66, 'smile_R': 0.66, 'jaw': 0.16, 'brow_up_L': 0.55, 'brow_up_R': 0.55, 'brow_sad': 0.25}, 0.62, (0.55, 0.75, 0, 0, 0, 0), None)
+LAUGH_BOY = ({'smile_L': 0.66, 'smile_R': 0.66, 'jaw': 0.45, 'brow_up_L': 0.50, 'brow_up_R': 0.50, 'brow_sad': 0.25}, 0.52, (0.55, 0.75, 0, 0, 0, 0), None)
 MOODS = {
     'soft':  ({'smile_L': 0.36, 'smile_R': 0.32, 'brow_up_L': 0.25, 'brow_up_R': 0.25}, 0.0, (0.10, 0.12, 0, 0, 0, 0), None),
     'hope':  ({'smile_L': 0.40, 'smile_R': 0.38, 'brow_up_L': 0.30, 'brow_up_R': 0.30, 'brow_sad': 0.35}, 0.0, (0.05, 0.08, 0, 0, 0, 0), None),
@@ -146,12 +151,15 @@ MOODS = {
 }
 
 
+def LJ(a, up): return dict(jaw=1.0 if up else 0.75) if a.face.get('lip_ring') else dict(jaw=0.45 if up else 0.32)
+
+
 def laughing(a, n, look_h, seed, pitch=5):
     """classmate loop: shoulders + head bounce, never two kids in step"""
     r = random.Random(seed); f = -r.randint(0, 6); up = True
     while f < n + 8:
         h = look_h + r.uniform(-5, 5)
-        a.pose(f, 'laugh', (h, (pitch + 5 if up else pitch - 4) + r.uniform(-2, 2), r.uniform(-7, 7)), look=h, spine=-2.0 if up else 2.0, jaw=1.0 if up else 0.75)
+        a.pose(f, 'laugh', (h, (pitch + 5 if up else pitch - 4) + r.uniform(-2, 2), r.uniform(-7, 7)), look=h, spine=-2.0 if up else 2.0, **LJ(a, up))
         f += r.randint(5, 7); up = not up
 
 
@@ -273,29 +281,29 @@ def cast_all(only=None):
         if only is None or name in only: A[name] = Actor(who, pos, name=name, **k)
     add('jake', 'jake', seat(4, 2), arms='desk', lean=8)
     add('mia', 'mia', seat(1, 4), yaw=78, tee=(0.33, 0.28, 0.205), arms='lap', size=0.97, lean=3)
-    add('leo', 'leo', seat(1, 1), yaw=-72, arms='lap', lean=3)
+    add('leo', 'leo', seat(1, 3), yaw=-62, arms='lap', lean=3)      # beside Mia, so one frame can show who looks at whom
     add('zoe', 'zoe', seat(2, 1), yaw=0, arms='desk', size=0.97); add('sam', 'sam', seat(2, 2), yaw=70, arms='lap/belly')
     add('nina', 'nina', seat(2, 4), yaw=0, arms='mouth/desk', size=0.97)
-    add('max', 'max', seat(3, 1), yaw=0, arms='desk'); add('omar', 'omar', seat(3, 2), yaw=-60, arms='lap/up')
+    add('max', 'max', seat(3, 1), yaw=0, arms='desk'); add('omar', 'omar', seat(3, 2), yaw=-60, arms='lap/belly')
     add('ana', 'ana', seat(3, 3), yaw=0, arms='desk', size=0.96)
     add('omar2', 'omar', seat(4, 1), yaw=0, arms='belly/desk', tee=(0.30, 0.31, 0.33)); add('zoe2', 'zoe', seat(4, 3), yaw=75, arms='lap', tee=(0.50, 0.10, 0.16), size=0.96)
     add('sam2', 'sam', seat(4, 4), yaw=0, arms='desk', tee=(0.42, 0.42, 0.40))
     # out of their seats
     add('max2', 'max', (0.15, -3.55, 0), yaw=165, stand=True, arms='up/hang', tee=(0.34, 0.33, 0.30), lean=0)
-    add('ana2', 'ana', (0.98, 3.05, 0), yaw=-70, stand=True, arms='belly/hang', tee=(0.04, 0.16, 0.36), size=0.96, lean=2)
-    add('nina2', 'nina', (0.02, 3.15, 0), yaw=65, stand=True, arms='hang/belly', tee=(0.42, 0.40, 0.36), size=0.97, lean=-2)
+    add('ana2', 'ana', (1.62, 3.0, 0), yaw=-70, stand=True, arms='belly/hang', tee=(0.04, 0.16, 0.36), size=0.96, lean=2)
+    add('nina2', 'nina', (-0.35, 3.1, 0), yaw=65, stand=True, arms='hang/belly', tee=(0.42, 0.40, 0.36), size=0.97, lean=-2)
     return A
 
 
-CHAIRS = {(1, 4): 78, (1, 1): -72, (2, 2): 70, (3, 2): -60, (4, 3): 75, (1, 2): 25, (1, 3): -20}
+CHAIRS = {(1, 4): 78, (1, 1): 20, (2, 2): 70, (3, 2): -60, (4, 3): 75, (1, 2): 25, (1, 3): -62}
 CROWD = {'zoe': 60, 'sam': 40, 'nina': 0, 'max': 20, 'omar': -100, 'ana': 35, 'omar2': 25, 'zoe2': 100, 'sam2': 50, 'max2': 140, 'ana2': -90, 'nina2': 80, 'leo': -60, 'mia': 140, 'jake': -10}
-J, M, L = seat(4, 2), seat(1, 4), seat(1, 1)
+J, M, L = seat(4, 2), seat(1, 4), seat(1, 3)
 J2M, M2J, M2L, L2M = heading(J, M), heading(M, J), heading(M, L), heading(L, M)
 
 
 def shot(name):
     """returns (frames, still frame); builds poses + camera"""
-    n = {'wide': 48, 's1': 36, 's2': 48, 's3': 36, 's4a': 24, 's4b': 24, 's4c': 30, 's5': 48, 's6': 60, 's7a': 28, 's7b': 24, 's8': 96, 's9': 30, 's10': 24}[name]
+    n = {'wide': 48, 's1': 36, 's2': 48, 's3': 36, 's4a': 42, 's4b': 36, 's5': 48, 's6': 60, 's7': 52, 's8': 96, 's9': 30, 's10': 24}[name]
     A = cast_all(); acted = set()
     def act(a): acted.add(a); return A[a]
     def crowd():
@@ -305,48 +313,63 @@ def shot(name):
         """camera at world heading `az` as seen from the face"""
         sc.frame_set(f); e = A[a].eye(); hc = A[a].bone('Head') + Vector((0, 0, 0.10)); r = math.radians(az); e = Vector((*e.lerp(hc, 0.65).xy, e.z)); dist += 0.06; at = e + Vector((0, 0, -drop)); loc = e + Vector((math.sin(r) * dist, -math.cos(r) * dist, up))
         camera(at, loc, lens, fstop, push, n); face_light(at, loc, k, rim)
+    def spot(p):
+        o = bpy.data.objects.new('fo', None); sc.collection.objects.link(o); o.location = p; return o
+    def hide(*ks): [setattr(o, 'hide_render', True) for k in ks for o in A[k].objs]
+    def behind(f, who, push, lens, side):
+        """over Jake's shoulder: the back of his head on one side, the one(s) he looks at sharp"""
+        hide('ana2', 'nina2'); sc.frame_set(f); je, me, le = (A[k].eye() for k in ('jake', 'mia', 'leo')); tg = me if who == 'mia' else me.lerp(le, 0.5); d = (je - tg); d.z = 0; d.normalize(); r = Vector((-d.y, d.x, 0))
+        at = tg + r * (0.33 if who == 'mia' else 0.34) + Vector((0, 0, -0.16)); loc = je + d * 1.42 - r * (0.27 if who == 'mia' else 0.31) + Vector((0, 0, 0.15)); camera(at, loc, lens, 5.0, push, n, focus=spot(tg)); face_light(tg, je, 1.0 if who == 'mia' else 1.3, 25)
+    def front(f, lens, push):
+        """past Mia's shoulder: Jake sharp behind her, eyes on her"""
+        sc.frame_set(f); je, me = A['jake'].eye(), A['mia'].eye(); d = (me - je); d.z = 0; d.normalize(); r = Vector((-d.y, d.x, 0))
+        at = je + r * 0.10 + Vector((0, 0, -0.12)); loc = me + d * 1.75 + r * 0.125 + Vector((0, 0, 0.16)); camera(at, loc, lens, 5.0, push, n, focus=spot(je)); face_light(je, me, 1.0, 30); hide('max2')
+    def pair(f, k, lens, push):
+        """Mia and Leo from the front of the room; k = 1: from the line through Jake, so he sits in the gap"""
+        hide('max2'); sc.frame_set(f); je, me, le = (A[x].eye() for x in ('jake', 'mia', 'leo')); mid = me.lerp(le, 0.5); d = mid - je; d.z = 0; d.normalize(); d = (Vector((0, -1, 0)) * (1 - k) + d * k).normalized()
+        camera(mid + Vector((0, 0, -0.10)), mid + d * 1.95 + Vector((0, 0, 0.12)), lens, 5.0, push, n, focus=spot(me.lerp(le, 0.5))); face_light(mid, mid + d, 1.0, 30)
     still = n // 2
     if name == 'wide':
         crowd(); still = 12; sc.frame_set(12)
         for a, h in (('mia', None), ('leo', None)): pass
         camera((0.0, -1.2, 0.95), (0.35, 3.75, 2.15), 27, 8); light('AREA', (0, 1.5, 2.9), (0, -1.5, 0.8), 60, 3, (1, 0.96, 0.9))
-    elif name == 's1':      # hook: mid-laugh, the laugh dies as his eyes snap to her
-        j = act('jake'); j.pose(1, 'laugh', (2, 9, -5), look=2, spine=-2); j.pose(6, 'laugh', (0, 3, -3), look=0, spine=1.5, jaw=0.8); j.pose(11, 'laugh', (2, 10, -6), look=2, spine=-2)
-        j.pose(16, 'laugh', (0, 4, -3), look=0, spine=1, jaw=0.7); j.pose(20, 'grin', (-2, 3, -3), look=J2M, lids=(0.0, 0.05)); j.pose(29, 'soft', (-14, 1, -2), look=J2M); j.pose(36, 'soft', (-17, 1, -2), look=J2M)
-        crowd(); still = 24; close('jake', 16, 12, 1.02, 47)
-    elif name == 's2':      # his view: she is the only sharp thing in the room
+    elif name == 's1':      # hook: the whole class is laughing, Jake in the middle of them; his laugh fades and he turns to her
+        j = act('jake'); j.pose(1, 'laugh', (2, 9, -5), look=2, spine=-2); j.pose(7, 'laugh', (0, 4, -3), look=0, spine=1.5, jaw=0.32); j.pose(13, 'laugh', (0, 9, -6), look=0, spine=-2)
+        j.pose(20, 'grin', (-4, 4, -3), look=J2M, lids=(0.05, 0.12), jaw=0.3, grin=0.3); j.pose(28, 'soft', (-20, 2, -3), look=J2M); j.pose(36, 'soft', (-26, 1, -3), look=J2M)
+        crowd(); still = 5; sc.frame_set(5); e = A['jake'].eye(); at = e + Vector((-0.05, 0, -0.12)); hide('max2')      # starts on the whole class, glides in to him
+        camera(at, (-0.85, -4.2, 1.85), 36, 8, 0.56, n, focus=spot(e)); light('AREA', (-0.5, -3.6, 2.8), (0, 0.5, 0.9), 150, 2.5, (1, 0.96, 0.9)); light('AREA', (0, 0.5, 2.9), (0, 1.5, 0.8), 90, 3, (1, 0.96, 0.9))
+    elif name == 's2':      # over his shoulder: he is turned to her, she is the sharp one
+        j = act('jake'); j.pose(1, 'soft', (J2M + 8, 1, -2), look=J2M); j.pose(48, 'hope', (J2M + 2, 2, -4), look=J2M)
         m = act('mia'); f = 1
-        for i in range(8): m.pose(f, 'laugh', (M2J - 12 + (i % 3) * 3, 9 if i % 2 else 2, -7 if i % 2 else -3), look=M2J - 14, spine=-2 if i % 2 else 1.5, jaw=0.75 if i % 2 else 0.5); f += 6
-        crowd(); still = 13; sc.frame_set(13); e = A['mia'].eye(); je = A['jake'].eye()
-        at = e + Vector((0, 0, -0.06)); camera(at, je + Vector((0, 0, 0.10)), 165, 2.0, 0.10, n); face_light(at, je, 0.9, 30); A['jake'].root.hide_render = True
-        for o in A['jake'].objs: o.hide_render = True
-    elif name == 's3':
-        j = act('jake'); j.pose(1, 'soft', (-18, 1, -2), look=J2M); j.pose(14, 'hope', (-21, 2, -4), look=J2M); j.pose(36, 'hope', (-23, 3, -5), look=J2M); j.blinks(9)
-        crowd(); still = 24; close('jake', 24, -4, 0.74, 60, fstop=2.4)
-    elif name in ('s4a', 's4b'):
-        a, h, b = (('zoe', 62, 'sam') if name == 's4a' else ('sam', -20, 'zoe')); a = 'zoe' if name == 's4a' else 'sam'
-        to = heading(A[a].pos, A[b].pos) if a != 'zoe' else heading(A['zoe'].pos, A['sam'].pos)
-        x = act(a); face = {'zoe': -20, 'sam': 40}[a]
-        x.pose(1, 'laugh', (face, 7, -4), look=face, spine=-1.5); x.pose(6, 'laugh', (face, 1, -2), look=face, spine=1.5, jaw=0.8); x.pose(11, 'grin', (face, 3, -3), look=to, lids=(0, 0.1)); x.pose(24, 'soft', (face + (6 if to > face else -6), 2, -3), look=to)
-        crowd(); still = 16; close(a, 6, face + (16 if a == 'zoe' else -14), 0.95, 60)
-    elif name == 's4c':
-        j = act('jake'); j.pose(1, 'hope', (-24, 2, -4), look=J2M); j.pose(30, 'hope', (-26, 3, -6), look=J2M, smile_L=0.48, smile_R=0.46)
-        crowd(); still = 15; close('jake', 15, 28, 0.9, 60, push=0.08)
-    elif name == 's5':      # she stops laughing, her eyes start to slide back... toward him?
-        m = act('mia'); m.pose(1, 'laugh', (M2J - 30, 7, -6), look=M2J - 34, spine=-1.5); m.pose(7, 'laugh', (M2J - 30, 2, -4), look=M2J - 32, spine=1, jaw=0.5); m.pose(16, 'grin', (M2J - 28, 2, -3), look=M2J - 26)
-        m.pose(26, 'soft', (M2J - 22, 0, -2), look=M2J - 8); m.pose(48, 'soft', (M2J - 16, 0, -2), look=M2J, smile_L=0.4, smile_R=0.4); m.blinks(21)
-        crowd(); still = 36; close('mia', 30, M2J - 26, 0.86, 60, rim=22)
-    elif name == 's6':      # ...past him, to Leo, who is already looking at her
-        l = act('leo'); l.pose(1, 'soft', (L2M - 4, -2, 2), look=L2M, smile_L=0.16, smile_R=0.14); l.pose(14, 'soft', (L2M - 1, 0, 3), look=L2M, smile_L=0.20, smile_R=0.18)
-        l.pose(30, 'soft', (L2M + 4, 3, 6), look=L2M, spine=-1.0, smile_L=0.42, smile_R=0.36, brow_up_L=0.35, brow_up_R=0.5); l.pose(44, 'soft', (L2M + 2, 0, 4), look=L2M, spine=0.5, smile_L=0.46, smile_R=0.40)
-        l.pose(60, 'soft', (L2M + 5, 2, 7), look=L2M, spine=-0.5, smile_L=0.48, smile_R=0.42, brow_up_R=0.45); l.blinks(22, 49)
-        crowd(); still = 34; close('leo', 30, L2M + 24, 0.88, 60, rim=22)
-    elif name == 's7a':
-        m = act('mia'); m.pose(1, 'shy', (M2L + 14, -2, -5), look=M2L); m.pose(12, 'shy', (M2L + 16, -7, -6), look=(M2L + 6, -16), lids=(0.3, 0.12)); m.pose(28, 'shy', (M2L + 12, -3, -6), look=M2L, smile_L=0.46, smile_R=0.40)
-        crowd(); still = 24; close('mia', 24, M2L + 34, 0.80, 60, rim=22)
-    elif name == 's7b':
-        l = act('leo'); l.pose(1, 'soft', (L2M + 4, 0, 3), look=L2M); l.pose(24, 'grin', (L2M + 4, 3, 5), look=L2M)
-        crowd(); still = 18; close('leo', 12, L2M + 30, 0.78, 60, rim=22)
+        for i in range(8): m.pose(f, 'laugh', (112 + (i % 3) * 3, 8 if i % 2 else 2, -6 if i % 2 else -2), look=112, spine=-2 if i % 2 else 1.5, jaw=1.0 if i % 2 else 0.7); f += 6
+        crowd(); still = 13; behind(13, 'mia', 0.08, 92, 0.10)
+    elif name == 's3':      # the other way round: her in front (soft), him behind, looking straight at her
+        j = act('jake'); j.pose(1, 'soft', (J2M + 6, 1, -2), look=J2M); j.pose(14, 'hope', (J2M + 4, 2, -4), look=J2M); j.pose(36, 'hope', (J2M + 2, 3, -6), look=J2M, smile_L=0.5, smile_R=0.48); j.blinks(9)
+        m = act('mia'); m.pose(1, 'laugh', (104, 6, -4), look=104, spine=-1.5); m.pose(12, 'grin', (100, 2, -3), look=100, jaw=0.4); m.pose(36, 'soft', (98, 1, -2), look=95)
+        crowd(); still = 24; front(24, 112, 0.05)
+    elif name == 's4a':     # everybody in one picture, laughing; Jake at the back can only look one way
+        j = act('jake'); j.pose(1, 'soft', (J2M + 4, 1, -3), look=J2M); j.pose(42, 'hope', (J2M + 2, 2, -5), look=J2M); j.blinks(20)
+        crowd(); still = 20; at = Vector((-0.98, 1.5, 0.80)); loc = Vector((-1.45, -4.25, 1.70)); camera(at, loc, 27, 8, 0.07, n); light('AREA', (-0.5, -3.6, 2.8), (0, 0.5, 0.9), 150, 2.5, (1, 0.96, 0.9)); light('AREA', (0, 0.5, 2.9), (0, 1.5, 0.8), 70, 3, (1, 0.96, 0.9))
+    elif name == 's4b':     # "make them laugh": Mia and Leo cracking up next to each other
+        m, l = act('mia'), act('leo'); f = 1
+        for i in range(7):
+            m.pose(f, 'laugh', (30, 8 if i % 2 else 2, -7 if i % 2 else -2), look=30, spine=-2 if i % 2 else 1.5, jaw=1.0 if i % 2 else 0.7)
+            l.pose(f + 2, 'laugh', (-18, 1 if i % 2 else 9, 2 if i % 2 else 6), look=-18, spine=1.5 if i % 2 else -2, jaw=0.32 if i % 2 else 0.45); f += 6
+        crowd(); still = 13; pair(13, 0.0, 32, 0.05)
+    elif name == 's5':      # "watch their eyes": the laugh ends, her eyes open and slide to one side
+        m = act('mia'); m.pose(1, 'laugh', (20, 7, -6), look=20, spine=-1.5); m.pose(7, 'laugh', (20, 2, -4), look=20, spine=1, jaw=0.7); m.pose(15, 'grin', (21, 1, -3), look=20, jaw=0.3, grin=0.3, lids=(0.1, 0.15))
+        m.pose(22, 'soft', (22, 0, -2), look=20); m.pose(30, 'soft', (26, 0, -2), look=M2L - 24); m.pose(48, 'shy', (40, 0, -4), look=M2L - 10, smile_L=0.46, smile_R=0.42); m.blinks(19)
+        crowd(); still = 40; close('mia', 26, 30, 0.72, 66, rim=22, push=0.10)
+    elif name == 's6':      # from the front: she turns, and it is to Leo; Jake sits in the gap between them, watching
+        j = act('jake'); j.pose(1, 'hope', (J2M + 6, 2, -4), look=J2M); j.pose(60, 'soft', (J2M + 8, 0, -1), look=J2M)
+        m = act('mia'); m.pose(1, 'soft', (18, 0, -2), look=30); m.pose(12, 'soft', (24, 0, -2), look=60); m.pose(28, 'shy', (62, 1, -5), look=M2L, smile_L=0.55, smile_R=0.5); m.pose(60, 'shy', (66, 2, -7), look=M2L, smile_L=0.6, smile_R=0.55); m.blinks(20)
+        l = act('leo'); l.pose(1, 'soft', (-30, 0, 2), look=-40); l.pose(20, 'soft', (-48, 1, 3), look=L2M); l.pose(38, 'grin', (-62, 3, 6), look=L2M, jaw=0.3, grin=0.35); l.pose(60, 'soft', (-64, 1, 5), look=L2M, smile_L=0.55, smile_R=0.5)
+        crowd(); still = 44; pair(44, 0.8, 32, 0.08)
+    elif name == 's7':      # what Jake sees: the two of them, only looking at each other
+        m = act('mia'); m.pose(1, 'shy', (66, 1, -5), look=M2L, smile_L=0.58, smile_R=0.52); m.pose(20, 'shy', (62, -5, -6), look=(M2L - 8, -14), lids=(0.25, 0.12)); m.pose(38, 'shy', (68, 1, -7), look=M2L, smile_L=0.62, smile_R=0.56); m.pose(52, 'shy', (69, 1, -7), look=M2L, smile_L=0.62, smile_R=0.56); m.blinks(17)
+        l = act('leo'); l.pose(1, 'soft', (-62, 1, 4), look=L2M, smile_L=0.5, smile_R=0.46); l.pose(26, 'grin', (-66, 4, 7), look=L2M, jaw=0.35, grin=0.4); l.pose(52, 'soft', (-68, 1, 5), look=L2M, smile_L=0.55, smile_R=0.5)
+        j = act('jake'); j.pose(1, 'soft', (J2M + 14, 0, 0), look=J2M, smile_L=0.1, smile_R=0.1, brow_sad=0.4); j.pose(52, 'hurt', (J2M + 14, -3, 2), look=J2M)
+        crowd(); still = 34; behind(34, 'both', 0.06, 76, 0.10)
     elif name == 's8':      # the smile dies; down at the desk; one last look up; gives up
         j = act('jake'); j.pose(1, 'hope', (-24, 2, -4), look=J2M); j.pose(16, 'soft', (-22, 1, -3), look=J2M, smile_L=0.2, smile_R=0.2, brow_sad=0.3); j.pose(34, 'hurt', (-20, -2, -2), look=J2M)
         j.pose(52, 'sad', (-2, -16, 3), look=(0, -22)); j.pose(66, 'sad', (0, -17, 4), look=(0, -22)); j.pose(76, 'hurt', (-16, -8, 0), look=(J2M, 4), brow_sad=1.0); j.pose(84, 'hurt', (-16, -8, 0), look=(J2M, 4), brow_sad=1.1); j.pose(96, 'sad', (6, -15, 5), look=(10, -18)); j.blinks(44, 71)

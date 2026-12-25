@@ -1,9 +1,9 @@
 """Edit list for the crush Short v5: shot order + lengths, voice lines placed on the timeline, sound, captions.  python edit.py [voice name] -> build/mix.wav, build/captions.ass, build/edl.json
-Sound: class laugh (4 real-sounding recorded laughs layered into a crowd) -> muffled when he sees her; code-made heartbeat (loud, audible on phones); one thud; heart stops; room returns. No music."""
+Sound: recorded class laughter at natural pitch, a soft recorded heartbeat only while he looks at her, quiet room. No music, no synthetic tones (they beep on phones)."""
 import os, sys, json, subprocess, wave, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); os.makedirs('build', exist_ok=True)
 V = sys.argv[1] if len(sys.argv) > 1 else 'liam_soft'; SR = 48000; FPS = 24
-SHOTS = [('s1', 36), ('s2', 48), ('s3', 36), ('s4a', 24), ('s4b', 24), ('s4c', 30), ('s5', 48), ('s6', 60), ('s7a', 28), ('s7b', 24), ('s8', 96), ('s9', 30), ('s10', 24)]
+SHOTS = [('s1', 36), ('s2', 48), ('s3', 36), ('s4a', 42), ('s4b', 36), ('s5', 48), ('s6', 60), ('s7', 52), ('s8', 96), ('s9', 30), ('s10', 24)]
 T = {}; t = 0
 for k, n in SHOTS: T[k] = t / FPS; t += n
 END = t / FPS
@@ -20,36 +20,38 @@ for l in L:
     if m < len(seg): print('WARNING voice runs past the end', l)
 for x, y in zip(words, words[1:]):
     if y['s'] < x['e'] - 0.06: print('WARNING overlapping words', x, y)
-# class laugh: each recording several times, other pitch/speed/offset
-rng = np.random.default_rng(5); room = np.zeros(N + SR * 10)
-for p in ('m1', 'm2', 'f1', 'f2'):
-    a = load(f'voice/laughs/{p}.mp3'); a /= np.abs(a).max()
-    for r in rng.uniform(0.90, 1.14, 4):
-        c = np.interp(np.arange(0, len(a) - 1, r), np.arange(len(a)), a); g = rng.uniform(0.25, 0.6); i0 = int(rng.uniform(0, 2.5) * SR); s = 0
-        c = np.roll(c, -i0)          # already mid-laugh at frame 0
-        while s < N: m = min(len(c), len(room) - s); room[s:s + m] += c[:m] * g; s += len(c) - int(0.4 * SR)
-for d, g in ((0.031, .35), (0.047, .28), (0.071, .2), (0.103, .12)): i = int(d * SR); room[i:] += room[:-i] * g          # classroom echo
-room = room[:N] / np.abs(room[:N]).max(); dull = lp(room, 420); dull /= np.abs(dull).max()
+# class laugh: real crowd laughter + the four single laughs at natural pitch (owner 2026-12-25: slowed / muffled laughs sounded demonic, so never pitch down)
+rng = np.random.default_rng(5); room = np.zeros(N + SR * 12)
+def lay(a, at, g):
+    i = int(at * SR); room[i:i + len(a)] += a[:len(room) - i] * g
+def norm(a): return a / np.abs(a).max()
+def natural(p): return norm(load(p))
+c1, c3 = natural('voice/sfx/crowd1.wav')[int(0.9 * SR):], natural('voice/sfx/crowd3.wav')[int(0.3 * SR):]
+for at in (0.0, T['s4a'] - 0.2, T['s4b'] - 0.15): lay(c3, at, 0.9); lay(c1, at, 0.55)
+for p, off in (('m1', .35), ('m2', .4), ('f1', .35), ('f2', .4)):
+    a = natural(f'voice/laughs/{p}.mp3')[int(off * SR):]
+    for at in (0.0, T['s4a']): lay(a, at + rng.uniform(0, .25), rng.uniform(.18, .3))
+for d, g in ((0.031, .22), (0.047, .16)): i = int(d * SR); room[i:] += room[:-i] * g
+room = norm(room[:N])
+hum = norm(lp(load('voice/sfx/murmur.wav')[:int(8.4 * SR)], 3000)); hum = np.tile(hum, 4)[:N]          # quiet empty-room air
 tt = np.arange(N) / SR
 def env(pts): return np.interp(tt, [p[0] for p in pts], [p[1] for p in pts])
-snap = T['s1'] + 0.60; drop = T['s6'] + 0.04; back = T['s8'] + 1.6
-clear = env([(0, .62), (snap - .05, .62), (snap + .35, 0), (back, 0), (back + 2.6, .20), (END, .24)])
-muf = env([(0, 0), (snap, 0), (snap + .35, .34), (T['s5'], .30), (T['s6'], .20), (drop, .16), (back, .10), (back + 2, 0), (END, 0)])
-# heartbeat: starts when he sees her, gets faster, stops at the thud
-def thump(f0, dur=0.22):
-    x = np.arange(int(SR * dur)) / SR; ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.8 * np.exp(-x * 25))) / SR; e = (1 - np.exp(-x * 500)) * np.exp(-x * 16)
-    return np.tanh(2.2 * (np.sin(ph) + .8 * np.sin(2 * ph) + .6 * np.sin(3 * ph) + .35 * np.sin(4 * ph)) * e)
-heart = np.zeros(N + SR); s = snap + 0.25
-while s < drop - 0.45:
-    k = (s - snap) / (drop - snap); g = 0.55 + 0.35 * k
-    for dt, f, a in ((0, 95, 1.0), (0.22, 80, .75)): h = thump(f) * a * g; i = int((s + dt) * SR); heart[i:i + len(h)] += h
-    s += 60 / (68 + 44 * k)
-x = np.arange(int(0.9 * SR)) / SR; th = np.tanh(2.5 * np.sin(2 * np.pi * np.cumsum(46 + 90 * np.exp(-x / .04)) / SR) * np.exp(-x / .20)) + 0.5 * np.sin(2 * np.pi * 150 * x) * np.exp(-x / .06)
-i = int(drop * SR); heart[i:i + len(th)] += th * 0.95; heart = heart[:N]
+look = T['s6'] + 28 / FPS          # the moment she turns to Leo
+clear = env([(0, .55), (T['s2'], .50), (T['s3'], .22), (T['s3'] + .8, .10), (T['s4a'], .30), (T['s4b'], .45), (T['s5'] + .2, .28), (T['s5'] + .9, 0), (END, 0)])
+# heartbeat: one recorded thump used as lub-dub, soft, only while he looks at her; stops when she turns to Leo
+hb = load('voice/sfx/heart1.wav'); k0 = int(.44 * SR); k0 += int(np.argmax(np.abs(hb[k0:k0 + int(.35 * SR)]))) - int(.012 * SR); th = hb[k0:k0 + int(.26 * SR)].copy(); n0 = int(.004 * SR); th[:n0] *= np.linspace(0, 1, n0); th *= np.exp(-np.maximum(0, np.arange(len(th)) / SR - .12) * 22); th = norm(th)
+heart = np.zeros(N + SR)
+def beat(at, g):
+    for dt, a in ((0, 1.0), (.27, .55)): i = int((at + dt) * SR); heart[i:i + len(th)] += th * a * g
+t = T['s2'] + 0.1
+while t < T['s4a'] - .3: beat(t, .75); t += .86
+t = T['s5'] + 0.35
+while t < look - .45: beat(t, .85); t += .74
+heart = heart[:N]; drop = look
 voice = voice / np.abs(voice).max(); duck = np.interp(tt, np.concatenate([[w['s'] - .12, w['s'], w['e'], w['e'] + .12] for w in words]) if 0 else [0, 1], [1, 1])
 speaking = np.zeros(N)
 for w in words: speaking[int(max(0, w['s'] - .1) * SR):int((w['e'] + .15) * SR)] = 1
-speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.78 * speaking) + dull * muf * (1 - 0.45 * speaking) + heart * 0.62 * (1 - 0.30 * speaking)
+speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.62 * speaking) + hum * 0.008 + heart * 0.42 * (1 - 0.35 * speaking)
 np.clip(mix / max(1, np.abs(mix).max()) * 0.95, -1, 1).astype(np.float32).tofile('build/mix.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'build/mix.f32', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', 'build/mix.wav'], check=True); os.remove('build/mix.f32')
 # captions: small, readable, 1-4 words, low on the screen but above YouTube's buttons
