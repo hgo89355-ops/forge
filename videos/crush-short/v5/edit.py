@@ -3,7 +3,7 @@ Sound: recorded class laughter at natural pitch, a soft recorded heartbeat only 
 import os, sys, json, subprocess, wave, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); os.makedirs('build', exist_ok=True)
 V = sys.argv[1] if len(sys.argv) > 1 else 'liam_soft'; SR = 48000; FPS = 24
-SHOTS = [('s1', 48), ('s2', 40), ('s3', 36), ('s4', 82), ('s5', 44), ('s6', 56), ('s7', 30), ('s8', 58), ('s9', 42)]
+SHOTS = [('s1', 48), ('s2', 40), ('s3', 36), ('s4', 82), ('s5', 44), ('s6', 56), ('s7', 30), ('s8', 58), ('s9', 48)]
 T = {}; t = 0
 for k, n in SHOTS: T[k] = t / FPS; t += n
 END = t / FPS
@@ -37,6 +37,9 @@ look = T['s6'] + 33 / FPS          # the moment she turns to Leo
 clear = env([(0, .62), (T['s2'] - .1, .50), (T['s2'] + .3, .26), (T['s3'] + .8, .10), (T['s4'], .28), (T['s4'] + 2.2, .50), (T['s5'] + .2, .28), (T['s5'] + .9, 0), (END, 0)])
 # heartbeat: one recorded thump used as lub-dub, soft, only while he looks at her; stops when she turns to Leo
 hb = load('voice/sfx/heart1.wav'); k0 = int(.44 * SR); k0 += int(np.argmax(np.abs(hb[k0:k0 + int(.35 * SR)]))) - int(.012 * SR); th = hb[k0:k0 + int(.26 * SR)].copy(); n0 = int(.004 * SR); th[:n0] *= np.linspace(0, 1, n0); th *= np.exp(-np.maximum(0, np.arange(len(th)) / SR - .12) * 22); th = norm(th)
+# owner 2026-12-26 "where did the heartbeat go": heart1 is 99% below 150 Hz, which phones cannot play. The body of the beat is now heart5 (recorded, 15% above 180 Hz, no single tone); heart1 only adds the deep part
+h5 = load('voice/sfx/heart5.wav'); k5 = int(1.18 * SR); k5 += int(np.argmax(np.abs(h5[k5:]))) - int(.010 * SR); b5 = h5[k5:k5 + int(.24 * SR)].copy(); b5[:n0] *= np.linspace(0, 1, n0); m5 = int(.05 * SR); b5[-m5:] *= np.linspace(1, 0, m5)
+b5 = norm(b5); hi5 = b5 - lp(b5, 170); b5 = norm(b5 + 1.6 * hi5); L5 = max(len(b5), len(th)); th = norm(np.pad(b5, (0, L5 - len(b5))) + .45 * np.pad(th, (0, L5 - len(th))))
 heart = np.zeros(N + SR)
 def beat(at, g):
     for dt, a in ((0, 1.0), (.27, .55)): i = int((at + dt) * SR); heart[i:i + len(th)] += th * a * g
@@ -44,7 +47,7 @@ t = T['s2'] + 0.1
 while t < T['s4'] - .3: beat(t, .75); t += .86
 t = T['s5'] + 0.35
 while t < look - .45: beat(t, .85); t += .74
-beat(T['s9'] + 19 / FPS, .9)          # one beat when she looks at him
+for f_, g_ in ((3, .6), (19, .85), (32, .9), (43, .9)): beat(T['s9'] + f_ / FPS, g_)      # his heart at the end: quiet, then loud and quicker once she looks at him
 heart = heart[:N]; drop = look
 # real air whooshes under the two camera whips
 air = np.zeros(N + SR * 2); sw = norm(load('voice/sfx/swish.wav')); lowair = norm(load('voice/sfx/lowair.wav'))
@@ -54,7 +57,7 @@ air = air[:N]
 voice = voice / np.abs(voice).max(); duck = np.interp(tt, np.concatenate([[w['s'] - .12, w['s'], w['e'], w['e'] + .12] for w in words]) if 0 else [0, 1], [1, 1])
 speaking = np.zeros(N)
 for w in words: speaking[int(max(0, w['s'] - .1) * SR):int((w['e'] + .15) * SR)] = 1
-speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.62 * speaking) + hum * 0.016 + heart * 0.42 * (1 - 0.35 * speaking) + air * 0.20
+speaking = lp(speaking, 6, 1); mix = voice * 0.92 + room * clear * (1 - 0.62 * speaking) + hum * 0.016 + heart * 0.80 * (1 - 0.25 * speaking) + air * 0.20
 np.clip(mix / max(1, np.abs(mix).max()) * 0.95, -1, 1).astype(np.float32).tofile('build/mix.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'build/mix.f32', '-af', 'acompressor=threshold=-22dB:ratio=3:attack=8:release=160:makeup=4,alimiter=limit=0.84:level=false,loudnorm=I=-11.5:TP=-1.2:LRA=4', '-ar', '48000', 'build/mix.wav'], check=True); os.remove('build/mix.f32')
 # captions: small, readable, 1-4 words, low on the screen but above YouTube's buttons
@@ -75,3 +78,6 @@ for i, c in enumerate(fixed):
     e = min(c[-1]['e'] + 0.45, fixed[i + 1][0]['s'] if i + 1 < len(fixed) else END); out.append(f"Dialogue: 0,{ts(c[0]['s'])},{ts(e)},Cap,,0,0,0,,{{\\fad(60,0)}}{' '.join(w['t'] for w in c)}\n")
 open('build/captions.ass', 'w').write(''.join(out)); json.dump(dict(shots=SHOTS, start=T, end=END, fps=FPS, thud=drop), open('build/edl.json', 'w'))
 print('length', round(END, 2), 's; thud at', round(drop, 2)); [print(f"{c[0]['s']:.2f}", ' '.join(w['t'] for w in c)) for c in fixed]
+
+def band(x, a, b): X = lp(x, 6000) - lp(x, 180, 4); return 10 * np.log10(np.mean(X[int(a * SR):int(b * SR)] ** 2) + 1e-12)
+for nm, a, b in (('s2-s3', T['s2'], T['s4'] - .3), ('s5-s6', T['s5'] + .35, look - .45), ('s9', T['s9'], END)): print(nm, 'what a phone can play (dB): heart %.1f voice %.1f laughs %.1f air %.1f' % tuple(band(x, a, b) for x in (heart * .80 * (1 - .25 * speaking), voice * .92, room * clear * (1 - .62 * speaking), air * .2)))

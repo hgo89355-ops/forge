@@ -164,10 +164,16 @@ class Actor:
         def wob(*hz): return sum(np.sin(2 * math.pi * h * t + rg.uniform(0, 6.28)) / (1 + i) for i, h in enumerate(hz))
         ha, lean = np.zeros(len(F)), np.zeros(len(F)); off = rg.uniform(0, 0.5)
         for f0, f1, k in self.shake:
-            c = (t - f0 / FPS + (off if f0 < 2 else 0)) % 1.65; on = np.clip((F - f0) / 4, 0, 1) * np.clip((f1 - F) / 6, 0, 1) * k
-            burst = np.where(c < 1.15, np.clip(c / 0.08, 0, 1) * (1 - 0.55 * c / 1.15), 0); ha += on * burst * np.sin(2 * math.pi * 4.6 * c); lean += on * np.where(c >= 1.15, np.sin((c - 1.15) / 0.5 * math.pi) * 1.0, -0.55 * burst)
-        breath = wob(0.27); D = {'Spine02': (0.5 * breath + 1.5 * lean + 0.9 * ha, 0.7 * wob(0.21, 0.5), 0.6 * wob(0.17, 0.4)), 'Spine01': (0.5 * breath + 1.2 * lean + 0.9 * ha, 0.4 * wob(0.3), 0),
-             'neck': (0.4 * wob(0.31, 0.8), 0.5 * wob(0.23), 0.7 * wob(0.26, 0.7)), 'Head': (0.6 * wob(0.37, 0.9) + 1.6 * lean - 0.7 * ha, 0.8 * wob(0.29, 0.6), 0.9 * wob(0.33, 0.8)), 'LeftShoulder': (0, -0.7 * breath - 2.4 * ha, 0), 'RightShoulder': (0, 0.7 * breath + 2.4 * ha, 0)}
+            # owner 2026-12-26 "shakes aggressively and robotically": it was an even 4.6 Hz buzz. Now separate soft breaths: uneven gaps, each weaker than the last, then an inhale
+            on = np.clip((F - f0) / 5, 0, 1) * np.clip((f1 - F) / 8, 0, 1) * k; s = f0 / FPS - (off if f0 < 2 else 0); stop = min(f1 / FPS, F[-1] / FPS)
+            while s < stop:
+                m = int(rg.integers(3, 6)); g = 1.0
+                for _ in range(m):
+                    u = t - s; ha += on * g * rg.uniform(.75, 1.1) * np.where(u < 0, np.exp(-(u / .050) ** 2), np.exp(-(u / .105) ** 2)); s += rg.uniform(.21, .33); g *= .80
+                gap = rg.uniform(.45, .75); lean += on * np.exp(-((t - s - gap / 2) / (gap * .55)) ** 2); s += gap
+        hb = np.interp(t - 0.06, t, ha)      # the head follows the chest a moment later
+        breath = wob(0.27); D = {'Spine02': (0.5 * breath + 1.1 * lean - 0.45 * ha, 0.7 * wob(0.21, 0.5), 0.6 * wob(0.17, 0.4)), 'Spine01': (0.5 * breath + 0.8 * lean - 0.35 * ha, 0.4 * wob(0.3), 0),
+             'neck': (0.4 * wob(0.31, 0.8), 0.5 * wob(0.23), 0.7 * wob(0.26, 0.7)), 'Head': (0.6 * wob(0.37, 0.9) + 1.5 * lean - 0.55 * hb, 0.8 * wob(0.29, 0.6), 0.9 * wob(0.33, 0.8)), 'LeftShoulder': (0, -0.7 * breath - 1.0 * ha, 0), 'RightShoulder': (0, 0.7 * breath + 1.0 * ha, 0)}
         act = self.arm.animation_data.action; by = {}
         for b in SHOULDERS: self.arm.pose.bones[b].keyframe_insert('rotation_quaternion', frame=1)
         for c in fcurves(act):
@@ -400,7 +406,7 @@ J, M, L = seat(4, 2), seat(1, 4), seat(1, 2)
 J2M, M2J, M2L, L2M = heading(J, M), heading(M, J), heading(M, L), heading(L, M)
 
 
-SHOT_LEN = {'s1': 48, 's2': 40, 's3': 36, 's4': 82, 's5': 44, 's6': 56, 's7': 30, 's8': 58, 's9': 42}      # keep in step with edit.py
+SHOT_LEN = {'s1': 48, 's2': 40, 's3': 36, 's4': 82, 's5': 44, 's6': 56, 's7': 30, 's8': 58, 's9': 48}      # keep in step with edit.py
 def shot(name):
     """returns (frames, still frame); builds poses + camera"""
     n = SHOT_LEN.get(name, 48)
@@ -431,7 +437,7 @@ def shot(name):
     elif name == 's1':      # HOOK: we fly in on Jake laughing with everybody; his laugh catches, his eyes snap to one side and the camera whips after them
         A['ana2'].pos = Vector((1.10, 2.90, 0)); A['ana2'].yaw = -25; A['nina2'].pos = Vector((0.42, 3.15, 0)); A['nina2'].yaw = 25; [A[k].place() for k in ('ana2', 'nina2')]
         for k, h, sd, ar in (('ana2', -15, 3, 'mouth/belly'), ('nina2', 20, 8, 'belly/point')): chuckle(act(k), 1, 54, h, seed=sd, k=1.4, arms=ar, spine=5)
-        j = act('jake'); chuckle(j, 1, 24, -8, seed=4, k=1.3, pitch=6, jaw=0.42, grin=0.5); j.pose(30, 'grin', (0, 4, -3), look=J2M, lids=(0.0, 0.05), jaw=0.3, grin=0.3); j.pose(37, 'soft', (-22, 2, -4), look=J2M, lids=(0, 0)); j.pose(48, 'soft', (-30, 1, -4), look=J2M, lids=(0, 0))
+        j = act('jake'); chuckle(j, 1, 24, -8, seed=4, k=1.0, pitch=6, jaw=0.42, grin=0.5); j.pose(30, 'grin', (0, 4, -3), look=J2M, lids=(0.0, 0.05), jaw=0.3, grin=0.3); j.pose(37, 'soft', (-22, 2, -4), look=J2M, lids=(0, 0)); j.pose(48, 'soft', (-30, 1, -4), look=J2M, lids=(0, 0))
         crowd(); still = 6; hide('max2'); sc.frame_set(12); e = A['jake'].eye(); dn = Vector((0, 0, -0.10))
         camera(0, 0, 0, 4.5, n=n, whip=(0, 75), focus=e, keys=[(1, e + Vector((-0.62, -1.50, 0.26)), e + Vector((0.02, 0, -0.13)), 34), (18, e + Vector((-0.20, -1.05, 0.08)), e + dn, 36), (48, e + Vector((-0.10, -0.88, 0.05)), e + dn * 0.7, 38)])
         face_light(e, e + Vector((-0.2, -1, 0.1)), 1.0, 45); [light('AREA', A[k].eye() + Vector((0, -1.0, 0.8)), A[k].eye(), 14, 0.8, (1, 0.96, 0.9)) for k in ('ana2', 'nina2')]
@@ -448,12 +454,12 @@ def shot(name):
     elif name == 's4':      # one flight: the whole class (Mia left, Leo right, Jake far back) and in to Mia, who bursts out laughing at "make them laugh"; Jake behind her
         j = act('jake'); j.pose(1, 'soft', (J2M + 4, 1, -3), look=J2M); j.pose(40, 'hope', (J2M + 2, 2, -5), look=J2M); j.pose(82, 'hope', (J2M - 2, 4, -8), look=J2M, smile_L=0.55, smile_R=0.5); j.blinks(20, 62)
         m = act('mia'); ar = os.environ.get('MIAARMS', 'fold'); m.pose(1, 'soft', (30, 0, -3), look=30, arms=ar); m.pose(24, 'soft', (12, 1, -5), look=4, arms=ar); m.pose(40, 'grin', (-4, 0, -4), look=-8, jaw=0.25, grin=0.25, arms=ar)
-        chuckle(m, 53, 90, -14, seed=9, k=1.4, spine=3, pitch=6, arms=ar); chuckle(act('leo'), 1, 90, -12, seed=6)
+        chuckle(m, 53, 90, -14, seed=9, k=1.0, spine=3, pitch=6, arms=ar); chuckle(act('leo'), 1, 90, -12, seed=6)
         crowd(); still = 64; open_front(); sc.frame_set(64); je, me = A['jake'].eye(), A['mia'].eye(); d = me - je; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); end = me + d * 1.30 + q * 0.30 + Vector((0, 0, 0.09)); to = me + q * 0.10 + Vector((0, 0, -0.08))
         camera(0, 0, 0, 7.0, n=n, focus=[(1, (-0.6, -1.5, 1)), (38, me)], keys=[(1, (-0.55, -6.3, 1.95), (-0.62, -0.6, 0.98), 27), (9, (-0.72, -5.95, 1.80), (-0.70, -0.6, 1.0), 28), (45, end + d * 0.12, to, 42), (82, end - d * 0.12, to, 46)])
         heroes_lit(); face_light(me, end, 0.7, 25)
     elif name == 's5':      # "then watch their eyes": the laugh runs out, her eyes open and slide away; the camera closes in on them
-        m = act('mia'); chuckle(m, 1, 10, 20, seed=8, k=1.2, pitch=4); m.pose(16, 'grin', (21, 1, -3), look=20, jaw=0.3, grin=0.3, lids=(0.05, 0.15))
+        m = act('mia'); chuckle(m, 1, 10, 20, seed=8, k=0.9, pitch=4); m.pose(16, 'grin', (21, 1, -3), look=20, jaw=0.3, grin=0.3, lids=(0.05, 0.15))
         m.pose(23, 'soft', (22, 0, -2), look=20); m.pose(28, 'soft', (24, 0, -2), look=M2L - 26); m.pose(44, 'shy', (36, 0, -5), look=M2L - 10, smile_L=0.46, smile_R=0.42); m.blinks(19)
         crowd(); still = 34; sc.frame_set(26); e = A['mia'].eye(); az = math.radians(28); o = Vector((math.sin(az), -math.cos(az), 0))
         camera(0, 0, 0, 3.2, n=n, focus=e, keys=[(1, e + o * 0.92 + Vector((0, 0, 0.05)), e + Vector((0, 0, -0.05)), 52), (18, e + o * 0.78 + Vector((0, 0, 0.04)), e + Vector((0, 0, -0.03)), 68), (44, e + o * 0.66 + Vector((0, 0, 0.02)), e + Vector((0, 0, -0.012)), 80)]); face_light(e, e + o, 0.78, 18)
@@ -474,11 +480,13 @@ def shot(name):
         j = act('jake'); j.pose(1, 'hope', (-24, 2, -4), look=J2M); j.pose(9, 'soft', (-22, 1, -3), look=J2M, smile_L=0.2, smile_R=0.2, brow_sad=0.3); j.pose(20, 'hurt', (-20, -2, -2), look=J2M); j.pose(34, 'sad', (-2, -16, 3), look=(0, -22), spine=5); j.pose(58, 'sad', (2, -18, 5), look=(0, -22), spine=8); j.blinks(26)
         crowd(); still = 40; close('jake', 34, 8, 0.98, 56, push=0.24, drop=0.06)
     elif name == 's9':      # TWIST, in one picture: he has turned away, sad, close to us; far behind him she turns round and looks straight at him
-        j = act('jake'); j.pose(1, 'sad', (118, -15, 4), look=(112, -20), spine=6, twist=24); j.pose(42, 'sad', (120, -18, 6), look=(112, -22), spine=8, twist=24); j.blinks(12)
-        m = act('mia'); m.pose(1, 'soft', (M2L + 6, 0, -3), look=M2L); m.pose(8, 'soft', (M2L + 14, 0, -3), look=M2L + 20); m.pose(19, 'shy', (M2J - 14, 0, -5), look=M2J, twist=40, smile_L=0.4, smile_R=0.36); m.pose(42, 'shy', (M2J - 10, 1, -8), look=M2J, twist=42, smile_L=0.62, smile_R=0.56)
+        j = act('jake'); j.pose(1, 'sad', (118, -15, 4), look=(112, -20), spine=6, twist=24); j.pose(48, 'sad', (120, -18, 6), look=(112, -22), spine=8, twist=24); j.blinks(12)
+        m = act('mia'); m.pose(1, 'soft', (M2L + 6, 0, -3), look=M2L); m.pose(8, 'soft', (M2L + 14, 0, -3), look=M2L + 20); m.pose(18, 'soft', (M2J - 16, 0, -2), look=M2J, twist=40, smile_L=0.10, smile_R=0.10, brow_up_L=0.55, brow_up_R=0.55, lids=(0.0, 0.0)); m.pose(26, 'soft', (M2J - 13, -1, -4), look=M2J, twist=41, smile_L=0.14, smile_R=0.14, brow_up_L=0.5, brow_up_R=0.5, lids=(0.0, 0.05))
+        e_ = dict(b=dict(smile_L=.42, smile_R=.42, jaw=.2, grin=.30, brow_sad=.35, brow_up_L=.35, brow_up_R=.35), c=dict(smile_L=.50, smile_R=.50, jaw=.3, grin=.40, brow_sad=.2, brow_up_L=.5, brow_up_R=.5))[os.environ.get('MIAEND', 'c')]
+        m.pose(38, 'soft', (M2J - 9, 2, -8), look=M2J, twist=42, lids=(0.10, 0.22), **e_); m.pose(48, 'soft', (M2J - 8, 2, -10), look=M2J, twist=42, lids=(0.12, 0.25), **e_)
         crowd(); hide('ana2', 'nina2', 'sam', 'omar2', 'max2'); still = 30; sc.frame_set(24); me, je = A['mia'].eye(), A['jake'].eye(); d = je - me; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); loc = je + d * 1.75 + Vector((0, 0, 0.16)); up = Vector((0, 0, -0.10))
         mix = lambda k, w: loc + ((je - loc).normalized() * (1 - k) + (me - loc).normalized() * k + q * w).normalized() * 4
-        camera(0, 0, 0, 3.0, n=n, focus=[(1, je), (9, je), (19, me)], keys=[(1, loc - q * 0.10, mix(0.2, 0) + up, 62), (12, loc - q * 0.16, mix(0.5, 0) + up, 72), (42, loc - q * 0.24, mix(0.85, 0) + up, 118)])
+        camera(0, 0, 0, 3.0, n=n, focus=[(1, je), (9, je), (19, me)], keys=[(1, loc - q * 0.10, mix(0.2, 0) + up, 62), (12, loc - q * 0.16, mix(0.5, 0) + up, 72), (24, loc - q * 0.24, me + Vector((0, 0, -0.14)), 120), (48, loc - q * 0.30, me + Vector((0, 0, -0.17)), 215)])
         face_light(je, loc, 0.8, 30); face_light(me, je, 1.0, 25)
     return n, still, A
 

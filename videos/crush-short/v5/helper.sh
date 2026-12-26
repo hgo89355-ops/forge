@@ -3,7 +3,7 @@
 # usage: helper.sh <work dir> s4 [s6 ...]      (safe to run again: carries on from the first missing picture)
 # SETUP_ONLY=1 stops after the set-up.
 set -o pipefail; W=$1; shift; HERE=$(cd "$(dirname "$0")" && pwd); R=$(cd "$HERE/../../.." && pwd); CLIPS=videos/crush-short/refs/3d/crush_v5/full
-export KAGGLE_USERNAME=hgo123456 ANIM_SET=720x1280x16; declare -A N=([s1]=48 [s2]=40 [s3]=36 [s4]=82 [s5]=44 [s6]=56 [s7]=30 [s8]=58 [s9]=42)
+export KAGGLE_USERNAME=hgo123456 ANIM_SET=720x1280x16; declare -A N=([s1]=48 [s2]=40 [s3]=36 [s4]=82 [s5]=44 [s6]=56 [s7]=30 [s8]=58 [s9]=48)
 mkdir -p "$W/cast"; PY=$W/venv/bin/python
 command -v ffmpeg >/dev/null || { apt-get update -qq; apt-get install -y -qq ffmpeg; } || { echo "SETUP FAILED ffmpeg"; exit 1; }
 [ -x "$PY" ] || uv venv -q -p 3.11 "$W/venv" || { echo "SETUP FAILED venv"; exit 1; }

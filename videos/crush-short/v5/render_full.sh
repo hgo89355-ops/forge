@@ -2,7 +2,7 @@
 # Full-quality render on this computer, one shot after another. Safe to run again: it carries on from the first missing frame.
 # usage: render_full.sh <blends dir> <out dir> [WxHxSAMPLES]
 B=$1; O=$2; export ANIM_SET=${3:-720x1280x16}; cd "$(dirname "$0")"; CLIPS=../refs/3d/crush_v5/full; mkdir -p $CLIPS
-for x in ${SHOTS:-s1:48 s8:58 s5:44 s9:42 s2:40 s4:82 s6:56 s3:36 s7:30}; do
+for x in ${SHOTS:-s1:48 s8:58 s5:44 s9:48 s2:40 s4:82 s6:56 s3:36 s7:30}; do
   s=${x%:*}; n=${x#*:}; [ -s $CLIPS/$s.mp4 ] && continue   # already finished here or by a helper
   mkdir -p $O/$s; f=1; while [ -s $O/$s/f_$(printf %04d $f).jpg ]; do f=$((f+1)); done
   [ $f -gt $n ] && continue
