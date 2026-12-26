@@ -447,8 +447,8 @@ def shot(name):
         camera(0, 0, 0, 5.0, n=n, focus=je, keys=[(1, loc, je + q * 0.12 + Vector((0, 0, -0.14)), 88), (36, loc - d * 0.35, je + q * 0.05 + Vector((0, 0, -0.08)), 150)]); face_light(je, me, 1.0, 30)
     elif name == 's4':      # one flight: the whole class (Mia left, Leo right, Jake far back) and in to Mia, who bursts out laughing at "make them laugh"; Jake behind her
         j = act('jake'); j.pose(1, 'soft', (J2M + 4, 1, -3), look=J2M); j.pose(40, 'hope', (J2M + 2, 2, -5), look=J2M); j.pose(82, 'hope', (J2M - 2, 4, -8), look=J2M, smile_L=0.55, smile_R=0.5); j.blinks(20, 62)
-        m = act('mia'); m.pose(1, 'soft', (30, 0, -3), look=30); m.pose(24, 'soft', (12, 1, -5), look=4); m.pose(40, 'grin', (-4, 0, -4), look=-8, jaw=0.25, grin=0.25)
-        chuckle(m, 53, 90, -14, seed=9, k=1.4, spine=3, pitch=6); chuckle(act('leo'), 1, 90, -12, seed=6)
+        m = act('mia'); ar = os.environ.get('MIAARMS', 'fold'); m.pose(1, 'soft', (30, 0, -3), look=30, arms=ar); m.pose(24, 'soft', (12, 1, -5), look=4, arms=ar); m.pose(40, 'grin', (-4, 0, -4), look=-8, jaw=0.25, grin=0.25, arms=ar)
+        chuckle(m, 53, 90, -14, seed=9, k=1.4, spine=3, pitch=6, arms=ar); chuckle(act('leo'), 1, 90, -12, seed=6)
         crowd(); still = 64; open_front(); sc.frame_set(64); je, me = A['jake'].eye(), A['mia'].eye(); d = me - je; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); end = me + d * 1.30 + q * 0.30 + Vector((0, 0, 0.09)); to = me + q * 0.10 + Vector((0, 0, -0.08))
         camera(0, 0, 0, 7.0, n=n, focus=[(1, (-0.6, -1.5, 1)), (38, me)], keys=[(1, (-0.55, -6.3, 1.95), (-0.62, -0.6, 0.98), 27), (9, (-0.72, -5.95, 1.80), (-0.70, -0.6, 1.0), 28), (45, end + d * 0.12, to, 42), (82, end - d * 0.12, to, 46)])
         heroes_lit(); face_light(me, end, 0.7, 25)
