@@ -460,7 +460,7 @@ def shot(name):
     elif name == 's6':      # "great..." she glows; "until..." the camera whips along her look, past Jake at the back, to Leo grinning at her
         j = act('jake'); j.pose(1, 'hope', (J2M + 6, 2, -4), look=J2M); j.pose(56, 'soft', (J2M + 8, 0, -1), look=J2M)
         m = act('mia'); m.pose(1, 'soft', (20, 0, -2), look=36); m.pose(10, 'shy', (30, -3, -6), look=(40, -8), smile_L=0.5, smile_R=0.45); m.pose(26, 'shy', (60, 2, -8), look=M2L, smile_L=0.6, smile_R=0.55, spine=4); m.pose(56, 'shy', (66, 2, -8), look=M2L, smile_L=0.6, smile_R=0.55); m.blinks(12)
-        l = act('leo'); l.pose(1, 'soft', (-30, 0, 2), look=-40); l.pose(32, 'soft', (-40, -1, 2), look=L2M); l.pose(41, 'grin', (-62, 5, 8), look=L2M, jaw=0.35, grin=0.4, spine=4); l.pose(56, 'soft', (-64, 1, 6), look=L2M, smile_L=0.6, smile_R=0.55, spine=2)
+        l = act('leo'); ar = os.environ.get('LEOARMS', 'desk'); l.pose(1, 'soft', (-30, 0, 2), look=-40, arms=ar); l.pose(32, 'soft', (-40, -1, 2), look=L2M, arms=ar); l.pose(41, 'grin', (-62, 5, 8), look=L2M, jaw=0.35, grin=0.4, spine=4, arms=ar); l.pose(56, 'soft', (-64, 1, 6), look=L2M, smile_L=0.6, smile_R=0.55, spine=2, arms=ar)
         crowd(); still = 24; hide('max2'); sc.frame_set(16); me = A['mia'].eye(); sc.frame_set(46); le = A['leo'].eye(); c0 = Vector((-0.70, -4.05, me.z + 0.06)); dn = Vector((0, 0, -0.06))
         camera(0, 0, 0, 3.2, n=n, focus=[(1, me), (31, me), (39, le)], keys=[(1, c0, me + dn, 52), (30, c0 + (me - c0) * 0.16, me + dn, 60), (39, c0 + (le - c0) * 0.16, le + dn, 58), (56, c0 + (le - c0) * 0.30, le + dn, 62)])
         face_light(me, c0, 0.9, 30); face_light(le, c0, 0.9, 30)
