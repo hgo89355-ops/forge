@@ -1,5 +1,7 @@
 # Progress
 
+- 2026-12-26 CRUSH_FULL_V2.mp4 made and sent (refs/3d/crush_v5): 18.4 s, soft uneven laugh, Mia notices Jake then smiles at the end, heartbeat a phone can play (4 beats in the last shot). s1-s5 and s9 re-rendered, s6-s8 kept from V1 (their blurred classmates still have the old laugh movement). Waiting for the owner's notes and OK to publish. NOT published.
+
 - 2026-12-25 (8) Owner: take off "SHE JUST DID", then full quality. Done: end text gone, hook title on one line (faces clear), sound evened out (-16.1 -> -13.9 LUFS), Mia's slit-like pupil reflections and flat lip colour fixed (`polish` in scene.py). FULL QUALITY RUNNING HERE: `videos/crush-short/v5/render_full.sh <blends> <out>` (720x1280x16, ~6 h, safe to re-run, finished shots land in refs/3d/crush_v5/full/). Same shots also queued on Kaggle at 1080x1920x48. Then: `assemble.py <out dir> <mp4>` and send. Not published without the owner's OK.
 
 - 2026-12-25 (7) ROUGH_MOTION_4.mp4 made and sent (refs/3d/crush_v5): 18.2 s, every frame, 0% still time (ROUGH_3 was 59%, half of that from doubled frames). Waiting for the owner's notes; then full quality (Kaggle run is still queued and holds OLD shots: re-push first). Owner installed a Blender connector on their computer; it is not reachable from this cloud session.
