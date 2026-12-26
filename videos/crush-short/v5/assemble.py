@@ -7,6 +7,9 @@ for i, (k, n) in enumerate(E['shots']):
     if ST:
         p = f'{D}/{k}.jpg'; inp += ['-loop', '1', '-framerate', str(F), '-t', f'{n / F:.4f}', '-i', p]
         fl.append(f"[{i}:v]scale=2160:3840,zoompan=z='1+0.05*on/{n}':x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':d=1:s=1080x1920:fps={F},setsar=1,trim=end_frame={n},setpts=PTS-STARTPTS[v{i}]")
+    elif os.path.exists(f'{D}/{k}.mp4'):       # finished clips, one per shot (render_full.sh / helper.sh)
+        have = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f'{D}/{k}.mp4'], capture_output=True, text=True).stdout.strip(' ,\n')); assert have == n, f'{k}: {have} frames, needs {n}'
+        inp += ['-i', f'{D}/{k}.mp4']; fl.append(f'[{i}:v]scale=1080:1920:flags=lanczos,setsar=1,trim=end_frame={n},setpts=PTS-STARTPTS[v{i}]')
     elif R2:
         inp += ['-framerate', str(F / 2), '-pattern_type', 'glob', '-i', f'{D}/{k}/f_*.jpg']; fl.append(f'[{i}:v]scale=1080:1920:flags=lanczos,setsar=1,fps={F},trim=end_frame={n},setpts=PTS-STARTPTS[v{i}]')
     else:
