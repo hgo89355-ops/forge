@@ -406,7 +406,7 @@ J, M, L = seat(4, 2), seat(1, 4), seat(1, 2)
 J2M, M2J, M2L, L2M = heading(J, M), heading(M, J), heading(M, L), heading(L, M)
 
 
-SHOT_LEN = {'s1': 48, 's2': 40, 's3': 36, 's4': 82, 's5': 44, 's6': 56, 's7': 30, 's8': 58, 's9': 36}      # keep in step with edit.py
+SHOT_LEN = {'s1': 48, 's2': 40, 's3': 36, 's4': 82, 's5': 44, 's6': 56, 's7': 22, 's8': 44, 's9': 36}      # keep in step with edit.py
 def shot(name):
     """returns (frames, still frame); builds poses + camera"""
     n = SHOT_LEN.get(name, 48)

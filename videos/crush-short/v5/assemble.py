@@ -18,3 +18,5 @@ for i, (k, n) in enumerate(E['shots']):
 m = len(E['shots']); fl.append(''.join(f'[v{i}]' for i in range(m)) + f'concat=n={m}:v=1[c];[c]subtitles=build/captions.ass[o]')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *inp, '-i', 'build/mix.wav', '-filter_complex', ';'.join(fl), '-map', '[o]', '-map', f'{m}:a', '-t', f"{E['end']:.3f}", '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT], check=True)
 print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=width,height,nb_frames', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout)
+got = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', OUT], capture_output=True, text=True).stdout.strip(' ,\n')); need = sum(n for k, n in E['shots'])
+assert got == need, f'only {got} of {need} pictures arrived: pictures of one shot saved in different formats? (2026-12-27: posters were 4:4:4, the rest 4:2:0, and ffmpeg silently dropped half the video)'
