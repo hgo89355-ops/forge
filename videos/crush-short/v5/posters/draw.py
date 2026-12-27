@@ -18,11 +18,14 @@ class P:
     def save(s): s.im.resize((s.W // S, s.H // S), Image.LANCZOS).save(f'{H}/{s.name}.png')
 W_, Y_, RD, BL, GR, OR, PU, PK = (246, 243, 232), (247, 205, 70), (214, 62, 48), (76, 140, 190), (112, 170, 92), (238, 142, 58), (150, 110, 180), (238, 150, 165)
 
-p = P('b0', .6, .85, W_); p.text('WANTED', .5, .16, .8, RD); p.line([(.22, .27), (.78, .27), (.78, .62), (.22, .62)], close=True); p.text('?', .5, .445, .26, INK, maxh=.26); p.text('MY', .5, .70, .2); p.text('HOMEWORK', .5, .81, .82); p.save()
-p = P('b1', .5, .7, Y_); p.text('PI', .30, .19, .30, maxh=.2); p.text('=', .60, .19, .16); p.text('PIE', .5, .84, .62, RD, maxh=.17)      # a slice of pie
-p.d.polygon([(.16 * p.W, .40 * p.H), (.84 * p.W, .40 * p.H), (.5 * p.W, .72 * p.H)], fill=RD); p.line([(.16, .40), (.84, .40), (.5, .72)], .02, close=True); p.d.rounded_rectangle([.11 * p.W, .335 * p.H, .89 * p.W, .43 * p.H], .05 * p.W, fill=OR, outline=INK, width=int(.02 * p.W)); p.save()
+# Owner 2026-12-27: fewer joke posters (3 of 10: 1+1=3, 2+2=fish, the cat), the rest are ordinary school posters, and the board is full of real, correct math.
+p = P('b0', .6, .85, W_); p.text('TRIANGLES', .5, .13, .80, BL); p.d.polygon([(.24 * p.W, .62 * p.H), (.24 * p.W, .25 * p.H), (.78 * p.W, .62 * p.H)], fill=Y_); p.line([(.24, .62), (.24, .25), (.78, .62)], .018, close=True); p.line([(.24, .565), (.315, .565), (.315, .62)], .012)
+p.text('a', .17, .44, .05, INK, 'gochi'); p.text('b', .48, .665, .05, INK, 'gochi'); p.text('c', .57, .40, .05, INK, 'gochi'); p.text('a² + b² = c²', .5, .83, .74, RD, 'gochi'); p.save()
+p = P('b1', .5, .7, Y_); p.text('READ', .5, .19, .60, RD, maxh=.17)      # an open book
+p.d.polygon([(x * p.W, y * p.H) for x, y in ((.5, .46), (.14, .40), (.14, .76), (.5, .83), (.86, .76), (.86, .40))], fill=W_); p.line([(.5, .46), (.14, .40), (.14, .76), (.5, .83), (.86, .76), (.86, .40)], .018, close=True); p.line([(.5, .46), (.5, .83)], .018); [p.line([(.21, y), (.43, y + .035)], .010, BL) or p.line([(.79, y), (.57, y + .035)], .010, BL) for y in (.49, .56, .63, .70)]; p.save()
 p = P('b2', .62, .5, W_); p.text('MATH', .5, .21, .42, BL, maxh=.2); p.text('1+1=3', .5, .72, .80, RD, rot=2, maxh=.36); p.save()      # the sum sits low: the hook title covers the middle
-p = P('b3', .55, .8, GR); p.text('DAYS', .5, .14, .62, W_, maxh=.13); p.text('WITHOUT', .5, .275, .78, W_, maxh=.13); p.text('A NAP', .5, .41, .66, W_, maxh=.13); p.d.rectangle([.24 * p.W, .52 * p.H, .76 * p.W, .90 * p.H], fill=W_, outline=INK, width=int(.02 * p.W)); p.text('0', .5, .71, .30, RD, maxh=.29); p.save()
+p = P('b3', .55, .8, GR); p.text('WEATHER', .5, .14, .74, W_, maxh=.13)      # hangs behind his sad face: a rain cloud
+[p.ell(x, y, r, r, W_, 0) for x, y, r in ((.32, .47, .13), (.48, .40, .17), (.66, .45, .14), (.50, .49, .13))]; p.d.rounded_rectangle([.20 * p.W, .46 * p.H, .80 * p.W, .565 * p.H], .05 * p.W, fill=W_); [p.line([(x, .63 + d), (x - .035, .70 + d)], .022, (60, 110, 200)) for x, d in ((.30, 0), (.44, .06), (.58, 0), (.72, .06), (.36, .15), (.50, .19), (.64, .14))]; p.save()
 p = P('b4', .6, .6, BL); p.text('2+2=', .5, .27, .72, W_, maxh=.26)       # fish
 p.d.polygon([(.72 * p.W, .68 * p.H), (.90 * p.W, .54 * p.H), (.90 * p.W, .84 * p.H)], fill=OR); p.line([(.72, .68), (.90, .54), (.90, .84)], .018, close=True); p.ell(.46, .69, .31, .17, OR, .018); p.ell(.28, .65, .035, .035, W_, .012); p.ell(.275, .65, .012, .012, INK, 0); p.line([(.19, .75), (.26, .77)], .014); p.line([(.46, .62), (.52, .69), (.46, .76)], .014); p.save()
 p = P('b5', .5, .75, PK)      # cat
@@ -30,9 +33,33 @@ p.d.polygon([(.20 * p.W, .42 * p.H), (.22 * p.W, .12 * p.H), (.46 * p.W, .27 * p
 for x in (.36, .64): p.ell(x, .39, .085, .085, Y_, 0); p.ell(x, .39, .025, .07, INK, 0)
 p.d.polygon([(.46 * p.W, .475 * p.H), (.54 * p.W, .475 * p.H), (.5 * p.W, .505 * p.H)], fill=PK); [p.line([(.5 + a * .16, .50 + b), (.5 + a * .44, .48 + 2.4 * b)], .010, W_) for a in (-1, 1) for b in (-.012, .012)]
 p.text('NO.', .5, .80, .62, INK, maxh=.19); p.save()
-p = P('b6', .7, .55, PU); p.text('EARTH', .5, .19, .60, W_, maxh=.2); p.text('IS A DONUT', .5, .86, .80, W_, maxh=.16); p.ell(.5, .52, .17, .155, BL, .014); p.ell(.42, .47, .05, .035, GR, 0); p.ell(.60, .55, .045, .06, GR, 0); p.ell(.47, .65, .05, .025, GR, 0); p.ell(.5, .52, .055, .045, PU, .014); p.save()
-p = P('l0', .6, .8, OR); p.text('LUNCH', .5, .22, .80, W_, maxh=.2); p.text('IS A', .5, .47, .42, INK, maxh=.13); p.text('SUBJECT', .5, .72, .82, W_, maxh=.2); p.save()
-p = P('l1', .6, .8, W_); p.text('RULE #1', .5, .25, .78, RD, maxh=.18); p.text('NO', .5, .52, .42, maxh=.2); p.text('RULES', .5, .76, .76, maxh=.2); p.save()
-p = P('l2', .6, .8, Y_); p.text('9+10', .5, .32, .74, maxh=.26); p.text('=21', .5, .66, .66, RD, maxh=.28); p.save()
-p = P('wb', 3.3, 1.15, W_, 0); p.d.rectangle([0, 0, p.W, p.H], fill=(240, 243, 244)); bl, rd, gn = (30, 50, 140), (190, 40, 40), (30, 110, 50)
-p.text('1 + 1 = 3', .24, .30, .36, bl, maxh=.34); p.text('(trust me)', .24, .60, .19, bl, 'gochi', 2); p.text('HOMEWORK:', .70, .24, .34, rd, maxh=.18); p.text('NO', .70, .52, .15, rd, maxh=.26); p.text('7 x 8 = ???', .70, .83, .30, gn, maxh=.16); p.line([(.08, .80), (.13, .74), (.18, .83), (.23, .75), (.28, .83), (.33, .76), (.38, .80)], .004, gn); p.save()
+p = P('b6', .7, .55, (44, 52, 96)); p.text('THE PLANETS', .5, .19, .72, W_, maxh=.18); p.d.pieslice([-.16 * p.W, .36 * p.H, .14 * p.W, .36 * p.H + .30 * p.W], -90, 90, fill=Y_)
+for x, r, c in ((.20, .014, (180, 170, 160)), (.27, .022, OR), (.35, .024, BL), (.425, .018, RD), (.53, .058, (214, 170, 120)), (.68, .046, Y_), (.80, .032, (150, 210, 220)), (.89, .030, (80, 110, 210))): p.ell(x, .60, r, r, c, 0)
+p.ell(.68, .60, .075, .014, None, .007, W_); p.save()
+p = P('l0', .6, .8, OR); p.text('ATOMS', .5, .16, .66, W_, maxh=.14)      # atom
+o = Image.new('RGBA', (p.W, p.W), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.ellipse([.12 * p.W, .39 * p.W, .88 * p.W, .61 * p.W], outline=W_, width=int(.018 * p.W))
+for a in (0, 60, 120): r = o.rotate(a, resample=Image.BICUBIC); p.im.paste(r, (0, int(.58 * p.H - p.W / 2)), r)
+p.ell(.5, .58, .07, .07, INK, 0); [p.ell(x, y, .032, .032, INK, 0) for x, y in ((.86, .58), (.32, .355), (.32, .805))]; p.save()
+p = P('l1', .6, .8, W_); p.text('SCIENCE', .5, .24, .76, BL, maxh=.18); p.text('FAIR', .5, .46, .46, BL, maxh=.18); p.text('FRIDAY', .5, .75, .56, RD, maxh=.14); p.save()
+p = P('l2', .6, .8, Y_); p.text('PLANTS', .5, .16, .68, INK, maxh=.14); p.line([(.5, .84), (.49, .60), (.5, .42)], .026, (60, 120, 60)); [p.d.ellipse([(x - .15) * p.W, (y - .05) * p.H, (x + .15) * p.W, (y + .05) * p.H], fill=(80, 150, 80)) for x, y in ((.34, .62), (.66, .54))]; [p.ell(.5 + .10 * math.cos(a), .40 + .075 * math.sin(a), .06, .06, RD, 0) for a in [k * math.pi / 3 for k in range(6)]]; p.ell(.5, .40, .05, .05, W_, 0); p.line([(.2, .85), (.8, .85)], .03, (120, 80, 50)); p.save()
+
+# whiteboard 3.3 x 1.15 m. Everything on it is true.
+p = P('wb', 3.3, 1.15, W_, 0); p.d.rectangle([0, 0, p.W, p.H], fill=(240, 243, 244)); bl, rd, gn, bk = (30, 50, 140), (190, 40, 40), (30, 110, 50), (40, 40, 48); g = 'gochi'; A = p.H / p.W
+def w(t, x, y, h, col=bl):      # left edge x, middle y, letter height h (part of the board height); returns the right edge
+    F = font(h * p.H * 1.16, g); b = F.getbbox(t); p.d.text((x * p.W - b[0], y * p.H - F.getbbox('0')[1] - (F.getbbox('0')[3] - F.getbbox('0')[1]) / 2), t, font=F, fill=col); return x + (b[2] - b[0]) / p.W
+def ln(pts, col=bl, k=.0028): p.line(pts, k, col)
+def root(x0, x1, y, h, col=bl): ln([(x0 - .012, y + h * .1), (x0 - .007, y + h * .55), (x0, y - h * .62), (x1, y - h * .62)], col)
+def pi(x, y, h, col=bl): s = h * A; ln([(x, y - h * .25), (x + s, y - h * .3)], col); ln([(x + s * .3, y - h * .27), (x + s * .22, y + h * .45)], col); ln([(x + s * .72, y - h * .28), (x + s * .74, y + h * .3), (x + s * .92, y + h * .45)], col); return x + s
+# left: a quadratic solved step by step
+w('Solve:  x² - 5x + 6 = 0', .025, .10, .085, rd); w('(x - 2)(x - 3) = 0', .055, .235, .085); w('x = 2   or   x = 3', .055, .37, .085); ln([(.052, .435), (.262, .43)], rd)
+w('x =', .025, .60, .085, bk); e = w('-b ± ', .088, .525, .075, bk); e2 = w('b² - 4ac', e + .024, .53, .070, bk); root(e + .018, e2 + .004, .525, .085, bk); ln([(.080, .605), (e2 + .008, .605)], bk); w('2a', .150, .69, .075, bk)
+w('5² - 4·6 = 25 - 24 = 1', .025, .84, .075, gn)
+# middle: parabola of the same quadratic, y = x² - 5x + 6
+ox, oy, ux, uy = .345, .74, .030, .085; ln([(ox - .02, oy), (ox + 5.6 * ux, oy)], bk); ln([(ox, oy + .16), (ox, .10)], bk); ln([(ox + 5.45 * ux, oy - .02), (ox + 5.6 * ux, oy), (ox + 5.45 * ux, oy + .02)], bk); ln([(ox - .006, .13), (ox, .10), (ox + .006, .13)], bk)
+ln([(ox + x / 10 * ux, oy - ((x / 10) ** 2 - 5 * x / 10 + 6) * uy) for x in range(-1, 52)], rd, .0036); [ln([(ox + k * ux, oy - .015), (ox + k * ux, oy + .015)], bk) for k in range(1, 6)]; w('2', ox + 2 * ux - .010, oy + .075, .06, bk); w('3', ox + 3 * ux + .003, oy + .075, .06, bk); w('y = x² - 5x + 6', ox + .050, .075, .065, rd)
+# right: circle, slope, triangle, derivative
+e = w('A = ', .555, .10, .085, gn); e = pi(e + .004, .10, .085, gn); w('r²', e + .006, .10, .085, gn); e = w('C = 2', .555, .235, .085, gn); e = pi(e + .004, .235, .085, gn); w('r', e + .006, .235, .085, gn); p.ell(.735, .165, .036, .036, None, .003, gn); ln([(.735, .165), (.771, .165)], gn); w('r', .749, .125, .05, gn)
+w('m =', .555, .455, .08, bk); ln([(.606, .455), (.700, .455)], bk)
+for v, y in (('y', .39), ('x', .525)): e = w(v, .612, y, .065, bk); e = w('2', e + .001, y + .03, .035, bk); e = w('-', e + .010, y, .065, bk); e = w(v, e + .010, y, .065, bk); w('1', e + .001, y + .03, .035, bk)
+ln([(.80, .44), (.80, .13), (.93, .44), (.80, .44)], bl); ln([(.80, .40), (.814, .40), (.814, .44)], bl); w('3', .782, .285, .065); w('4', .858, .505, .065); w('5', .872, .245, .065); w('3² + 4² = 5²', .80, .615, .07)
+w('sin² x + cos² x = 1', .555, .69, .08, bl); e = w('f(x) = x³', .555, .84, .08, rd); w("f '(x) = 3x²", e + .03, .84, .08, rd); w('7 × 8 = 56', .845, .72, .07, gn); p.save()

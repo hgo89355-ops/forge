@@ -406,7 +406,7 @@ J, M, L = seat(4, 2), seat(1, 4), seat(1, 2)
 J2M, M2J, M2L, L2M = heading(J, M), heading(M, J), heading(M, L), heading(L, M)
 
 
-SHOT_LEN = {'s1': 48, 's2': 40, 's3': 36, 's4': 82, 's5': 44, 's6': 56, 's7': 22, 's8': 44, 's9': 36}      # keep in step with edit.py
+SHOT_LEN = {'s1': 48, 's2': 40, 's3': 36, 's4': 82, 's5': 44, 's6': 56, 's7': 22, 's8': 50, 's9': 40}      # keep in step with edit.py
 def shot(name):
     """returns (frames, still frame); builds poses + camera"""
     n = SHOT_LEN.get(name, 48)
@@ -480,13 +480,14 @@ def shot(name):
         j = act('jake'); j.pose(1, 'hope', (-24, 2, -4), look=J2M); j.pose(9, 'soft', (-22, 1, -3), look=J2M, smile_L=0.2, smile_R=0.2, brow_sad=0.3); j.pose(20, 'hurt', (-20, -2, -2), look=J2M); j.pose(34, 'sad', (-2, -16, 3), look=(0, -22), spine=5); j.pose(58, 'sad', (2, -18, 5), look=(0, -22), spine=8); j.blinks(26)
         crowd(); still = 40; close('jake', 34, 8, 0.98, 56, push=0.24, drop=0.06)
     elif name == 's9':      # TWIST, in one picture: he has turned away, sad, close to us; far behind him she turns round and looks straight at him
-        j = act('jake'); j.pose(1, 'sad', (118, -15, 4), look=(112, -20), spine=6, twist=24); j.pose(36, 'sad', (120, -18, 6), look=(112, -22), spine=8, twist=24); j.blinks(9)
-        m = act('mia'); m.pose(1, 'soft', (M2L + 6, 0, -3), look=M2L); m.pose(6, 'soft', (M2L + 14, 0, -3), look=M2L + 20); m.pose(13, 'soft', (M2J - 16, 0, -2), look=M2J, twist=40, smile_L=0.10, smile_R=0.10, brow_up_L=0.55, brow_up_R=0.55, lids=(0.0, 0.0)); m.pose(18, 'soft', (M2J - 13, -1, -4), look=M2J, twist=41, smile_L=0.14, smile_R=0.14, brow_up_L=0.5, brow_up_R=0.5, lids=(0.0, 0.05))
-        e_ = dict(b=dict(smile_L=.42, smile_R=.42, jaw=.2, grin=.30, brow_sad=.35, brow_up_L=.35, brow_up_R=.35), c=dict(smile_L=.50, smile_R=.50, jaw=.3, grin=.40, brow_sad=.2, brow_up_L=.5, brow_up_R=.5))[os.environ.get('MIAEND', 'c')]
-        m.pose(27, 'soft', (M2J - 9, 2, -8), look=M2J, twist=42, lids=(0.10, 0.22), **e_); m.pose(36, 'soft', (M2J - 8, 2, -10), look=M2J, twist=42, lids=(0.12, 0.25), **e_)
-        crowd(); hide('ana2', 'nina2', 'sam', 'omar2', 'max2'); still = 30; sc.frame_set(18); me, je = A['mia'].eye(), A['jake'].eye(); d = je - me; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); loc = je + d * 1.75 + Vector((0, 0, 0.16)); up = Vector((0, 0, -0.10))
+        j = act('jake'); j.pose(1, 'sad', (118, -15, 4), look=(112, -20), spine=6, twist=24); j.pose(n, 'sad', (120, -18, 6), look=(112, -22), spine=8, twist=24); j.blinks(9)
+        # owner 2026-12-27: very subtle, from afar, no zoom. Eyes first, then a part turn of the head, the start of a smile
+        k_ = float(os.environ.get('GLANCE', '20')); m = act('mia'); m.pose(1, 'soft', (M2L + 6, 0, -3), look=M2L); m.pose(13, 'soft', (M2L + 9, 0, -3), look=M2L + 8); m.pose(17, 'soft', (M2L + 16, 0, -3), look=M2J - 14, lids=(0.0, 0.05))
+        m.pose(26, 'soft', (M2J - k_, 1, -4), look=M2J, twist=30, smile_L=0.14, smile_R=0.14, brow_up_L=0.25, brow_up_R=0.25, lids=(0.0, 0.05)); m.pose(n, 'soft', (M2J - k_ + 1, 1, -5), look=M2J, twist=31, smile_L=0.28, smile_R=0.28, brow_up_L=0.2, brow_up_R=0.2, lids=(0.03, 0.12))
+        crowd(); hide('ana2', 'nina2', 'sam', 'omar2', 'max2'); still = 34; sc.frame_set(26); me, je = A['mia'].eye(), A['jake'].eye(); d = je - me; d.z = 0; d.normalize(); q = Vector((-d.y, d.x, 0)); loc = je + d * 1.75 + Vector((0, 0, 0.16)); up = Vector((0, 0, -0.10))
         mix = lambda k, w: loc + ((je - loc).normalized() * (1 - k) + (me - loc).normalized() * k + q * w).normalized() * 4
-        camera(0, 0, 0, 3.0, n=n, focus=[(1, je), (7, je), (14, me)], keys=[(1, loc - q * 0.10, mix(0.2, 0) + up, 62), (9, loc - q * 0.16, mix(0.5, 0) + up, 72), (18, loc - q * 0.24, me + Vector((0, 0, -0.14)), 120), (36, loc - q * 0.30, me + Vector((0, 0, -0.17)), 215)])
+        L_ = float(os.environ.get('ENDLENS', '66')); aim = mix(float(os.environ.get('ENDMIX', '0.30')), 0) + up
+        camera(0, 0, 0, 5.0, n=n, focus=[(1, je), (12, je), (21, me)], keys=[(1, loc - q * 0.10, aim, L_), (n, loc - q * 0.12, aim, L_)])      # stays put
         face_light(je, loc, 0.8, 30); face_light(me, je, 1.0, 25)
     return n, still, A
 

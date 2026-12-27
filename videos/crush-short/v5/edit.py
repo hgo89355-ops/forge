@@ -3,7 +3,7 @@ Sound: recorded class laughter at natural pitch, a soft recorded heartbeat only 
 import os, sys, json, subprocess, wave, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); os.makedirs('build', exist_ok=True)
 V = sys.argv[1] if len(sys.argv) > 1 else 'liam_soft'; SR = 48000; FPS = 24
-SHOTS = [('s1', 48), ('s2', 40), ('s3', 36), ('s4', 82), ('s5', 44), ('s6', 56), ('s7', 22), ('s8', 44), ('s9', 36)]
+SHOTS = [('s1', 48), ('s2', 40), ('s3', 36), ('s4', 82), ('s5', 44), ('s6', 56), ('s7', 22), ('s8', 50), ('s9', 40)]
 T = {}; t = 0
 for k, n in SHOTS: T[k] = t / FPS; t += n
 END = t / FPS
@@ -52,7 +52,7 @@ t = T['s2'] + 0.1
 while t < T['s4'] - .3: beat(t, .75); t += .92
 t = T['s5'] + 0.35
 while t < look - .45: beat(t, .85); t += .84
-for f_, g_ in ((2, .7), (18, 1.0)): beat(T['s9'] + f_ / FPS, g_)      # his heart at the end: quiet, then loud and quicker once she looks at him
+for f_, g_ in ((2, .65), (24, .85)): beat(T['s9'] + f_ / FPS, g_)      # his heart at the end: quiet, then loud and quicker once she looks at him
 heart = heart[:N]; drop = look
 # real air whooshes under the two camera whips
 air = np.zeros(N + SR * 2); sw = norm(load('voice/sfx/swish.wav')); lowair = norm(load('voice/sfx/lowair.wav'))
