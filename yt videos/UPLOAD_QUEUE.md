@@ -44,4 +44,4 @@ Related video column: what the owner must set by hand after it is public ("–" 
 Every 3 days: take the next **ready** video → upload as Unlisted with title, description, chapters, thumbnail → wait
 for processing and YouTube's checks (copyright + ad-suitability) → if all clear, schedule it Public at the next posting
 slot → mark it **scheduled** here and in docs/CALENDAR.md. Anything flagged: stop and tell the owner.
-| 13 | 15 - crush short | waiting for owner ✓ (test of a new story style; scratch Kokoro voice until the owner records his own) | | | – |
+| 13 | 15 - crush short | public ✅ (version 4, posted through vidIQ 2026-12-27 22:27 UTC, owner OK) | Vmz5Ei3_kcU | 2026-12-28 1:27 am | – (owner pins "Who did YOU look at first? 👀") |
