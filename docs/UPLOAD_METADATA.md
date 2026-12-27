@@ -174,3 +174,20 @@ Two bits of metal can open a lock. Here's what's really happening inside: five p
 How everyday machines really work, shown from the inside.
 #shorts #engineering #howitworks
 ```
+
+## 15 - crush short (version 4, owner OK'd posting 2026-12-27)
+- **File:** videos/crush-short/refs/3d/crush_v5/CRUSH_FULL_V4.mp4
+- **Title:** How To Tell Who Your Crush Likes 👀
+- **Type:** short · **Category:** 24 Entertainment (a school story, not a lesson) · Made for kids: No · Altered content: No
+- **Tags:** crush, how to tell who your crush likes, how to know if your crush likes you, signs your crush likes you, does my crush like me, crush signs, school crush, high school, when the whole class laughs, eye contact, body language, 3d animation
+- **Pinned comment:** Who did YOU look at first? 👀
+- **Description:**
+```
+Want to know who your crush likes? Make them laugh… then watch who they look at first. 👀
+
+Next time the whole class laughs, watch everyone's eyes. (It's just something we noticed, so try it and tell us if it works.)
+
+Who did YOU look at first? 👇
+
+#crush #school #shorts
+```
