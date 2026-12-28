@@ -65,12 +65,12 @@ Main setup,Triple MA,SLB,closed,2026-10-26,,,,2026-11-05,signal,1.1,0.02,yes,65.
 Setup 5,52-week high,TMO,buy at next open,2026-12-25,729.0,709.87,912.29,,,0.0,,,
 Setup 5,52-week high,DIS,open,2026-12-24,135.62,132.68,163.5,,,0.08,,,
 Setup 5,Triple MA,V,open,2026-12-23,441.09,416.28,,,,0.24,,,
-Setup 5,Squeeze breakout,XLC,open,2026-12-22,115.71,113.13,140.18,,,13.22,,,
+Setup 5,Squeeze breakout,XLC,open,2026-12-22,115.71,113.13,140.18,,,13.21,,,
 Setup 5,Triple MA,AMD,open,2026-12-22,479.78,372.89,,,,0.03,,,
-Setup 5,X RSI2 momentum,BTC-USD,open,2026-12-20,47130.59,38058.04,,,,0.33,,,
-Setup 5,X RSI2 momentum,ETH-USD,open,2026-12-19,1517.97,1199.86,,,,6.24,,,
-Setup 5,X RSI2 momentum,ADA-USD,open,2026-12-19,0.13,0.11,,,,-4.73,,,
-Setup 5,Triple MA,AVGO,open,2026-12-18,385.26,326.92,,,,7.86,,,
+Setup 5,X RSI2 momentum,BTC-USD,open,2026-12-20,47130.59,38058.9,,,,0.32,,,
+Setup 5,X RSI2 momentum,ETH-USD,open,2026-12-19,1517.97,1199.91,,,,6.18,,,
+Setup 5,X RSI2 momentum,ADA-USD,open,2026-12-19,0.13,0.11,,,,-8.34,,,
+Setup 5,Triple MA,AVGO,open,2026-12-18,385.26,326.92,,,,7.79,,,
 Setup 5,PB rest,DHR,open,2026-12-17,233.76,227.57,293.07,,,15.74,,,
 Setup 5,PB rest,PG,open,2026-12-17,170.73,167.77,198.42,,,10.88,,,
 Setup 5,Triple MA,MU,sell at next open,2026-12-17,,,,,,,,,
@@ -78,29 +78,29 @@ Setup 5,X Stochastic reversal,ADBE,open,2026-12-16,196.4,182.75,,,,15.16,,,
 Setup 5,X Stochastic reversal,QCOM,open,2026-12-16,150.85,138.7,,,,18.48,,,
 Setup 5,X Stochastic reversal,BA,open,2026-12-16,149.65,141.48,,,,24.66,,,
 Setup 5,X Stochastic reversal,SLB,open,2026-12-16,42.04,39.62,,,,32.99,,,
-Setup 5,X Stochastic reversal,BLK,open,2026-12-16,1058.98,1012.36,,,,0.53,,,
-Setup 5,Triple MA,SNPS,closed,2026-12-15,,,,2026-12-24,signal,-7.9,-0.54,no,13.68
+Setup 5,X Stochastic reversal,BLK,open,2026-12-16,1058.98,1012.36,,,,0.66,,,
+Setup 5,Triple MA,SNPS,closed,2026-12-15,,,,2026-12-24,signal,-7.91,-0.54,no,13.68
 Setup 5,Triple MA,IEF,closed,2026-12-14,,,,2026-12-21,signal,-7.78,-0.72,no,8.31
-Setup 5,X Hammer tech,GOOG,closed,2026-12-14,,,,2026-12-15,stop,-1.91,-1.04,no,3.21
+Setup 5,X Hammer tech,GOOG,closed,2026-12-14,,,,2026-12-15,stop,-1.96,-1.04,no,3.29
 Setup 5,X Hammer tech,INTU,closed,2026-12-11,,,,2026-12-15,stop,-2.89,-1.14,no,12.64
-Setup 5,Triple MA,AAPL,closed,2026-12-10,,,,2026-12-11,signal,-3.99,-0.34,no,7.0
+Setup 5,Triple MA,AAPL,closed,2026-12-10,,,,2026-12-11,signal,-4.03,-0.34,no,7.07
 Setup 5,Triple MA,PFE,closed,2026-12-09,,,,2026-12-11,signal,-1.03,-0.35,no,1.79
 Setup 5,Triple MA,CVX,closed,2026-12-08,,,,2026-12-10,signal,-2.26,-0.09,no,7.49
-Setup 5,Triple MA,COP,closed,2026-12-07,,,,2026-12-09,signal,-4.07,-0.25,no,5.24
+Setup 5,Triple MA,COP,closed,2026-12-07,,,,2026-12-09,signal,-4.1,-0.25,no,5.28
 Setup 5,Triple MA,V,closed,2026-12-07,,,,2026-12-15,signal,-11.24,-0.27,no,38.01
-Setup 5,Triple MA,CSCO,open,2026-12-04,108.45,96.03,,,,4.56,,,
-Setup 5,PB rest,TMO,closed,2026-12-03,,,,2026-12-10,stop,-2.29,-1.03,no,4.66
+Setup 5,Triple MA,CSCO,open,2026-12-04,108.45,96.03,,,,4.55,,,
+Setup 5,PB rest,TMO,closed,2026-12-03,,,,2026-12-10,stop,-2.29,-1.03,no,4.65
 Setup 5,Triple MA,TSLA,closed,2026-12-02,,,,2026-12-07,stop,-67.38,-1.01,no,72.74
 Setup 5,Triple MA,HON,closed,2026-12-02,,,,2026-12-11,signal,-1.41,-0.3,no,2.43
-Setup 5,X RSI2 momentum,LINK-USD,closed,2026-11-28,,,,2026-12-04,signal,-4.73,-0.44,no,11.33
+Setup 5,X RSI2 momentum,LINK-USD,closed,2026-11-28,,,,2026-12-04,signal,-4.73,-0.44,no,11.32
 Setup 5,Triple MA,AAPL,closed,2026-11-27,,,,2026-12-04,signal,-12.95,-0.35,no,19.26
 Setup 5,Triple MA,PG,closed,2026-11-25,,,,2026-12-14,signal,1.01,0.11,yes,4.99
 Setup 5,PB rest,MDT,closed,2026-11-24,,,,2026-11-24,stop,-1.35,-1.04,no,2.52
-Setup 5,X Hammer tech,IBM,open,2026-11-23,230.8,223.39,,,,150.1,,,
+Setup 5,X Hammer tech,IBM,open,2026-11-23,230.8,223.39,,,,150.11,,,
 Setup 5,X Stochastic reversal,MSFT,closed,2026-11-23,,,,2026-11-25,stop,-16.44,-1.02,no,12.35
-Setup 5,X Stochastic reversal,META,closed,2026-11-23,,,,2026-12-17,target,26.9,2.91,yes,2.25
-Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-21,,,,2026-12-04,stop,-16.32,-1.01,no,49.6
-Setup 5,X Stochastic reversal,XRP-USD,closed,2026-11-21,,,,2026-12-04,stop,-16.34,-1.01,no,54.65
+Setup 5,X Stochastic reversal,META,closed,2026-11-23,,,,2026-12-17,target,26.58,2.91,yes,2.22
+Setup 5,X Stochastic reversal,SOL-USD,closed,2026-11-21,,,,2026-12-04,stop,-16.33,-1.01,no,49.91
+Setup 5,X Stochastic reversal,XRP-USD,closed,2026-11-21,,,,2026-12-04,stop,-16.34,-1.01,no,54.93
 Setup 5,Triple MA,DIS,closed,2026-11-20,,,,2026-12-16,signal,23.39,0.72,yes,26.36
 Setup 5,X Stochastic reversal,GS,closed,2026-11-20,,,,2026-11-25,stop_gap,-7.63,-1.13,no,5.24
 Setup 5,X Stochastic reversal,XOM,closed,2026-11-20,,,,2026-12-11,stop,-16.52,-1.02,no,33.01

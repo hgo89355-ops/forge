@@ -1,24 +1,22 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "markets_recorded": 391,
- "signals_today": 27,
- "bot_signals": 27,
- "shadow_signals": 0,
+ "signals_today": 29,
+ "bot_signals": 28,
+ "shadow_signals": 1,
  "alerts": [
-  "Unusual move: MOVE +27.3% (6.3x its normal daily move)",
-  "Volume spike: MOVE traded 67.8x its usual volume (+27.3%)",
-  "Volume spike: ME traded 18.3x its usual volume (+9.8%)",
-  "Volume spike: CHIP traded 4.8x its usual volume (+4.1%)",
-  "Signal skipped: COST (Pullback in trend); its outcome will be tracked",
-  "Signal skipped: WMT (Pullback in trend); its outcome will be tracked",
+  "Volume spike: BIGTIME traded 27.1x its usual volume (+16.6%)",
+  "Volume spike: MOVE traded 4.3x its usual volume (-11.0%)",
+  "Signal skipped: COST (PB rest); its outcome will be tracked",
+  "Signal skipped: WMT (PB rest); its outcome will be tracked",
+  "Signal skipped: VZ (52-week high); its outcome will be tracked",
   "Signal skipped: F (TU rest); its outcome will be tracked",
   "Signal skipped: TMO (TU rest); its outcome will be tracked",
   "Signal skipped: XLRE (TU rest); its outcome will be tracked",
-  "Signal skipped: VZ (52-week high); its outcome will be tracked",
-  "Signal skipped: COST (PB rest); its outcome will be tracked",
-  "Signal skipped: WMT (PB rest); its outcome will be tracked",
   "Signal skipped: F (Turtle breakout); its outcome will be tracked",
   "Signal skipped: TMO (Turtle breakout); its outcome will be tracked",
-  "Signal skipped: XLRE (Turtle breakout); its outcome will be tracked"
+  "Signal skipped: XLRE (Turtle breakout); its outcome will be tracked",
+  "Signal skipped: COST (Pullback in trend); its outcome will be tracked",
+  "Signal skipped: WMT (Pullback in trend); its outcome will be tracked"
  ]
 }
