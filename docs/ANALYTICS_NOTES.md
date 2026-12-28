@@ -136,3 +136,10 @@ Lessons:
 - Lock picking held best to the end (loops), but about half still swiped at the start. **The opening second is the problem, not the middle.**
 - Long videos get no impressions yet. Don't build new ones until Shorts bring an audience.
 - Audience: 13–17 = 15%, 18–24 = 15%, 25–34 = 36%, 35–44 = 24%. Traffic: Shorts feed 96%.
+
+## 2026-12-28 10:45 UTC: crush Short (Vmz5Ei3_kcU) after 12 hours (owner's Studio screenshot + free YouTube API)
+- Views: 45 (API) / 57 (watch page). **Stayed to watch 88.9%**, swiped away 11.1%, average view 0:19 on a 17.4 s video (**about 109%, people rewatch**), 1 like, 0 shares, 0 comments.
+- Our best before: 61% stayed (60 years clip), 101% watched (lock picking). So both are channel records, BUT the sample is tiny: 88.9% is exactly 8 of 9 (or 16 of 18, 24 of 27…). The impressions number was not in the screenshot.
+- Checked: public, not made for kids, processed, no country blocks, comments open. Nothing technical is holding it back.
+- Slower start than escalator (1,836 on day 1), airplane (893) and 60 years (547). Likely reasons (a guess, not proven): new topic for this channel, nothing new had reached viewers since Dec 10, 4 subscribers.
+- Read again at 48 h: impressions, stayed, shares, age group. Rule: stayed ≥ 70% after a few hundred impressions = make part 2 with the same cast.
