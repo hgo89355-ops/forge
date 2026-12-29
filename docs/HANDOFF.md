@@ -1,9 +1,9 @@
 # START HERE (2026-12-30), newest state. Everything below the line is older history.
 Read: CLAUDE.md, this section, docs/OWNER_TASTE.md, docs/HOOK_PLAYBOOK.md, the last entries of docs/ANALYTICS_NOTES.md and docs/LESSONS.md.
 - **Owner decisions:** back to "how things work"; crush Short (Vmz5Ei3_kcU) parked; the OWNER uploads by hand, never upload through a tool; don't spend ViewMax credits to watch videos; ask before any long job; no money.
-- **Job 1, elevator Short:** videos/elevator-short/SCRIPT.md (v2) waits for the owner's OK. After the OK: second source for the cable claim, one tiny-channel hit, stills for OK, then build in the lock-picking look (videos/pick-short: film.js, scenes.js).
+- **Job 1, elevator Short:** videos/elevator-short/SCRIPT.md (v3, "Your elevator can fall up") waits for the owner's OK. After the OK: stills for OK, then build in the lock-picking look (videos/pick-short: film.js, scenes.js).
 - **Job 2, saved Shorts table:** fill docs/SAVED_SHORTS_TABLE.md. The list was NOT readable on 2026-12-29:
-  - The YouTube connection (Composio, session "army", accounts youtube_tiff-allie = our channel and youtube_chang-gerbe) was over its daily limit; it resets 08:00 UTC = 11:00 Riyadh. Then: YOUTUBE_LIST_USER_PLAYLISTS on BOTH accounts, YOUTUBE_LIST_PLAYLIST_ITEMS, and YOUTUBE_LIST_RATED_VIDEOS (likes).
+  - The YouTube connection (Composio, session "army", accounts youtube_tiff-allie = our channel and youtube_chang-gerbe) was over its daily limit; it resets 08:00 UTC = 11:00 Riyadh. (Owner can also just send SCREENSHOTS of the saved list: read the titles and look them up.) Then: YOUTUBE_LIST_USER_PLAYLISTS on BOTH accounts, YOUTUBE_LIST_PLAYLIST_ITEMS, and YOUTUBE_LIST_RATED_VIDEOS (likes).
   - Watch Later can't be read by any app. If the Shorts are there, the owner moves them to a playlist.
   - An Unlisted playlist link is the easy way: its page can be read without the daily limit.
   - No public playlists on the channel, vidIQ bookmarks empty.

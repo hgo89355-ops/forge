@@ -455,3 +455,4 @@
 - 2026-12-27 Crush Short V4 is LIVE: Vmz5Ei3_kcU. Render helpers closed. NEXT: owner pins the comment; read results after ~48 h (free: Composio Analytics or a Studio screenshot) into docs/ANALYTICS_NOTES.md; then elevator Short + rebrand.
 - 2026-12-29 Owner: back to the niche, crush parked, owner uploads by hand. PROPOSED NEXT: falling-elevator Short (object first, lock-picking look, rewrite videos/elevator-short/SCRIPT.md, source every fact). Waiting for the owner's go.
 - 2026-12-30 Elevator script v2 written (falls UP twist), waiting for the owner's OK. Saved Shorts list not readable yet (docs/HANDOFF.md, START HERE).
+- 2026-12-30 Elevator script v3 ("Your elevator can fall up", real Chile case) replaces v2, waiting for the owner's OK.

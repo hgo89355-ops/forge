@@ -1,23 +1,27 @@
-# Elevator Short: script v2 (2026-12-30), WAITING FOR OWNER OK. Build nothing until OK.
-Title idea: "Your Elevator Can't Fall Down. It Can Fall UP." · 9:16 · about 32 s · no characters, the elevator is the star.
-Look: the lock-picking Short (realistic metal, one cutaway, one continuous camera, few cuts). Voice: calm, steady.
+# Elevator Short: script v3 (2026-12-30), WAITING FOR OWNER OK. Build nothing until OK.
+Title idea: "Your Elevator Can Fall UP 😳" · 9:16 · about 30 s · no characters, no person shown hurt. Reaction to aim for: WTF.
+Look: the lock-picking Short (realistic metal, one cutaway, one continuous camera). Voice: calm, steady.
 
 | # | Voice | Picture | On screen |
 |---|---|---|---|
-| 1 | Your elevator cable just snapped. | Frame 0: a steel cable whips apart, the car jolts | CABLE SNAPPED |
-| 2 | And you're still not falling. | Car hangs there, swaying slightly | |
-| 3 | Because you've got five more. And each one can hold the whole elevator alone. | Camera slides up to the other 5 cables, each glows once | 5 LEFT |
-| 4 | So let's cut them all. | Five fast snaps, one after another | 4, 3, 2, 1, 0 |
-| 5 | Now you're dropping. But up top, this wheel starts spinning too fast. | Car drops; follow a thin rope up to the governor wheel | |
-| 6 | It yanks a lever, and metal wedges bite the rails. | Wedges slam into both rails under the car, sparks | |
-| 7 | You stop. | Dead stop. Half a second of quiet | |
-| 8 | But there's a stranger problem. You can fall up. | Camera flips to look UP the shaft | FALL UP? |
-| 9 | See this weight? It's heavier than you and the elevator. | The counterweight on the other end of the cables | |
-| 10 | So if the brakes fail, it goes down, and you go flying up. | Weight sinks, car shoots up at the camera | |
-| 11 | That's why newer elevators have an extra brake, just for that. | Clamp grabs, car stops just under the ceiling | |
-| 12 | So next time you're in one, look up. | Look up at the cable: one strand starts to fray, then loops into line 1 | |
+| 1 | Your elevator can fall up. | Frame 0: seen from above, the car is already rocketing up the shaft at us | FALLING UP |
+| 2 | It happened in Chile. About thirty floors, in fifteen seconds. | Floor numbers blur past | 1 to 30 counter |
+| 3 | But if every cable snapped, you'd fall down, right? | Cut back: cables whip apart one after another, car drops | |
+| 4 | Wrong. A wheel feels you speeding, and metal wedges bite the rails. | Governor wheel, then wedges slam in, sparks, dead stop | |
+| 5 | But those only catch you going down. | Camera flips to look up the shaft; the wedges sit useless | |
+| 6 | And on the other end of your cables hangs this weight. | The counterweight, cables whole again | |
+| 7 | It's heavier than you and the elevator. | A simple tilt: weight side sinks | |
+| 8 | When you're stopped, only the brake holds it back. | Brake clamped on the wheel, slipping | |
+| 9 | So if that fails, up you go. | Same shot as frame 0 | |
+| 10 | Newer elevators have a second brake, just for that. | Clamp grabs, car stops just under the roof | |
+| 11 | But is yours new? | Doors open on an ordinary, old-looking elevator, waiting | |
+Loop: "But is yours new?" runs straight into "Your elevator can fall up."
 
-Hook: threat word + "you" + instant contrast (snapped / not falling). Rehook: line 8. Loop: line 12 into line 1.
-For line 10 the cables are intact again (a separate "what if"): show it clearly, or the picture is wrong.
-Weight in line 9 = true for a lightly loaded car (most rides). Show ONE person in the car.
-v1 (1945 crash + Otto) is kept in SCRIPT_v1_old.md; dropped because it opened on a date and a cartoon character.
+## Three hooks tried (rule: write 3, keep the best)
+- A "Your elevator can fall up." CHOSEN: 5 words, "you", a threat, the opposite of what people believe, true.
+- B "Your elevator cable just snapped. And you're still not falling." (v2) Calms the danger at second 2: the airplane mistake.
+- C "This elevator didn't fall down. It fell up." Good, but about "this", not "you".
+
+## Why v2 was replaced
+No foreshadow of the twist, tension released at second 2, only one hook written, no small-channel hit checked.
+Honesty: reports found give no confirmed cause for the Chile case, so never say the brake failed there. Pinned comment: "This is extremely rare. Is your elevator old or new? 👇"
