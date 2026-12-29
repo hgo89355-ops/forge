@@ -1,3 +1,5 @@
+**PARKED 2026-12-30: the owner pointed out that "falling up" just looks like an elevator going up.**
+
 # Elevator Short: script v3 (2026-12-30), WAITING FOR OWNER OK. Build nothing until OK.
 Title idea: "Your Elevator Can Fall UP 😳" · 9:16 · about 30 s · no characters, no person shown hurt. Reaction to aim for: WTF.
 Look: the lock-picking Short (realistic metal, one cutaway, one continuous camera). Voice: calm, steady.

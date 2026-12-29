@@ -440,3 +440,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-29 Check "Shorts feed" impressions before praising "stayed to watch": a % from ~9 impressions means nothing.
 - 2026-12-29 watch-video skill works here for FREE on files uploaded to the chat (17 s video = 20 s, local whisper cached). YouTube/Instagram links can't be downloaded from here (hosts blocked); don't use ViewMax for it (owner is saving those credits).
 - 2026-12-30 Before sending any script, tick HOOK_PLAYBOOK section 10 in the file itself. Elevator v2 went out with 1 hook instead of 3, no foreshadow, and the tension released at second 2; the owner had to ask.
+- 2026-12-30 Test a twist as a PICTURE before writing it: 'an elevator falls up' reads well but looks like a normal elevator going up (owner caught it).

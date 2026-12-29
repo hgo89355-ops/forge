@@ -456,3 +456,4 @@
 - 2026-12-29 Owner: back to the niche, crush parked, owner uploads by hand. PROPOSED NEXT: falling-elevator Short (object first, lock-picking look, rewrite videos/elevator-short/SCRIPT.md, source every fact). Waiting for the owner's go.
 - 2026-12-30 Elevator script v2 written (falls UP twist), waiting for the owner's OK. Saved Shorts list not readable yet (docs/HANDOFF.md, START HERE).
 - 2026-12-30 Elevator script v3 ("Your elevator can fall up", real Chile case) replaces v2, waiting for the owner's OK.
+- 2026-12-30 Saved Shorts table done (24). Elevator parked. New proposal: 'How a Stick Becomes a Lock' (videos/stick-lock-short), waiting for the owner's OK.
