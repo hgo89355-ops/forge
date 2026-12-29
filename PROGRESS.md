@@ -454,3 +454,4 @@
 - 2026-12-27 Owner OK'd posting crush V4. Composio upload quota full; a vidIQ draft is ready (title 'How To Tell Who Your Crush Likes'), see docs/UPLOAD_METADATA.md #15. NEXT: publish once the owner confirms the shown draft, then verify it is public, log it in CALENDAR + UPLOAD_QUEUE.
 - 2026-12-27 Crush Short V4 is LIVE: Vmz5Ei3_kcU. Render helpers closed. NEXT: owner pins the comment; read results after ~48 h (free: Composio Analytics or a Studio screenshot) into docs/ANALYTICS_NOTES.md; then elevator Short + rebrand.
 - 2026-12-29 Owner: back to the niche, crush parked, owner uploads by hand. PROPOSED NEXT: falling-elevator Short (object first, lock-picking look, rewrite videos/elevator-short/SCRIPT.md, source every fact). Waiting for the owner's go.
+- 2026-12-30 Elevator script v2 written (falls UP twist), waiting for the owner's OK. Saved Shorts list not readable yet (docs/HANDOFF.md, START HERE).
