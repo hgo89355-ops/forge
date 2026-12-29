@@ -1,39 +1,40 @@
-# Paper trading report — 2026-12-28 00:42 UTC
+# Paper trading report — 2026-12-29 00:42 UTC
 
-Paper start: 2026-10-26 with $10,000 per setup. Last stock candle: 2026-12-24, last crypto candle: 2026-12-27.
+Paper start: 2026-10-26 with $10,000 per setup. Last stock candle: 2026-12-28, last crypto candle: 2026-12-28.
+
+Markets that failed to download: SOL-USD (stale), BNB-USD (stale), XRP-USD (stale), LINK-USD (stale)
 
 ## Alerts
 
-- Volume spike: BIGTIME traded 27.1x its usual volume (+16.6%)
-- Volume spike: MOVE traded 4.3x its usual volume (-11.0%)
-- Signal skipped: COST (PB rest); its outcome will be tracked
-- Signal skipped: WMT (PB rest); its outcome will be tracked
-- Signal skipped: VZ (52-week high); its outcome will be tracked
-- Signal skipped: F (TU rest); its outcome will be tracked
-- Signal skipped: TMO (TU rest); its outcome will be tracked
-- Signal skipped: XLRE (TU rest); its outcome will be tracked
-- Signal skipped: F (Turtle breakout); its outcome will be tracked
-- Signal skipped: TMO (Turtle breakout); its outcome will be tracked
-- Signal skipped: XLRE (Turtle breakout); its outcome will be tracked
-- Signal skipped: COST (Pullback in trend); its outcome will be tracked
-- Signal skipped: WMT (Pullback in trend); its outcome will be tracked
+- Volume spike: io:GPRO traded 13.5x its usual volume (+29.3%)
+- Volume spike: xyz:LRCX traded 6.1x its usual volume (+3.5%)
+- Volume spike: xyz:MAGS traded 5.5x its usual volume (-0.6%)
+- Volume spike: HYPER traded 5.1x its usual volume (+5.9%)
+- Volume spike: TRB traded 4.6x its usual volume (-1.9%)
+- Volume spike: io:SOXL traded 4.6x its usual volume (+3.7%)
+- Signal skipped: ABT (Triple MA); its outcome will be tracked
+- Signal skipped: MDT (Triple MA); its outcome will be tracked
+- Signal skipped: ISRG (Triple MA); its outcome will be tracked
+- Signal skipped: AVGO (Bull flag); its outcome will be tracked
 
-Recorded 391 Liquid markets; 29 signals logged today (28 from the bot, 1 shadow signals on other markets).
+Recorded 383 Liquid markets; 38 signals logged today (17 from the bot, 21 shadow signals on other markets).
 
 ## Main setup
 
-- Account: $9,860.09 (-1.40% since start)
-- Last day (2026-12-27): -0.03 USD
-- Main bucket $6,731.98, high-reward bucket $3,128.11
-- Open trades: 15; closed so far: 46 (7 wins)
-- Worst drop so far: -5.08%; left on the table (closed trades): $1,449.44
-- Orders for the next open: BUY TMO (52-week high), stop 709.8682; SELL MU (Triple MA)
+- Account: $9,837.01 (-1.63% since start)
+- Last day (2026-12-28): -23.21 USD
+- Main bucket $6,708.90, high-reward bucket $3,128.11
+- Open trades: 16; closed so far: 47 (7 wins)
+- Worst drop so far: -5.08%; left on the table (closed trades): $1,460.58
+- Closed last day: MU (Triple MA, signal) -7.88
+- Orders for the next open: BUY PEP (Triple MA), stop 133.1236
 
 ## Setup 5 (comparison)
 
-- Account: $9,776.77 (-2.23% since start)
-- Last day (2026-12-27): -3.74 USD
-- Main bucket $6,675.39, high-reward bucket $3,101.38
-- Open trades: 22; closed so far: 59 (7 wins)
-- Worst drop so far: -7.5%; left on the table (closed trades): $1,674.15
-- Orders for the next open: BUY TMO (52-week high), stop 709.8682; SELL MU (Triple MA)
+- Account: $9,754.45 (-2.46% since start)
+- Last day (2026-12-28): -31.28 USD
+- Main bucket $6,653.08, high-reward bucket $3,101.38
+- Open trades: 20; closed so far: 57 (7 wins)
+- Worst drop so far: -7.61%; left on the table (closed trades): $1,689.07
+- Closed last day: MU (Triple MA, signal) -15.98
+- Orders for the next open: BUY BRK-B (Triple MA), stop 566.1345; SELL ADA-USD (X RSI2 momentum)

@@ -1,22 +1,19 @@
 {
- "date": "2026-12-27",
- "markets_recorded": 391,
- "signals_today": 29,
- "bot_signals": 28,
- "shadow_signals": 1,
+ "date": "2026-12-28",
+ "markets_recorded": 383,
+ "signals_today": 38,
+ "bot_signals": 17,
+ "shadow_signals": 21,
  "alerts": [
-  "Volume spike: BIGTIME traded 27.1x its usual volume (+16.6%)",
-  "Volume spike: MOVE traded 4.3x its usual volume (-11.0%)",
-  "Signal skipped: COST (PB rest); its outcome will be tracked",
-  "Signal skipped: WMT (PB rest); its outcome will be tracked",
-  "Signal skipped: VZ (52-week high); its outcome will be tracked",
-  "Signal skipped: F (TU rest); its outcome will be tracked",
-  "Signal skipped: TMO (TU rest); its outcome will be tracked",
-  "Signal skipped: XLRE (TU rest); its outcome will be tracked",
-  "Signal skipped: F (Turtle breakout); its outcome will be tracked",
-  "Signal skipped: TMO (Turtle breakout); its outcome will be tracked",
-  "Signal skipped: XLRE (Turtle breakout); its outcome will be tracked",
-  "Signal skipped: COST (Pullback in trend); its outcome will be tracked",
-  "Signal skipped: WMT (Pullback in trend); its outcome will be tracked"
+  "Volume spike: io:GPRO traded 13.5x its usual volume (+29.3%)",
+  "Volume spike: xyz:LRCX traded 6.1x its usual volume (+3.5%)",
+  "Volume spike: xyz:MAGS traded 5.5x its usual volume (-0.6%)",
+  "Volume spike: HYPER traded 5.1x its usual volume (+5.9%)",
+  "Volume spike: TRB traded 4.6x its usual volume (-1.9%)",
+  "Volume spike: io:SOXL traded 4.6x its usual volume (+3.7%)",
+  "Signal skipped: ABT (Triple MA); its outcome will be tracked",
+  "Signal skipped: MDT (Triple MA); its outcome will be tracked",
+  "Signal skipped: ISRG (Triple MA); its outcome will be tracked",
+  "Signal skipped: AVGO (Bull flag); its outcome will be tracked"
  ]
 }
