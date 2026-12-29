@@ -143,3 +143,15 @@ Lessons:
 - Checked: public, not made for kids, processed, no country blocks, comments open. Nothing technical is holding it back.
 - Slower start than escalator (1,836 on day 1), airplane (893) and 60 years (547). Likely reasons (a guess, not proven): new topic for this channel, nothing new had reached viewers since Dec 10, 4 subscribers.
 - Read again at 48 h: impressions, stayed, shares, age group. Rule: stayed ≥ 70% after a few hundred impressions = make part 2 with the same cast.
+
+## 2026-12-29 23:00 UTC: crush Short at 48 h + where every video's views came from (YouTube Analytics API, free)
+Crush: 132 views on the public counter; the traffic report (still catching up) covers 54: **search 48, Shorts feed 2**, subscribers 4. 105% watched, 0 shares.
+| Video | Shorts feed views | How it was uploaded |
+|---|---|---|
+| Escalator / master key / airplane / lock picking / 60 years / heist / AI IQ | 1,949 / 1,843 / 1,789 / 1,645 / 1,117 / 746 / 459 | owner, by hand in Studio |
+| Burglar key (first Short) | **1** | by Claude, through a tool (Composio) |
+| Crush Short | **2** | by Claude, through a tool (vidIQ) |
+- **Both tool-uploaded Shorts never got into the feed; all seven hand-uploaded ones did.** Only 2 cases, and both had another possible reason (first video ever; new topic after a quiet spell). No official YouTube statement found. Suspicion, not proof, but free to avoid.
+- The crush Short's audience question ("made for kids?") was never answered in the upload (API field missing; it is "false" on lock picking, master key and heist). Owner to set "No" in Studio.
+- CORRECTION to the 12-hour note: 88.9% stayed was almost certainly about 9 feed impressions, so it says nothing about the video. The crush topic is UNTESTED, not proven bad.
+- **Owner decision 2026-12-29:** back to the how-things-work niche; crush parked for later; the OWNER uploads videos from now on. Claude never uploads; it delivers the file + title + description + tags + pinned comment.
