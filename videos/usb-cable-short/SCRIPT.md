@@ -1,3 +1,22 @@
+# "Same Plug! $3 or $69?": script v4 (2026-12-30)
+v3 did not mirror the 8.7M video (1Ug_sjO1zrA): it had lost the price mystery and the disasters and spent 14 s on a charger explanation. v4 follows theirs beat by beat in our own words: every 4 to 5 s something breaks, then gets fixed. Cut from theirs: the long-cable part. 151 words, 48.8 s (theirs 72 s).
+Voice: audio/everygen_v4.mp3, timings audio/words_v4.json.
+
+| # | Voice | Picture | From |
+|---|---|---|---|
+| 1 | Same plug! One costs three dollars. The other, almost seventy. Why? | FIRST FRAME: the two plugs next to each other at the phone, price tags $3 and $69 drop on. Words: $3 OR $69? | Theirs: both fit your phone, a few dollars or 70, why? |
+| 2 | Start with two copper wires. Your phone charges! But your photos are stuck inside. | Two bare wires slide in, glowing power runs through them ALL the time; photos bump against the closed end | Theirs |
+| 3 | So you squeeze in two thin wires. Photos move! But one video takes so long, your pizza goes cold. | Thin pair in, photos travel; a huge video crawls; steaming pizza stops steaming | Theirs (coffee) |
+| 4 | So you push the data way faster. And your headphones cut out! Those wires are screaming radio noise. | Data races, orange waves hit the headphones, music notes drop dead | Theirs |
+| 5 | So you twist them, and wrap them in foil. And the music's back! | Wires twist, foil rolls on, notes jump up | Theirs |
+| 6 | Now push giant power through it. The wires glow. The plastic melts. Smoke! | Big charger slams in, wires go red then white, plastic sags, smoke | Theirs, the big disaster |
+| 7 | So you hide a tiny chip in the plug. It tells the charger: this is my limit. | Orange chip drops in, wires cool down, charger light turns green | Theirs |
+| 8 | But you yank it out by the cord every night. And the wires snap inside. | Cable yanked sideways, x-ray of the neck, wires snap one by one, phone goes dark | Theirs |
+| 9 | So you add a rubber neck, and a jacket you could tie in a knot. | Rubber collar slides on, braided jacket weaves over, cable ties itself in a knot | Theirs |
+| 10 | But get this: you just built the expensive one. And from the front? It's still the... | The $69 tag lands on it; turn to the front: identical plugs = FIRST FRAME | Our loop into "Same plug!" |
+
+---
+# Older versions
 # "Your Cable Fits. That Doesn't Mean It Works.": script v3 (2026-12-30), PHONE instead of laptop (owner)
 Owner: "if they use a phone then we use a phone". Laptop lines became phone lines, the mouse became headphones (theirs too). 137 words, about 38 s. Based on 1Ug_sjO1zrA (8.7M).
 Voice: being changed to a more playful one (owner). Words are fixed, timings are not.

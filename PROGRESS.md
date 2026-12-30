@@ -1,5 +1,6 @@
 # Progress
 
+- 2026-12-30 (late) Everygen voice for both videos (audio/everygen_v6.mp3 traffic, everygen_v3.mp3 USB). Traffic script v6 follows 8r4GfbQUSY0 beat by beat; scene/full.py = whole animation, scene/render_full.sh + assemble_full.py make the rough version (running). USB rough_v1 done; helper makes rough_v2 with the new voice.
 - 2026-12-30 (night) Traffic: first 5 s made and sent; owner wants a more playful voice, a pause in the hook, and the line "The guy in front of you just caused a traffic jam". 3 hook versions sent, waiting for the pick (hook + voice), then full rough version. USB: script v3 with a phone; helper session builds the rough version on claude/build-usb-cable with a temporary voice. Drafts of impact wrench, stapler, jet nozzle merged; next = impact wrench, waiting for the owner's OK.
 - 2026-12-30 (evening) Owner OK'd: USB cable Short next (videos/usb-cable-short) and a test of 3 helper cloud sessions, one video each up to script + 2 stills: branches claude/backlog-impact-wrench, claude/backlog-stapler, claude/backlog-jet-nozzle (review, show the owner, then merge into claude/channel-brain). Traffic jam: script v5, first 5 s clip rendering.
 - 2026-12-30 (later) Owner OK'd the traffic jam; rule: build on proven videos. Script v2 + stills 1_v2 and 4_v2 made (green gap car, shiny road), waiting for OK on v2, then voice + animation.

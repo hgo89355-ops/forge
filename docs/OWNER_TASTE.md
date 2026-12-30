@@ -299,3 +299,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - **(2026-12-30) Owner wants a huge backlog of finished videos,** so there is always something to post. Plan the next script while a render runs.
 - **(2026-12-30) Voice: more playful, less mature, and leave a real pause between the hook's two sentences** (about half a second). The first traffic take "sounds really bad, one continuous stream". Test a hook read before recording the whole script.
 - **(2026-12-30) Use the same main object as the inspiration:** if theirs shows a phone, ours shows a phone (USB Short went from laptop to phone).
+- **(2026-12-30) Narrator = ViewMax "Everygen" voice** (id `everygen`, default settings), not Liam. It runs sentences together, so always pace it with tools/pace_voice.py.
+- **(2026-12-30) "Basically copy the successful channel, just add a little of our own":** follow the proven video beat by beat in our own words and pictures; add one twist, our hook and a loop. Hook style he likes: "Someone just caused a traffic jam! Yep. That was you."

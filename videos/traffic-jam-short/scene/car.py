@@ -203,7 +203,7 @@ def _plate(parent, y, z, text=None, rotz=0):
         m = bpy.data.meshes.new(key); m.from_pydata(V, [], F); m.materials.append(mat('plw', (.78, .78, .75), .35)); m.materials.append(mat('plt', (.02, .03, .12), .4)); m.polygons.foreach_set('material_index', [0]*n0 + [1]*(len(F)-n0))
     p = bpy.data.objects.new('plate', bpy.data.meshes[key]); bpy.context.collection.objects.link(p); p.parent = parent; p.location = (0, y, z); p.rotation_euler[2] = rotz; return p
 HERO = []
-def hero(color=(1, .17, .004), at=(0, 0), heading=0, brake=0.0, path='/home/user/w/models/cc/CarConcept.glb'):
+def hero(color=(1, .17, .004), at=(0, 0), heading=0, brake=0.0, path=__import__('os').environ.get('CAR_GLB', '/home/user/w/models/cc/CarConcept.glb')):
     """YOUR car: "Car Concept" (DGG, CC-BY 4.0; credit it). Nose to +Y like the others; wheels stay separate for spinning."""
     from mathutils import Quaternion
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=path); new = [o for o in bpy.data.objects if o not in before]
