@@ -120,3 +120,8 @@ Weak spots: hook is 12 words (our maximum); crowded topic; close to the original
 Hooks tried: A line 1 CHOSEN (accuses the viewer, a new angle, the picture proves it at once). B "This traffic jam has no cause." C "One tap of your brakes can stop a hundred cars." (no source for the number)
 Checklist: you + threat yes; contrast yes (you did nothing wrong / you did this); foreshadow yes ("you'll never know" pays off in line 11); picture test done on stills; share reason: send it to the friend who tailgates.
 Weak spots: crowded topic; hook is 9 words (rule: 5 to 8, max 12).
+
+## To fix in the final render
+- Dark gap under the windscreen of the cars closest to the camera.
+- Far left lane 27.95-35.75 s: orange car touched the car behind it (already fixed in full.py, rough frames are older).
+- Two cars next to each other have the same number plate (EXC 417).

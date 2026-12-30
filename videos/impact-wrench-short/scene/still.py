@@ -1,10 +1,10 @@
-"""Impact wrench cut open on a workbench.  python still.py first|hit out.png WxH spp     (1 unit = about 1 cm, tool points down, camera at -y)
+"""Impact wrench cut open on a workbench.  python still.py first|spanner|kick|calm|climb|hit|off out.png WxH spp     (1 unit = about 1 cm, tool points down, camera at -y)
 Pose: LIFT = how far the hammer has slid back, GAP = degrees the hammer still has to turn before it hits the anvil (0 = touching)."""
 import sys, os, math, random, time, bpy
 from mathutils import Vector
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../traffic-jam-short/scene')); import car as C, world as Wd
 shot, out, (W, H), spp = sys.argv[1], sys.argv[2], map(int, sys.argv[3].split('x')), int(sys.argv[4])
-LIFT, GAP, WING = {'first': (0, 34, -40), 'hit': (0, 0, -66)}[shot]
+LIFT, GAP, WING = {'first': (0, 34, -40), 'hit': (0, 0, -66), 'climb': (1.5, -38, -60), 'off': (0, 20, -40), 'spanner': (0, 34, -40), 'kick': (0, 34, -40), 'calm': (0, 34, -40)}[shot]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; M = C.mat; b = Wd.box; rad = math.radians; random.seed(4)
 sc.render.engine = 'CYCLES'; sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.render.resolution_x, sc.render.resolution_y = W, H; sc.view_settings.view_transform = 'Standard'
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background'].inputs; bg[0].default_value = (.62, .70, .85, 1); bg[1].default_value = .42
@@ -47,6 +47,7 @@ def tube(pts, r, mat):
     s.use_smooth = True; cu.materials.append(mat); o = bpy.data.objects.new('t', cu); sc.collection.objects.link(o); return o
 def ring(r0, r1, z0, z1): return [(r0, z0), (r1, z0), (r1, z1), (r0, z1)]
 
+tool0 = set(bpy.data.objects)
 # ---- anvil: shaft, two wings, square drive
 AW, JW = 44, 46
 lathe(ring(.01, .92, -3.9, .35), [steel], bev=.06)
@@ -75,7 +76,7 @@ for i in range(11):
     for zc in (8.62, 12.05):
         o = lathe([(.0+.18*math.cos(q*math.pi/4)+.30, .26*math.sin(q*math.pi/4)) for q in range(8)], [cop], seg=20); o.location = (2.2*math.cos(a), 2.2*math.sin(a), zc); o.rotation_euler = (0, rad(90), a)
 # ---- housing: front half taken away
-A0, A1 = -14, 194
+A0, A1 = (0, 360) if shot in ('kick', 'calm') else (-14, 194)
 nose = [(1.3, -3.0), (1.75, -3.0), (1.85, -2.85), (1.95, -2.2), (3.05, -1.75), (3.45, -1.2), (3.5, 6.2), (3.5, 7.7), (2.95, 7.7), (2.95, -1.05), (2.75, -1.5), (1.0, -1.9), (1.0, -2.9)]
 lathe(nose, [cast, cutf], A0, A1, bev=.07); lathe(ring(3.35, 3.72, 6.7, 7.5), [rubber, rubber], A0, A1, bev=.08)
 lathe([(2.95, 7.72), (3.55, 7.72), (3.6, 9), (3.55, 13), (3.0, 14.3), (.6, 14.6), (.6, 14.2), (2.7, 13.9), (3.0, 12.8)], [shell, M('cut2', (.10, .115, .14), .5)], A0, A1, bev=.06)
@@ -88,11 +89,24 @@ g = b(6.6, 16, -1.42, 2.15, 8.1, 11.8, rubber, .85); g.modifiers['b'].segments =
 hexr = lambda r, k, t: r / math.cos(((t + rad(30)) % rad(60)) - rad(30)) if k in (0, 5) else r
 sk = lathe([(1.20, -7.95), (1.86, -7.95), (1.92, -7.85), (1.92, -6.2), (1.55, -5.7), (1.20, -6.0)], [chrome, cutf], -28, 208, seg=144, bev=.03, rmod=hexr)
 lathe([(.05, -6.0), (1.55, -6.0), (1.55, -3.75), (1.48, -3.65), (.05, -3.65)], [chrome], bev=.05); lathe(ring(1.5, 1.565, -5.0, -4.85), [black])
-PZ = -9.2; 
-lathe([(.6, PZ+.22), (1.30, PZ+.22), (1.30, PZ+1.80), (1.12, PZ+1.98), (.6, PZ+1.98)], [rust], 30, 390, seg=6, smooth=False, bev=.06); lathe(ring(.01, 1.7, PZ, PZ+.2), [rust], bev=.06)
+PZ = -9.2; tool = [o for o in bpy.data.objects if o not in tool0]; n0 = set(bpy.data.objects)
+lathe([(.6, PZ+.22), (1.30, PZ+.22), (1.30, PZ+1.80), (1.12, PZ+1.98), (.6, PZ+1.98)], [rust], 30, 390, seg=6, smooth=False, bev=.06); nut = [o for o in bpy.data.objects if o not in n0]; lathe(ring(.01, 1.7, PZ, PZ+.2), [rust], bev=.06)
 lathe([(.01, PZ)] + [(.62 + .075*(i % 2), PZ + 1.9 + i*.085) for i in range(10)] + [(.01, PZ + 2.75)], [rust])
 b(-7.5, 7.5, -3.4, 4.5, PZ-1.5, PZ, plate, .12)
 for x in (-5.4, 5.4): lathe([(.01, 0), (.95, 0), (.95, .7), (.8, .85), (.01, .85)], [rust], seg=6, smooth=False, bev=.06).location = (x, .3, PZ)
+# ---- story poses
+def group(obs, loc=(0, 0, 0), rz=0):
+    e = bpy.data.objects.new('grp', None); sc.collection.objects.link(e)
+    for o in obs: o.parent = e
+    e.location = loc; e.rotation_euler.z = rad(rz); return e
+if shot == 'spanner':
+    for o in tool: bpy.data.objects.remove(o)
+    zz = PZ + .55; sp = [lathe([(1.55, 0), (2.75, 0), (2.75, .75), (1.55, .75)], [chrome], seg=72, bev=.1, rmod=lambda q, k, t: q if q > 2 else 1.32/math.cos(((t + rad(30)) % rad(60)) - rad(30)))]
+    sp.append(b(2.5, 14, -.62, .62, .1, .65, chrome, .2)); sp.append(b(3.6, 13, -.3, .3, .62, .68, dsteel, .03)); group(sp, (0, 0, zz), -52)
+if shot == 'kick': group(tool, (0, 0, 0), -58)
+if shot == 'off':
+    group(tool, (0, 0, 2.1)); group(nut, (0, 0, 2.1), 25); lathe(ring(.55, .74, PZ + .2, PZ + 3.9), [steel]); random.seed(9)
+    for i in range(22): x = lathe([(.02, 0), (random.uniform(.06, .2), .04), (.02, .09)], [rust], seg=5, smooth=False); a = random.uniform(0, 6.28); q = random.uniform(1.9, 3.6); x.location = (q*math.cos(a), q*math.sin(a), PZ + random.uniform(.05, 2.2)); x.rotation_euler = (random.random()*3, random.random()*3, 0)
 # ---- workbench, wall with tools, shelf
 wood = noisy(M('wood', (.3, .17, .08), .5), 2.2, (.17, .080, .032), (.44, .25, .115), .12, (.08, .7, .7), .3, .72); BZ = PZ - 1.5
 for i in range(7): b(-40, 40, -9 + i*4.2, -9 + i*4.2 + 4.12, BZ-1.5, BZ, wood, .07)
@@ -121,7 +135,7 @@ if shot == 'hit':
     me = bpy.data.meshes.new('ar'); me.from_pydata(V, [], [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(16)] + [(34, 37, 38, 35), (37, 39, 40, 38), (39, 36, 40)]); me.materials.append(wh); sc.collection.objects.link(bpy.data.objects.new('ar', me))
     l = bpy.data.lights.new('f', 'POINT'); l.energy = 25; l.color = (1, .7, .3); l.shadow_soft_size = .3; o = bpy.data.objects.new('f', l); sc.collection.objects.link(o); o.location = p + Vector((0, -.7, 0))
 # ---- camera
-loc, to, lens = {'first': ((-3.2, -30, 5.5), (1.0, 0, .75), 45), 'hit': ((-2.2, -21, 5.2), (.1, 0, .1), 53)}[shot]
+loc, to, lens = {'first': ((-3.2, -30, 5.5), (1.0, 0, .75), 45), 'hit': ((-2.2, -21, 5.2), (.1, 0, .1), 53), 'climb': ((-2.2, -21, 5.2), (.1, 0, 1.2), 50), 'off': ((-3.2, -24, -1.5), (.2, 0, -5.2), 50), 'spanner': ((-3.5, -23, 3.5), (2.6, -1.5, -8.0), 46), 'kick': ((-4.5, -44, 11), (2.4, -2, 1.6), 45), 'calm': ((-4.5, -44, 11), (4.2, -2, 1.6), 45)}[shot]
 c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(to) - o.location).to_track_quat('-Z', 'Y').to_euler(); c.lens = lens; c.sensor_fit = 'VERTICAL'; c.sensor_height = 36; sc.camera = o
 c.dof.use_dof = True; c.dof.focus_distance = (Vector(to) - o.location).length - 2; c.dof.aperture_fstop = .16
 sc.render.filepath = os.path.abspath(out); t = time.time(); bpy.ops.render.render(write_still=True); print('RENDER SECONDS %.1f' % (time.time() - t))

@@ -82,7 +82,7 @@ what frame 0 shows, length, how it ends. Then write OUR hook — better, never c
 **Tiny channels first (owner rule 2026-12-30):** look for viral videos from channels under 1,000 subscribers, even under 100. There the idea and hook did the work, not the audience. We only see today's subscriber count, and a hit usually raises it, so also note channel age, number of videos, and how the hit compares with the channel's other videos.
 **Loop test (owner 2026-12-30):** read the last line and line 1 aloud as ONE sentence. If the grammar or the time ("next time" + "you just") does not fit, rewrite it.
 
-## 10. Checklist (tick all before rendering)
+## 10. Checklist (tick all before rendering; owner 2026-12-30: ALSO before showing him any plan or script. Fix unticked boxes first)
 - [ ] Researched 3–4 hits on the same topic, ≥1 from a tiny channel (RESEARCH.md)
 - [ ] Frame 0 = moving payoff/danger image that matches the words
 - [ ] 3–5 big on-screen words on frame 0
