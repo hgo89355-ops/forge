@@ -1,19 +1,22 @@
 {
- "date": "2026-12-28",
- "markets_recorded": 383,
- "signals_today": 38,
- "bot_signals": 17,
- "shadow_signals": 21,
+ "date": "2026-12-29",
+ "markets_recorded": 394,
+ "signals_today": 19,
+ "bot_signals": 10,
+ "shadow_signals": 9,
  "alerts": [
-  "Volume spike: io:GPRO traded 13.5x its usual volume (+29.3%)",
-  "Volume spike: xyz:LRCX traded 6.1x its usual volume (+3.5%)",
-  "Volume spike: xyz:MAGS traded 5.5x its usual volume (-0.6%)",
-  "Volume spike: HYPER traded 5.1x its usual volume (+5.9%)",
-  "Volume spike: TRB traded 4.6x its usual volume (-1.9%)",
-  "Volume spike: io:SOXL traded 4.6x its usual volume (+3.7%)",
-  "Signal skipped: ABT (Triple MA); its outcome will be tracked",
-  "Signal skipped: MDT (Triple MA); its outcome will be tracked",
-  "Signal skipped: ISRG (Triple MA); its outcome will be tracked",
-  "Signal skipped: AVGO (Bull flag); its outcome will be tracked"
+  "Volume spike: NXPC traded 24.6x its usual volume (-0.6%)",
+  "Volume spike: YGG traded 22.4x its usual volume (+3.3%)",
+  "Volume spike: xyz:MAGS traded 11.8x its usual volume (-1.4%)",
+  "Volume spike: HYPER traded 9.5x its usual volume (+6.3%)",
+  "Volume spike: SAGA traded 7.6x its usual volume (+7.3%)",
+  "Volume spike: SUSHI traded 5.8x its usual volume (+0.7%)",
+  "Volume spike: xyz:DRAM traded 5.6x its usual volume (-3.6%)",
+  "Volume spike: io:GPRO traded 4.8x its usual volume (-16.7%)",
+  "Signal skipped: XLP (PB rest); its outcome will be tracked",
+  "Signal skipped: XLP (Pullback in trend); its outcome will be tracked",
+  "Signal skipped: MCD (TU rest); its outcome will be tracked",
+  "Signal skipped: ES=F (Triple MA); its outcome will be tracked",
+  "Signal skipped: MCD (Turtle breakout); its outcome will be tracked"
  ]
 }

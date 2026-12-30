@@ -1,155 +1,129 @@
 {
- "run_time_utc": "2026-12-29 00:42",
+ "run_time_utc": "2026-12-30 00:42",
  "paper_start": "2026-10-26",
- "last_stock_candle": "2026-12-28",
- "last_crypto_candle": "2026-12-28",
- "markets_missing": [
-  "SOL-USD (stale)",
-  "BNB-USD (stale)",
-  "XRP-USD (stale)",
-  "LINK-USD (stale)"
- ],
+ "last_stock_candle": "2026-12-29",
+ "last_crypto_candle": "2026-12-29",
+ "markets_missing": [],
  "setups": {
   "main": {
-   "account_value": 9837.01,
-   "total_profit": -162.99,
-   "total_return_pct": -1.63,
-   "last_day": "2026-12-28",
-   "last_day_pnl": -23.21,
-   "main_bucket": 6708.9,
+   "account_value": 9829.79,
+   "total_profit": -170.21,
+   "total_return_pct": -1.7,
+   "last_day": "2026-12-29",
+   "last_day_pnl": -7.23,
+   "main_bucket": 6701.68,
    "high_reward_bucket": 3128.11,
    "worst_drop_pct": -5.08,
-   "open_trades": 16,
-   "orders_next_open": [
-    {
-     "status": "BUY AT NEXT OPEN",
-     "symbol": "PEP",
-     "strategy": "Triple MA",
-     "quantity": 0.328323,
-     "stop_loss": 133.1236,
-     "take_profit": ""
-    }
-   ],
+   "open_trades": 17,
+   "orders_next_open": [],
    "closed_trades_total": 47,
    "wins": 7,
-   "closed_last_day": [
-    {
-     "symbol": "MU",
-     "engine": "Triple MA",
-     "reason": "signal",
-     "pnl_usd": -7.88
-    }
-   ],
-   "left_on_table_total": 1460.58,
+   "closed_last_day": [],
+   "left_on_table_total": 1460.57,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "bought": [
      {
-      "symbol": "TMO",
-      "strategy": "52-week high",
-      "price": 729.3586,
-      "value_usd": 66.08
-     }
-    ],
-    "sold": [
-     {
-      "symbol": "MU",
+      "symbol": "PEP",
       "strategy": "Triple MA",
-      "reason": "signal",
-      "pnl_usd": -7.88,
-      "left_on_table_usd": 11.14
+      "price": 141.3112,
+      "value_usd": 46.64
      }
     ],
+    "sold": [],
     "profit_from_winners": 0,
-    "loss_from_losers": -7.88,
-    "left_on_table": 11.14
+    "loss_from_losers": 0,
+    "left_on_table": 0
    }
   },
   "setup5": {
-   "account_value": 9754.45,
-   "total_profit": -245.55,
-   "total_return_pct": -2.46,
-   "last_day": "2026-12-28",
-   "last_day_pnl": -31.28,
-   "main_bucket": 6653.08,
+   "account_value": 9747.53,
+   "total_profit": -252.47,
+   "total_return_pct": -2.52,
+   "last_day": "2026-12-29",
+   "last_day_pnl": -6.45,
+   "main_bucket": 6646.15,
    "high_reward_bucket": 3101.38,
-   "worst_drop_pct": -7.61,
-   "open_trades": 20,
+   "worst_drop_pct": -7.5,
+   "open_trades": 22,
    "orders_next_open": [
     {
      "status": "BUY AT NEXT OPEN",
-     "symbol": "BRK-B",
+     "symbol": "SPY",
      "strategy": "Triple MA",
-     "quantity": 0.186602,
-     "stop_loss": 566.1345,
+     "quantity": 0.18355,
+     "stop_loss": 703.6503,
      "take_profit": ""
     },
     {
      "status": "SELL AT NEXT OPEN",
-     "symbol": "ADA-USD",
+     "symbol": "ETH-USD",
      "strategy": "X RSI2 momentum",
-     "quantity": 1066.196548,
+     "quantity": 0.103099,
      "stop_loss": "",
      "take_profit": ""
     }
    ],
-   "closed_trades_total": 57,
+   "closed_trades_total": 61,
    "wins": 7,
    "closed_last_day": [
     {
-     "symbol": "MU",
-     "engine": "Triple MA",
+     "symbol": "ADA-USD",
+     "engine": "X RSI2 momentum",
      "reason": "signal",
-     "pnl_usd": -15.98
+     "pnl_usd": -8.7
     }
    ],
-   "left_on_table_total": 1689.07,
+   "left_on_table_total": 1712.22,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "bought": [
      {
-      "symbol": "TMO",
-      "strategy": "52-week high",
-      "price": 729.3586,
-      "value_usd": 466.52
+      "symbol": "BRK-B",
+      "strategy": "Triple MA",
+      "price": 590.1095,
+      "value_usd": 118.91
      }
     ],
     "sold": [
      {
-      "symbol": "MU",
-      "strategy": "Triple MA",
+      "symbol": "ADA-USD",
+      "strategy": "X RSI2 momentum",
       "reason": "signal",
-      "pnl_usd": -15.98,
-      "left_on_table_usd": 22.6
+      "pnl_usd": -8.7,
+      "left_on_table_usd": 14.56
      }
     ],
     "profit_from_winners": 0,
-    "loss_from_losers": -15.98,
-    "left_on_table": 22.6
+    "loss_from_losers": -8.7,
+    "left_on_table": 14.56
    }
   }
  },
  "data_ok": true,
- "expected_stock_candle": "2026-12-28",
+ "expected_stock_candle": "2026-12-29",
  "records": {
-  "date": "2026-12-28",
-  "markets_recorded": 383,
-  "signals_today": 38,
-  "bot_signals": 17,
-  "shadow_signals": 21,
+  "date": "2026-12-29",
+  "markets_recorded": 394,
+  "signals_today": 19,
+  "bot_signals": 10,
+  "shadow_signals": 9,
   "alerts": [
-   "Volume spike: io:GPRO traded 13.5x its usual volume (+29.3%)",
-   "Volume spike: xyz:LRCX traded 6.1x its usual volume (+3.5%)",
-   "Volume spike: xyz:MAGS traded 5.5x its usual volume (-0.6%)",
-   "Volume spike: HYPER traded 5.1x its usual volume (+5.9%)",
-   "Volume spike: TRB traded 4.6x its usual volume (-1.9%)",
-   "Volume spike: io:SOXL traded 4.6x its usual volume (+3.7%)",
-   "Signal skipped: ABT (Triple MA); its outcome will be tracked",
-   "Signal skipped: MDT (Triple MA); its outcome will be tracked",
-   "Signal skipped: ISRG (Triple MA); its outcome will be tracked",
-   "Signal skipped: AVGO (Bull flag); its outcome will be tracked"
+   "Volume spike: NXPC traded 24.6x its usual volume (-0.6%)",
+   "Volume spike: YGG traded 22.4x its usual volume (+3.3%)",
+   "Volume spike: xyz:MAGS traded 11.8x its usual volume (-1.4%)",
+   "Volume spike: HYPER traded 9.5x its usual volume (+6.3%)",
+   "Volume spike: SAGA traded 7.6x its usual volume (+7.3%)",
+   "Volume spike: SUSHI traded 5.8x its usual volume (+0.7%)",
+   "Volume spike: xyz:DRAM traded 5.6x its usual volume (-3.6%)",
+   "Volume spike: io:GPRO traded 4.8x its usual volume (-16.7%)",
+   "Signal skipped: XLP (PB rest); its outcome will be tracked",
+   "Signal skipped: XLP (Pullback in trend); its outcome will be tracked",
+   "Signal skipped: MCD (TU rest); its outcome will be tracked",
+   "Signal skipped: ES=F (Triple MA); its outcome will be tracked",
+   "Signal skipped: MCD (Turtle breakout); its outcome will be tracked"
   ]
  }
 }
