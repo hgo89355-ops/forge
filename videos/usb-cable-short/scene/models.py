@@ -14,7 +14,7 @@ def glowmat(n, c, k=1.0):
     m = bpy.data.materials.new(n); m.use_nodes = True; p = bsdf(m); p.inputs['Base Color'].default_value = (0, 0, 0, 1); p.inputs['Specular IOR Level'].default_value = 0; p.inputs['Emission Color'].default_value = (*c, 1); p.inputs['Emission Strength'].default_value = k; return m
 def empty(n, loc=(0, 0, 0), parent=None): o = link(bpy.data.objects.new(n, None)); o.location = loc; o.parent = parent; return o
 def hide(o, h):
-    for c in [o, *o.children_recursive]: c.hide_render = h
+    for c in [o, *o.children_recursive]: c.hide_render = h or c.name.startswith('cutter')      # cutting shapes never show
 def smooth(o, seg=8):
     o.data.shade_smooth()
     if 'b' in o.modifiers: o.modifiers['b'].segments = seg
@@ -77,21 +77,22 @@ class Phone:
         G = s.ui = empty('ui', (0, 0, z+.006)); P.append(G); s.white, s.red, s.green, s.grey = glowmat('uw', (.88, .91, .96), .95), glowmat('ur', (1, .035, .02), 1), glowmat('ug', (.05, .80, .16), 1), glowmat('uy', (.32, .39, .54), 1); card = glowmat('ucard', (.055, .085, .19), 1); s.card = card
         def g(o): o.parent = G; return o
         g(slab(-.34, .34, L-.92, L-.62, 0, .002, .15, hole))               # camera hole
-        s.clock = text('11:52', -2.45, L-.80, .004, .52, s.white, G)
+        s.clock = text('7:50', 0, 12.55, .004, 2.1, s.white, G)      # big lock-screen clock
         y0, y1 = 7.0, 10.2; X = 2.55; s.X = X                              # battery outline + level + number
         g(slab(-X, X, y0, y1, 0, .004, .62, s.white)); g(slab(-X+.17, X-.17, y0+.17, y1-.17, .004, .007, .47, s.scr)); g(slab(X+.10, X+.36, 8.05, 9.15, 0, .004, .12, s.white))
         s.level = g(slab(0, 1, y0+.34, y1-.34, .007, .010, .001, s.red)); s.level.location.x = -X+.34; s.span = 2*X-.68
         s.num = text('2%', 0, 8.6, .016, 1.9, s.white, G)
-        s.cardo = g(slab(-X, X, 2.6, 5.9, 0, .004, .45, card)); s.l1 = text('Battery low', 0, 4.85, .008, .62, s.white, G); s.l2 = text('plug in now', 0, 3.65, .008, .52, s.grey, G); g(slab(-1.2, 1.2, .55, .65, 0, .002, .05, s.white))
+        s.cardo = g(slab(-X, X, 2.6, 5.9, 0, .004, .45, card)); s.l1 = text('Battery low', 0, 5.0, .008, .72, s.white, G); s.l2 = text('plug in now', 0, 3.6, .008, 1.0, s.grey, G); g(slab(-1.2, 1.2, .55, .65, 0, .002, .05, s.white))
         for o in P:
             if o.parent is None: o.parent = R
         s.port = Vector((x, y, DESK + mid*scale)); s.scale = scale
-    def set(s, pct, clock=None, charging=False, l1=None, l2=None, bright=1.0, card=True):
+    def set(s, pct, clock=None, charging=False, l1=None, l2=None, bright=1.0, card=True, l1m=None, l2m=None):
         for o in (s.cardo, s.l1, s.l2): o.hide_render = not card
         s.num.data.body = f'{round(pct)}%'; s.level.scale.x = max(.05, pct/100)*s.span; mt = s.green if charging else s.red; s.level.data.materials[0] = mt
         if clock: s.clock.data.body = clock
         if l1 is not None: s.l1.data.body = l1
         if l2 is not None: s.l2.data.body = l2
+        s.l1.data.materials[0] = l1m or s.white; s.l2.data.materials[0] = l2m or s.grey
         for m, k in ((s.scr, 1), (s.white, .95), (s.red, 1), (s.green, 1), (s.grey, 1), (s.card, 1)): bsdf(m).inputs['Emission Strength'].default_value = k*bright
 
 class Plug:
@@ -101,7 +102,7 @@ class Plug:
     def __init__(s, x, name='p'):
         s.x = x; R = s.root = empty(name, (x, 0, s.DROP)); y0, y1 = s.Y0, s.Y1; P = []
         white = s.white = M('white', (.80, .81, .82), .38, 0, .4); steel = M('steelp', (.72, .73, .75), .18, 1); dark = M('inside', (.03, .032, .036), .6); pcb = M('pcb', (.01, .22, .09), .4, 0, .5); gold = M('gold', (.95, .60, .18), .22, 1); cop = M('cop', (.90, .36, .14), .25, 1); foil = s.foilmat()
-        o = b(-.80, .80, y0, y1, -.30, .86, white, .26); c = b(-.60, .60, y0+.28, y1-.22, -.10, 2, white, .10); c.hide_render = True
+        o = b(-.80, .80, y0, y1, -.30, .86, white, .26); c = b(-.60, .60, y0+.28, y1-.22, -.10, 2, white, .10); c.name = 'cutter'; c.hide_render = True
         q = o.modifiers.new('c', 'BOOLEAN'); q.object = c; q.operation = 'DIFFERENCE'; q.solver = 'EXACT'; smooth(o); s.open = o; s.whole = smooth(b(-.80, .80, y0, y1, -.30, .86, white, .26)); P += [o, c, s.whole]
         tip = b(-.43, .43, y1-.1, y1+.95, .28-.145, .28+.145, steel, .135); smooth(tip); P += [tip, b(-.34, .34, y1+.93, y1+.96, .21, .35, dark), b(-.52, .52, y0+.95, y1-.25, -.02, .08, pcb, .02)]
         P += [b(-.40+i*.145, -.33+i*.145, y1-.62, y1-.28, .08, .11, gold) for i in range(6)]
@@ -154,6 +155,48 @@ class Plug:
         for i, q in enumerate(s.beads):
             q.hide_render = flow is None or i >= amount or lid > .5
             if not q.hide_render: y = -13 + ((flow*5.5 + i*12.2/max(amount, 1)) % 12.2); u = min(max((y+2.2)/1.3, 0), 1); q.location = (-.235-.185*u, y, .13+.13)
+def group(P, n, parent=None):
+    R = empty(n, parent=parent)
+    for o in P:
+        if o.parent is None: o.parent = R
+    return R
+def cyl(r, h, loc, mat, bev=0, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, vertices=64, location=loc, rotation=rot); o = bpy.context.object; o.data.materials.append(mat); o.data.shade_smooth()
+    if bev: q = o.modifiers.new('b', 'BEVEL'); q.width = bev; q.segments = 5; q.limit_method = 'ANGLE'
+    q = o.modifiers.new('n', 'WEIGHTED_NORMAL'); q.keep_sharp = True; return o
+def photo(n):
+    """a little snapshot, 1 wide x 1.2 long, lying flat, facing up"""
+    G = lambda a, c: glowmat(f'{n}{a}', c, .95); P = [slab(-.5, .5, -.6, .6, 0, .05, .07, G('w', (.9, .9, .9))), slab(-.42, .42, -.38, .52, .05, .06, .03, G('s', (.12, .42, .9)))]
+    P += [cyl(.13, .012, (.2, .28, .066), G('y', (1, .72, .05)))]; V = [(-.42, -.38, .068), (.42, -.38, .068), (.42, -.12, .068), (.15, .1, .068), (-.05, -.08, .068), (-.2, .02, .068), (-.42, -.15, .068)]
+    me = bpy.data.meshes.new('hill'); me.from_pydata(V, [], [tuple(range(7))]); me.materials.append(G('g', (.05, .38, .1))); P.append(link(bpy.data.objects.new('hill', me))); return group(P, n)
+def note(n):
+    m = glowmat(n, (1, .62, .04), 1.0); P = []
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.3, segments=24, ring_count=12); o = bpy.context.object; o.scale = (1.15, .8, .35); o.rotation_euler.z = .4; o.data.materials.append(m); P.append(o)
+    P += [b(.24, .33, .05, 1.35, -.05, .05, m), tube([(.29, 1.33, 0), (.42, 1.05, 0), (.72, .95, 0), (.62, .55, 0)], .055, m)]
+    R = group(P, n)
+    for o in R.children: o.visible_shadow = False
+    return R
+class Headphones:
+    """over-ear, wireless, lying flat on the desk"""
+    def __init__(s):
+        shell, band, foam, ring = M('hshell', (.03, .075, .26), .3, 0, .6), M('hband', (.03, .032, .04), .5), M('hfoam', (.02, .02, .024), .75), M('hring', (.95, .60, .02), .35, 0, .3); P = []; s.led = glowmat('hled', (.05, 1, .2), 2)
+        for k in (-1, 1):
+            P += [cyl(1.75, .85, (k*2.7, 0, .43), shell, .22), cyl(1.5, .3, (k*2.7, 0, .95), ring, .1)]
+            bpy.ops.mesh.primitive_torus_add(major_radius=1.12, minor_radius=.42, major_segments=64, minor_segments=20, location=(k*2.7, 0, 1.12)); o = bpy.context.object; o.data.materials.append(foam); o.data.shade_smooth(); P += [o, cyl(.95, .1, (k*2.7, 0, 1.08), M('hmesh', (.08, .08, .09), .8))]
+        P.append(tube([(-2.7, 1.5, .5), (-3.3, 3.6, .5), (-2.3, 6.3, .5), (0, 7.1, .5), (2.3, 6.3, .5), (3.3, 3.6, .5), (2.7, 1.5, .5)], .34, shell)); P.append(tube([(-2.1, 6.05, .6), (-1, 6.75, .6), (0, 6.75, .6), (1, 6.75, .6), (2.1, 6.05, .6)], .42, band))
+        P.append(cyl(.13, .06, (-2.7, -1.62, .7), s.led, 0, (math.pi/2, 0, 0))); s.root = group(P, 'headphones'); s.notes = [note(f'note{i}') for i in range(5)]
+    def set(s, t, cam, on=1.0, scale=.72):
+        """on 1 = music flows, 0 = silent"""
+        ok = on > .5; bsdf(s.led).inputs['Emission Color'].default_value = (.05, 1, .2, 1) if ok else (1, .03, .02, 1); s.root.scale = (scale,)*3; c = s.root.location; s.root.location.z = DESK + (.07*abs(math.sin(t*8)) if ok else 0)
+        for i, o in enumerate(s.notes):
+            u = (t*.55 + i/5) % 1; k = (-1, 1)[i % 2]; hide(o, not ok); o.location = (c.x + k*1.9*scale + .5*math.sin(u*7+i), c.y + .2 + u*1.6, .9 + 3.6*u); o.rotation_euler = cam.rotation_euler; o.rotation_euler.rotate_axis('Z', .25*math.sin(t*4+i)); z = .95*min(u*7, 1, (1-u)*5); o.scale = (z,)*3
+class Charger:
+    """big generic wall charger at the far end of the cable; origin = where the cable comes out"""
+    def __init__(s):
+        body, dark = M('cbody', (.80, .81, .82), .35, 0, .5), M('inside', (.03, .032, .036), .6); bl = slab(-2.7, 2.7, -5.6, 0, 0, 3.3, .7, body, .3); face = slab(-2.1, 2.1, -5.0, -.7, 3.3, 3.31, .4, M('cface', (.70, .72, .75), .4))
+        s.led = glowmat('cled', (1, .04, .02), 1.6); s.w = text('45W', 0, -3.0, 3.33, 1.75, M('ctext', (.03, .035, .05), .5)); bar = slab(-1.5, 1.5, -1.45, -1.15, 3.31, 3.35, .14, s.led); s.root = group([bl, face, s.w, bar, b(-.6, .6, -.05, .03, .15, .95, dark, .1)], 'charger')
+        s.gm = glowmat('gate', (1, .04, .02), 1); g = [slab(-.75, .75, -.09, .09, -.05, 1.25, .08, s.gm, .04)]; s.gate = group(g, 'gate')
+    def set(s, ok, gate=0): bsdf(s.led).inputs['Emission Color'].default_value = (.05, .85, .16, 1) if ok else (1, .04, .02, 1); hide(s.gate, gate <= .01); s.gate.scale.z = max(gate, .01)
 def camera(sc, lens=50):
     c = bpy.data.cameras.new('c'); o = link(bpy.data.objects.new('c', c)); c.lens = lens; c.sensor_fit = 'VERTICAL'; c.sensor_height = 36; sc.camera = o; return o
 def look(o, loc, tgt, lens=None, f=None, focus=None):
