@@ -1,5 +1,6 @@
 # Progress
 
+- 2026-12-30 (evening) Owner OK'd: USB cable Short next (videos/usb-cable-short) and a test of 3 helper cloud sessions, one video each up to script + 2 stills: branches claude/backlog-impact-wrench, claude/backlog-stapler, claude/backlog-jet-nozzle (review, show the owner, then merge into claude/channel-brain). Traffic jam: script v5, first 5 s clip rendering.
 - 2026-12-30 (later) Owner OK'd the traffic jam; rule: build on proven videos. Script v2 + stills 1_v2 and 4_v2 made (green gap car, shiny road), waiting for OK on v2, then voice + animation.
 - 2026-12-30 Traffic jam Short started (videos/traffic-jam-short): market check, script v1, sources, 4 stills. Waiting for the owner's OK on the look and script; nothing animated yet. Stick-to-lock on hold.
 
