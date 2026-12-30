@@ -31,5 +31,5 @@ So on screen: 2% at 7:50, 14% at 7:57 (normal speed), 20% at 8:00 (full speed fr
 
 ## v4 (2026-12-30, search summaries)
 - "almost seventy": a 1 m Thunderbolt USB-C cable lists at $69 to $69.99 (https://techshop.umich.edu/510466.html , https://www.bestbuy.com/site/5687502.p). Never show the brand.
-- "three dollars" for a basic cable: still to check.
+- "three dollars" for a basic cable: OK as a pack price. A 3-pack of 3 ft 60 W USB-C cables lists at $9.99 = about $3.30 each, on sale $5.69 (https://dealope.com/deal/1101508951/). Single cables cost more: IKEA $3.99 (https://www.ikea.com/us/en/p/sittbrunn-usb-c-to-usb-c-white-90618540), Anker $5.99. Search summaries, not opened.
 - Melting is a "what if there were no limit" picture: real chargers stay at 3 A when the cable has no chip. Do not claim that normal cheap cables melt.

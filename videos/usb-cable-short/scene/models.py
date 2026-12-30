@@ -50,6 +50,12 @@ def desk():
     r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = .3; e[1].position = .72; e[0].color = (.16, .075, .032, 1); e[1].color = (.42, .23, .11, 1); lk = nt.links.new
     lk(tc.outputs['Object'], mp.inputs[0]); lk(mp.outputs[0], n.inputs[0]); lk(n.outputs['Fac'], r.inputs[0]); lk(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .38; b(-60, 60, -40, 60, -1.2, DESK, m)
 
+def warm(sc):
+    """v4 look: warmer, brighter desk and light"""
+    n = sc.world.node_tree.nodes['Background']; n.inputs[0].default_value = (1, .86, .70, 1); n.inputs[1].default_value = .62
+    for o, (e, c) in zip([o for o in sc.objects if o.type == 'LIGHT'], ((1650, (1, .90, .74)), (520, (1, .84, .68)), (420, (1, .96, .90)))): o.data.energy = e; o.data.color = c
+    sc.cycles.transparent_max_bounces = 48
+    e = next(x for x in bpy.data.materials['wood'].node_tree.nodes if x.type == 'VALTORGB').color_ramp.elements; e[0].color = (.36, .18, .075, 1); e[1].color = (.68, .41, .20, 1)
 class Phone:
     """generic phone lying on its back; the bottom edge with the port faces the plugs (towards -Y)"""
     W, L, T = 7.4, 15.6, .86
@@ -60,9 +66,9 @@ class Phone:
         def cut(o):
             q = body.modifiers.new('c', 'BOOLEAN'); q.object = o; q.operation = 'DIFFERENCE'; q.solver = 'EXACT'; o.hide_render = True; P.append(o)
             body.modifiers.move(len(body.modifiers)-1, 1)
-        port = b(-.47, .47, -.3, .75, mid-.175, mid+.175, hole, .172); port.modifiers['b'].segments = 6; cut(port)
+        port = b(-.47, .47, -.3, .75, mid-.175, mid+.175, hole, .172); port.name = 'cutter'; port.modifiers['b'].segments = 6; cut(port)
         P += [body, b(-.33, .33, .10, .72, mid-.04, mid+.04, tongue, .02)]
-        ring = b(-.455, .455, .02, .74, mid-.165, mid+.165, steel, .16); ring.modifiers['b'].segments = 6; inner = b(-.415, .415, -.2, .70, mid-.13, mid+.13, hole, .125); inner.modifiers['b'].segments = 6; q = ring.modifiers.new('c', 'BOOLEAN'); q.object = inner; q.solver = 'EXACT'; inner.hide_render = True; P += [ring, inner]
+        ring = b(-.455, .455, .02, .74, mid-.165, mid+.165, steel, .16); ring.modifiers['b'].segments = 6; inner = b(-.415, .415, -.2, .70, mid-.13, mid+.13, hole, .125); inner.name = 'cutter'; inner.modifiers['b'].segments = 6; q = ring.modifiers.new('c', 'BOOLEAN'); q.object = inner; q.solver = 'EXACT'; inner.hide_render = True; P += [ring, inner]
         for i in range(6): P.append(b(-.28+i*.1, -.23+i*.1, .11, .5, mid+.03, mid+.05, M('gold', (.95, .60, .18), .22, 1)))
         def disc(x, r, mat, dep=.03, y=-.004):
             bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=dep, vertices=24, location=(x, y, mid), rotation=(math.pi/2, 0, 0)); o = bpy.context.object; o.data.materials.append(mat); P.append(o)
