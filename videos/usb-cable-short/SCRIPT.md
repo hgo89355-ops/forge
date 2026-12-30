@@ -1,3 +1,21 @@
+# "Your Cable Fits. That Doesn't Mean It Works.": script v3 (2026-12-30), PHONE instead of laptop (owner)
+Owner: "if they use a phone then we use a phone". Laptop lines became phone lines, the mouse became headphones (theirs too). 137 words, about 38 s. Based on 1Ug_sjO1zrA (8.7M).
+Voice: being changed to a more playful one (owner). Words are fixed, timings are not.
+
+| # | Voice | Picture | Hook rule |
+|---|---|---|---|
+| 1 | Your cable fits. That doesn't mean it works. | FIRST FRAME: two plugs that look the same, cut open, phone at the top. Words: SAME PLUG? | Contrast, you |
+| 2 | And the reason is hiding inside the plug. | Push in on the orange chip, the lid snaps shut before you can read it | Tease the ending |
+| 3 | Your phone's at two percent. You leave in ten minutes. | Phone screen: red 2% battery, clock 7:50, reminder: leave 8:00 | Stakes and a clock |
+| 4 | The cheap cable has two copper wires. It charges a bit, but it can't send one photo. So you add two thin wires for data. | Red and black, a photo bumps against the plug, then white and green grow in | Fails, fix |
+| 5 | Photos send, one drip at a time. So you add faster wires, and your headphones start cutting out. Fast wires leak radio noise. | Photos drip; new pairs, photos race; ripples, headphones flicker | New problem |
+| 6 | So you wrap them in foil. The music's back. | Foil rolls on, ripples stop, notes flow | Fix |
+| 7 | But get this: your phone still charges slowly. The charger's strong enough. It's holding back, because it can't tell what your cable can take. | Big charger, tiny trickle; phone 4%, clock 7:57 | Head fake: not the charger's fault |
+| 8 | So you hide a tiny chip in the plug. It says: I can take it. And the power floods in. | Chip drops in, glows, power rushes, battery climbs | Payoff |
+| 9 | You're out the door. So never trust the plug, because... | Clock 8:00, phone unplugs; lids shut, plugs look the same, cut open = FIRST FRAME | Loops into line 1 |
+
+---
+# Older version
 # "Your Cable Fits. That Doesn't Mean It Works.": script v2 (2026-12-30), waiting for the owner's OK
 Fixed after the owner's check: added stakes and a clock (2%, homework due) and an early tease of the hidden chip. 133 words, about 38 s. Based on 1Ug_sjO1zrA (8.7M). Loop: "...never trust the plug, because" + line 1.
 Show a BIG laptop: the slow charging is only true for laptops that want more than 60 W.
