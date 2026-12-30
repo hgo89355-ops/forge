@@ -126,3 +126,4 @@ Caveat: tank and airplane searches matched mostly on titles in the last year (Sh
 - 2026-12-15 Crush Short: intro picked by Claude = C "heartbeat" (owner's idea), finished at 1080p; awaiting owner ✓.
 - 2026-12-15 Rebrand drafts ready (name HABART, 3 profile pics, 2 banners) — waiting for owner's pick before anything is changed on YouTube.
 - 2026-12-27 22:27 UTC POSTED: crush Short "How To Tell Who Your Crush Likes 👀" → https://www.youtube.com/shorts/Vmz5Ei3_kcU (17 s, Entertainment, public, checked from outside). First realistic-3D story Short; compare its first 48 h with escalator (2.0K) and lock picking (1.7K). Look at "stayed to watch", shares, age 13–24.
+- 2026-12-30 Next Short changed: traffic jam ("You Just Caused a Traffic Jam") first, stick-to-lock on hold. Evidence: videos/traffic-jam-short/RESEARCH.md. No date set.

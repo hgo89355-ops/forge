@@ -441,3 +441,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-29 watch-video skill works here for FREE on files uploaded to the chat (17 s video = 20 s, local whisper cached). YouTube/Instagram links can't be downloaded from here (hosts blocked); don't use ViewMax for it (owner is saving those credits).
 - 2026-12-30 Before sending any script, tick HOOK_PLAYBOOK section 10 in the file itself. Elevator v2 went out with 1 hook instead of 3, no foreshadow, and the tension released at second 2; the owner had to ask.
 - 2026-12-30 Test a twist as a PICTURE before writing it: 'an elevator falls up' reads well but looks like a normal elevator going up (owner caught it).
+- 2026-12-30 Never put my own idea first in the order as if the owner had agreed to it; say "this one is my idea" and show the proof next to the owner's own picks.
+- 2026-12-30 Realistic-enough cars for free: build them in code from stacked outline rings (videos/traffic-jam-short/scene/car.py), cut the wheel holes only from the lower body (cutting the joined car deleted the roof and windows). View transform 'Standard' keeps brake lights red; 'Neutral' turns them pink.

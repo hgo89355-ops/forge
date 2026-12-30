@@ -1,9 +1,11 @@
 # START HERE (2026-12-30), newest state. Everything below the line is older history.
 Read: CLAUDE.md, this section, docs/OWNER_TASTE.md, docs/HOOK_PLAYBOOK.md, the last entries of docs/ANALYTICS_NOTES.md and docs/LESSONS.md.
 - **Owner decisions:** back to "how things work"; crush Short (Vmz5Ei3_kcU) parked; the OWNER uploads by hand, never upload through a tool; don't spend ViewMax credits to watch videos; ask before any long job; no money.
-- **Job 1:** videos/stick-lock-short/SCRIPT.md ("How a Stick Becomes a Lock") waits for the owner's OK. After the OK: 3 or 4 still pictures for OK first, then build. Plain blue background, realistic 3D (owner wants a Zack D Films type of style; never name it in generation prompts).
+- **Job 1 (owner said go, 2026-12-30):** videos/traffic-jam-short/ ("You Just Caused a Traffic Jam"). Read its RESEARCH, SCRIPT, SOURCES. Four stills made (stills/), waiting for the owner's OK on look + script. Then voice, then animate. Cars and roads are our own code: scene/car.py, scene/stills.py (Blender 5.0.1 in a Python 3.11 venv; about 15 s per small picture).
+- **Stick-to-lock Short: on hold.** It was Claude's idea, not the owner's, with weaker proof (RESEARCH.md of the traffic Short). videos/stick-lock-short/scene/hand.py is a finished realistic hand to reuse.
+- **Mature themes are OK with the owner** (crashes, disasters, the body) when we explain something and there is no gore.
 - **Elevator Short PARKED** (owner 2026-12-30: "falling up" just looks like going up. Right.).
-- **Saved Shorts: DONE,** 24 rows in docs/SAVED_SHORTS_TABLE.md. Next ideas from it: one driver stops a traffic jam, USB-C cable, impact wrench.
+- **Saved Shorts: DONE,** 24 rows in docs/SAVED_SHORTS_TABLE.md. Next ideas from it: USB-C cable, impact wrench, Neuralink, real or AI photo.
 - **Watching videos:** the watch-video skill works free on files sent in the chat. YouTube links: captions and small preview frames work for some videos (yt-dlp, i.ytimg.com); the video itself is blocked (*.googlevideo.com not allowed, and YouTube sometimes asks for a bot check, don't try to get around that).
 - **Still open:** rebrand (3 profile pictures + banner), "not made for kids" to be set on the crush Short, ElevenLabs free voice has no commercial licence (sort out before ads).
 
