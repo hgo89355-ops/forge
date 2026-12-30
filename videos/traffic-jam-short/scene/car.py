@@ -216,6 +216,7 @@ def hero(color=(1, .17, .004), at=(0, 0), heading=0, brake=0.0, path='/home/user
         b = next(x for x in P[n].node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
         for l in list(b.inputs['Base Color'].links): P[n].node_tree.links.remove(l)
         b.inputs['Base Color'].default_value = (*color, 1) if '1' in n else (.02, .02, .022, 1); b.inputs['Metallic'].default_value = .15; b.inputs['Roughness'].default_value = .3; b.inputs['Coat Weight'].default_value = 1; b.inputs['Coat Roughness'].default_value = .03
+    g = P['Glass']; nt = g.node_tree; b = nt.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value = (.008, .010, .013, 1); b.inputs['Roughness'].default_value = .04; b.inputs['Coat Weight'].default_value = 1; nt.links.new(b.outputs[0], next(x for x in nt.nodes if x.type == 'OUTPUT_MATERIAL').inputs[0])      # dark tint: nobody is modelled inside
     b = next(x for x in P['Brakelight'].node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); b.inputs['Emission Color'].default_value = (1, .012, .006, 1); b.inputs['Emission Strength'].default_value = .3 + brake * .45; b.inputs['Base Color'].default_value = (.3, .004, .004, 1)
     for o in new:
         if o.name.startswith('License'): bpy.data.objects.remove(o)

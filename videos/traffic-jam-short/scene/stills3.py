@@ -34,7 +34,7 @@ def track(rad=36.6, w=2.3):
 ox = 0 if which == 'd' else Wd.highway(sc, sign_y={'a': 62, 'b': 75}.get(which))
 for l in (() if which == 'd' else (-1, 0, 1)):           # a few cars on the other side, coming towards us
     y = 5 + R.uniform(0, 30)
-    while y < 260: rnd((ox + l*LW, y), 180, 0); y += R.uniform(22, 60)
+    while y < 260: rnd((ox + l*LW, y), 0 if which in ('first', 'last') else 180, 0); y += R.uniform(22, 60)
 if which == 'a':     # opening: you, stuck behind the guy with the gap
     C.hero(at=(0, 0), brake=6); C.car('suv', GREEN, (0, 8.2), 0, 0); lane(0, 31, 190); lane(-1, -1.5, 190); lane(1, 2.0, 190); cam((.9, -7.6, 3.1), (-.05, 7, 1.35), 30)
 if which == 'b':     # the gap does its job
@@ -44,4 +44,11 @@ if which == 'c':     # each one brakes harder
     for y, b in ((3.2, 6), (-4.8, 11), (-11.3, 18)): rnd((0, y), 0, b)
     lane(-1, -10, 190, (0, .5), (14, 24)); cam((5.6, -18.5, 4.8), (-.1, 0, .5), 44)
 if which == 'd': track(); cam((0, -92, 100), (0, 4, 0), 33)
+if which in ('first', 'last'):     # the loop pair: same cars, same camera. last = you tap your brakes; first = everyone behind you is stuck, you are free
+    on = which == 'first'; C.hero(at=(0, 0), heading=180 + (0 if on else 0), brake=0 if on else 22)      # seen from the front, coming at us; in 'last' the cars behind have not closed up yet
+    for l in (-1, 0, 1):
+        y = {-1: 8.6, 0: 10.4, 1: 7.9}[l]; k = 0
+        while y < 230:
+            g_ = R.uniform(5.5, 6.1); h_ = R.uniform(-1.5, 1.5); dx = R.uniform(-.15, .15); b_ = R.uniform(8, 13); rnd((l*LW + dx, y + (0 if on else 2.2 + k*.9)), 180 + h_, b_ if on else 0); y += g_; k += 1
+    cam((1.5, -7.4, 3.5), (.1, 4.2, 1.55), 30)
 sc.render.filepath = outp; bpy.ops.render.render(write_still=True)

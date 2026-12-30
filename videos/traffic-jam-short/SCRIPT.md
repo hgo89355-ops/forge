@@ -1,3 +1,27 @@
+# "You Just Caused a Traffic Jam": script v4 (2026-12-30), waiting for the owner's OK
+Owner: use OUR old hook, use the hook formulas (docs/HOOK_PLAYBOOK.md section 3), show first frame, loop the ending.
+Base story: 8r4GfbQUSY0 (11.4M). Circle test and "brakes harder" chain: jBTahEPAr-I (16M). All words ours. 139 words, about 45 s. You = orange, gap guy = green, no people.
+
+| # | Voice | Picture | Formula |
+|---|---|---|---|
+| 1 | You just caused a traffic jam, and you'll never know. | FIRST FRAME: you drive at us, free; the whole jam behind you. Words: YOU CAUSED THIS | Hook + foreshadow (2), threat (4), you (7) |
+| 2 | All you did was tap your brakes. | Your brake lights blink once | First 'huh!' by 4 s |
+| 3 | But the car behind saw it late, so it braked harder. The next one, harder still. | Car by car, lamps get brighter | Snapback (1) |
+| 4 | Ten cars back, someone stops dead. | Bumper to bumper | Stakes |
+| 5 | You're already gone. But the jam isn't. It's rolling backward, straight at the guy you just passed. | You leave the picture; red patch slides back towards green | Rehook |
+| 6 | The slow one, with a gap you could park a bus in. | Green car, a bus drops into the gap and vanishes | Contrast: you think he's the problem |
+| 7 | But get this: everyone around him slams the brakes, and he just rolls. | Side lanes freeze, green keeps rolling | But get this (1), head fake |
+| 8 | Before his gap runs out, the road opens up. He never stops, so nobody behind him has to. | Gap marker shrinks, then grows; his lane flows | Payoff 1 |
+| 9 | Scientists tested it: 22 cars on an empty circle jammed all by themselves. Later, one car driving smoothly made a jam fade. | Test track, red fades | Proof, real number (9) |
+| 10 | So that slow guy? He's been cleaning up after you. | Green rolls through a clear road | Twist, the line people share |
+| 11 | And the next time you tap your brakes... | LAST FRAME: same shot as the first, a red glow behind you, cars closing in | Loops straight into line 1 |
+
+Hook versions: A line 1 CHOSEN. B "You just caused a traffic jam, and this guy's about to fix it." (gives the ending away at once, two people to follow). C "One tap of your brakes just trapped everyone behind you." 
+Loop: line 11 is half a sentence; line 1 finishes it. Stop the voice without falling at the end.
+Checklist: you yes, threat yes, contrast yes, foreshadow yes, frame 0 = payoff yes, 3 words on screen yes, loop yes, share reason yes (the friend who tailgates). Hook is 10 words (goal 5 to 8, max 12).
+
+---
+# Older versions
 # "You Just Caused a Traffic Jam": script v3, REMIX (2026-12-30), waiting for the owner's OK
 Owner asked: remix their script (8r4GfbQUSY0, 11.4M), more realistic cars, a real background instead of blue space.
 Same order of beats as theirs, all lines rewritten. New: the "you caused it" hook, why the jam grows, the 22-car test, the "cleaning up after you" loop ending. 139 words, about 45 s.
