@@ -297,3 +297,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - **(2026-12-30) Traffic jam Short: more realistic cars, and a real background (road, trees, city, sky) instead of empty blue space.** Asked about this video; ask before changing the plain blue look of other videos.
 - **(2026-12-30) Never drop our hook formulas when remixing someone's script.** Owner prefers our own hook ("You just caused a traffic jam, and you'll never know.") over one bent to fit theirs. Show the first frame with the hook on it, and the end frame when the video loops.
 - **(2026-12-30) Owner wants a huge backlog of finished videos,** so there is always something to post. Plan the next script while a render runs.
+- **(2026-12-30) Voice: more playful, less mature, and leave a real pause between the hook's two sentences** (about half a second). The first traffic take "sounds really bad, one continuous stream". Test a hook read before recording the whole script.
+- **(2026-12-30) Use the same main object as the inspiration:** if theirs shows a phone, ours shows a phone (USB Short went from laptop to phone).

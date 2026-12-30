@@ -15,3 +15,12 @@ Read as search summaries. Still to check before the voice: charge-only cables wi
 **PHONE WARNING (the device is now a phone, not a laptop):** most phones take 15 to 45 W, under the 60 W limit, so a missing chip does NOT stop or badly slow
 most phones. It only matters for the fastest phone charging above 3 A (example: 45 W phones drawing about 4 A, https://satechi.com/blogs/news/identifying-usb-c-e-mark-cables).
 Safe: "not at full speed". Not safe: "still dying because of the cable's missing chip".
+
+## v3 with a phone (2026-12-30, search summaries)
+| Claim | Source |
+|---|---|
+| A fast-charging phone (45 W type) slows down when the cable has no 5 A chip | https://kb.plugable.com/power-devices/what-is-an-e-marker-and-why-they-matter-for-power-delivery ; https://satechi.com/blogs/news/identifying-usb-c-e-mark-cables ; Samsung user forum says 25 W then (weak source) |
+| Fast USB noise can disturb Bluetooth headphones; foil helps | https://acroname.com/blog/how-deal-usb-30-interference-and-protect-your-devices ; https://newnex.com/usb-interference.php |
+| Charge-only cables carry no data wires | https://kb.plugable.com/en_US/usb-c-cables/usb-type-c-cable-compatibility-length-and-features |
+
+Limits: only true for phones that charge at about 45 W or more; many phones never need the chip. "Two copper wires" is simplified (there is also a small sensing connection).
