@@ -221,6 +221,12 @@ def hero(color=(1, .17, .004), at=(0, 0), heading=0, brake=0.0, path=__import__(
     for o in new:
         if o.name.startswith('License'): bpy.data.objects.remove(o)
     _plate(root, 1.925, .315, 'YOU 01', math.pi)
+    blk = mat('tailframe', (.004, .004, .005), .35); tm = mat('tailhero', (.10, .001, .001), .3, emit=(1, .004, .002)); tm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .03 + brake*.16
+    ys = lambda x, z: float(np.interp(z, (.6, .7, .8, .85, .9), [np.interp(x, (0, .4, .7, .85), q) for q in ((1.90, 1.88, 1.85, 1.81), (1.88, 1.87, 1.83, 1.79), (1.83, 1.82, 1.78, 1.72), (1.79, 1.78, 1.74, 1.66), (1.74, 1.68, 1.68, 1.58))]))
+    for sd in (1, -1):      # the model's own rear lights sit in a hidden slot: add clear ones that follow the body
+        for x0, x1, z0, z1, off, m in ((.27, .875, .645, .845, .012, blk), (.31, .855, .675, .815, .022, tm)):
+            xs = np.linspace(x0, x1, 9); zs = np.linspace(z0, z1, 4); v = [(sd*x/.98, ys(x, z)/.98 + off, z/.98) for x in xs for z in zs]
+            me = bpy.data.meshes.new('tail'); me.from_pydata(v, [], [(4*a+c, 4*a+4+c, 4*a+5+c, 4*a+1+c)[::sd] for a in range(8) for c in range(3)]); me.materials.append(m); t = bpy.data.objects.new('tail', me); bpy.context.collection.objects.link(t); t.parent = root
     root.location = (*at, 0); root.rotation_euler[2] = math.radians(heading + 180); root.scale = (.98,) * 3
     if brake > 1.5:
         l = bpy.data.lights.new('b', 'AREA'); l.shape = 'RECTANGLE'; l.size = 1.4; l.size_y = .15; l.color = (1, .03, .015); l.energy = brake * 3.2; q = bpy.data.objects.new('b', l); bpy.context.collection.objects.link(q); q.parent = root; q.location = (0, 2.05, .8); q.rotation_euler = (math.radians(55), 0, 0)
