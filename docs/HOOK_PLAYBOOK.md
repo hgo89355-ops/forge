@@ -79,6 +79,9 @@ Before writing a script, find **3–4 videos on the SAME topic that did very wel
 vidIQ only if credits allow. For each, write down in videos/<slug>/RESEARCH.md: title, views, channel size, the exact first line,
 what frame 0 shows, length, how it ends. Then write OUR hook — better, never copied.
 
+**Tiny channels first (owner rule 2026-12-30):** look for viral videos from channels under 1,000 subscribers, even under 100. There the idea and hook did the work, not the audience. We only see today's subscriber count, and a hit usually raises it, so also note channel age, number of videos, and how the hit compares with the channel's other videos.
+**Loop test (owner 2026-12-30):** read the last line and line 1 aloud as ONE sentence. If the grammar or the time ("next time" + "you just") does not fit, rewrite it.
+
 ## 10. Checklist (tick all before rendering)
 - [ ] Researched 3–4 hits on the same topic, ≥1 from a tiny channel (RESEARCH.md)
 - [ ] Frame 0 = moving payoff/danger image that matches the words

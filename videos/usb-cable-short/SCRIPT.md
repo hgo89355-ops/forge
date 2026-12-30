@@ -1,3 +1,21 @@
+# "Your Cable Fits. That Doesn't Mean It Works.": script v2 (2026-12-30), waiting for the owner's OK
+Fixed after the owner's check: added stakes and a clock (2%, homework due) and an early tease of the hidden chip. 133 words, about 38 s. Based on 1Ug_sjO1zrA (8.7M). Loop: "...never trust the plug, because" + line 1.
+Show a BIG laptop: the slow charging is only true for laptops that want more than 60 W.
+
+| # | Voice | Picture | Hook rule |
+|---|---|---|---|
+| 1 | Your cable fits. That doesn't mean it works. | FIRST FRAME: two plugs that look the same, cut open. Words: SAME PLUG? | Contrast, you |
+| 2 | And the reason is hiding inside the plug. | Push in on the orange chip, then the lid snaps shut before you can read it | Tease the ending |
+| 3 | Your laptop's at two percent. Your homework's due at midnight. | Laptop screen: 2%, clock 11:52 | Stakes and a clock |
+| 4 | The cheap cable has two copper wires. It charges a bit, but it can't send a thing. So you add two thin wires for data. | Red and black, then white and green grow in | Fails, fix |
+| 5 | It sends, one drip at a time. So you add faster wires, and your wireless mouse goes crazy. Fast wires leak radio noise. | New pairs, ripples, pointer jumps; 1% | New problem |
+| 6 | So you wrap them in foil. Quiet. | Foil rolls on, ripples stop | Fix |
+| 7 | But get this: your laptop is still dying. The charger's strong enough. It's holding back, because it can't tell what your cable can take. | Huge charger, tiny trickle; 1% flashing | Head fake: not the charger's fault |
+| 8 | So you hide a tiny chip in the plug. It says: I can take it. And the power floods in. | Chip drops in, glows, power rushes; battery climbs | Payoff |
+| 9 | Homework sent. So never trust the plug, because... | 11:59, sent. Both lids close, plugs look the same, then cut open = FIRST FRAME | Loops into line 1 |
+
+---
+# Older version
 # "Your Cable Fits. That Doesn't Mean It Works.": script v1 (2026-12-30), DRAFT, waiting for the owner
 Based on "How a USB-C Cable Really Works" (1Ug_sjO1zrA, 8.7M views, 31K channel, 72 s; on the owner's YES list).
 Kept: build the cable up, each version fails, one fix at a time. Weak spots fixed: 72 s is long (ours 128 words, about 37 s); they say thin wires melt, but a normal charger holds back instead, so ours is more correct; no loop. Twist: "same plug, one has a secret chip". Own words and pictures.

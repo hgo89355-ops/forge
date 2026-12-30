@@ -11,7 +11,7 @@ Gap guy is the story again (8r4GfbQUSY0, 11.4M). Braking is only the reason his 
 | 6 | But get this: he doesn't even brake. His gap soaks it up, and before it runs out, the road opens again. | Green marker shrinks, then grows |
 | 7 | He never stops, so nobody behind him has to. | His lane flows, the side lanes stand |
 | 8 | So that slow guy? He's been cleaning up after you. | Green rolls through a clear road |
-| 9 | And the next time you tap your brakes... | LAST FRAME: the first shot, a moment earlier; loops into line 1 |
+| 9 | Because one little tap of your brakes, and... | LAST FRAME: the first shot, a moment earlier; loops into line 1 |
 
 First 5 s test: scene/intro.py + captions.py (voice: Liam 1.1, then x1.1).
 
