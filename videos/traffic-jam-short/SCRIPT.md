@@ -1,3 +1,23 @@
+# "You Just Caused a Traffic Jam": script v3, REMIX (2026-12-30), waiting for the owner's OK
+Owner asked: remix their script (8r4GfbQUSY0, 11.4M), more realistic cars, a real background instead of blue space.
+Same order of beats as theirs, all lines rewritten. New: the "you caused it" hook, why the jam grows, the 22-car test, the "cleaning up after you" loop ending. 156 words, about 40 s.
+9:16. Highway, trees, city, sky (scene/world.py). You = orange. Gap guy = green. No people.
+
+| # | Voice | Picture |
+|---|---|---|
+| 1 | You just caused a traffic jam, and this guy's about to fix it. | Behind orange (you), green ahead with his gap, jam, city. Words: YOU CAUSED THIS |
+| 2 | He's leaving a gap you could park a bus in, so you whip around him. | Orange swings round green; a bus drops into the gap and vanishes |
+| 3 | You get three cars ahead. Brake lights. And look who rolls up beside you. | Red lights ahead; green rolls level |
+| 4 | So you pass him again. Same brake lights. Same guy. | Same move, faster, same result |
+| 5 | Now look behind you. You tapped your brakes. The next car brakes harder. The one after that, harder still, until somebody stops dead. | Car by car, lamps get brighter |
+| 6 | The cars roll forward, but the jam rolls backward, straight at him. | High view: red patch slides back towards green |
+| 7 | And he doesn't even brake. That gap you hated is his cushion. Before it runs out, the road opens up again. | Green gap marker shrinks, then grows |
+| 8 | He never stops, so nobody behind him has to. | High view: his lane flows, the others stand |
+| 9 | Scientists tested it: 22 cars on an empty circle jammed all by themselves. In a later test, one car that drove smoothly made the jam fade. | Test track in a field, then the red fades |
+| 10 | So the guy leaving a gap isn't slow. He's cleaning up after you. | Green rolls on, orange ahead; last frame = frame 0 |
+
+---
+# Older versions
 # "You Just Caused a Traffic Jam": script v2 (2026-12-30), waiting for the owner's OK
 Owner rule 2026-12-30: take what already works, our style, fix its weak spots, slight twist, our hook formulas + theirs.
 **Based on:** "How One Driver Stops a Traffic Jam" (8r4GfbQUSY0, 11.4M, saved by the owner), plus the 22-car test from the 16M one (jBTahEPAr-I).
