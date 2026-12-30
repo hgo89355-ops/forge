@@ -24,3 +24,7 @@ Safe: "not at full speed". Not safe: "still dying because of the cable's missing
 | Charge-only cables carry no data wires | https://kb.plugable.com/en_US/usb-c-cables/usb-type-c-cable-compatibility-length-and-features |
 
 Limits: only true for phones that charge at about 45 W or more; many phones never need the chip. "Two copper wires" is simplified (there is also a small sensing connection).
+
+**Battery numbers on the phone screen** (search summaries): 45 W phone about 31% in the first 10 minutes = about 3% a minute (https://thetechoutlook.com/new-release/gadgets-release/mobile/samsung-galaxy-s24-ultra-battery-life-and-charging-performance-test-scores-revealed);
+25 W about 29% in 15 minutes = about 2% a minute (https://www.tomsguide.com/news/samsung-galaxy-s22-ultra-45w-charging-tested-heres-how-fast-it-is).
+So on screen: 2% at 7:50, 14% at 7:57 (normal speed), 20% at 8:00 (full speed from 7:58).

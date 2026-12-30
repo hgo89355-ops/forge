@@ -90,10 +90,10 @@ class Film:
         q = ramp(t, T['says']-.3, 1.2); s.look(mix((1.5, .2, 4.1), (1.5, -1.9, 6.4), q)+Vector((-.5*s.k, 0, .04*kick(t, land, 45, 9))), mix((.02, IN+.25, .1), (0, IN-.5, .1), q), 50, .5 if q < .5 else None, (0, IN+.35, .2))
     def flood(s, t):
         s.only(None, 0); g = 1-ramp(t, T['L8b']+.05, .25); fl = max(t-T['L8b']-.1, 0); s.b.set(slide=IN, fast=1, foil=1, chip=1, chip_on=1.3, flow=fl*2.4 if fl else None); s.rig(); s.ch.set(True, 0); k = ramp(t, T['floods'], END*0+.95)
-        s.ph.set(14+10*k, '7:58' if k < .5 else '7:59', charging=True, l1='FULL SPEED', l2='ON', l2m=s.ph.green); s.normcard(); s.ph.cardo.scale = s.ph.l2.scale = (1,)*3
+        s.ph.set(14+4*k, '7:58' if k < .5 else '7:59', charging=True, l1='FULL SPEED', l2='ON', l2m=s.ph.green); s.normcard(); s.ph.cardo.scale = s.ph.l2.scale = (1,)*3
         s.look(mix((2.2, -4.4, 9.0), (.8, -2.4, 12.8), E(s.k*1.2)), mix((0, 1.4, 0), (.05, 7.3, .3), E(s.k*1.2)), 40)
     def door(s, t):      # unplug and go
-        p = ramp(t, T['L9']+.02, .35); g = max(t-T['door']+.12, 0); s.only(None, 0); s.b.set(lid=1, slide=IN-2.6*p); s.ph.set(24, '8:00', charging=False, l1='Leave', l2='now!', l2m=s.ph.white); s.ph.level.data.materials[0] = s.ph.green; s.normcard()
+        p = ramp(t, T['L9']+.02, .35); g = max(t-T['door']+.12, 0); s.only(None, 0); s.b.set(lid=1, slide=IN-2.6*p); s.ph.set(20, '8:00', charging=False, l1='Leave', l2='now!', l2m=s.ph.white); s.ph.level.data.materials[0] = s.ph.green; s.normcard()
         s.ph.root.location = (1.0*g, 4.75+9*g*g+.4*p, Mo.DESK+1.2*p+7*g*g); s.ph.root.rotation_euler = (.12*p+.35*g, 0, -.35*g); s.look(mix((.8, -2.6, 14.0), (.4, -3.4, 14.2), s.k), (.05, 8.6, .4), 40)
     def loop(s, t):
         s.base(t-END); a = T['because']-.02; o = ramp(t, a, min(.55, END-a-.06)); lid = 1-o; f = dict(FULL); w = .0
