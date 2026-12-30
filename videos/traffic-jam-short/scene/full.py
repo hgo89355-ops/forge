@@ -23,7 +23,7 @@ def brake(o, v):
         if 'brake' in c: c['brake'] = float(v); c.update_tag()
         if c.type == 'LIGHT': c.data.energy = v*3.2
     if o.name.startswith('hero'):
-        b = next(x for x in bpy.data.materials['Brakelight'].node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); b.inputs['Emission Strength'].default_value = .3 + v*.45
+        b = next(x for x in bpy.data.materials['Brakelight'].node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); b.inputs['Emission Strength'].default_value = .3 + v*.45; bpy.data.materials['tailhero'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .03 + v*.16
 def camera(s, loc, tgt, lens=None):
     c = s.camera; c.location = loc; c.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     if lens: c.data.lens = lens
