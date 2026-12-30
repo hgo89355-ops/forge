@@ -40,7 +40,7 @@
 
 - 2026-12-21 Jake v3 expressions v2 rendered (smirk, laugh, sad, deadpan clearly readable): refs/3d/JAKE3_EXPRESSIONS_9s_v2.mp4. Next: owner verdict, then Mia + Leo.
 
-## USB Short rough_v2 sent to the owner 2026-12-30 (script v4, 24 fps, 48.8 s). Wrench script v2 + storyboard sent, waiting for OK. Traffic: only part C (213-430) still out.
+## USB Short rough_v2 sent to the owner 2026-12-30 (script v4, 24 fps, 48.8 s). Traffic rough_v1 (44.8 s) sent the same day. Wrench script v2 approved, being built on claude/backlog-impact-wrench. Stapler script v2 + storyboard sent, waiting for OK.
 
 ## Now
 - **2026-12-15: airplane long final delivered to the owner** (2:08, chapters aligned to scenes). Thumbnail: later (vidIQ has 4 credits,

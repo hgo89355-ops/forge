@@ -448,3 +448,6 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-30 Speed fix: scene/fast_frames.py settings (720p, 4 to 8 samples, 3 bounces, scene kept loaded) take 11 to 15 s a frame against about 2 min for a 1080p still. Two renders at once on one machine do NOT help (each already uses all 4 cores); more speed only comes from more machines.
 - 2026-12-30: Cars drove into each other in the brake scene and nobody saw it in small stills. Before any full render of moving objects run the no-picture crash check (`CHECK=1 python full.py ...`). It must list no CRASH lines.
 - 2026-12-30: Rough versions at 12 pictures a second look laggy to the owner. Always show 24.
+
+- **(2026-12-30) Broken pictures can hide between still checks.** Traffic frames 711 to 719 had a pitch black road although the same code draws them fine (cause not found; a re-render fixed it). Run `tools/check_flashes.py video.mp4` on every finished video before the owner sees it.
+- **(2026-12-30) Search vidIQ for the topic before writing.** The stapler plan was built on a 2.1M video; one 5-credit search found a 3.8M one, two weeks old, and a 257-subscriber channel with 131K.
