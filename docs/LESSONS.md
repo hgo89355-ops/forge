@@ -443,3 +443,4 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - 2026-12-30 Test a twist as a PICTURE before writing it: 'an elevator falls up' reads well but looks like a normal elevator going up (owner caught it).
 - 2026-12-30 Never put my own idea first in the order as if the owner had agreed to it; say "this one is my idea" and show the proof next to the owner's own picks.
 - 2026-12-30 Realistic-enough cars for free: build them in code from stacked outline rings (videos/traffic-jam-short/scene/car.py), cut the wheel holes only from the lower body (cutting the joined car deleted the roof and windows). View transform 'Standard' keeps brake lights red; 'Neutral' turns them pink.
+- 2026-12-30 Compared with an 11.4M Short, our first traffic stills had tiny main cars, grey traffic and an empty road. Fixes: main car big and close, a second bright "character" car, muted colours on the rest, damp shiny road, small rear details. Stills e and f in scene/stills.py.

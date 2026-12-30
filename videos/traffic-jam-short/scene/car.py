@@ -131,10 +131,30 @@ def _wheel(mats):
             j = (i+1) % n; F.append((k*n+i, (k+1)*n+i, (k+1)*n+j, k*n+j)); spoke = (i % 18) < 8
             MI.append(0 if k in (0, 1, 2, 4, 5, 6) or (k == 3 and spoke) else 1)
     me = bpy.data.meshes.new('wheel'); me.from_pydata(V, [], F); me.materials.append(al); me.materials.append(rub); me.polygons.foreach_set('material_index', MI); me.polygons.foreach_set('use_smooth', [True]*len(F)); me.set_sharp_from_angle(angle=math.radians(35)); me.update()
+def extras(kind):
+    """small parts that make a close-up read as a real car: third brake light, roof fin, rails, wiper, reflectors, exhaust"""
+    n = kind + '_x'
+    if n in bpy.data.meshes: return bpy.data.meshes[n]
+    tr, zt, br = {'sedan': (-.92, 1.44, -1.72), 'suv': (-1.72, 1.70, -2.12), 'hatch': (-1.38, 1.50, -1.98)}[kind]; V = []; F = []; MI = []
+    def b(cx, cy, cz, sx, sy, sz, m, tilt=0):
+        k = len(V); c, q = math.cos(tilt), math.sin(tilt)
+        for x in (-1, 1):
+            for y in (-1, 1):
+                for z in (-1, 1): Y, Z = y*sy/2, z*sz/2; V.append((cx + x*sx/2, cy + Y*c - Z*q, cz + Y*q + Z*c))
+        for f in ((0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)): F.append(tuple(k+i for i in f)); MI.append(m)
+    b(0, tr - .03, zt - .075, .42, .05, .028, 1); b(0, tr + .30, zt + .035, .035, .17, .07, 0)
+    for sx in (-1, 1):
+        b(sx*.60, -2.19, .40, .22, .03, .035, 1); b(sx*.45, -2.20, .27, .13, .12, .05, 2)
+        if kind == 'suv': b(sx*.57, (tr + .42)/2, zt - .005, .035, 1.75, .035, 0)
+    if kind != 'sedan': zb_ = 1.10 if kind == 'suv' else 1.02; b(.12, br - .035, zb_ + .05, .52, .02, .022, 0, 0)
+    me = bpy.data.meshes.new(n); me.from_pydata(V, [], F)
+    for m in ('dark', 'tail', 'chrome'): me.materials.append(bpy.data.materials[m])
+    me.polygons.foreach_set('material_index', MI); me.update(); return me
 def car(kind='sedan', color=(.8, .8, .8), at=(0, 0), heading=0, brake=0.0):
     """heading in degrees, 0 = nose to +Y; brake = glow strength (0 off, ~4 tap, ~14 hard)"""
     b, w = build(kind); o = bpy.data.objects.new('car', b); bpy.context.collection.objects.link(o)
     o.location = (*at, 0); o.rotation_euler[2] = math.radians(heading); o.color = (*color, 1); o['brake'] = float(brake)
+    x = bpy.data.objects.new('x', extras(kind)); bpy.context.collection.objects.link(x); x.parent = o; x['brake'] = float(brake)
     for sx in (-1, 1):
         for wy in (1.38, -1.40):
             q = bpy.data.objects.new('w', w); bpy.context.collection.objects.link(q); q.parent = o; q.location = (sx * .79, wy, .335); q.rotation_euler[2] = 0 if sx > 0 else math.pi

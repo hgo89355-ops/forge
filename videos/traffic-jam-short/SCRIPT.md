@@ -1,6 +1,27 @@
-# "You Just Caused a Traffic Jam": script v1 (2026-12-30), waiting for the owner's OK (stills first)
-9:16, about 35 s. Framework: Explainer Short (hidden thing, dry irony, loop). Plain blue background, realistic 3D, YOUR car is the only orange one, brake lights are the only red.
+# "You Just Caused a Traffic Jam": script v2 (2026-12-30), waiting for the owner's OK
+Owner rule 2026-12-30: take what already works, our style, fix its weak spots, slight twist, our hook formulas + theirs.
+**Based on:** "How One Driver Stops a Traffic Jam" (8r4GfbQUSY0, 11.4M, saved by the owner), plus the 22-car test from the 16M one (jBTahEPAr-I).
+Kept: the annoying guy with the gap, you pass him, the stop travels backwards, his gap saves him. Fixed: their first line is 24 words long and nothing is at stake; ours accuses you at once and promises the fix. Twist: YOU made the jam, and the guy you hate cleans it up. Own words, own cars, own pictures: never reuse their lines, brands, city or circles.
+9:16, about 35 s. Plain blue background. You = orange. The gap guy = green. Red = braking / jam. No people (none in the hit frames we could see).
 
+| # | Voice | Picture |
+|---|---|---|
+| 1 | You just caused a traffic jam, and this guy's about to fix it. | Frame 0: green car close, jam ahead, you escaping. Words: YOU CAUSED THIS |
+| 2 | He's leaving a huge gap, so you cut past him. | Orange swings round green |
+| 3 | Then you get too close and tap your brakes. | One red blink |
+| 4 | The car behind sees it late and brakes harder. The next one, harder still. | Car by car, brighter |
+| 5 | Ten cars back, someone stops dead. | Bumper to bumper |
+| 6 | You're already gone. But the jam isn't. It's rolling backwards, straight at him. | Red patch slides towards green |
+| 7 | But he's got that gap. He just rolls. And before it runs out, the cars ahead are moving again. | Green gap shrinks, then grows |
+| 8 | He never stops. So nobody behind him does either. | High view: his lane flows |
+| 9 | Scientists tried it. 22 cars on an empty circle jammed all by themselves. Then others added one car that drove smoothly, and the jam faded. | The circle, red fades |
+| 10 | So the guy leaving a gap isn't slow. He's cleaning up after you. | Green rolls on, orange ahead; last frame = frame 0 |
+
+Hooks tried: A line 1 CHOSEN (accusation + promise + "this guy" to look at). B "You just caused a traffic jam, and you'll never know." (v1) C "The slowest guy on the road just saved you an hour." (number not sourced)
+Weak spots: hook is 12 words (our maximum); crowded topic; close to the original's story on purpose, so the words and pictures must stay ours.
+
+---
+## Older: v1 table
 | # | Voice | Picture |
 |---|---|---|
 | 1 | You just caused a traffic jam, and you'll never know. | Frame 0: a wall of red brake lights, your orange car driving away free |

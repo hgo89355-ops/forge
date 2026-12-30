@@ -15,14 +15,16 @@ t2, s2, r2 = n('ShaderNodeTexCoord'), n('ShaderNodeSeparateXYZ'), n('ShaderNodeV
 g = r2.color_ramp.elements; g[0].position = .45; g[0].color = (.05, .16, .4, 1); g[1].position = .53; g[1].color = (.38, .52, .72, 1); q = g.new(.9); q.color = (1, 1, 1, 1); lk(r2.outputs[0], li.inputs['Color']); li.inputs['Strength'].default_value = .62
 lk(lp.outputs['Is Camera Ray'], mix.inputs[0]); lk(li.outputs[0], mix.inputs[1]); lk(bg.outputs[0], mix.inputs[2]); lk(mix.outputs[0], out.inputs[0])
 sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.0; sun.angle = math.radians(4); sun.color = (1, .95, .88); so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(38), math.radians(-32), 0)
-ORANGE = (1, .20, .005); GREYS = [(.42, .43, .45), (.62, .63, .64), (.13, .14, .16), (.025, .027, .032), (.24, .25, .27), (.05, .075, .12), (.33, .31, .27)]
+ORANGE = (1, .20, .005); GREEN = (.03, .50, .10); GREYS = [(.02, .13, .17), (.30, .26, .18), (.80, .80, .79), (.03, .06, .16), (.42, .43, .45), (.62, .63, .64), (.13, .14, .16), (.025, .027, .032), (.24, .25, .27), (.05, .075, .12), (.33, .31, .27)]
 def asphalt():
     m = C.mat('asphalt', (.05, .052, .056), .85); nt = m.node_tree; b = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexCoord')
     a, d = nt.nodes.new('ShaderNodeTexNoise'), nt.nodes.new('ShaderNodeTexNoise'); a.inputs['Scale'].default_value = 45; a.inputs['Detail'].default_value = 6; d.inputs['Scale'].default_value = .5; d.inputs['Detail'].default_value = 4
     for x in (a, d): nt.links.new(t.outputs['Object'], x.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeMix'); r.data_type = 'RGBA'; r.inputs['A'].default_value = (.012, .013, .015, 1); r.inputs['B'].default_value = (.040, .041, .045, 1); ad = nt.nodes.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = .5
     nt.links.new(a.outputs['Fac'], ad.inputs[0]); hf = nt.nodes.new('ShaderNodeMath'); hf.operation = 'MULTIPLY'; hf.inputs[1].default_value = .5; nt.links.new(d.outputs['Fac'], hf.inputs[0]); nt.links.new(hf.outputs[0], ad.inputs[2]); nt.links.new(ad.outputs[0], r.inputs['Factor']); nt.links.new(r.outputs['Result'], b.inputs['Base Color'])
-    bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .5; bu.inputs['Distance'].default_value = .01; nt.links.new(a.outputs['Fac'], bu.inputs['Height']); nt.links.new(bu.outputs[0], b.inputs['Normal']); return m
+    w_ = nt.nodes.new('ShaderNodeTexNoise'); w_.inputs['Scale'].default_value = .16; w_.inputs['Detail'].default_value = 3; nt.links.new(t.outputs['Object'], w_.inputs['Vector'])   # damp patches
+    rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['From Min'].default_value = .40; rr.inputs['From Max'].default_value = .58; rr.inputs['To Min'].default_value = .60; rr.inputs['To Max'].default_value = .10; nt.links.new(w_.outputs['Fac'], rr.inputs['Value']); nt.links.new(rr.outputs[0], b.inputs['Roughness'])
+    bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .12; bu.inputs['Distance'].default_value = .01; nt.links.new(a.outputs['Fac'], bu.inputs['Height']); nt.links.new(bu.outputs[0], b.inputs['Normal']); return m
 def box(x0, x1, y0, y1, z0, z1, m, bev=0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=((x0+x1)/2, (y0+y1)/2, (z0+z1)/2)); o = bpy.context.object; o.scale = (x1-x0, y1-y0, z1-z0); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); o.data.materials.append(m)
     if bev: b = o.modifiers.new('b', 'BEVEL'); b.width = bev; b.segments = 3
@@ -82,4 +84,19 @@ if which == 'd':     # you leave a gap: red ahead, nobody behind you brakes
     g = C.mat('gap', (.05, .9, .25), .6, emit=(.05, .9, .25)); b_ = g.node_tree.nodes['Principled BSDF']; b_.inputs['Emission Strength'].default_value = .25; b_.inputs['Alpha'].default_value = .34
     box(-1.25, 1.25, 4.2, 20.9, .008, .012, g)
     cam((0, -27, 15.5), (0, 8, 0), 40)
+if which == 'e':     # opening v2: the gap guy close up, the jam ahead, you getting away
+    road(3, -30, 170)
+    for l in (-1, 0, 1):
+        y = (15.5 if l == 0 else -7 + R.uniform(0, 2))
+        while y < 25 + l * 1.5: rnd((l*LW + R.uniform(-.1, .1), y), R.uniform(-1, 1), R.uniform(9, 14)); y += R.uniform(5.9, 6.7)
+    C.car('suv', GREEN, (0, -4.5), 0, 0); C.car('sedan', ORANGE, (0, 36), 0, 0)
+    cam((.5, -16.5, 8.6), (0, 7.5, 0), 36)
+if which == 'f':     # the gap v2: green rolls, nobody behind him brakes, both side lanes stand still
+    road(3, -60, 170)
+    for l in (-1, 0, 1):
+        y = 19 if l == 0 else -16 + R.uniform(0, 3)
+        while y < 100: rnd((l*LW, y), 0, R.uniform(9, 14)); y += R.uniform(5.9, 6.7)
+    C.car('suv', GREEN, (0, -1.5), 0, 0); rnd((0, -11.5), 0, 0)
+    g = C.mat('gap', (.05, .9, .25), .6, emit=(.05, .9, .25)); b_ = g.node_tree.nodes['Principled BSDF']; b_.inputs['Emission Strength'].default_value = .25; b_.inputs['Alpha'].default_value = .34
+    box(-1.2, 1.2, 1.6, 16, .008, .012, g); cam((0, -20.5, 12.5), (0, 5.5, 0), 38)
 sc.render.filepath = outp; bpy.ops.render.render(write_still=True)

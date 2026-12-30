@@ -1,5 +1,6 @@
 # Progress
 
+- 2026-12-30 (later) Owner OK'd the traffic jam; rule: build on proven videos. Script v2 + stills 1_v2 and 4_v2 made (green gap car, shiny road), waiting for OK on v2, then voice + animation.
 - 2026-12-30 Traffic jam Short started (videos/traffic-jam-short): market check, script v1, sources, 4 stills. Waiting for the owner's OK on the look and script; nothing animated yet. Stick-to-lock on hold.
 
 - 2026-12-26 CRUSH_FULL_V2.mp4 made and sent (refs/3d/crush_v5): 18.4 s, soft uneven laugh, Mia notices Jake then smiles at the end, heartbeat a phone can play (4 beats in the last shot). s1-s5 and s9 re-rendered, s6-s8 kept from V1 (their blurred classmates still have the old laugh movement). Waiting for the owner's notes and OK to publish. NOT published.
