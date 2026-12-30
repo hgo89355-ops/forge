@@ -1,3 +1,22 @@
+# "Someone Just Caused a Traffic Jam": script v6 (2026-12-30)
+Owner: copy the successful channel, add a little of our own; Everygen voice; hook "...traffic jam. Yep, that was you." Follows 8r4GfbQUSY0 (11.4M) beat by beat in our own words. 136 words, 44.9 s with pauses (theirs 46 s). Ours: you are the one who starts the jam, the bus, "but get this", the loop.
+Voice: audio/everygen_v6.mp3, timings audio/words_v6.json (made with tools/pace_voice.py).
+
+| # | Voice | Picture | From |
+|---|---|---|---|
+| 1 | Someone just caused a traffic jam! (pause) Yep. That was you. | FIRST FRAME: a wall of stuck cars coming at us, WHO DID THIS? On "Yep" the camera pulls back over your orange car, free on an empty road | Our hook (owner's words) |
+| 2 | The guy in front leaves a gap big enough for a bus. And you're thinking: come on, move! | Green car, gap lights up, a bus drops in | Theirs: room for six cars, "what's he waiting for?" |
+| 3 | So you zoom around him. Two cars later... brakes. And look who's rolling up. | You swing past, stop; green rolls up next to you | Theirs |
+| 4 | So you pass him again. More brakes. And there he is. Again! | The same joke again | Theirs |
+| 5 | Now watch your brake lights. You stop. So the car behind you stops. Then the next one. | Brake lights go on one by one | Theirs, but YOU start it (our twist) |
+| 6 | Every car is pointing forward, but the jam is rolling backward. Straight at him! | High view: the red stop slides back to green | Theirs |
+| 7 | But get this: he doesn't stop. See that gap you hated? He's slowly using it up. And before it's gone, the road opens again. | Side lanes freeze, green rolls, the gap shrinks, then the road opens | Theirs + our "but get this" |
+| 8 | So he never stops. And nobody behind him does either. | From the front: his whole lane flows | Theirs |
+| 9 | You passed him twice, and he still fixed your mess. | You stand still, green glides past | Theirs: "You passed him twice. He still beat you." |
+| 10 | So next time you're stuck, just remember... | Back to the wall of cars = FIRST FRAME | Loop (theirs has none) |
+
+---
+# Older versions
 # "You Just Caused a Traffic Jam": script v5 (2026-12-30), waiting for the owner's OK
 Gap guy is the story again (8r4GfbQUSY0, 11.4M). Braking is only the reason his gap matters. You pass him ONCE and everything runs in order, so it is easier to follow. 22-car test cut (own Short later). 110 words, about 33 s.
 
