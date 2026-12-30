@@ -1,9 +1,9 @@
-# "You Can't Twist This Nut. So Punch It!": script v2 (2026-12-30), waiting for the owner
+# "You Can't Twist This Nut. So Punch It!": script v2, APPROVED by the owner 2026-12-30
 Follows the hidden-hammer Short that got 714K views on a 3.3K channel (6raTe9V3G5M, words read with vidIQ, 5 credits) beat by beat, and the look of the 12.1M one (BGVLiIWUVzk).
 Their order: hammer, not motor > only strikes when the screw fights back > spins together > slows > climbs, squeezes a spring > "watch this edge" > spring throws it > hit > over 60 a second. No question, no failure, no loop.
 Ours adds: you, two failures first (hand, drill), an open question (your arm), a hit counter, the nut stays stuck to the end, a loop. All words and pictures are our own.
 
-120 words, about 39-43 s (an estimate, no voice made yet). Voice: Everygen, real pause after "nut."
+120 words, 43.6 s. Voice: Everygen, audio/everygen_v2.mp3, timings audio/words_v2.json. Half a second of pause after "nut."
 
 | # | Voice | Picture |
 |---|---|---|
@@ -29,8 +29,8 @@ Pictures: stills/storyboard_v2.jpg
 - [x] Frame 0 is the payoff picture and matches the words (movement still to be animated)
 - [x] 4 big words or fewer on frame 0
 - [x] Hook 8 words, easy, "you", contrast
-- [ ] Topic by 2 s, first "huh!" by 4 s: planned, measure once the voice exists
-- [ ] Ending teased inside 3 s: about 3 to 4 s because of the pause the owner wants
+- [x] Topic by 2 s (nut 1.4 s), first "huh!" by 4 s ("punch it!" ends at 2.7 s)
+- [ ] Ending teased inside 3 s: the arm question starts at 3.0 s and ends at 5.0 s, because of the pause the owner wants
 - [x] Pull to the end: the arm question and the hit counter
 - [x] No tension released before the last 5 s: the nut only moves in line 9
 - [x] Ends on the payoff, no call to action, last line runs into line 1: "Next nut!" > "You can't twist this nut."
