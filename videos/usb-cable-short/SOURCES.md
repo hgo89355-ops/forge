@@ -28,3 +28,8 @@ Limits: only true for phones that charge at about 45 W or more; many phones neve
 **Battery numbers on the phone screen** (search summaries): 45 W phone about 31% in the first 10 minutes = about 3% a minute (https://thetechoutlook.com/new-release/gadgets-release/mobile/samsung-galaxy-s24-ultra-battery-life-and-charging-performance-test-scores-revealed);
 25 W about 29% in 15 minutes = about 2% a minute (https://www.tomsguide.com/news/samsung-galaxy-s22-ultra-45w-charging-tested-heres-how-fast-it-is).
 So on screen: 2% at 7:50, 14% at 7:57 (normal speed), 20% at 8:00 (full speed from 7:58).
+
+## v4 (2026-12-30, search summaries)
+- "almost seventy": a 1 m Thunderbolt USB-C cable lists at $69 to $69.99 (https://techshop.umich.edu/510466.html , https://www.bestbuy.com/site/5687502.p). Never show the brand.
+- "three dollars" for a basic cable: still to check.
+- Melting is a "what if there were no limit" picture: real chargers stay at 3 A when the cable has no chip. Do not claim that normal cheap cables melt.

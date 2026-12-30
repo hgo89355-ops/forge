@@ -132,8 +132,9 @@ def Hh(fr):
         for i, o in enumerate(back): o.location.y = 19.6 + 7.2*i - d; spin(o, d)
         camera(g['sc'], cl(t) + Vector((0, 12 - d*.92, 0)), ct(t) + Vector((0, 12 - d*.92, 0)), 30)
     run(g, fr, f)
+RA, RB = map(float, os.environ.get('RANGE', '0,999').split(','))      # RANGE=8.85,19.95 renders only those seconds (one part per machine)
 CUTS = [('A', A, 0, 4.07), ('B', B, 4.07, 8.85), ('C', Cc, 8.85, 17.95), ('D', Dd, 17.95, 23.3), ('E', E, 23.3, 27.95), ('F', F, 27.95, 35.75), ('H', Hh, 35.75, 39.35), ('F', F, 39.35, 42.45), ('A', A, 42.45, END)]
 for n, fn, a, b in CUTS:
     if want != 'all' and n not in want: continue
-    fr = [k for k in ([round(x*FPS) for x in only] if only else range(math.ceil(a*FPS), math.ceil(b*FPS))) if a <= k/FPS + 1e-6 < b and not os.path.exists(f'{out}/{k:04d}.png')]
+    fr = [k for k in ([round(x*FPS) for x in only] if only else range(math.ceil(a*FPS), math.ceil(b*FPS))) if a <= k/FPS + 1e-6 < b and RA <= k/FPS + 1e-6 < RB and not os.path.exists(f'{out}/{k:04d}.png')]
     if fr: fn(fr)
