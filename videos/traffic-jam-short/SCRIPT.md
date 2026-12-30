@@ -1,3 +1,11 @@
+# Owner feedback on rough_v1 (2026-12-30), next version
+- "The hook just isn't good", the talking and pacing are "not great", this voice "doesn't really fit"; the video itself "progresses well". Make it 1.05x faster (play at 25.2 fps so no picture is dropped).
+- He asked to clone the narrator of 8r4GfbQUSY0. Not done: a real person's voice without permission. He picks another voice from the ViewMax list instead.
+- New hook proposed, waiting for his OK: **"Don't pass this guy! (pause) You'll regret it."** 7 words, "don't", a warning, and his own car in the picture. First frame = scene B at 5.6 s (green car, giant gap). Last line loops: "So next time you're stuck, just remember... don't pass this guy!"
+  Others: "This guy isn't slow. He's fixing your traffic jam." (gives the answer away). "See this gap? It can stop a traffic jam." (clear, less feeling).
+- Then line 2 becomes: "He's leaving a gap big enough for a bus. And you're thinking: come on, move!"
+
+---
 # "Someone Just Caused a Traffic Jam": script v6 (2026-12-30)
 Owner: copy the successful channel, add a little of our own; Everygen voice; hook "...traffic jam. Yep, that was you." Follows 8r4GfbQUSY0 (11.4M) beat by beat in our own words. 136 words, 44.9 s with pauses (theirs 46 s). Ours: you are the one who starts the jam, the bus, "but get this", the loop.
 Voice: audio/everygen_v6.mp3, timings audio/words_v6.json (made with tools/pace_voice.py).

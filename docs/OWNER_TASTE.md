@@ -301,3 +301,4 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - **(2026-12-30) Use the same main object as the inspiration:** if theirs shows a phone, ours shows a phone (USB Short went from laptop to phone).
 - **(2026-12-30) Narrator = ViewMax "Everygen" voice** (id `everygen`, default settings), not Liam. It runs sentences together, so always pace it with tools/pace_voice.py.
 - **(2026-12-30) "Basically copy the successful channel, just add a little of our own":** follow the proven video beat by beat in our own words and pictures; add one twist, our hook and a loop. Hook style he likes: "Someone just caused a traffic jam! Yep. That was you."
+- **(2026-12-30) Traffic rough_v1:** hook "Someone just caused a traffic jam / that was you" did not work once he saw it finished; Everygen does not fit that video; wants it 1.05x faster. The story itself he likes.
