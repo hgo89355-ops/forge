@@ -45,7 +45,7 @@ def caption(im, t):
         for q, k in ws: d.text((x, HT*cy), q, font=f, anchor='lm', fill=Y_ if k else W_, stroke_width=max(3, round(s*.1)), stroke_fill=K_); x += f.getlength(q)+gp
 def draw(im, f):
     t = f/m.FPS; A = POS[str(f)]; e = m.ease; wob = math.sin(t*9)
-    if t < m.t_but: big(im, .085, 'STUCK?', .165); big(im, .175, 'PUNCH IT!', .165, Y_, 1+.18*max(0, 1-abs(t-w('punch')-.1)/.13))
+    if t < m.t_but: big(im, .085, 'STUCK?', .165); big(im, .175, 'PUNCH IT!', .165, Y_, 1+.07*max(0, 1-abs(t-w('punch')-.1)/.13))
     if w('why') <= t < m.t_try:
         x, y = A['handle_low']; big(im, .105, '?', .30, R_, pop(t, w('twist', 2))) if t > w('twist', 2) else None; x = min(x, .80); arrow(im, arc(x-.12, y+.03, .17, .075, -15, 80), .032, R_, e((t-w('why')-.1)/.35))
     if w('try')+.45 <= t < m.t_drill and t < w('nope')-.05: x, y = A['spanner']; o = .006*wob; arrow(im, line(min(x, .82)+.07, y-.02+o, min(x, .82)+.02, y-.13+o), .032, R_, e((t-w('try')-.45)/.25))
