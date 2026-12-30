@@ -3,7 +3,7 @@ import sys, os, glob
 from PIL import Image, ImageDraw, ImageFont
 from timing import W, T, norm
 inp, out = sys.argv[1:3]; WD = int(sys.argv[3]) if len(sys.argv) > 3 else 720; HT = WD*16//9; os.makedirs(out, exist_ok=True); FT = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
-KEY = set("fits works hiding inside two percent ten minutes copper charges can't photo thin data drip faster headphones cutting out radio noise foil music's back slowly full speed strong holding cable tiny chip take power floods door never trust plug".split())
+KEY = set("fits works hiding inside two percent ten minutes copper charges can't photo thin data drip faster headphones cutting out radio noise foil music's back slowly full speed won't strong holding cable tiny chip take power floods door never trust plug".split())
 def groups():
     S = [[]]
     for w in W:

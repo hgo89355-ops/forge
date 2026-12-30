@@ -12,7 +12,7 @@ IN, FULL = 3.12, dict(power=1, fast=1, foil=.15, chip=1)
 class Film:
     def __init__(s, W, H, spp):
         s.sc = Mo.scene(W, H, spp); s.ph = Mo.Phone(0, 4.75); s.a = Mo.Plug(-1.6, 'cheap'); s.b = Mo.Plug(1.6, 'good'); s.hp = Mo.Headphones(); s.ch = Mo.Charger(); s.pics = [Mo.photo(f'pic{i}') for i in range(6)]; s.cam = Mo.camera(s.sc)
-        s.qm = Mo.text('?', 0, 0, 0, 1.9, Mo.glowmat('qm', (1, .62, .04), 1)); s.qm.data.extrude = .06
+        s.qm = Mo.text('?', 0, 0, 0, 1.9, Mo.glowmat('qm', (1, .62, .04), 1)); s.qm.data.extrude = .06; s.lock = Mo.Padlock(s.ph.root)
         S = [(0, s.hook), (T['L2'], s.tease), (T['L3'], s.stakes), (T['L4'], s.cheap), (T['L5'], s.drip), (T['headph']-.12, s.noise), (T['L6'], s.foil), (T['L7'], s.locked), (T['L7b'], s.charger), (T['L7c'], s.unknown), (T['L8'], s.chip), (T['L8b'], s.flood), (T['L9'], s.door), (T['L9b'], s.loop), (END, None)]
         s.S = [(a-.04 if a else 0, S[i+1][0]-.04, f) for i, (a, f) in enumerate(S[:-1])]; s.S[-1] = (s.S[-1][0], END, s.loop)
     def look(s, loc, tgt, lens=50, f=None, focus=None): Mo.look(s.cam, tuple(loc), tuple(tgt), lens, f, focus)
@@ -20,7 +20,7 @@ class Film:
         for p, x in ((s.a, a), (s.b, b)): p.root.location = (0 if x is None else x, 0, p.DROP); Mo.hide(p.root, x is None)
     def frame(s, t):
         a, e, f = next(q for q in s.S if q[0] <= t < q[1] or q[2] == s.loop); s.k = (t-a)/(e-a); s.ph.root.location = (0, 4.75, Mo.DESK); s.ph.root.rotation_euler = (0, 0, 0)
-        for o in s.pics + s.hp.notes + [s.hp.root, s.ch.root, s.ch.gate, s.qm]: Mo.hide(o, True); o.rotation_euler = (0, 0, 0)
+        for o in s.pics + s.hp.notes + [s.hp.root, s.ch.root, s.ch.gate, s.qm, s.lock.root]: Mo.hide(o, True); o.rotation_euler = (0, 0, 0)
         f(t); return f.__name__
     # --- the picture that starts and ends the video: u runs through 0 at the loop point, camera keeps the same speed on both sides
     def base(s, u): d = .30*u; s.only(-1.6, 1.6); s.ph.set(2, '7:50', card=False); s.look(mix((0, -8.6, 11.2), (.1, -7.95, 10.4), d), (0, .55, .1), 50)
@@ -64,29 +64,31 @@ class Film:
     def foil(s, t):
         s.only(-.6); s.hp.root.location = s.HP; Mo.hide(s.hp.root, False); f = ramp(t, T['wrap']-.05, T['foil']-T['wrap']+.35); s.a.set(slide=IN, data=1, fast=1, foil=f, noise=1-ramp(t, T['foil']-.2, .4), noise_t=t*.9); s.ph.root.location.x = -.6; s.ph.set(9, '7:56', l1='Sending', l2='photos')
         q = ramp(t, T['music']-.25, .5); s.look(mix(mix((-.2, -8.6, 7.2), (.2, -8.9, 7.0), s.k), (3.6, -14.4, 12.4), q), mix((-.4, -1.9, .2), (3.0, -4.2, .8), q), 45); s.hp.set(t, s.cam, 1 if t > T['music']-.05 else 0)
-    def locked(s, t):      # fast phone, but the fast mode is locked. It charges fine, just not at full speed
-        s.only(0); s.a.set(lid=1, slide=IN); p = spring(t, T['slow']-.15); lk = t >= T['slow']-.15; s.ph.set(14, '7:57', charging=True, l1='FULL SPEED' if lk else 'Charging', l2='LOCKED' if lk else '', l2m=s.ph.red if lk else None)
-        if lk:
-            for o in (s.ph.cardo, s.ph.l1, s.ph.l2): o.scale = (.7+.3*p,)*3
-            s.ph.cardo.location.y = 4.25*(.3-.3*p)
-        else:
-            for o in (s.ph.cardo, s.ph.l1, s.ph.l2): o.scale = (1,)*3; s.ph.cardo.location.y = 0
-        q = ramp(t, T['slow']-.35, .7); s.look(mix((-2.2, -1.8, 13.6), (-.5, -.2, 11.6), q)+Vector((.6*s.k, 0, 0)), mix((0, 9.6, .4), (0, 7.4, .4), q), 40)
+    def locked(s, t):      # it charges fine, just not at full speed: the padlock slams on "won't"
+        s.only(0); s.a.set(lid=1, slide=IN); c = T['get7']-.10; hit = T['wont']+.04; full = t >= c; lk = t >= hit
+        p = spring(t, c) if full else spring(t, T['L7']); s.ph.set(13 if t < c else 14, '7:57', charging=True, l1='FULL SPEED' if full else 'Charging', l2='LOCKED' if lk else 'tap to start' if full else '', l2m=s.ph.red if lk else s.ph.green if full else None)
+        k = 1+.22*math.exp(-7*(t-hit)) if lk else 1; j = .16*kick(t, hit, 42, 7) + .13*kick(t, T['slow'], 42, 7)
+        for o in (s.ph.cardo, s.ph.l1, s.ph.l2): o.scale = ((.72+.28*p)*(k if o == s.ph.l2 else 1),)*3
+        s.ph.l2.scale = tuple(v*(1 if lk else .72) for v in s.ph.l2.scale); s.ph.cardo.location.y = 4.25*(.28-.28*p); x = min(max((t-hit+.30)/.30, 0), 1)
+        if x > 0: s.padlock(5.5*(1-x*x), .5*(1-x)+j)
+        q = ramp(t, c-.2, .6); z = ramp(t, hit-.35, .5); s.ph.root.location.x = .35*j
+        s.look(mix(mix((-3.4, -3.2, 14.4), (-1.4, -1.0, 12.8), q), (.5, -1.6, 10.2), z)+Vector((.5*s.k, 0, .05*kick(t, hit, 45, 8))), mix(mix((0, 9.8, .4), (0, 8.6, .4), q), (0, 6.6, .4), z), 40)
     def rig(s): s.ch.root.location = (0, IN-14.0, Mo.DESK-.1); s.ch.gate.location = (0, IN-13.2, Mo.DESK); Mo.hide(s.ch.root, False)
     def charger(s, t):
-        s.only(0); g = spring(t, T['holding']-.12, 20, 9); s.a.set(slide=IN, data=1, fast=1, foil=1, flow=t*.45, amount=3); s.rig(); s.ch.set(t < T['holding']-.12, g); s.ph.set(14, '7:57', charging=True, l1='FULL SPEED', l2='LOCKED', l2m=s.ph.red); s.normcard()
+        s.only(0); g = spring(t, T['holding']-.12, 20, 9); s.a.set(slide=IN, data=1, fast=1, foil=1, flow=t*.45, amount=3); s.rig(); s.padlock(); s.ch.set(t < T['holding']-.12, g); s.ph.set(14, '7:57', charging=True, l1='FULL SPEED', l2='LOCKED', l2m=s.ph.red); s.normcard()
         q = ramp(t, T['holding']-.3, .8); s.look(mix((-5.0, -27.0, 14.5), (-3.0, -23.5, 12.5), q)+Vector((1.1*s.k, 0, 0)), mix((0, -12.0, .8), (0, -12.6, .8), q), 42)
+    def padlock(s, z=0, r=0): Mo.hide(s.lock.root, False); s.lock.root.location = (0, 1.52, s.ph.T+.04+z); s.lock.root.rotation_euler = (0, 0, r); s.lock.root.scale = (.88,)*3
     def normcard(s):
         for o in (s.ph.cardo, s.ph.l1, s.ph.l2): o.scale = (1,)*3
         s.ph.cardo.location.y = 0
     def unknown(s, t):
         s.only(0); s.a.set(slide=IN, data=1, fast=1, foil=1, flow=t*.45, amount=3); s.ph.set(14, '7:57', charging=True, l1='FULL SPEED', l2='LOCKED', l2m=s.ph.red); s.normcard()
-        s.look(mix((1.9, -1.9, 7.2), (1.0, -1.0, 6.2), E(s.k)), mix((0, 3.0, .2), (0, 3.15, .3), s.k), 46); p = spring(t, T['L7c']+.12); Mo.hide(s.qm, p <= .01); s.qm.location = (.0, IN-.05, .95+.10*math.sin(t*5)); s.qm.rotation_euler = s.cam.rotation_euler; s.qm.rotation_euler.rotate_axis('Z', .18*math.sin(t*4)); s.qm.scale = (max(p, .01)*(1+.18*math.exp(-6*abs(t-T['take7']))),)*3
+        s.padlock(); s.look(mix((1.9, -1.9, 7.2), (1.0, -1.0, 6.2), E(s.k)), mix((0, 3.0, .2), (0, 3.15, .3), s.k), 46); p = spring(t, T['L7c']+.12); Mo.hide(s.qm, p <= .01); s.qm.location = (.0, IN-.05, .95+.10*math.sin(t*5)); s.qm.rotation_euler = s.cam.rotation_euler; s.qm.rotation_euler.rotate_axis('Z', .18*math.sin(t*4)); s.qm.scale = (max(p, .01)*(1+.18*math.exp(-6*abs(t-T['take7']))),)*3
     def chip(s, t):
         s.only(None, 0); land = T['chip']+.12; a = land-.62; x = min(max((t-a)/.62, 0), 1); on = .25+1.1*spring(t, T['says'], 14, 5) if t > land else .25; c = None if t < a else x*x if t < land else 1-.05*abs(math.sin((t-land)*14))*math.exp(-7*(t-land))
-        s.b.set(slide=IN, fast=1, foil=1, chip=c, chip_on=on); s.ph.set(14, '7:58', charging=True, l1='FULL SPEED', l2='LOCKED', l2m=s.ph.red); s.normcard()
+        s.b.set(slide=IN, fast=1, foil=1, chip=c, chip_on=on); s.ph.set(14, '7:58', charging=True, l1='FULL SPEED', l2='LOCKED', l2m=s.ph.red); s.normcard(); s.padlock()
         if t > T['ican']-.05:      # the chip's message runs back down the cable
-            u = (t-T['ican']+.05)/.9; q = s.b.beads[0]; q.hide_render = not 0 < u < 1; q.location = (0, .1-9*u*u, .42)
+            u = (t-T['ican']+.05)/.9; s.b.set(slide=IN, fast=1, foil=1, chip=c, chip_on=on, msg=-.6-9*u*u if u < 1 else None)
         q = ramp(t, T['says']-.3, 1.2); s.look(mix((1.5, .2, 4.1), (1.5, -1.9, 6.4), q)+Vector((-.5*s.k, 0, .04*kick(t, land, 45, 9))), mix((.02, IN+.25, .1), (0, IN-.5, .1), q), 50, .5 if q < .5 else None, (0, IN+.35, .2))
     def flood(s, t):
         s.only(None, 0); g = 1-ramp(t, T['L8b']+.05, .25); fl = max(t-T['L8b']-.1, 0); s.b.set(slide=IN, fast=1, foil=1, chip=1, chip_on=1.3, flow=fl*2.4 if fl else None); s.rig(); s.ch.set(True, 0); k = ramp(t, T['floods'], END*0+.95)

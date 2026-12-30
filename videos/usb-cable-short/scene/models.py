@@ -112,7 +112,7 @@ class Plug:
         s.jac = [s.shell(math.pi, white), s.shell(0, white)]; P.append(s.jac[0]); s.top = empty(name+'top'); P.append(s.top); s.jac[1].parent = s.top
         for k in range(5):
             a = tube([(0, y0-.12-k*.17, .22), (0, y0-.155-k*.17, .22), (0, y0-.19-k*.17, .22)], .47-.012*k, white, s.top)
-        red, blk = M('wred', (.75, .02, .015), .35, 0, .4), M('wblk', (.035, .035, .04), .35, 0, .4); s.power, s.data, s.fast, s.foil = [], [], [], []
+        red, blk = s.livewire(name), M('wblk', (.035, .035, .04), .35, 0, .4); s.power, s.data, s.fast, s.foil = [], [], [], []
         def wire(L_, dx, z, rad, mt, end):
             L_.append(tube([(dx, -14, z), (dx, -10, z), (dx, -6, z), (dx, -2.2, z), (end, -1.2, .20), (end, -.85, .16)], rad, mt, R)); L_.append(tube([(end, -.86, .16), (end, -.70, .13), (end, -.45, .11)], rad*.62, cop, R, 'copper'))
         wire(s.power, -.235, .13, .095, red, -.42); wire(s.power, .235, .13, .095, blk, .42)
@@ -124,9 +124,6 @@ class Plug:
         s.chip = empty(name+'chip'); P.append(s.chip); g = s.cm = bpy.data.materials.new('chip'); g.use_nodes = True; p = bsdf(g); p.inputs['Base Color'].default_value = (.95, .22, .01, 1); p.inputs['Roughness'].default_value = .25; p.inputs['Coat Weight'].default_value = .6; p.inputs['Emission Color'].default_value = (1, .28, .02, 1)
         for o in [b(-.27, .27, .08, .62, .08, .23, g, .03)] + [b(k*.31-.04, k*.31+.04, .13+i*.12, .19+i*.12, .08, .12, steel) for k in (-1, 1) for i in range(4)]: o.parent = s.chip
         l = s.cl = bpy.data.lights.new('c', 'POINT'); l.specular_factor = 0; l.color = (1, .4, .08); l.shadow_soft_size = .2; o = link(bpy.data.objects.new('c', l)); o.location = (0, .35, .8); P.append(o)
-        # power pulses: bright beads that run along the red wire to the tip
-        s.pm = glowmat(name+'pulse', (1, .62, .08), 2.2); s.beads = []
-        for i in range(9): bpy.ops.mesh.primitive_uv_sphere_add(radius=.108, segments=16, ring_count=12); o = bpy.context.object; o.scale = (1, 4.2, 1); o.data.materials.append(s.pm); o.data.shade_smooth(); P.append(o); s.beads.append(o)
         # radio noise: rings that leave the cable and fade
         s.rings = []
         for i in range(6): bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=.022, major_segments=72, minor_segments=8, location=(0, -3.1-(i % 3)*1.15, .25), rotation=(math.pi/2, 0, 0)); o = bpy.context.object; o.data.materials.append(glowmat(f'{name}ring{i}', (1, .30, .04), 1.3)); o.visible_shadow = o.visible_glossy = o.visible_diffuse = False; P.append(o); s.rings.append(o)
@@ -137,14 +134,28 @@ class Plug:
         m = bpy.data.materials.get('foil')
         if m: return m
         m = M('foil', (.80, .82, .86), .20, 1); nt = m.node_tree; t = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 9; n.inputs['Detail'].default_value = 2; u = nt.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .35; u.inputs['Distance'].default_value = .02; nt.links.new(t.outputs['Object'], n.inputs[0]); nt.links.new(n.outputs['Fac'], u.inputs['Height']); nt.links.new(u.outputs[0], bsdf(m).inputs['Normal']); return m
+    def livewire(s, name):
+        """red wire with soft light pulses inside it: s.glow = (place, spacing, strength)"""
+        m = bpy.data.materials.new(name+'red'); m.use_nodes = True; nt = m.node_tree; p = bsdf(m); p.inputs['Base Color'].default_value = (.75, .02, .015, 1); p.inputs['Roughness'].default_value = .35; p.inputs['Coat Weight'].default_value = .4; lk = nt.links.new
+        def mth(op, x, y=None):
+            n = nt.nodes.new('ShaderNodeMath'); n.operation = op
+            for i, v in enumerate((x, y)):
+                if v is None: continue
+                if isinstance(v, (int, float)): n.inputs[i].default_value = v
+                else: lk(v, n.inputs[i])
+            return n.outputs[0]
+        V = [nt.nodes.new('ShaderNodeValue') for _ in range(3)]; s.glow = [v.outputs[0] for v in V]; tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); lk(tc.outputs['Object'], sx.inputs[0])
+        u = mth('SUBTRACT', sx.outputs['Y'], s.glow[0]); w = mth('ABSOLUTE', mth('SUBTRACT', mth('FLOORED_MODULO', mth('ADD', u, mth('MULTIPLY', s.glow[1], .5)), s.glow[1]), mth('MULTIPLY', s.glow[1], .5)))      # cm to the nearest pulse centre
+        k = mth('POWER', mth('MAXIMUM', mth('SUBTRACT', 1, mth('DIVIDE', w, .95)), 0), 2); lk(mth('MULTIPLY', k, mth('MULTIPLY', s.glow[2], .28)), p.inputs['Emission Strength'])
+        cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].color = (1, .10, .01, 1); e[1].color = (1, .62, .16, 1); e[1].position = .7; lk(k, cr.inputs[0]); lk(cr.outputs[0], p.inputs['Emission Color']); return m
     def shell(s, a0, mat):
         N = 28; V = []; F = []; k = N+1
         for yy in (s.Y0+.1, -14):
             for R in (.42, .355): V += [(R*math.cos(a0+math.pi*i/N), yy, .22+R*math.sin(a0+math.pi*i/N)) for i in range(k)]
         for i in range(N): F += [(i, i+1, 2*k+i+1, 2*k+i), (k+i, k+i+1, 3*k+i+1, 3*k+i), (i, i+1, k+i+1, k+i)]
         F += [(0, k, 3*k, 2*k), (N, k+N, 3*k+N, 2*k+N)]; me = bpy.data.meshes.new('j'); me.from_pydata(V, [], F); me.materials.append(mat); me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(40)); return link(bpy.data.objects.new('j', me))
-    def set(s, lid=0, power=1, data=0, fast=0, foil=0, chip=None, chip_on=1.0, slide=0, flow=None, amount=9, noise=0, noise_t=0):
-        """lid 0 = off and out of view, 1 = shut.  flow = seconds (None = no power beads), amount = how many beads"""
+    def set(s, lid=0, power=1, data=0, fast=0, foil=0, chip=None, chip_on=1.0, slide=0, flow=None, amount=9, noise=0, noise_t=0, msg=None):
+        """lid 0 = off and out of view, 1 = shut.  flow = seconds (None = no power), amount = how many pulses on the wire"""
         s.root.location.y = slide; o = 1-lid; shut = lid >= .999; s.lid.location = (0, 0, 3.2*o); hide(s.lid, lid <= .001 or shut); s.top.location = (0, -9*o, 0); hide(s.top, lid <= .001); s.open.hide_render = shut; s.whole.hide_render = not shut
         for L, k in ((s.power, power), (s.data, data), (s.fast, fast)):
             for t in L: grow(t, max(0, (k-.93)/.07) if t.name.startswith('copper') else (.45+.55*min(1, k/.95) if k > 0 else 0))
@@ -152,9 +163,10 @@ class Plug:
         for i, q in enumerate(s.rings):
             u = (noise_t*1.1 + i/len(s.rings)) % 1; q.hide_render = noise <= .02; w = .55+2.6*u; q.scale = (w, w, w); bsdf(q.data.materials[0]).inputs['Alpha'].default_value = noise*min(u*6, 1)*(1-u)**1.3
         c = -1 if chip is None else chip; hide(s.chip, c < 0); s.chip.location.z = 3.2*(1-max(c, 0)); bsdf(s.cm).inputs['Emission Strength'].default_value = 1.1*chip_on; s.cl.energy = 5*chip_on if c >= .98 and lid < .9 else 0
-        for i, q in enumerate(s.beads):
-            q.hide_render = flow is None or i >= amount or lid > .5
-            if not q.hide_render: y = -13 + ((flow*5.5 + i*12.2/max(amount, 1)) % 12.2); u = min(max((y+2.2)/1.3, 0), 1); q.location = (-.235-.185*u, y, .13+.13)
+        # power = light travelling inside the red wire. msg = y of one single pulse going back (the chip's message)
+        on = (flow is not None or msg is not None) and lid < .5; s.glow[2].default_value = (9 if msg is None else 16) if on else 0
+        if msg is not None: s.glow[0].default_value, s.glow[1].default_value = msg, 60
+        elif flow is not None: s.glow[0].default_value, s.glow[1].default_value = flow*5.5, 12.2/max(amount, 1)
 def group(P, n, parent=None):
     R = empty(n, parent=parent)
     for o in P:
@@ -176,6 +188,11 @@ def note(n):
     R = group(P, n)
     for o in R.children: o.visible_shadow = False
     return R
+class Padlock:
+    """lands on the phone screen when full speed is locked; origin = middle of the body, lying flat"""
+    def __init__(s, parent):
+        body, st, dk = M('lbody', (.85, .03, .02), .3, 0, .6), M('steelp', (.72, .73, .75), .18, 1), M('inside', (.03, .032, .036), .6)
+        P = [slab(-.85, .85, -.62, .62, 0, .5, .22, body, .1), cyl(.17, .02, (0, .08, .505), dk), b(-.07, .07, -.30, .08, .495, .515, dk)]; s.sh = tube([(-.52, .45, .25), (-.52, 1.0, .25), (-.52, 1.62, .25), (.52, 1.62, .25), (.52, 1.0, .25), (.52, .45, .25)], .13, st); s.root = group(P+[s.sh], 'padlock', parent)
 class Headphones:
     """over-ear, wireless, lying flat on the desk"""
     def __init__(s):
