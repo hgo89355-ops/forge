@@ -27,8 +27,17 @@ def brake(o, v):
 def camera(s, loc, tgt, lens=None):
     c = s.camera; c.location = loc; c.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     if lens: c.data.lens = lens
+def crash(t, lim=4.5):      # CHECK=1: no pictures, only lists cars that sit inside each other
+    o = [(c.name, c.location.x, c.location.y) for c in bpy.data.objects if c.parent is None and c.name.startswith(('car', 'hero')) and abs(c.location.z) < 5 and not c.hide_render]
+    for i, a in enumerate(o):
+        for b in o[i+1:]:
+            if abs(a[1]-b[1]) < 1.6 and abs(a[2]-b[2]) < lim: print('CRASH', round(t, 2), a[0], b[0], 'x %.1f' % a[1], 'y %.1f' % a[2], 'apart %.1f' % abs(a[2]-b[2]), flush=True)
+    return len(o)
 def run(g, frames, f):
     s = g['sc']
+    if os.environ.get('CHECK'):
+        for n in frames[::6]: f(n/FPS); k = crash(n/FPS)
+        return print('CHECKED', len(frames), 'frames', k, 'cars', flush=True)
     for n in frames:
         t = n/FPS; f(t); s.render.filepath = f'{out}/{n:04d}.png'; a = time.time(); bpy.ops.render.render(write_still=True); print('T', n, round(time.time()-a, 1), flush=True)
 def marker(g, col=(.05, .9, .25), w=1.25, name='gapm', a=.5):
@@ -76,7 +85,7 @@ def Cc(fr):
     run(g, fr, f)
 # ---- D: brake lights, one after another
 def Dd(fr):
-    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 17.95; h = C.hero(at=(0, 0), brake=6); L = [h] + lanes(g, 0, [-9-7.5*i for i in range(7)], (6, 7), .05); hit = [19.75, 21.0, 22.45, 23.2, 23.5, 23.8, 24.1, 24.4]; y0 = [8 - 9.6*i for i in range(8)]; left = lanes(g, -1, [-6+13*i for i in range(12)], (0, 1)); right = lanes(g, 1, [2+15*i for i in range(9)], (0, 1)); ah = lanes(g, 0, [40+11*i for i in range(9)], (0, 1)); v = 6.0
+    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 17.95; h = C.hero(at=(0, 0), brake=6); L = [h] + lanes(g, 0, [-9-7.5*i for i in range(7)], (6, 7), .05); hit = [19.75, 21.0, 22.45, 23.2, 23.5, 23.8, 24.1, 24.4]; y0 = [8 - 7*i - 6.0*(hit[i]-hit[0]) for i in range(8)]; left = lanes(g, -1, [-6+13*i for i in range(12)], (0, 1)); right = lanes(g, 1, [2+15*i for i in range(9)], (0, 1)); ah = lanes(g, 0, [40+11*i for i in range(9)], (0, 1)); v = 6.0
     def pos(i, t): s = hit[i]; u = t-T0; ts = s-T0; return y0[i] + (v*u if t < s else v*ts + v*.55*(1-math.exp(-(t-s)/.55)))
     cl = V((T0, (2.9, -4.0, 2.1)), (19.6, (3.0, -1.5, 2.0)), (21.0, (4.8, -15, 5.0)), (23.4, (5.6, -26, 8.4))); ct = V((T0, (0, 9, .8)), (19.6, (0, 10, .7)), (21.0, (-.2, 1, .7)), (23.4, (-.4, -6, .6))); yy = lambda t: pos(0, t) - 8
     def f(t):
@@ -109,7 +118,7 @@ def F(fr):
     Y = K((27.9, -2), (33.8, 11.2), (34.9, 13.6), (36.5, 19), (39.3, 32), (42.6, 52)); Fr = K((27.9, 26), (34.3, 26), (35.4, 28.5), (37, 37), (39.3, 53), (42.6, 85)); front = lanes(g, 0, [100+6.4*i for i in range(16)], (12, 12.1)); back = lanes(g, 0, [-100-6.8*i for i in range(8)], (0, .1)); sl = [y for y in np.arange(-34, 170, 6.4)]; left = lanes(g, -1, [y+400 for y in sl]); right = lanes(g, 1, [y+800 for y in sl]); hi = min(range(len(sl)), key=lambda i: abs(sl[i]-40)); left[hi].location.z = -50
     cam1 = V((27.9, (2.4, -13, 5.0)), (30.4, (2.9, -9, 5.2)), (33.6, (5.2, -11, 11.5)), (35.75, (4.6, -12, 12))); tg1 = V((27.9, (-.2, 5, .6)), (30.4, (-.1, 8, .6)), (33.6, (0, 5.5, .4)), (35.75, (0, 7, .4)))
     def f(t):
-        y, fy = Y(t), Fr(t); put(G, y); put(h, 40)
+        y, fy = Y(t), Fr(t); put(G, y); put(h, sl[hi])
         for i, o in enumerate(front): put(o, fy + 6.4*i + max(0, (fy-26))*.12*i); brake(o, 13 if t < 34.2 else 0)
         for i, o in enumerate(back): put(o, y - 7.6 - 7.2*i)
         for i, o in enumerate(left):
