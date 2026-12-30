@@ -17,7 +17,7 @@ class Film:
         s.S = [(a-.04 if a else 0, S[i+1][0]-.04, f) for i, (a, f) in enumerate(S[:-1])]; s.S[-1] = (s.S[-1][0], END, s.loop)
     def look(s, loc, tgt, lens=50, f=None, focus=None): Mo.look(s.cam, tuple(loc), tuple(tgt), lens, f, focus)
     def only(s, a=None, b=None):      # x of each plug, None = out of the way
-        for p, x in ((s.a, a), (s.b, b)): p.root.location.x = 0 if x is None else x; Mo.hide(p.root, x is None)
+        for p, x in ((s.a, a), (s.b, b)): p.root.location = (0 if x is None else x, 0, p.DROP); Mo.hide(p.root, x is None)
     def frame(s, t):
         a, e, f = next(q for q in s.S if q[0] <= t < q[1] or q[2] == s.loop); s.k = (t-a)/(e-a); s.ph.root.location = (0, 4.75, Mo.DESK); s.ph.root.rotation_euler = (0, 0, 0)
         for o in s.pics + s.hp.notes + [s.hp.root, s.ch.root, s.ch.gate, s.qm]: Mo.hide(o, True); o.rotation_euler = (0, 0, 0)
