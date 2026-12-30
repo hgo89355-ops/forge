@@ -7,7 +7,7 @@ out, res, spp, FPS = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]); wa
 os.makedirs(out, exist_ok=True); END = 44.85; src = open(os.path.join(D, 'stills3.py')).read().rsplit('sc.render.filepath = outp', 1)[0]
 import bpy; from mathutils import Vector, Quaternion
 def setup(which):
-    g = {'__file__': os.path.join(D, 'stills3.py'), '__name__': 's'}; sys.argv = ['x', which, 'o', res, spp]; exec(src, g); s = g['sc']; c = s.cycles; s.render.use_persistent_data = True
+    g = {'__file__': os.path.join(D, 'stills3.py'), '__name__': 's'}; sys.argv = ['x', which, 'o', res, spp]; exec(src, g); s = g['sc']; c = s.cycles; s.camera or g['cam']((0, -10, 5), (0, 0, 0), 32); s.render.use_persistent_data = True
     c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 0; c.transparent_max_bounces = 4; c.caustics_reflective = c.caustics_refractive = False; c.use_adaptive_sampling = True; c.adaptive_threshold = .06; c.adaptive_min_samples = 4; c.denoising_prefilter = 'FAST'; c.seed = 7; return g
 def K(*p): t, v = zip(*p); f = PC(t, v); return lambda x: float(f(min(max(x, t[0]), t[-1])))
 def V(*p): t = [q[0] for q in p]; f = [PC(t, [q[1][i] for q in p]) for i in range(3)]; return lambda x: Vector([float(h(min(max(x, t[0]), t[-1]))) for h in f])
@@ -64,7 +64,7 @@ def Cc(fr):
     g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 8.85; G = C.car('suv', g['GREEN'], (0, 0), 0, 0); h = C.hero(at=(0, -8), brake=6); lw = -LW
     H = K((T0, -8), (9.3, -5.6), (11.3, 19.2), (11.65, 20.2), (13.55, 20.4), (13.95, 22), (15.1, 35.2), (15.45, 36.3), (18.1, 36.5)); X = K((T0, 0), (9.05, 0), (9.85, lw), (18.1, lw)); Y = lambda t: 4.0*(t-T0)
     a = K((T0, 24), (10.2, 14), (11.3, 6.6), (18.1, 6.6)); ahead = lanes(g, -1, [100+6.4*i for i in range(16)]); behind = lanes(g, -1, [-100-6.4*i for i in range(4)]); front = lanes(g, 0, [200+6.5*i for i in range(16)], (4, 8)); back = lanes(g, 0, [-200-6.5*i for i in range(5)], (0, 1)); right = lanes(g, 1, [300+6.5*i for i in range(24)])
-    sl = V((T0, (2.6, -17, 7.5)), (11.0, (3.6, -13, 6.8)), (13.4, (4.6, -11.5, 5.6)), (15.2, (3.4, -13, 7.2)), (18.1, (4.4, -10, 5.0))); cy = K((T0, 0), (11.6, 14.5), (13.5, 18.8), (15.4, 30), (18.1, 36))
+    sl = V((T0, (1.8, -21, 8.2)), (11.0, (3.6, -13, 6.8)), (13.4, (4.6, -11.5, 5.6)), (15.2, (3.4, -13, 7.2)), (18.1, (4.4, -10, 5.0))); cy = K((T0, 0), (11.6, 14.5), (13.5, 18.8), (15.4, 30), (18.1, 36))
     def f(t):
         y, hy = Y(t), H(t); G.location.y = 0; put(G, y); put(h, hy); h.location.x = X(t); v = (H(t+.05)-H(t-.05))/.1; h.rotation_euler[2] = math.pi + math.atan2(-(X(t+.05)-X(t-.05)), max(H(t+.05)-H(t-.05), .25))*.8; stop = v < 1.5 and t > 11; brake(h, 20 if stop else 0)
         for i, o in enumerate(ahead): put(o, hy + a(t) + 6.4*i); brake(o, 14 if stop else 3)
@@ -78,17 +78,17 @@ def Cc(fr):
 def Dd(fr):
     g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 17.95; h = C.hero(at=(0, 0), brake=6); L = [h] + lanes(g, 0, [-9-7.5*i for i in range(7)], (6, 7), .05); hit = [19.75, 21.0, 22.45, 23.2, 23.5, 23.8, 24.1, 24.4]; y0 = [8 - 9.6*i for i in range(8)]; left = lanes(g, -1, [-6+13*i for i in range(12)], (0, 1)); right = lanes(g, 1, [2+15*i for i in range(9)], (0, 1)); ah = lanes(g, 0, [40+11*i for i in range(9)], (0, 1)); v = 6.0
     def pos(i, t): s = hit[i]; u = t-T0; ts = s-T0; return y0[i] + (v*u if t < s else v*ts + v*.55*(1-math.exp(-(t-s)/.55)))
-    cl = V((T0, (2.9, -4.0, 2.1)), (19.6, (3.0, -1.5, 2.0)), (21.0, (5.0, -15, 3.4)), (23.4, (6.2, -25, 5.6))); ct = V((T0, (0, 9, .8)), (19.6, (0, 10, .7)), (21.0, (-.2, 1, .7)), (23.4, (-.4, -6, .6))); yy = lambda t: pos(0, t) - 8
+    cl = V((T0, (2.9, -4.0, 2.1)), (19.6, (3.0, -1.5, 2.0)), (21.0, (4.8, -15, 5.0)), (23.4, (5.6, -26, 8.4))); ct = V((T0, (0, 9, .8)), (19.6, (0, 10, .7)), (21.0, (-.2, 1, .7)), (23.4, (-.4, -6, .6))); yy = lambda t: pos(0, t) - 8
     def f(t):
         for i, o in enumerate(L): put(o, pos(i, t)); brake(o, (0 if t < hit[i] else 14 + 3*min(i, 3)))
         for o, y in zip(left, range(-40, 200, 13)): put(o, y + 6*(t-T0))
-        for o, y in zip(right, range(-30, 200, 15)): put(o, y + 6*(t-T0))
+        for o, y in zip(right, (-34, 30, 45, 60, 75, 90, 105, 120, 135)): put(o, y + 6*(t-T0))
         for o, y in zip(ah, range(24, 200, 11)): put(o, y + 6.5*(t-T0))
         camera(g['sc'], cl(t) + Vector((0, yy(t), 0)), ct(t) + Vector((0, yy(t), 0)), 36)
     run(g, fr, f)
 # ---- E: the stop rolls backward, straight at him
 def E(fr):
-    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 23.3; v = 4.5; S, G0 = 6.3, 10.0; cars = []
+    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 23.3; v = 4.5; S, G0, O = 6.3, 8.0, 130; cars = []
     for l in (-1, 0, 1):
         for i in range(-10, 15):
             if l == 0 and i > 8: continue
@@ -98,17 +98,16 @@ def E(fr):
     def f(t):
         u = t-T0; edge = None
         for o, i, l in cars:
-            w = when(i, l); y = -S*i + (0 if u >= w else -v*(w-u)); d = u-w; y += -.6*math.exp(-abs(d)/.3)*(1 if d < 0 else -1)*0; put(o, y); on = d > -.35; brake(o, 14 if on else 0)
-        f_ = u*v/(G0-S) - 3; edge = -S*f_ - 2.6; span(red, edge, 80); gy = -S*8 - 24 - v*(5.6-u)*.8; put(G, gy)
-        for k, o in enumerate(tail_): put(o, gy - 8 - 8*k)
-        q = ease(u/4.5); camera(g['sc'], Vector((9, -34, 24)).lerp(Vector((8, -92, 20)), q), Vector((-.6, 2, 0)).lerp(Vector((-.4, -60, 0)), q), 34)
+            w = when(i, l); y = -S*i + (0 if u >= w else -v*(w-u)); d = u-w; y += -.6*math.exp(-abs(d)/.3)*0; put(o, y + O); on = d > -.35; brake(o, 14 if on else 0)
+        f_ = u*v/(G0-S) - 3; edge = -S*f_ - 2.6; span(red, edge + O, 110 + O); gy = -S*8 - 24 - v*(5.6-u)*.8; put(G, gy + O)
+        for k, o in enumerate(tail_): put(o, gy + O - 8 - 8*k)
+        q = ease(u/4.5); camera(g['sc'], Vector((9, -34 + O, 24)).lerp(Vector((8, -93 + O, 19)), q), Vector((-.6, 2 + O, 0)).lerp(Vector((-.4, -64 + O, 0)), q), 34)
     run(g, fr, f)
 # ---- F: he never stops
 def F(fr):
     g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 27.95; G = C.car('suv', g['GREEN'], (0, 0), 0, 0); h = C.hero(at=(-LW, 30), brake=14); M = marker(g)
     Y = K((27.9, -2), (33.8, 11.2), (34.9, 13.6), (36.5, 19), (39.3, 32), (42.6, 52)); Fr = K((27.9, 26), (34.3, 26), (35.4, 28.5), (37, 37), (39.3, 53), (42.6, 85)); front = lanes(g, 0, [100+6.4*i for i in range(16)], (12, 12.1)); back = lanes(g, 0, [-100-6.8*i for i in range(8)], (0, .1)); sl = [y for y in np.arange(-34, 170, 6.4)]; left = lanes(g, -1, [y+400 for y in sl]); right = lanes(g, 1, [y+800 for y in sl]); hi = min(range(len(sl)), key=lambda i: abs(sl[i]-40)); left[hi].location.z = -50
-    cam1 = V((27.9, (2.4, -13, 5.0)), (30.4, (2.9, -9, 5.2)), (33.6, (7.2, -3, 11)), (35.75, (6.5, -6, 11.5))); tg1 = V((27.9, (-.2, 5, .6)), (30.4, (-.1, 8, .6)), (33.6, (0, 9, .4)), (35.75, (0, 11, .4)))
-    cam2 = V((35.75, (2.7, 12.5, 4.2)), (39.3, (3.3, 13.5, 6.6))); tg2 = V((35.75, (0, 0, .7)), (39.3, (-.2, -5, .5)))
+    cam1 = V((27.9, (2.4, -13, 5.0)), (30.4, (2.9, -9, 5.2)), (33.6, (5.2, -11, 11.5)), (35.75, (4.6, -12, 12))); tg1 = V((27.9, (-.2, 5, .6)), (30.4, (-.1, 8, .6)), (33.6, (0, 5.5, .4)), (35.75, (0, 7, .4)))
     def f(t):
         y, fy = Y(t), Fr(t); put(G, y); put(h, 40)
         for i, o in enumerate(front): put(o, fy + 6.4*i + max(0, (fy-26))*.12*i); brake(o, 13 if t < 34.2 else 0)
@@ -119,10 +118,21 @@ def F(fr):
         for i, o in enumerate(right): put(o, sl[i] + 1.5)
         a, b = y + 2.5, fy - 2.6; span(M, a, b); M.hide_render = t < 30.7 or t > 39.3
         if t < 35.75: camera(g['sc'], cam1(t) + Vector((0, y, 0)), tg1(t) + Vector((0, y, 0)), 32)
-        elif t < 39.35: camera(g['sc'], cam2(t) + Vector((0, y, 0)), tg2(t) + Vector((0, y, 0)), 30)
-        else: u = t-39.35; camera(g['sc'], (3.4 - .3*u, 29.5 + .6*u, 3.0 + .5*u), (-1.6, 42 + 1.6*u, .7), 30)
+        else: u = t-39.35; camera(g['sc'], (1.0 + .2*u, 28.0 + .7*u, 3.3 + .5*u), (-1.9, 42 + 1.6*u, .7), 28)
     run(g, fr, f)
-CUTS = [('A', A, 0, 4.07), ('B', B, 4.07, 8.85), ('C', Cc, 8.85, 17.95), ('D', Dd, 17.95, 23.3), ('E', E, 23.3, 27.95), ('F', F, 27.95, 42.45), ('A', A, 42.45, END)]
+# ---- H: his whole lane flows (seen from the front; cars drive towards us, so the sun is behind the camera)
+def Hh(fr):
+    g = setup('first'); T0 = 35.75; LW = g['LW']
+    for o in list(bpy.data.objects):
+        if o.name.startswith('car') and o.type == 'MESH' and o.parent is None and abs(o.location.x) < 1.2: o.location.z = -60
+    bpy.data.objects['hero'].location.z = -60; R = g['R']; G = g['C'].car('suv', g['GREEN'], (0, 0), 180, 0); back = [g['rnd']((R.uniform(-.1, .1), 7.6 + 7.2*i), 180, 0) for i in range(24)]
+    cl = V((T0, (1.9, -8.5, 3.3)), (39.35, (2.4, -9.5, 7.2))); ct = V((T0, (0, 4, .9)), (39.35, (-.1, 7, .4)))
+    def f(t):
+        d = 4.6*(t-T0); G.location.y = 12 - d; spin(G, d)
+        for i, o in enumerate(back): o.location.y = 19.6 + 7.2*i - d; spin(o, d)
+        camera(g['sc'], cl(t) + Vector((0, 12 - d*.92, 0)), ct(t) + Vector((0, 12 - d*.92, 0)), 30)
+    run(g, fr, f)
+CUTS = [('A', A, 0, 4.07), ('B', B, 4.07, 8.85), ('C', Cc, 8.85, 17.95), ('D', Dd, 17.95, 23.3), ('E', E, 23.3, 27.95), ('F', F, 27.95, 35.75), ('H', Hh, 35.75, 39.35), ('F', F, 39.35, 42.45), ('A', A, 42.45, END)]
 for n, fn, a, b in CUTS:
     if want != 'all' and n not in want: continue
     fr = [k for k in ([round(x*FPS) for x in only] if only else range(math.ceil(a*FPS), math.ceil(b*FPS))) if a <= k/FPS + 1e-6 < b and not os.path.exists(f'{out}/{k:04d}.png')]
