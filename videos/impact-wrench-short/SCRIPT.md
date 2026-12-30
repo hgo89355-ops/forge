@@ -1,4 +1,49 @@
-# "You Can't Twist This Nut. So Punch It.": script v1 (2026-12-30), DRAFT, waiting for the owner
+# "You Can't Twist This Nut. So Punch It!": script v2 (2026-12-30), waiting for the owner
+Follows the hidden-hammer Short that got 714K views on a 3.3K channel (6raTe9V3G5M, words read with vidIQ, 5 credits) beat by beat, and the look of the 12.1M one (BGVLiIWUVzk).
+Their order: hammer, not motor > only strikes when the screw fights back > spins together > slows > climbs, squeezes a spring > "watch this edge" > spring throws it > hit > over 60 a second. No question, no failure, no loop.
+Ours adds: you, two failures first (hand, drill), an open question (your arm), a hit counter, the nut stays stuck to the end, a loop. All words and pictures are our own.
+
+120 words, about 39-43 s (an estimate, no voice made yet). Voice: Everygen, real pause after "nut."
+
+| # | Voice | Picture |
+|---|---|---|
+| 1 | You can't twist this nut. So punch it! | FIRST FRAME: tool cut open, orange hammer already swinging, rusty nut below. Words: STUCK? PUNCH IT! |
+| 2 | But why doesn't that twist your arm off? | Pull back to the handle, a red arrow and a big ? |
+| 3 | Try it by hand. Nope. Try a strong drill... ow! The nut stays still, so the drill twists you. | Spanner on the nut, shakes, NOPE. Then a closed drill: nut still, handle whips round, OW! |
+| 4 | So this tool cheats. There's a hammer hiding inside. | The front of the tool slides open, orange hammer glows |
+| 5 | The nut is stuck, but the motor keeps turning. So the hammer climbs up, and squashes this spring. | Steel part stops dead, orange hammer rides up, spring squashes |
+| 6 | Higher... higher... it slips free, and... wham! It hits sideways. | Slow motion. HIGHER... the jaw clears the steel wing, silence, then the flash: WHAM! |
+| 7 | And the nut? Still stuck. So it hits again. And again. Often over thirty times a second! | Rust cracks, nut has not moved. Hit counter starts and races |
+| 8 | And your arm? The hammer swings free between hits. So the nut gets the punch, and you mostly just feel the motor. | Two arrows: small one at the handle, big one at the nut. Counter keeps climbing: 41, 42... |
+| 9 | Fifty-eight. Fifty-nine. Sixty... pop! Off it comes. Next nut! | Counter slows for the last three, nut spins off with rust flying (KEY PAYOFF), socket drops on the next rusty nut = FIRST FRAME |
+
+Pictures: stills/storyboard_v2.jpg
+
+## Three hooks
+- **A (chosen): "You can't twist this nut. So punch it!"** 8 words, "you", a "can't", contrast twist / punch, and the first frame shows exactly that.
+- B: "This drill twists your wrist. This one can't." Strong threat, but "can't" is not true (it still pushes a little).
+- C: "There's a hammer hiding inside this wrench." Gives the answer away, and is nearly the 714K video's own opening.
+
+## Checklist (HOOK_PLAYBOOK section 10)
+- [x] 3 to 4 hits researched, some from small channels (3.3K and 345 subscribers)
+- [x] Frame 0 is the payoff picture and matches the words (movement still to be animated)
+- [x] 4 big words or fewer on frame 0
+- [x] Hook 8 words, easy, "you", contrast
+- [ ] Topic by 2 s, first "huh!" by 4 s: planned, measure once the voice exists
+- [ ] Ending teased inside 3 s: about 3 to 4 s because of the pause the owner wants
+- [x] Pull to the end: the arm question and the hit counter
+- [x] No tension released before the last 5 s: the nut only moves in line 9
+- [x] Ends on the payoff, no call to action, last line runs into line 1: "Next nut!" > "You can't twist this nut."
+- [ ] Reason to comment: only a pinned comment ("What's the worst stuck bolt you ever fought?")
+- [x] Easy words (my judgement)
+
+## To fix when animating
+- Grey empty strip under the front edge of the bench (frames 2, 3, 6): add a bench front.
+- The hit counter's 60 is just our example count, about 2 s of hits. Nuts differ: never say it always takes 60.
+- Frame 3 must read as a different, ordinary drill: other colour, no socket window.
+
+---
+# Older: script v1
 Based on "How it Works Impact Wrench (960fps Slow Motion Video)" (BGVLiIWUVzk, 12.1M views, 30 s, no speech).
 Kept: a real-looking tool pointing down at a nut, a window cut in its side, and the hidden hammer hitting. Weak spots fixed: nobody explains what you see, the hammer is grey on grey inside a dark hole, and a subscribe button covers the picture. Ours has a voice, a bright orange hammer and the whole front open.
 Twist: "why doesn't it twist YOUR arm too?", asked at the start and answered at the end. Own words and pictures.

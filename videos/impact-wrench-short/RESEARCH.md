@@ -15,3 +15,6 @@ After a few videos YouTube showed a bot check, so I stopped there. YouTube searc
 - **It is getting crowded right now.** The 714K Short explains the same mechanism in 3D. So ours must not be "there is a hammer inside" again.
 - What we add: the arm question (its captions never mention it), a stuck rusty nut as the enemy, an orange hammer (grey or cream in all the frames I saw), a loop.
 - What we keep from the inspiration: tool pointing down, close, real workshop, and one clear hit in slow motion.
+
+## Words of the 714K Short (6raTe9V3G5M), read 2026-12-30
+Opens with "That rattle isn't the motor. It's a hammer. It only strikes when the screw fights back." Then the mechanism in order, and ends on the hit rate with no loop. Script v2 follows that order in our own words.

@@ -17,3 +17,8 @@
 - The ramp and steel balls that push the hammer back are inside the hammer and not shown. Show them for a moment in line 5.
 - Gears, motor and proportions are plausible, not copied from one real tool. The orange colour, arrow and flash are ours.
 - The hammer turns anticlockwise seen from above, which is the right way to loosen a normal nut.
+
+## Script v2 (2026-12-30)
+- Line 3, a drill twists you when the bit or nut stops: OSHA tool page https://osha.gov/etools/electrical-contractors/installation-repair/using and https://ergoweb.com/control-of-torque-reaction/ ("sudden transfer of force to the operator"). From search summaries, pages not opened.
+- Line 7, "often over thirty": same makers' numbers as above. The 714K Short says "some drivers hit over sixty times a second"; not used, not checked.
+- Line 9, sixty hits: an example shown on the counter, not a measured fact.
