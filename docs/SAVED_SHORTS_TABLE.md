@@ -14,10 +14,10 @@ Yes = fits "how things work" + proven + we can show it as an object in 3D + safe
 | F-35B's Nozzle | y_u_PsROqJE | 13.9M | 190K | How three rings bend a jet engine; coloured parts | YES |
 | How Blocks Balance Past a Table's Edge | vHE_9gQSU1U | 7.9M | 30.1M | A trick you can try at home; only blocks and a table | YES |
 | Why You Fall While You Sleep | nY0AczB44Ro | 37.1M | 791K | "So true" body moment (Jake); cause is a theory, say so | YES |
-| Real vs AI Image | 6648zVXkjWU | 16.2M | ? | Spot AI photos with lines; tricks go out of date, our AI Short did worst | no |
+| Real vs AI Image | 6648zVXkjWU | 16.2M | ? | Spot AI photos with lines; tricks go out of date, our AI Short did worst | YES (owner 2026-12-30) |
 | Can You Really Swim in Money? | DpUB7WBRaKQ | 39.8M | 30.1M | A person gets hurt; full character animation | no |
-| How Neuralink Works | EnJgyKosCII | 42.9M | 30.1M | Brain surgery scenes; carried by a huge channel | no |
-| How a Gun Silencer Works | 5PHE-ZWi4dw | 52.6M | 30.1M | Weapons: bad for ads and college | no |
+| How Neuralink Works | EnJgyKosCII | 42.9M | 30.1M | Brain surgery scenes; carried by a huge channel | MAYBE (owner 2026-12-30) |
+| How a Gun Silencer Works | 5PHE-ZWi4dw | 52.6M | 30.1M | Weapons: bad for ads and college | MAYBE (owner 2026-12-30) |
 | This Is NOT Called a Bullet | hEWLfw9a2iY | 7.0M | 292K | Weapons again; good "you've been saying it wrong" hook | no |
 | How to Make Money at Home | eFt4xvpSw7g | 1.2M | 4.2K | Printing banknotes: risky topic | no |
 | What If Time Stopped for 5 Seconds | T2IXHs8UKd0 | 16.6M | 50K | What-if story, not how a thing works | no |

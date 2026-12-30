@@ -292,3 +292,4 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - (2026-12-25) Main characters always stand out: vibrant solid clothes on them, everyone else darker and muted in a calm, darker room. Give characters who relate to each other real distance in the space.
 - (2026-12-25) No dead space, above all near the end: something must happen until the last frame. Check all THREE hooks before sending a Short: picture (frame 0 is an action), spoken line, on-screen words that add something.
 - 2026-12-25 No text pop-up on the ending ("SHE JUST DID" was cut): let the picture land the twist.
+- (2026-12-30) Owner is open to more mature topics (gun silencer, Neuralink) and wants the AI-image Short as a yes. Don't rule a topic out just for being mature: check YouTube's rules, then let the owner decide.
