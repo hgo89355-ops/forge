@@ -4,3 +4,14 @@
 | Cables carrying more than 3 A need an e-marker chip that states what the cable can take | https://kb.plugable.com/power-devices/what-is-an-e-marker-and-why-they-matter-for-power-delivery ; USB-C cables are rated 60 W or 240 W: https://ul.com/insights/240w-usb-c-cable-performance-testing-and-safety-considerations |
 | Fast USB wires leak noise near 2.4 GHz and disturb wireless devices; shielding helps | Intel white paper, https://www.intel.com/content/www/us/en/content-details/841692/usb-3-0-radio-frequency-interference-impact-on-2-4-ghz-wireless-devices-white-paper.html |
 Read as search summaries. Still to check before the voice: charge-only cables with 2 wires; "4 pairs" of fast wires. "Charges slowly" is only true for laptops that want more than 60 W: show a big laptop. "Can disturb", not always.
+
+## Checked by web search 2026-12-30 (search summaries, not full pages)
+| Claim | Result | Source |
+|---|---|---|
+| Charge-only cables with two wires exist | TRUE. Many join the data pins at the device end; some phones charge slowly or refuse | https://www.monoprice.com/p/resources/how-to-wire-a-usb-cable-for-power-only-a-guide |
+| No marker chip = limited to 60 W (3 A) | TRUE. Only slows a device that wants more than 3 A | https://kb.plugable.com/power-devices/what-is-an-e-marker-and-why-they-matter-for-power-delivery |
+| Fast USB data can disturb wireless mice | TRUE as "can" (noise near 2.4 GHz) | Intel paper above; https://us.msi.com/faq/-2813 |
+
+**PHONE WARNING (the device is now a phone, not a laptop):** most phones take 15 to 45 W, under the 60 W limit, so a missing chip does NOT stop or badly slow
+most phones. It only matters for the fastest phone charging above 3 A (example: 45 W phones drawing about 4 A, https://satechi.com/blogs/news/identifying-usb-c-e-mark-cables).
+Safe: "not at full speed". Not safe: "still dying because of the cable's missing chip".
