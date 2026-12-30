@@ -30,8 +30,8 @@ def put(t, x, g): i = max(int(t*SR), 0); x = x[:max(L-i, 0)]; fx[i:i+len(x)] += 
 W_ = lambda t, d=.35, g=.28, lo=300, hi=2200: put(t, whoosh(d, lo, hi), g)
 BIG = (w('punch')+.08, m.t_wham, m.t_pop)
 for h in m.hits:                                      # every drawn hit is heard
-    if h in BIG: put(h-.004, metal(1.4, .085, .85), 1.5 if h > 5 else 1.25); put(h, thud(), .9); put(h+.03, debris(.6), .22)
-    else: put(h-.004, metal(.8, .035, R.uniform(.95, 1.12)), .30 if 29.6 < h < m.t_arm else .34 if m.t_so < h < m.t_58 else .75)
+    if h in BIG: put(h-.004, metal(1.4, .085, .85), 1.5 if h > m.t_try else 1.25); put(h, thud(), .9); put(h+.03, debris(.6), .22)
+    else: put(h-.004, metal(.8, .035, R.uniform(.95, 1.12)), .30 if w('often')-.05 < h < m.t_arm else .34 if m.t_so < h < m.t_58 else .75)
 t = m.t_stuck                                         # motor clicks round while the hammer climbs
 while t < m.t_slip: put(t, tick(), .13); t += .115 if t < m.t_climb else .15
 W_(m.t_but-.1, .6, .3, 220, 1500); W_(m.t_try-.12, .3, .3); put(m.t_try+.2, metal(.7, .05, 1.25), .75)

@@ -22,9 +22,9 @@ def ham(ph):
     p = max(0., ph - math.floor(ph+1e-9))
     if p < CL: return 0., LM*p/CL
     q = (p-CL)/(1-CL); return 180*q**1.6, LM*(1-ease((q-.67)/.19))
-H = [(0, 0), (.17, .068), (1.05, 1.068), (1.7, 1.35), (w('punch')+.08, 2.068)]      # (time, phase + PRE): whole number + PRE = a hit
+H = [(0, 0), (.17, .068), (w('nut')-.06, 1.068), (w('nut', end=True)+.3, 1.35), (w('punch')+.08, 2.068)]      # (time, phase + PRE): whole number + PRE = a hit
 def run(t0, p0, times): return [(t, p0+i+1+PRE) for i, t in enumerate(times)]
-H += run(0, 2, [2.95, 3.5, 4.05, 4.6, 5.15])                                         # phase 7
+H += run(0, 2, [t_but+.02+(t_try-t_but-.14)*i/4 for i in range(5)])                                         # phase 7
 n = 7; H += [(t_stuck-.1, n+PRE+.001), (t_climb, n+PRE+.10), (w('spring', end=True), n+PRE+.29), (t_high, n+PRE+.31), (w('higher', 2), n+PRE+.375), (t_slip-.05, n+PRE+.445), (w('and', 2), n+PRE+.70), (t_wham, n+PRE+1)]; n += 1
 WHAM = len([1 for t, p in H if abs((p-PRE) % 1) < 1e-6]); H += [(t_hits, n+PRE+.002)]
 fast = [w('hits', 2)+.1, w('again', 2)+.12]; m = 13; a, b = w('often'), t_arm-.02; fast += [a + (b-a)*i/m for i in range(m+1)]; fast += [t_arm+.24, t_arm+.5, t_arm+.78]
@@ -71,7 +71,7 @@ def check():
         if s['rise'] > 0 and abs(s['nut']/360*PITCH-s['rise']) > 1e-6: say('nut does not follow its thread')
         if s['tool'] < s['nutz']-1e-9 and t < t_next: say('socket pushed into the nut')
         if t_try < t < t_drill and abs(spanner(t)[1]) > 1.5: say('spanner cuts into the nut')
-    a, b = state(0), state(END); same = abs(((a['H']-b['H']+90) % 180)-90) < .01 and abs(a['lift']-b['lift']) < .01 and b['tool'] < 1e-6 and abs((a['S']-b['S']) % 180) < .01
+    a, b = state(0), state(END); same = abs(((a['H']-b['H']+90) % 180)-90) < .01 and abs(a['lift']-b['lift']) < .01 and b['tool'] < 1e-6 and abs(((a['S']-b['S']+90) % 180)-90) < .01
     turns = [state(t)['H'] for t in [i/48 for i in range(int(t_next*48))]]
     back = sum(y < x-1e-6 for x, y in zip(turns, turns[1:]))
     print(f'{N} frames, {END:.3f} s | {len(hits)} drawn hits | smallest gap jaw to wing {low:.2f} deg | loop closes: {same} | turning backwards: {back} | problems: {len(bad)}'); [print(' ', *x) for x in bad[:12]]; return not bad and same and not back

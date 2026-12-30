@@ -104,7 +104,7 @@ with flash:
 a = rad(mo.A0-AW/2); FP = Vector((2.78*math.cos(a), 2.78*math.sin(a), -.68)); fl = bpy.data.lights.new('f', 'POINT'); fl.color = (1, .7, .3); fl.shadow_soft_size = .3; o = bpy.data.objects.new('f', fl); sc.collection.objects.link(o); o.location = FP + Vector((0, -.7, 0))
 chips = []; random.seed(9)
 for i in range(34): o = lathe([(.02, 0), (random.uniform(.05, .19), .04), (.02, .09)], [rust], seg=5, smooth=False, name='chip'); chips.append((o, random.uniform(0, 6.283), random.random(), random.random(), random.random()*9))
-BIG = [mo.w('punch')+.08, mo.t_wham, mo.t_pop]; BURST = [(t, 12, 3.5) for t in mo.hits if t < 6 and t not in BIG] + [(BIG[0], 26, 6), (BIG[1], 20, 5), (mo.t_nut+.5, 9, 1.6), (mo.w('stuck', 2), 8, 1.4), (mo.t_pop, 34, 8)] + [(t, 9, 3.5) for t in mo.hits if 28 < t < mo.t_pop-.5]; BURST.sort()
+BIG = [mo.w('punch')+.08, mo.t_wham, mo.t_pop]; BURST = [(t, 12, 3.5) for t in mo.hits if t < mo.t_try and t not in BIG] + [(BIG[0], 26, 6), (BIG[1], 20, 5), (mo.t_nut+.5, 9, 1.6), (mo.w('stuck', 2), 8, 1.4), (mo.t_pop, 34, 8)] + [(t, 9, 3.5) for t in mo.hits if mo.t_hits < t < mo.t_pop-.5]; BURST.sort()
 def set_chips(t):
     now = [x for x in BURST if x[0] <= t < x[0]+1.8]; e = now[-1] if now else None
     for i, (o, a, r1, r2, r3) in enumerate(chips):
@@ -150,7 +150,7 @@ def pose(t):
     if i == 1: z, r = m.spanner(t); span.at(z=PZ+.55+z, rz=-52+r)
     if i in (2, 3, 4): d = 5*(1-m.ease((t-m.t_drill)/.4)) if i == 2 else 0; drill.at(z=d, rz=m.kick(t)); chuck.at(z=d)
     nut.at(z=s['nutz'], rz=s['nut']); set_chips(t)
-    age = min([t-h for h in m.hits if h <= t+1e-6] or [9]); big = any(0 <= t-h < .3 for h in BIG); life = (.10 if t >= m.t_pop else .26) if big else (.041 if 29.6 < t < m.t_arm else .085); on = wrench and age < life; flash.show(on); k = (1.25 if big else .62)*(.7+.5*age/life); flash.e.location = FP + Vector((0, 0, s['tool'])); flash.e.scale = (k,)*3; fl.energy = (45 if big else 14)*(1-age/life) if on else 0
+    age = min([t-h for h in m.hits if h <= t+1e-6] or [9]); big = any(0 <= t-h < .3 for h in BIG); life = (.10 if t >= m.t_pop else .26) if big else (.041 if m.w('often')-.05 < t < m.t_arm else .085); on = wrench and age < life; flash.show(on); k = (1.25 if big else .62)*(.7+.5*age/life); flash.e.location = FP + Vector((0, 0, s['tool'])); flash.e.scale = (k,)*3; fl.energy = (45 if big else 14)*(1-age/life) if on else 0
     o = orange.node_tree.nodes['Principled BSDF']; o.inputs['Emission Color'].default_value = (1, .25, .02, 1); o.inputs['Emission Strength'].default_value = .5*math.exp(-((t-m.w('hammer')-.25)/.22)**2); camera(t)
 ANCH = {'nut': (0, -1.3, PZ+1), 'washer': (0, -1.7, PZ), 'hammer': (0, -2.72, 1.5), 'hit': tuple(FP), 'handle': (13, -1.4, 10), 'handle_low': (10, -1.4, 8), 'motor': (0, -1.5, 10.3), 'spring': (1.8, -1.6, 4.3), 'side': (3.9, 0, 1.5), 'spanner': (9*math.cos(rad(-52)), 9*math.sin(rad(-52)), PZ+1), 'drill': (9, -1, 3)}
 os.makedirs(out, exist_ok=True)
