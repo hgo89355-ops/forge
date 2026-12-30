@@ -67,6 +67,17 @@ def B(fr):
         for c in BUS.children: c.hide_render = x <= 0 or up >= 1
         m = ease((t-4.9)/.45); M.location.y = 10.5 + d; M.scale.y = max(m, .001); M.hide_render = m <= 0; camera(g['sc'], cl(t) + Vector((0, d, 0)), ct(t) + Vector((0, d, 0)))
     run(g, fr, f)
+# ---- G: new hook "Don't pass this guy!" (frames 0-117) and the loop back into it (1019-1076). Same scene as B, run backward in time so B carries on from frame 159
+def Gg(fr):
+    g = setup('gap'); BUS, M = g['BUS'], g['GAPM']; T0, LAND = 4.07, 6.05; Z = 41/24; P0, Q0 = (2.2, -7.4, 9.6), (.1, 12.2, .6)
+    cl = V((Z-2.42, (1.5, -9.2, 3.0)), (Z-1.3, (1.9, -8.8, 5.6)), (Z, P0), (6.6, (2.6, -5.2, 11.6))); ct = V((Z-2.42, (0, 7, .9)), (Z-1.3, (0, 9.4, .8)), (Z, Q0), (6.6, (.1, 11.7, .6)))
+    def f(n):
+        t = (n*24 + 41 - (1077 if n*24 > 900 else 0))/24; d = 2.0*(t-T0)
+        for o, p in g['ROLL']: put(o, p + d)
+        brake(g['ROLL'][0][0], 6); x = min(max((t-LAND+.45)/.45, 0), 1); u = t-LAND; BUS.location = (0, g['BUSY'] + d, 9*(1-x*x) if x < 1 else .12*abs(math.sin(u*15))*math.exp(-u*8))
+        for c in BUS.children: c.hide_render = x <= 0
+        M.location.y = 10.5 + d; M.scale.y = 1; M.hide_render = False; camera(g['sc'], cl(t) + Vector((0, d, 0)), ct(t) + Vector((0, d, 0)))
+    run(g, fr, f)
 def lanes(g, l, ys, br=(8, 12), jit=.1): return [g['rnd']((l*g['LW'] + g['R'].uniform(-jit, jit), y), 0, g['R'].uniform(*br)) for y in ys]
 # ---- C: you pass him, brakes, he rolls up; twice
 def Cc(fr):
@@ -143,6 +154,7 @@ def Hh(fr):
     run(g, fr, f)
 RA, RB = map(float, os.environ.get('RANGE', '0,999').split(','))      # RANGE=8.85,19.95 renders only those seconds (one part per machine)
 CUTS = [('A', A, 0, 4.07), ('B', B, 4.07, 8.85), ('C', Cc, 8.85, 17.95), ('D', Dd, 17.95, 23.3), ('E', E, 23.3, 27.95), ('F', F, 27.95, 35.75), ('H', Hh, 35.75, 39.35), ('F', F, 39.35, 42.45), ('A', A, 42.45, END)]
+if want == 'G': CUTS = [('G', Gg, 0, 118/24), ('G', Gg, 1019/24, 1077/24)]
 for n, fn, a, b in CUTS:
     if want != 'all' and n not in want: continue
     fr = [k for k in ([round(x*FPS) for x in only] if only else range(math.ceil(a*FPS), math.ceil(b*FPS))) if a <= k/FPS + 1e-6 < b and RA <= k/FPS + 1e-6 < RB and not os.path.exists(f'{out}/{k:04d}.png')]
