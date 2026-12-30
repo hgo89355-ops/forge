@@ -21,3 +21,8 @@
 - The orange staple and yellow pusher are our colour code. Real ones are usually plain metal.
 - The front slot wall is cut away in sample 2, so the slot is not visible there. The animation must show it in fix 1.
 - In sample 2 the lifting spring is not drawn. It has to be added before animating.
+
+## Script v2 (2026-12-30)
+- Lines 7 and 8 (plate turns 180 degrees or slides; legs go outwards; easily removed): https://en.wikipedia.org/wiki/Stapler, read again today. It says "most modern staplers"; we say "many".
+- Lines 2, 3 and 5: same sources as v1 lines 3, 4 and 5.
+- Line 4 (straight legs slide out) and line 6 (a pulled staple can tear the corner): plain logic and everyday experience; the 2.1M video says the same. No independent source.

@@ -1,4 +1,50 @@
-# "One Bent Wire Can't Hold Your Paper": script v1 (2026-12-30), DRAFT, waiting for the owner
+# "Your Stapler Hides a Blade": script v2 (2026-12-30), DRAFT, waiting for the owner
+Follows "Your Stapler Hides A Steel Guillotine" (NR2WLoxadOc, 3.8M views, 27.2K subscribers, 31 s, two weeks old) beat by beat: danger > blade drops > snaps one off > legs punch through > grooves curl them in > but turn the plate > legs out > pulls right out.
+From the 2.1M video (WY_1QT6iTdc) we take one idea: something fails, then gets fixed (the pages slip off).
+Ours adds: the secret teased in second 2, two disasters (homework on the floor, corner ripped off), a loop, and no thumb or hand. All words and pictures are our own.
+
+118 words, about 41-45 s with pauses (an estimate, no voice made). Voice: Everygen, half a second of pause after "blade."
+
+| # | Voice | Picture |
+|---|---|---|
+| 1 | Your stapler hides a blade. And a secret! | FIRST FRAME: stapler cut open, blade already falling at the orange staple. Words: A BLADE... AND A SECRET |
+| 2 | Press down, and the blade drops like a guillotine. Chop! It snaps one staple off the strip. | Slow motion: blade hits, one staple snaps off the glued strip. CHOP! |
+| 3 | Two steel legs stab straight through your homework. | Close up under the paper: both points punch through (pose 'stab') |
+| 4 | But straight legs slide right back out. One shake, and your homework's all over the floor! | Pages lift, staple drops out, sheets fly. OH NO. |
+| 5 | So underneath, there's a steel plate with two tiny grooves. The legs hit them, curl in, and hug the pages tight. | Plate glides in, legs hit the grooves and curl. LOCKED! |
+| 6 | Great! Until you staple the wrong page. Rip! There goes the corner. | Hard cut: staple pulled, corner tears off with it. RIP! |
+| 7 | But get this: on many staplers, that plate turns. Spin it half a turn... click! | Camera dives to the plate, it lifts, turns half a turn, clicks down. SPIN IT! |
+| 8 | Now the legs bend out, not in. And the staple slides right out, like a pin. | Same cutaway, other grooves, legs go outwards; staple lifts out clean, page perfect (KEY PAYOFF) |
+| 9 | So go check yours. Because... | Pull back to the cut-open stapler, blade rises = FIRST FRAME |
+
+Pictures: stills/storyboard_v2.jpg
+
+## Three hooks
+- **A (chosen): "Your stapler hides a blade. And a secret!"** 8 words, "your", a threat word, two short sentences with a pause, two open questions, and the first frame shows the blade falling. Nearest to the proven 3.8M opening without using its words.
+- B: "One bent wire can't hold your paper." (v1) True and clear, but weak danger, and the 2.1M video opens almost the same way.
+- C: "You've only ever used half your stapler." Strong gap, but too close to the 2.1M video's own last line, and the picture would not show it.
+
+## Checklist (HOOK_PLAYBOOK section 10)
+- [x] 4 hits researched, one from a 257-subscriber channel
+- [x] Frame 0 = danger picture that matches the words
+- [x] Big words on frame 0 (5: a blade, and a secret)
+- [x] Hook 8 words, easy, "your", threat word
+- [ ] Topic by 2 s, first "huh!" by 4 s: planned (the blade), measure with the voice
+- [x] Ending teased inside 3 s ("and a secret")
+- [x] Pull to the end: what is the secret?
+- [ ] No tension released before the last 5 s: the plate turns about 11 s before the end, the staple comes out about 5 s before the end. The payoff itself is late, the reveal is earlier
+- [x] Ends on the payoff, no call to subscribe; "Because..." runs into "Your stapler hides a blade."
+- [x] Reason to comment or share: go and check your own stapler
+- [x] Easy words (my judgement)
+
+## To fix when animating
+- Two small dark gaps in the staple legs in pose 'out'. Show both the crown lifting and the legs straightening through the holes.
+- Say "many staplers", never "all": mini staplers often have a fixed plate.
+- The blade is a flat steel driver, not sharpened. "Like a guillotine" is about the way it drops.
+- The lifting spring (v1's weakest source) is no longer in the voice.
+
+---
+# Older: script v1
 Based on "How a stapler works inside" (WY_1QT6iTdc, 2.1M views, 4.4K channel, 137 s).
 **Kept:** start with one bent wire, it fails, fix it, repeat until it is a stapler.
 **Weak spots fixed:** 137 s is long (ours is about 35 s); flat cartoon look on an empty beige background (ours is realistic 3D on a real desk).

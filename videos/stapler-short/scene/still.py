@@ -1,4 +1,4 @@
-"""Stapler Short stills.  python still.py hook|cut out.png WxH spp      1 unit = 1 cm, x = across, y = back along the stapler, z = up.
+"""Stapler Short stills.  python still.py hook|cut|first|chop|stab|out|slip|rip|turn out.png WxH spp      1 unit = 1 cm, x = across, y = back along the stapler, z = up.
 The wire is drawn about twice as thick as a real staple so it reads on a phone."""
 import sys, math, bpy, random, time
 from mathutils import Vector
@@ -117,18 +117,21 @@ if which == 'hook':
     s = wire([(x*1.0, z+.05) for x, z in Q+[P[-1]]], 0, hot, .055, .042); s.rotation_euler = (0, 0, math.radians(-8)); s.location = (.35, 1.0, .05)
     light((-9, 6, 13), (0, 0, 0), 1150, 5, (1, .93, .82)); light((8, -9, 9), (0, 0, 0), 300, 6, (.8, .9, 1)); light((3, 14, 10), (0, 3, 0), 500, 4)
     camera((.55, -4.6, 3.0), (.36, 2.3, 1.15), 38, .5, (.35, 1.0, .4))
-else:
+elif which in ('cut', 'first', 'chop', 'stab', 'out'):
     room(-1.0)
-    ZP = .16; drop = .20                                                       # paper thickness, crown still this far above the paper
+    legs, zc, gap = {'cut': ('in', .405, .0), 'first': ('straight', 1.02, .55), 'chop': ('straight', .80, 0), 'stab': ('straight', .50, 0), 'out': ('out', .235, 1.0)}[which]; dz = zc+gap-.405      # staple height, blade above it, handle moves with the blade
+    ZP = .16                                                       # paper thickness, crown still this far above the paper
     # base + bending plate, all cut on the staple's own plane (y = 0)
     base = loft([(y, rrect(1.62, -1.0, -.16, .16, .10)) for y in (0, 15)], teal, bev=.01); box(-1.60, 1.60, -.006, .01, -.97, -.18, cutf, .0)
-    g = lambda x: -.215*math.sin(math.pi*min(max((abs(x)-.10)/(.70-.10), 0), 1))**.75
+    g0 = .50 if legs == 'out' else .10; g = lambda x: -.215*math.sin(math.pi*min(max((abs(x)-g0)/.60, 0), 1))**.75
     X = [-1.15+2.3*i/160 for i in range(161)]; prof = [(x, g(x)) for x in X] + [(1.15, -.34), (-1.15, -.34)]
     box(-1.17, 1.17, -.012, .02, -.36, -.17, rub, 0); loft([(-.03, prof), (.13, prof)], steel); loft([(-.034, prof), (-.031, prof)], mat('platecut', (.66, .69, .74), .5)); box(-1.15, 1.15, .13, 3, -.34, 0, steel, .01)
     for i in range(8): z = i*ZP/8; box(-4.4+.05*random.random(), 4.4, -.02, 9, z+.002, z+ZP/8-.003, paper if i % 2 else paper2, 0)
     # hero staple: crown above paper, legs through it, tips curling inwards along the grooves
-    zc = ZP+drop+.045; q = [(-.60, zc-.2)] + corner(-.51, zc-.09, .09, 180, 90); leg = [(-.60, .02), (-.595, -.08), (-.55, -.145), (-.47, -.165), (-.39, -.150)]
-    half = leg[::-1] + [(-.60, .1)] + q; path = half + [(-a, b) for a, b in reversed(half)]; wire(path, -.055, hot, .05, .045)
+    q = [(-.60, zc-.2)] + corner(-.51, zc-.09, .09, 180, 90); leg = [(-.60, .02), (-.595, -.08), (-.55, -.145), (-.47, -.165), (-.39, -.150)]
+    if legs == 'out': leg = [(-1.2-x, z) for x, z in leg]
+    if legs == 'straight': leg = [(-.60, zc-.60)]
+    half = leg[::-1] + ([(-.60, .1)] if legs != 'straight' else []) + q; path = half + [(-a, b) for a, b in reversed(half)]; wire(path, -.055, hot, .05, .045)
     # strip of staples waiting on the rail
     zs = 1.02; n = 34
     for i in range(n): wire(staple(zs), .16+i*.104, steel, .050, .045)
@@ -137,8 +140,51 @@ else:
     box(-.78, -.70, .02, 12, .36, 1.16, steel, .01); box(.70, .78, 6, 12, .36, 1.16, steel, .01)     # side walls: near one cut open
     box(.70, .78, .10, 6, .36, .50, steel, .01)
     # blade + handle
-    box(-.60, .60, -.10, -.005, zc+.045, 2.42, mat('blade', (.62, .66, .72), .38, .55), .012)
-    loft([(y, arch(1.25, 1.62, 2.75+.04*y, .42, .16)) for y in (0, .02, 4, 9, 15)], teal, bev=.008); loft([(y, arch(1.243, 1.625, 2.742, .42, .146)) for y in (-.006, .01)], cutf); box(-.95, .95, .02, .5, 2.25, 2.5, steel2, .03)
+    box(-.60, .60, -.10, -.005, zc+gap+.045, 2.42+dz, mat('blade', (.62, .66, .72), .38, .55), .012)
+    loft([(y, arch(1.25, 1.62+dz, 2.75+dz+.04*y, .42, .16)) for y in (0, .02, 4, 9, 15)], teal, bev=.008); loft([(y, arch(1.243, 1.625+dz, 2.742+dz, .42, .146)) for y in (-.006, .01)], cutf); box(-.95, .95, .02, .5, 2.25+dz, 2.5+dz, steel2, .03)
     light((-6, -5, 9), (0, 0, 1), 520, 4, (1, .94, .85)); light((7, -6, 4), (0, 0, .5), 260, 5, (.82, .9, 1)); light((4, 9, 9), (0, 3, 1), 420, 4)
     camera((2.7, -7.6, 2.5), (.12, .5, .80), 50, .45, (0, 0, .3))
+elif which == 'turn':                      # the plate, lifted and half way round. Two pairs of grooves: one bends legs in, the other out
+    room(-1.0); import mathutils
+    loft([(y, rrect(1.62, -1.0, -.16, .16, .10)) for y in (-1.5, 15)], teal, bev=.03); box(-1.25, 1.25, -1.2, 1.2, -.17, -.14, rub, 0)
+    n = 170; R = 1.12
+    def dep(x, y):
+        d = 0
+        for yy, a in ((-.5, .10), (.5, .50)):
+            u = (abs(x)-a)/.60; v = (y-yy)/.13
+            if 0 < u < 1 and abs(v) < 1: d = -.17*math.sin(math.pi*u)**.6*(1-v*v)**.5
+        return d
+    V = [(-R+2*R*i/n, -R+2*R*k/n, dep(-R+2*R*i/n, -R+2*R*k/n)) for k in range(n+1) for i in range(n+1)]; o = mesh(V, [(k*(n+1)+i, k*(n+1)+i+1, (k+1)*(n+1)+i+1, (k+1)*(n+1)+i) for k in range(n) for i in range(n)], mat('plate', (.62, .64, .68), .30, .9), smooth=True, fix=False); o.modifiers.clear()
+    e = box(-R, R, -R, R, -.26, -.19, steel, 0); fr = [box(-R-.03, -R, -R, R, -.26, 0, steel, 0), box(R, R+.03, -R, R, -.26, 0, steel, 0), box(-R, R, -R-.03, -R, -.26, 0, steel, 0), box(-R, R, R, R+.03, -.26, 0, steel, 0)]
+    pin = mug(0, 0, -.9, .22, .66, steel2); T = mathutils.Matrix.Translation(Vector((0, 0, .42))) @ mathutils.Matrix.Rotation(math.radians(58), 4, 'Z')
+    for q in [o, e]+fr: q.matrix_world = T
+    light((-6, -5, 9), (0, 0, 0), 420, 3, (1, .94, .85)); light((6, 5, 6), (0, 0, 0), 420, 4, (.82, .9, 1)); camera((1.3, -5.6, 5.0), (.0, .15, .1), 50, .6, (0, 0, .4))
+elif which == 'slip':                      # straight legs hold nothing: pages slide apart, the staple drops out
+    room(); import mathutils
+    sheet(6, 14, .03, 21, 29.7, 3, paper2, start=.2)
+    for i, (x, y, z, a, tx, ty) in enumerate(((2.0, 7.5, 2.0, 14, 8, -10), (-2.5, 8.0, 5.0, -20, -14, 12), (3.0, 9.5, 8.2, 30, 12, 16))):
+        o0 = set(bpy.data.objects); sheet(0, 0, 0, 10, 14, 0, paper, lift=lambda x, y: .018*x*x*(1 if x > 0 else .4))
+        M = mathutils.Matrix.Translation(Vector((x, y, z))) @ mathutils.Euler((math.radians(tx), math.radians(ty), math.radians(a))).to_matrix().to_4x4()
+        for o in set(bpy.data.objects)-o0: o.matrix_world = M @ o.matrix_world
+    st = wire([(x*1.5, z*1.5) for x, z in staple(0)+[(.60, -.60)]], 0, hot, .075, .068); st.rotation_euler = (math.radians(24), math.radians(-28), math.radians(12)); st.location = (.1, -2.0, 2.6)
+    [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'MESH' and o.data.materials and o.data.materials[0].name == 'win']
+    light((-9, 2, 16), (0, 5, 3), 1700, 6, (1, .93, .82)); light((9, -9, 9), (0, 3, 3), 500, 6, (.8, .9, 1)); camera((0, -13, 6.0), (0, 5, 4.2), 36, 1.2, (.1, -2, 2.6))
+elif which == 'rip':                       # closed staple pulled out: the corner goes with it
+    room(); import mathutils; random.seed(3); J = [(3.4*(1-t)+random.uniform(-.16, .16), 3.0*t+random.uniform(-.16, .16)) for t in [k/16 for k in range(17)]]; J[0] = (3.4, 0); J[-1] = (0, 3.0)
+    sheet(10.5, -14.4, .02, 21, 29.7, 1.5, paper2, lines=False)
+    def slab(P, z, t, m):
+        n = len(P); return mesh([(x, -y, z) for x, y in P]+[(x, -y, z+t) for x, y in P], [tuple(range(n)), tuple(range(n, 2*n))]+[(k, (k+1) % n, (k+1) % n+n, k+n) for k in range(n)], m)
+    body = J+[(0, 30), (21, 30), (21, 0)]
+    for k in range(3): slab([(x+.07*k*(1 if j < 17 else 0), y+.05*k*(1 if j < 17 else 0)) for j, (x, y) in enumerate(body)], .05-.014*k, .012, paper if k == 0 else paper2)
+    y = 1.0
+    while y < 14:
+        x = max(3.9-1.1*y, 1.2)+.5
+        while x < 14: l = random.uniform(.3, .9); box(x, x+l, -y-.13, -y, .063, .066, ink, 0); x += l+.16
+        y += .55
+    o0 = set(bpy.data.objects)
+    for k in range(3): slab([(0, 0)]+[(x-.05*k, y-.04*k) for x, y in J], -.014*k, .012, paper)
+    st = wire([(-.9, -.13), (-.9, .09), (.9, .09), (.9, -.13)], 0, hot, .075, .06); st.rotation_euler = (0, 0, math.radians(42)); st.location = (1.25, -1.1, .02)
+    bpy.context.view_layer.update(); M = mathutils.Matrix.Translation(Vector((-1.0, .5, 1.5))) @ mathutils.Euler((math.radians(26), math.radians(16), math.radians(10))).to_matrix().to_4x4()
+    for o in set(bpy.data.objects)-o0: o.matrix_world = M @ o.matrix_world
+    light((-7, 5, 12), (1, -2, 0), 1000, 4, (1, .93, .82)); light((9, -7, 8), (1, -2, 0), 350, 6, (.8, .9, 1)); camera((1.5, -11.5, 8.2), (1.5, -.9, .7), 42, .9, (.5, -.6, 1.4))
 t = time.time(); sc.render.filepath = out; bpy.ops.render.render(write_still=True); print('SECONDS', round(time.time()-t, 1))

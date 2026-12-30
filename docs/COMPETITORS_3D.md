@@ -62,3 +62,7 @@ Patterns (also true for The Why Side lock Short):
 - Most viewed, last 3 months: Why do people build stone circles in the ocean? 33.4M (IMxztbEh8dk) · Why would you build 80 backyards on top of a parking garage? 18.7M (rhoXNNBKquc) · How to make your lawn mole-proof 13.9M (mETochPqDTk) · How to build a fish pond 8.1M (txyIINLQ3_M) · Why do highway interchanges look like a cloverleaf? 5.4M (QRgy6dknq40).
 - Titles: 13 of the top 20 are a question starting with Why. Strange real thing + "why would anyone do this?".
 - To study before our next scripts: the first line and the ending of the top 3 (not read yet).
+
+## In Plain Motion (UC3irRpRKGqQxDZggyQkosFA), 27.2K subscribers (found 2026-12-30)
+- "Your Stapler Hides A Steel Guillotine" 3.8M views in two weeks, 31 s, realistic 3D. Opens on danger to YOU, then the inside, then a hidden feature. Model for our stapler Short.
+- Also seen: ReelsByMotion (5K subs) "How A Battery-Free Watch Works Inside" 1.9M, "How An Escalator Actually Works Inside" 508K in 2 days. Possible next topics.

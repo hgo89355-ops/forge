@@ -21,3 +21,12 @@ Found but tiny: several new videos sell "your stapler has a secret setting" (t9j
 - YouTube asked for a bot check on some of these videos. We stopped there, so first lines, first frames and endings are unknown for all of them.
 - Only one real same-topic hit from a tiny channel was found. The rule asks for 3 to 4.
 - Views come from YouTube search results on 2026-12-30. Nobody else's frames are saved in this folder.
+
+## 4. Update, same day (vidIQ, 20 credits)
+| Video | Views / subs | Length | First words | Ending |
+|---|---|---|---|---|
+| **New main inspiration:** Your Stapler Hides A Steel Guillotine, In Plain Motion, NR2WLoxadOc | **3.8M / 27.2K** | 31 s | Danger: your thumb caught under the stapler | The staple pulls right back out. No loop |
+| How a stapler works inside, WY_1QT6iTdc | 2.1M / 4.4K | 137 s | Bend a wire, nail the papers, almost a stapler | You have used only half of it; pages arrive together |
+| Your stapler can make pull-out staples, The Fix Files, GzhbV5l2rMI | **131K / 257** | 31 s | The secret straight away | The staple slips out |
+| This Stapler Staples BACKWARDS?!, wPDSnfWQKGw | 172K / 3.4K | 121 s | not read | not read |
+Correction to section 2: the plate secret IS proven (all three we read end on it). Words of the first three were read; pictures seen are YouTube's own preview frames, not saved here.
