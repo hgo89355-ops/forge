@@ -1,3 +1,13 @@
+# Script v7 "flow" (2026-12-30), latest
+Owner: the old one was "really bumpy, really sloppy", with lots of stops; wants a small pause between "Yep" and "that was you"; 1.15x; no "WHO DID THIS?" caption.
+Cause: 6 separate takes joined with silence (26 stops, 7.4 s) and picture cuts in the same silent spots. Now: ONE take, linking words, small breaths, pictures timed to the voice, sweeps between scenes, road sign CAUSED BY ??? / YOU! as the hook text. 153 words, 38.2 s.
+Voice: audio/flow_raw.wav -> scene/flow_voice.py -> audio/flow_v7.mp3; video: scene/assemble_v3.py.
+
+> Someone just caused a traffic jam! Yep... that was you. See, the guy in front left a gap big enough for a bus, and you're thinking, come on, move! So you zoom around him, get two cars ahead, and hit the brakes, and look who's rolling up next to you. So you pass him again, brake again, and there he is, again! But look what your brakes just did: when you stopped, the car behind you had to stop, then the next one, and the next, until the whole jam starts rolling backward, straight at him. But get this: he doesn't even stop, because that gap you hated is what keeps him rolling, and right before it runs out, the road opens up again. So he never stops, which means nobody behind him has to either. You passed him twice, and he still fixed your mess, so next time you're stuck, just remember...
+
+The other hook ("Don't pass this guy!") is parked: 24 of 176 frames rendered, scene G in full.py.
+
+---
 # Owner feedback on rough_v1 (2026-12-30), next version
 - "The hook just isn't good", the talking and pacing are "not great", this voice "doesn't really fit"; the video itself "progresses well". Make it 1.05x faster (play at 25.2 fps so no picture is dropped).
 - He asked to clone the narrator of 8r4GfbQUSY0. Not done: a real person's voice without permission. He picks another voice from the ViewMax list instead.

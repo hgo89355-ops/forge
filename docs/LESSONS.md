@@ -451,3 +451,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 
 - **(2026-12-30) Broken pictures can hide between still checks.** Traffic frames 711 to 719 had a pitch black road although the same code draws them fine (cause not found; a re-render fixed it). Run `tools/check_flashes.py video.mp4` on every finished video before the owner sees it.
 - **(2026-12-30) Search vidIQ for the topic before writing.** The stapler plan was built on a 2.1M video; one 5-credit search found a 3.8M one, two weeks old, and a 257-subscriber channel with 131K.
+
+- **(2026-12-30) Record the voice in ONE take.** Joining separate lines with silence made the traffic video "bumpy": every section stopped and restarted. Write lines that lead into each other (so, because, until, which means), one take at about normal speed, then add only small breaths (0.1-0.2 s; 0.3-0.4 s in the hook). Change the picture just before the sentence starts, not in the silence.
