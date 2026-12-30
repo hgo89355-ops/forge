@@ -1,0 +1,3 @@
+{"key": ["jam", "never", "gap", "bus"], "hook_until": 1.0, "y": 250, "groups": [
+ {"t": "a traffic jam,", "a": 1.1, "b": 1.44}, {"t": "and you'll", "a": 1.44, "b": 1.88}, {"t": "never know.", "a": 1.88, "b": 2.75},
+ {"t": "The guy in front", "a": 2.84, "b": 3.6}, {"t": "left a gap", "a": 3.6, "b": 4.11}, {"t": "you could park", "a": 4.11, "b": 4.63}, {"t": "a bus in.", "a": 4.63, "b": 5.6}]}

@@ -1,3 +1,22 @@
+# "You Just Caused a Traffic Jam": script v5 (2026-12-30), waiting for the owner's OK
+Gap guy is the story again (8r4GfbQUSY0, 11.4M). Braking is only the reason his gap matters. You pass him ONCE and everything runs in order, so it is easier to follow. 22-car test cut (own Short later). 110 words, about 33 s.
+
+| # | Voice | Picture |
+|---|---|---|
+| 1 | You just caused a traffic jam, and you'll never know. | FIRST FRAME: you drive at us, free, the jam stuck behind you. Words: YOU CAUSED THIS |
+| 2 | The guy in front left a gap you could park a bus in. | Behind you and green; gap lights up; a bus lands in it on the word bus |
+| 3 | So you whipped around him. Three cars later, you hit the brakes. | Orange swings past green; your brake lights flash |
+| 4 | The car behind you brakes harder. The next one, harder still, until someone stops dead. | Car by car, lamps get brighter |
+| 5 | Now the jam is rolling backward, straight at the guy you passed. | High view: red patch slides back towards green |
+| 6 | But get this: he doesn't even brake. His gap soaks it up, and before it runs out, the road opens again. | Green marker shrinks, then grows |
+| 7 | He never stops, so nobody behind him has to. | His lane flows, the side lanes stand |
+| 8 | So that slow guy? He's been cleaning up after you. | Green rolls through a clear road |
+| 9 | And the next time you tap your brakes... | LAST FRAME: the first shot, a moment earlier; loops into line 1 |
+
+First 5 s test: scene/intro.py + captions.py (voice: Liam 1.1, then x1.1).
+
+---
+# Older versions
 # "You Just Caused a Traffic Jam": script v4 (2026-12-30), waiting for the owner's OK
 Owner: use OUR old hook, use the hook formulas (docs/HOOK_PLAYBOOK.md section 3), show first frame, loop the ending.
 Base story: 8r4GfbQUSY0 (11.4M). Circle test and "brakes harder" chain: jBTahEPAr-I (16M). All words ours. 139 words, about 45 s. You = orange, gap guy = green, no people.

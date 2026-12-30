@@ -51,4 +51,23 @@ if which in ('first', 'last'):     # the loop pair: same cars, same camera. last
         while y < 230:
             g_ = R.uniform(5.5, 6.1); h_ = R.uniform(-1.5, 1.5); dx = R.uniform(-.15, .15); b_ = R.uniform(8, 13); rnd((l*LW + dx, y + (0 if on else 2.2 + k*.9)), 180 + h_, b_ if on else 0); y += g_; k += 1
     cam((1.5, -7.4, 3.5), (.1, 4.2, 1.55), 30)
+def bus():
+    """a plain yellow bus, 11 m, used to measure the gap"""
+    r = bpy.data.objects.new('bus', None); sc.collection.objects.link(r); Y = C.mat('busy', (.95, .50, .01), .3, 0, 1); K = C.mat('busd', (.015, .017, .02), .08, 0, 1); T = C.mat('buslamp', (.5, .01, .01), .2, emit=(1, .02, .01)); W_ = C.mat('busw', (.85, .85, .83), .4); b = Wd.box
+    P = [b(-1.22, 1.22, -5.5, 5.5, .45, 3.05, Y, .16), b(-1.235, 1.235, -5.0, 4.9, 1.72, 2.55, K, .05), b(-.95, .95, -5.53, 5.53, 1.65, 2.6, K, .06), b(-1.24, 1.24, -5.2, 5.2, 1.25, 1.31, K), b(-1.24, 1.24, -5.2, 5.2, .92, .98, K), b(-1.15, 1.15, -5.62, -5.3, .42, .68, K, .04), b(-1.05, 1.05, -4.6, 4.6, 3.0, 3.12, W_, .05)]
+    P += [b(x-.13, x+.13, -5.56, -5.4, z-.12, z+.12, T, .04) for x in (-1.0, 1.0) for z in (1.2, 2.82)]
+    P += [b(x-.03, x+.03, y-.05, y+.05, 1.7, 2.58, Y) for x in (-1.23, 1.23) for y in (-3.6, -2.2, -.8, .6, 2.0, 3.4)]
+    for x in (-1.08, 1.08):
+        for y in (-3.4, 3.5):
+            for rr, dp, m in ((.48, .32, C.mat('dark', (.018, .018, .02), .55)), (.24, .36, W_)): bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=rr, depth=dp, location=(x, y, .48), rotation=(0, math.pi/2, 0)); o = bpy.context.object; o.data.materials.append(m); P.append(o)
+    for o in P: o.parent = r
+    return r
+if which == 'gap':     # moving shot: you behind the guy with the gap; everything rolls slowly forward
+    h = C.hero(at=(0, 0), brake=5); G_ = C.car('suv', GREEN, (0, 7.6), 0, 0); ROLL = [(h, 0.0), (G_, 7.6)]; y = 26.5
+    while y < 190: ROLL.append((rnd((R.uniform(-.1, .1), y), 0, R.uniform(7, 12)), y)); y += R.uniform(5.9, 6.7)
+    for l in (-1, 1):
+        y = -7 + l
+        while y < 190: ROLL.append((rnd((l*LW + R.uniform(-.12, .12), y), R.uniform(-1, 1), R.uniform(7, 12)), y)); y += R.uniform(6, 6.9)
+    g = C.mat('gap', (.05, .9, .25), .6, emit=(.05, .9, .25)); b_ = g.node_tree.nodes['Principled BSDF']; b_.inputs['Emission Strength'].default_value = .3; b_.inputs['Alpha'].default_value = .5; GAPM = box(-1.25, 1.25, 0, 12.6, .012, .016, g) if 'box' in globals() else Wd.box(-1.25, 1.25, 0, 12.6, .012, .016, g)
+    BUS = bus(); BUSY = 16.9; BUS.location = (0, BUSY, 0); cam((2, -8.8, 4.4), (0, 8, .9), 30)
 sc.render.filepath = outp; bpy.ops.render.render(write_still=True)
