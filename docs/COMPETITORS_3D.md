@@ -56,3 +56,9 @@ Patterns (also true for The Why Side lock Short):
 3. Two series: (a) "How the ___ really works / why every ___ got beaten" (machines, our niche — Why Side, Infinite Desk,
    Tekto, Molli's Roman Odometer prove it); (b) "What if ___ for 5 seconds" physics (Molli Kroni; fits the portal idea).
 4. Keep 1 post a day for now (they do 1–2; we are not a bot as long as each video is ours and different).
+
+## SelfBuilt (@selfbuilt3d, UC6uZFB-vbonitahQiAMplKA): closest match to us above 100K (found 2026-12-30, vidIQ, 10 credits)
+- 215K to 217K subscribers, 145M views, 89 videos counted, +56% subscribers in 30 days. Says it builds everything itself in Blender (our tool). About 2 Shorts a day, 60 to 73 s.
+- Most viewed, last 3 months: Why do people build stone circles in the ocean? 33.4M (IMxztbEh8dk) · Why would you build 80 backyards on top of a parking garage? 18.7M (rhoXNNBKquc) · How to make your lawn mole-proof 13.9M (mETochPqDTk) · How to build a fish pond 8.1M (txyIINLQ3_M) · Why do highway interchanges look like a cloverleaf? 5.4M (QRgy6dknq40).
+- Titles: 13 of the top 20 are a question starting with Why. Strange real thing + "why would anyone do this?".
+- To study before our next scripts: the first line and the ending of the top 3 (not read yet).
