@@ -1,3 +1,8 @@
+# v8 (2026-12-31), latest: owner's three changes to v7
+1. Longer pause: "come on... move!" (0.33 s). 2. Last line is now "He passed you twice... (0.28 s) and he still fixed your mess". 3. Your orange car hides in the jam from frame 0 (second row, left lane); on "Yep... that was you" the camera flies over the grey cars to it while the sign flips to CAUSED BY YOU! The ending comes back to the same picture (scene N in full.py, real seconds, 30 fps).
+Voice: flow_raw.wav + tail_raw.wav -> flow_v8.mp3.
+
+---
 # Script v7 "flow" (2026-12-30), latest
 Owner: the old one was "really bumpy, really sloppy", with lots of stops; wants a small pause between "Yep" and "that was you"; 1.15x; no "WHO DID THIS?" caption.
 Cause: 6 separate takes joined with silence (26 stops, 7.4 s) and picture cuts in the same silent spots. Now: ONE take, linking words, small breaths, pictures timed to the voice, sweeps between scenes, road sign CAUSED BY ??? / YOU! as the hook text. 153 words, 38.2 s.

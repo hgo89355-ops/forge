@@ -78,6 +78,20 @@ def Gg(fr):
         for c in BUS.children: c.hide_render = x <= 0
         M.location.y = 10.5 + d; M.scale.y = 1; M.hide_render = False; camera(g['sc'], cl(t) + Vector((0, d, 0)), ct(t) + Vector((0, d, 0)))
     run(g, fr, f)
+# ---- N: opening where YOUR car hides in the jam, and the ending that comes back to it. Real seconds at 30 fps: 0-3.4 opening, 10-12.4 ending (last frame = frame 0)
+HX, HY = float(os.environ.get('HX', '-1')), float(os.environ.get('HY', '19.7'))
+def Nn(fr):
+    g = setup('first'); h = bpy.data.objects['hero']; LW = g['LW']; jam = [(o, o.location.copy()) for o in bpy.data.objects if o.name.startswith('car') and o.type == 'MESH' and o.parent is None and abs(o.location.x) < 5.2]
+    lane = sorted([j for j in jam if abs(j[1].x - HX*LW) < 1.2], key=lambda j: abs(j[1].y - HY)); print('LANE', sorted(round(j[1].y, 1) for j in lane)[:9], flush=True); o, p = lane[0]; X, Y0 = p.x, p.y; jam.remove(lane[0]); o.location.z = -60
+    for c in o.children: c.hide_render = True
+    P0, Q0 = (.9, 1.6, 2.5), (-.1, 14, 1.0); GO, IN = 2.02, 2.78      # the flight over the grey cars starts on "Yep", lands on "you"
+    cl = V((0, P0), (GO, (.8, 2.6, 2.45)), (GO+.40, (X+1.0, Y0-11.5, 5.6)), (IN, (X+1.5, Y0-7.6, 3.1)), (3.5, (X+1.3, Y0-6.9, 2.8))); ct = V((0, Q0), (GO, (-.1, 14, 1.05)), (GO+.40, (X, Y0, .9)), (IN, (X, Y0+.3, .75)), (3.5, (X, Y0+.3, .75)))
+    el = V((10, (-3.2, 9.0, 7.4)), (11.1, (.2, 3.6, 4.0)), (12.4, P0)); et = V((10, (.4, 26, .4)), (11.1, (0, 16, .8)), (12.4, Q0))
+    def f(t):
+        last = t > 9; q = 0 if last else .5*(1-math.exp(-t*2)); put(h, Y0 - q); h.location.x = X; h.hide_render = False; brake(h, 4)
+        for o, p in jam: o.location.y = p.y - q; spin(o, q)
+        camera(g['sc'], el(t) if last else cl(t), et(t) if last else ct(t))
+    run(g, fr, f)
 def lanes(g, l, ys, br=(8, 12), jit=.1): return [g['rnd']((l*g['LW'] + g['R'].uniform(-jit, jit), y), 0, g['R'].uniform(*br)) for y in ys]
 # ---- C: you pass him, brakes, he rolls up; twice
 def Cc(fr):
@@ -155,6 +169,7 @@ def Hh(fr):
 RA, RB = map(float, os.environ.get('RANGE', '0,999').split(','))      # RANGE=8.85,19.95 renders only those seconds (one part per machine)
 CUTS = [('A', A, 0, 4.07), ('B', B, 4.07, 8.85), ('C', Cc, 8.85, 17.95), ('D', Dd, 17.95, 23.3), ('E', E, 23.3, 27.95), ('F', F, 27.95, 35.75), ('H', Hh, 35.75, 39.35), ('F', F, 39.35, 42.45), ('A', A, 42.45, END)]
 if want == 'G': CUTS = [('G', Gg, 0, 118/24), ('G', Gg, 1019/24, 1077/24)]
+if want == 'N': CUTS = [('N', Nn, 0, 3.5), ('N', Nn, 10, 12.41)]
 for n, fn, a, b in CUTS:
     if want != 'all' and n not in want: continue
     fr = [k for k in ([round(x*FPS) for x in only] if only else range(math.ceil(a*FPS), math.ceil(b*FPS))) if a <= k/FPS + 1e-6 < b and RA <= k/FPS + 1e-6 < RB and not os.path.exists(f'{out}/{k:04d}.png')]

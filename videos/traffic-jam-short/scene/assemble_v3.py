@@ -4,11 +4,11 @@ import sys, os, json, subprocess, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from sign import led, place
-outp = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, '..', 'audio'); W = json.load(open(A + '/words_v7.json')); J = '/home/user/w/out/j'; SR = 44100; RED = (255, 74, 54); fps = 60
+outp = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, '..', 'audio'); W = json.load(open(A + '/words_v8.json')); J = '/home/user/w/out/j'; SR = 44100; RED = (255, 74, 54); fps = 60
 w = lambda i: W[i-1][1]; END = W[-1][2] + .2
 # scenes: (first new second, [(new second, scene second)...]); scene seconds are the times in full.py; cuts come a touch BEFORE the sentence
 c = [0, w(11)-.10, w(30)-.10, w(64)-.05, w(87)-.12, w(97)-.12, w(125)-.10, w(137)-.10, w(147)-.05, END]
-SC = [[(0, 0), (w(7)-.10, 2.35), (c[1], 4.05)],
+SC = [[(0, 0), (c[1], c[1])],      # opening N: real seconds, 30 per second
       [(c[1], 4.09), (w(18), 5.24), (w(23)+.12, 6.25), (c[2], 8.83)],
       [(c[2], 8.87), (w(42), 11.5), (w(50), 13.3), (w(56), 15.25), (w(62), 16.95), (c[3], 17.93)],
       [(c[3], 17.97), (w(72)+.05, 19.75), (w(82)+.05, 22.45), (c[4], 23.27)],
@@ -16,7 +16,7 @@ SC = [[(0, 0), (w(7)-.10, 2.35), (c[1], 4.05)],
       [(c[5], 27.97), (w(106), 31.0), (w(118), 34.0), (w(121), 34.6), (c[6], 35.73)],
       [(c[6], 35.77), (c[7], 39.32)],
       [(c[7], 39.37), (c[8], 42.43)],
-      [(c[8], 42.47), (END, 44.83)]]
+      [(c[8], 10), (END, 12.4)]]
 def pchip(P):
     x, y = map(np.array, zip(*P)); h = np.diff(x); d = np.diff(y)/h; m = np.empty(len(x)); m[0], m[-1] = d[0], d[-1]
     for i in range(1, len(x)-1): a, b = 2*h[i]+h[i-1], h[i]+2*h[i-1]; m[i] = (a+b)/(a/d[i-1] + b/d[i])
@@ -52,15 +52,16 @@ def tick(): t = np.arange(int(.05*SR))/SR; return lp(R.normal(size=len(t)), 5)*n
 for x in c[1:-1]: add(x-.16, whoosh(.36), .13)
 add(w(7)-.12, whoosh(.5), .14); add(new(6.25), thump(), .5); add(new(7.0), whoosh(.35), .08); add(new(34.4), whoosh(.7), .08); add(SIGNS[1][0], tick(), .16)
 for t in (11.5, 15.3, 19.75, 21.0, 22.45, 23.2): add(new(t), thump(.22), .28); add(new(t), tick(), .12)
-v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + '/flow_v7.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32); m = mix.copy(); n = min(len(v), len(m)); m[:n] += v[:n]
+v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + '/flow_v8.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32); m = mix.copy(); n = min(len(v), len(m)); m[:n] += v[:n]
 e = int(.02*SR); m[-e:] *= np.linspace(1, 0, e); m = np.clip(m, -.97, .97).astype(np.float32); open(outp + '.f32', 'wb').write(m.tobytes())
 WD, HT = 720, 1280; S = [(a, b, led(l)) for a, b, l in SIGNS]; small = {}; ease = lambda x: 0 if x <= 0 else 1 if x >= 1 else x*x*(3-2*x); cache = {}
 def frame(k, t):
-    n = int(round(at(t, k)*24)); lo, hi = int(np.ceil(SC[k][0][1]*24)), int(SC[k][-1][1]*24); n = min(max(n, lo), hi)
-    if n not in cache:
+    N_ = k in (0, 8); r = 30 if N_ else 24; n = int(round(at(t, k)*r)); lo, hi = int(np.ceil(SC[k][0][1]*r)), int(SC[k][-1][1]*r + .01); n = min(max(n, lo), hi)
+    q = f'/home/user/w/out/n/{n:04d}.png' if N_ else f'{J}/{n:04d}.png'
+    if q not in cache:
         if len(cache) > 40: cache.pop(next(iter(cache)))
-        cache[n] = np.asarray(Image.open(f'{J}/{n:04d}.png').convert('RGB').resize((WD, HT), Image.LANCZOS))
-    return cache[n]
+        cache[q] = np.asarray(Image.open(q).convert('RGB').resize((WD, HT), Image.LANCZOS))
+    return cache[q]
 def sweep(x, k, t):       # x = -1..1 around the cut: old picture leaves upward, new one follows from below, with motion blur
     p = ease((x+1)/2); a, b = (frame(k-1, t), frame(k, t)); both = np.concatenate([a, b]); sp = 1.5*(1-x*x)*HT/ (2*HALF*fps); N = 28; acc = np.zeros((HT, WD, 3), np.float32)
     for j in range(N): o = int(min(max(p*HT + (j/(N-1)-.5)*sp, 0), HT)); acc += both[o:o+HT]
