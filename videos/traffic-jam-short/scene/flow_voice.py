@@ -5,7 +5,7 @@ rd = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + 
 x, x2 = rd('/flow_raw.wav'), rd('/tail_raw.wav'); W = json.load(open(A + '/flow_raw_words.json'))[:136]; W2 = json.load(open(A + '/tail_raw_words.json'))
 rms = lambda q: np.sqrt(np.mean(q[np.abs(q) > .02]**2)); cutA, cutB = int((W[-1][2]+.012)*SR), int((3.518+3.553)/2*SR); x2 = x2 * rms(x)/rms(x2); off = cutA/SR - cutB/SR      # new last sentence ("He passed you twice... and he still ...") after word 136
 x = np.concatenate([x[:cutA], x2[cutB:]]); W += [[w, a+off, b+off] for w, a, b in W2]
-P = {6: .40, 7: .28, 10: .40, 28: .34, 29: .16, 50: .14, 62: .20, 69: .10, 96: .20, 99: .10, 103: .05, 124: .14, 136: .16, 140: .30}      # after word number n: seconds (real time)
+P = {6: .40, 7: .28, 10: .40, 28: .16, 29: .16, 50: .14, 62: .20, 69: .10, 96: .20, 99: .10, 103: .05, 124: .14, 136: .16, 140: .30}      # after word number n: seconds (real time)
 env = np.sqrt(np.convolve(x**2, np.ones(441)/441, 'same')); out = []; w2 = []; s = 0; t = 0; F = int(.008*SR)
 for i, (w, a, b) in enumerate(W, 1):
     w2.append([w, a - s/SR + t, b - s/SR + t])

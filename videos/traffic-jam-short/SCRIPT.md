@@ -1,5 +1,5 @@
 # v8 (2026-12-31), latest: owner's three changes to v7
-1. Longer pause: "come on... move!" (0.33 s). 2. Last line is now "He passed you twice... (0.28 s) and he still fixed your mess". 3. Your orange car hides in the jam from frame 0 (second row, left lane); on "Yep... that was you" the camera flies over the grey cars to it while the sign flips to CAUSED BY YOU! The ending comes back to the same picture (scene N in full.py, real seconds, 30 fps).
+1. Longer pause: "come on, move!" (0.33 s, then halved to 0.15 s on 2027-01-01 at the owner's request). 2. Last line is now "He passed you twice... (0.28 s) and he still fixed your mess". 3. Your orange car hides in the jam from frame 0 (second row, left lane); on "Yep... that was you" the camera flies over the grey cars to it while the sign flips to CAUSED BY YOU! The ending comes back to the same picture (scene N in full.py, real seconds, 30 fps).
 Voice: flow_raw.wav + tail_raw.wav -> flow_v8.mp3.
 
 ---
