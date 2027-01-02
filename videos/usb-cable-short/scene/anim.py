@@ -3,6 +3,7 @@ python anim.py OUTDIR WxH SPP [STEP] [FIRST LAST | t=1.2,3.4]    frames numbered
 import sys, os, time, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, models as Mo, parts4 as P4; from mathutils import Vector; from timing import T, END, FPS, N
 def E(x): return 0 if x <= 0 else 1 if x >= 1 else x*x*(3-2*x)
+def Gk(x): x = min(max(x, 0), 1); return .7*x+.3*E(x)      # camera move that never stops at the end of a scene
 def ramp(t, a, d): return E((t-a)/d)
 def out(t, a, d): x = min(max((t-a)/d, 0), 1); return 1-(1-x)**3
 def spring(t, a, w=17, z=7): u = t-a; return 0 if u <= 0 else 1-math.exp(-z*u)*math.cos(w*u)
@@ -17,7 +18,7 @@ class Film:
     def __init__(s, W, H, spp):
         s.sc = Mo.scene(W, H, spp); Mo.warm(s.sc); s.ph = Mo.Phone(0, 4.75); s.a = P4.Rig(1.45, 'cheap'); s.b = P4.Rig(-1.45, 'good'); s.hp = Mo.Headphones(); s.ch = Mo.Charger(); s.pics = [Mo.photo(f'pic{i}') for i in range(10)]; s.vid, s.bar = P4.video(); s.pz = P4.pizza(); s.kn = P4.Knot()
         s.t3, s.t69 = P4.Tag('$3', (.95, .95, .93)), P4.Tag('$69', (1, .62, .03)); s.sm = P4.Puffs(18, (.20, .19, .19), 1); s.st = P4.Puffs(10, (.95, .95, .97), 2); s.cam = Mo.camera(s.sc); s.pill()
-        S = [('B1', s.hook), ('B2', s.two), ('B3', s.thin), ('pizza', s.cold), ('B4', s.race), ('and4', s.silent), ('those', s.scream), ('B5', s.wrap), ('music', s.back), ('B6', s.slam), ('glow0', s.melt), ('B7', s.chip), ('charger', s.limit), ('B8', s.yank), ('and8', s.snap), ('B9', s.neck), ('tie', s.knot), ('B10', s.built)]
+        S = [('B1', s.hook), ('B2', s.two), ('B3', s.thin), ('long', s.cold), ('B4', s.race), ('and4', s.silent), ('those', s.scream), ('B5', s.wrap), ('music', s.back), ('B6', s.slam), ('glow0', s.melt), ('B7', s.chip), ('charger', s.limit), ('B8', s.yank), ('and8', s.snap), ('B9', s.neck), ('tie', s.knot), ('B10', s.built)]
         L = [max(T[k]-.04, 0) for k, _ in S] + [END]; s.S = [(L[i], L[i+1], f) for i, (_, f) in enumerate(S)]
     def pill(s):      # small battery at the bottom edge of the phone: green while charging, black when dead
         ui = s.ph.ui; Mo.hide(ui, True); s.pi = Mo.empty('pill', parent=ui); z = .02; s.pw, s.pg = Mo.glowmat('pw', (.88, .91, .96), .95), Mo.glowmat('pg', (.04, .85, .16), 1.1)
@@ -88,7 +89,7 @@ class Film:
     def cold(s, t):
         s.only(-.7); s.ph.root.location.x = -.7; s.a.set(t, slide=IN, thin=1); s.phone(t); s.crawl(t, T['but3']+.10, .55); s.vid.location.x -= .7; Mo.hide(s.pz.root, False); s.pz.root.location = PZ; c = ramp(t, T['cold']-.15, .45); s.pz.cold(c); s.st.set(t, s.cam, PZ+Vector((0, .2, .6)), 1.5, 3.0, 1.5, 1.3, .75, T['cold']-.5); [setattr(q, 'color', (1, 1, 1, q.color[3]*(1-ramp(t, T['cold']-.35, .45)))) for q in s.st.o]
         for i, e in enumerate(s.pz.sl): e.location = (0, 0, .10*max(kick(t, T['cold']+.02*i, 24, 7), 0))
-        s.look(t, mix((4.6, -12.4, 10.0), (4.9, -10.6, 9.4), E(s.k)), mix((2.4, -1.8, .3), (3.7, -2.9, .3), E(s.k)), 38)
+        s.look(t, mix((4.6, -12.4, 10.0), (4.9, -10.6, 9.4), Gk(s.k)), mix((2.4, -1.8, .3), (3.7, -2.9, .3), Gk(s.k)), 38)
     def left(s, what, t, dy=0):      # things from the last scene stay until the camera has left them
         if t-s.t0 > GLIDE: return
         if what == 'pizza': Mo.hide(s.pz.root, False); s.pz.root.location = PZ+Vector((.7, 0, 0)); s.pz.cold(1)
@@ -99,7 +100,7 @@ class Film:
         for i in range(9): s.pic(i, x, y1-((run(t)+i*2.3) % 20.7), .55, .62)
     def race(s, t):
         s.only(0); q = ramp(t, T['data']-.05, .5); s.a.set(t, slide=IN, thin=1, shake=.8*q); s.phone(t); s.stream(t, 0, 0); s.left('pizza', t); s.crawl(t, T['but3']+.10, .55); s.vid.location.y -= 34*(t-s.t0)**2
-        s.look(t, mix((1.7, -1.2, 6.0), (-1.3, -6.6, 4.2), E(s.k*1.15)), mix((0, 1.4, .3), (0, -2.0, .3), E(s.k*1.15)), 42, .035*q)
+        s.look(t, mix((1.7, -1.2, 6.0), (-1.3, -6.6, 4.2), Gk(s.k*1.15)), mix((0, 1.4, .3), (0, -2.0, .3), Gk(s.k*1.15)), 42, .035*q)
     def notes(s, t, td, tr=None):
         """notes float up; at td they drop dead on the desk; at tr they jump back up"""
         import random; r = random.Random(8); dead = t > td and (tr is None or t < tr); m = s.hp.notes
@@ -115,44 +116,44 @@ class Film:
             for ch in o.children: Mo.bsdf(ch.data.materials[0]).inputs['Emission Color'].default_value = (*c, 1)
     def phones(s, t, on, x=-1.0): s.only(x); s.ph.root.location.x = x; s.phone(t); s.hp.root.location = HP; Mo.hide(s.hp.root, False); s.hp.set(t, s.cam, on, .66)
     def silent(s, t):
-        td = T['cut']-.02; s.phones(t, 1 if t < td else 0); n = ramp(t, T['and4'], .35); s.a.set(t, slide=IN, thin=1, noise=n, shake=.8); s.stream(t, -1.0, 20); s.look(t, mix((3.6, -13.6, 9.4), (2.4, -12.6, 9.2), E(s.k)), mix((2.7, -2.7, .7), (3.1, -3.4, .4), s.k), 38, .02); s.notes(t, td); s.hp.root.location += Vector((.06*math.sin(t*34), 0, 0))*(td < t < td+.4)
+        td = T['cut']-.02; s.phones(t, 1 if t < td else 0); n = ramp(t, T['and4'], .35); s.a.set(t, slide=IN, thin=1, noise=n, shake=.8); s.stream(t, -1.0, 20); s.look(t, mix((3.6, -13.6, 9.4), (2.4, -12.6, 9.2), Gk(s.k)), mix((2.7, -2.7, .7), (3.1, -3.4, .4), s.k), 38, .02); s.notes(t, td); s.hp.root.location += Vector((.06*math.sin(t*34), 0, 0))*(td < t < td+.4)
     def scream(s, t):
-        s.only(0); s.left('phones', t); s.phone(t); s.a.set(t, slide=IN, thin=1, noise=1, shake=1.5+.8*math.sin(t*20)); s.stream(t, 0, 20); s.look(t, mix((-2.8, -5.6, 4.0), (1.6, -6.4, 3.4), E(s.k)), mix((0, -.4, .3), (0, -1.6, .3), s.k), 40, .05)
+        s.only(0); s.left('phones', t); s.phone(t); s.a.set(t, slide=IN, thin=1, noise=1, shake=1.5+.8*math.sin(t*20)); s.stream(t, 0, 20); s.look(t, mix((-2.8, -5.6, 4.0), (1.6, -6.4, 3.4), Gk(s.k)), mix((0, -.4, .3), (0, -1.6, .3), s.k), 40, .05)
     # ---------- 5: twist, foil, music back
     def wrap(s, t):
-        s.only(0); s.phone(t); tw = out(t, T['twist']-.08, .55); f = ramp(t, T['wrap']-.05, T['foil']-T['wrap']+.25); q = 1-ramp(t, T['foil']-.25, .4); s.a.set(t, slide=IN, thin=1, twist=tw, foil=f, noise=.8*q, shake=.8*(1-tw)); s.look(t, mix((2.4, -4.6, 4.4), (-1.5, -5.4, 4.6), E(s.k)), mix((0, -.6, .2), (0, -.9, .2), s.k), 44)
+        s.only(0); s.phone(t); tw = out(t, T['twist']-.08, .55); f = ramp(t, T['wrap']-.05, T['foil']-T['wrap']+.25); q = 1-ramp(t, T['foil']-.25, .4); s.a.set(t, slide=IN, thin=1, twist=tw, foil=f, noise=.8*q, shake=.8*(1-tw)); s.look(t, mix((2.4, -4.6, 4.4), (-1.5, -5.4, 4.6), Gk(s.k)), mix((0, -.6, .2), (0, -.9, .2), s.k), 44)
     def back(s, t):
-        s.phones(t, 1 if t > T['back']-.35 else 0); s.a.set(t, slide=IN, thin=1, twist=1, foil=1); tr = T['back']-.35; s.look(t, mix((1.0, -12.8, 8.4), (4.4, -12.6, 7.8), E(s.k)), (3.1, -2.9, .9), 38); s.notes(t, T['cut']-.02, tr)
+        s.phones(t, 1 if t > T['back']-.35 else 0); s.a.set(t, slide=IN, thin=1, twist=1, foil=1); tr = T['back']-.35; s.look(t, mix((1.0, -12.8, 8.4), (4.4, -12.6, 7.8), Gk(s.k)), (3.1, -2.9, .9), 38); s.notes(t, T['cut']-.02, tr)
     # ---------- 6: giant power, everything melts
     def charge(s, y, txt, ok, gate=0): s.ch.root.location = (0, y, D-.1); s.ch.root.scale = (1.15,)*3; Mo.hide(s.ch.root, False); s.ch.ok = ok; s.ch.set(ok, 0); s.ch.w.data.body = txt
     def slam(s, t):
         s.left('phones', t); hit = T['giant']+.06; x = min(max((t-hit+.32)/.32, 0), 1); s.only(0); s.phone(t); k = ramp(t, hit, .5); s.a.set(t, slide=IN, thin=1, twist=1, foil=1, power=1+1.8*k, rate=6+9*k, space=2.6-1.0*k, heat=.30*ramp(t, T['power'], .8), shake=.5*k, far=.45); s.charge(-4.3-11*(1-x*x)+.3*kick(t, hit, 24, 7), 'MAX', False)
         q = ramp(t, hit+.05, 1.0); s.look(t, mix((-4.6, -19.0, 12.5), (3.2, -17.6, 11.5), q)+Vector((0, 0, .25*kick(t, hit, 40, 7))), mix((0, -6.0, .9), (0, -5.2, .9), q), 42, .06*math.exp(-3*max(t-hit, 0))*(t > hit))
     def melt(s, t):
-        s.only(0); h = .30+.70*ramp(t, T['glow0']+.1, T['plastic']-T['glow0']); m = .9*ramp(t, T['plastic']-.05, T['smoke']-T['plastic']+.5); fl = 1 if t < T['melts'] else (.25+.75*(math.sin(t*37)+math.sin(t*23) > .2)); s.phone(t, 1, fl if t < T['smoke']+.35 else .0); s.ch.ok = False; s.left('charger', t)
-        s.a.set(t, slide=IN, thin=1, twist=1, foil=1, power=2.2-1.5*h, rate=15, space=1.6, heat=h, melt=m, shake=.5, far=.45 if t-s.t0 < .25 else 0); s.sm.t0 = T['plastic']+.25; s.sm.set(t, s.cam, (0, IN-1.2, .8), .45 if t < T['smoke'] else 2.2, 4.2, 1.0 if t < T['smoke'] else 1.7, .55, .9)
+        s.only(0); h = .30+.70*ramp(t, T['glow0']+.1, T['plastic']-T['glow0']); m = .9*ramp(t, T['plastic']-.05, T['smoke']-T['plastic']+.5); fl = 1 if t < T['melts'] else (.25+.75*E(.5+1.4*(math.sin(t*17)+math.sin(t*11)))); s.phone(t, 1, fl if t < T['smoke']+.35 else .0); s.ch.ok = False; s.left('charger', t)
+        s.a.set(t, slide=IN, thin=1, twist=1, foil=1, power=2.2-1.5*h, rate=15, space=1.6, heat=h, melt=m, shake=.5, far=.45 if t-s.t0 < .25 else 0); s.sm.t0 = T['plastic']+.25; s.sm.set(t, s.cam, (0, IN-1.2, .8), .45+1.75*ramp(t, T['smoke']-.1, .35), 4.2, 1.0+.7*ramp(t, T['smoke']-.1, .35), .55, .9)
         z = ramp(t, T['plastic']-.2, .6); q = ramp(t, T['smoke']-.12, .7); s.look(t, mix(mix((-2.4, -4.6, 3.4), (2.6, -1.9, 4.6), z), (3.0, -3.8, 5.8), q)+Vector((.5*s.k, 0, 0)), mix(mix((0, -.3, .2), (0, 1.9, .2), z), (0, 2.1, .8), q), 42, .025)
     # ---------- 7: the chip
     def chip(s, t):
-        s.only(0); land = T['chip']+.08; x = min(max((t-land+.5)/.5, 0), 1); c = None if x <= 0 else x*x if t < land else 1-.06*abs(math.sin((t-land)*14))*math.exp(-7*(t-land)); cool = ramp(t, land+.05, .9); s.phone(t, t > land, .25+.75*ramp(t, land+.2, .2))
-        s.a.set(t, slide=IN, thin=1, twist=1, foil=1, chip=c, chip_on=.3+1.3*spring(t, land, 14, 5), heat=1-cool, melt=.9*(1-out(t, s.t0, .4)), power=2.6-1.6*cool, rate=15-9.5*cool*0, space=1.6 if t < land+.5 else 2.6, shake=.3*(1-cool)); s.sm.t0 = -99; s.sm.set(t, s.cam, (0, IN-1.4, .9), 1.1*(1-ramp(t, s.t0, .8)), 4.2, 1.7, .55, .9)
+        s.only(0); land = T['chip']+.08; x = min(max((t-land+.5)/.5, 0), 1); c = None if x <= 0 else x*x if t < land else 1-.06*abs(math.sin((t-land)*14))*math.exp(-7*(t-land)); cool = ramp(t, land+.05, .9); s.phone(t, t > land, ramp(t, land+.1, .25))
+        s.a.set(t, slide=IN, thin=1, twist=1, foil=1, chip=c, chip_on=.3+1.3*spring(t, land, 14, 5), heat=1-cool, melt=.9*(1-out(t, s.t0, .4)), power=2.6-1.6*cool, rate=15-9.5*cool*0, space=1.6 if t < land+.5 else 2.6, shake=.3*(1-cool)); s.sm.t0 = T['plastic']+.25; s.sm.set(t, s.cam, (0, IN-1.2, .8), 2.2*(1-ramp(t, s.t0, .8)), 4.2, 1.7, .55, .9)
         q = ramp(t, land, 1.3); s.look(t, mix((2.2, -.6, 5.2), (-1.6, -1.4, 5.0), q)+Vector((0, 0, .10*kick(t, land, 45, 9))), mix((0, IN+.2, .3), (0, IN-.3, .1), q), 46)
     def limit(s, t):
         ok = t > T['limit']-.04; s.only(0); s.phone(t); u = (t-T['charger']+.1)/.75; p = ramp(t, T['limit']-.04, .15); s.a.set(t, slide=IN, thin=1, twist=1, foil=1, chip=1, chip_on=1.4, msg=16-13*u*u if u < 1 else None, power=1.3+1.2*math.exp(-4*max(t-T['limit'], 0))*(ok) if u >= 1 else 3, far=.45); s.charge(-4.3-9*(1-out(t, s.t0-.04, .42)), 'OK' if ok else 'MAX', ok); s.ch.root.scale = (1.15*(1+.06*kick(t, T['limit'], 24, 6)),)*3
-        s.look(t, mix((3.6, -17.0, 11.2), (-3.0, -16.4, 10.6), E(s.k)), mix((0, -4.6, .9), (0, -5.4, .9), E(s.k)), 42)
+        s.look(t, mix((3.6, -17.0, 11.2), (-3.0, -16.4, 10.6), Gk(s.k)), mix((0, -4.6, .9), (0, -5.4, .9), Gk(s.k)), 42)
     # ---------- 8: yanked by the cord, the wires snap
     ALL = dict(thin=1, twist=1, foil=1, chip=1)
     def yank(s, t):
         s.ch.ok = True; s.left('charger', t); a, o = T['yank']-.05, T['outb']-.02; s.only(0); p = out(t, a, .35); go = max(t-o, 0); again = T['night']-.10; back = ramp(t, T['cord']+.05, .35); sl = IN-2.0*out(t, o, .18)*(1-back)-2.0*out(t, again, .18); th = 1.25*p*(1-.75*back)+.95*out(t, again-.25, .3)-.12*kick(t, o, 20, 5); inn = sl > IN-.4
-        s.a.set(t, slide=sl, th=th, power=1.2 if inn else 0, **s.ALL); s.a.root.rotation_euler.z = -.10*th+.25*kick(t, o, 22, 5); s.phone(t, inn, 1 if inn else .5); s.look(t, mix((-2.2, -6.0, 6.8), (1.0, -6.6, 7.6), E(s.k)), mix((.7, .6, .1), (.9, .5, .1), s.k), 42, .03*(o < t < o+.25 or again < t < again+.25))
+        s.a.set(t, slide=sl, th=th, power=1.2 if inn else 0, **s.ALL); s.a.root.rotation_euler.z = -.10*th+.25*kick(t, o, 22, 5); s.phone(t, inn, 1 if inn else .5); s.look(t, mix((-2.2, -6.0, 6.8), (1.0, -6.6, 7.6), Gk(s.k)), mix((.7, .6, .1), (.9, .5, .1), s.k), 42, .03*(o < t < o+.25 or again < t < again+.25))
     def snap(s, t):
-        q = [T['snap']-.02, T['snap']+.26, T['inside8']+.05]; g = [min(out(t, x, .16)*1.0+max(t-x, 0)*.25, 1.5) if t > x else 0 for x in q]; last = max([x for x in q if t > x], default=None); th = 1.15+.10*sum(kick(t, x, 20, 6) for x in q)+.12*E(s.k); dead = g[1] > 0; fl = 1 if g[0] <= 0 else .35+.65*(math.sin(t*41) > 0)
-        s.only(0); th = 1.26+(th-1.26)*out(t, s.t0, .3); s.a.set(t, slide=IN-2.0*(1-out(t, s.t0-.04, .28)), th=th, snap=g, spark=None if last is None else t-last, power=0 if dead else 1.4*fl, **s.ALL); s.phone(t, not dead, 0 if t > q[1]+.1 else fl); s.look(t, mix((-.7, -1.7, 5.4), (1.6, -2.2, 4.0), E(s.k)), mix((.4, .8, .1), (.45, .55, .1), s.k), 44, .05*(last is not None and t-last < .12))
+        q = [T['snap']-.02, T['snap']+.26, T['inside8']+.05]; g = [min(out(t, x, .16)*1.0+max(t-x, 0)*.25, 1.5) if t > x else 0 for x in q]; last = max([x for x in q if t > x], default=None); th = 1.15+.10*sum(kick(t, x, 20, 6) for x in q)+.12*Gk(s.k); dead = g[1] > 0; fl = 1 if g[0] <= 0 else .35+.65*E(.5+1.5*math.sin(t*19))
+        s.only(0); th = 1.26+(th-1.26)*out(t, s.t0, .3); s.a.set(t, slide=IN-2.0*(1-out(t, s.t0-.04, .28)), th=th, snap=g, spark=None if last is None else t-last, power=0 if dead else 1.4*fl, **s.ALL); s.phone(t, not dead, 0 if t > q[1]+.1 else fl); s.look(t, mix((-.7, -1.7, 5.4), (1.6, -2.2, 4.0), Gk(s.k)), mix((.4, .8, .1), (.45, .55, .1), s.k), 44, .05*(last is not None and t-last < .12))
     # ---------- 9: neck, jacket, knot
     def neck(s, t):
-        s.only(0); c = out(t, T['rubber']-.12, .42); j = ramp(t, T['jacket']-.20, .75); s.phone(t, 1); land = T['rubber']+.22; o = 1-out(t, s.t0-.04, .34); s.a.set(t, slide=IN, th=1.27*o, snap=(1.2*o,)*3 if o > .03 else (0, 0, 0), collar=c if t > T['rubber']-.12 else 0, jacket=j, power=1.2, **s.ALL); s.look(t, mix((2.7, -4.6, 5.2), (-2.0, -6.4, 5.4), E(s.k))+Vector((0, 0, .07*kick(t, land, 45, 9))), mix((0, .2, .1), (0, -1.6, .1), E(s.k)), 44)
+        s.only(0); c = out(t, T['rubber']-.12, .42); j = ramp(t, T['jacket']-.20, .75); s.phone(t, 1); land = T['rubber']+.22; o = 1-out(t, s.t0-.04, .34); s.a.set(t, slide=IN, th=1.27*o, snap=(1.2*o,)*3 if o > .03 else (0, 0, 0), collar=c if t > T['rubber']-.12 else 0, jacket=j, power=1.2, **s.ALL); s.look(t, mix((2.7, -4.6, 5.2), (-2.0, -6.4, 5.4), Gk(s.k))+Vector((0, 0, .07*kick(t, land, 45, 9))), mix((0, .2, .1), (0, -1.6, .1), Gk(s.k)), 44)
     def knot(s, t):
-        s.only(); Mo.hide(s.ph.root, True); k = ramp(t, s.t0-.35, T['knot']-s.t0+.55); g = spring(t, T['knot']+.22, 14, 6); s.kn.set(k, g); s.look(t, mix((-3.2, -10.6, 9.0), (2.6, -9.8, 8.6), E(s.k)), mix((0, -1.3, .8), (0, -.9, .8), s.k), 42)
+        s.only(); Mo.hide(s.ph.root, True); k = ramp(t, s.t0-.35, T['knot']-s.t0+.55); g = spring(t, T['knot']+.22, 14, 6); s.kn.set(k, g); s.look(t, mix((-3.2, -10.6, 9.0), (2.6, -9.8, 8.6), Gk(s.k)), mix((0, -1.3, .8), (0, -.9, .8), s.k), 42)
     # ---------- 10: it is the expensive one; swing to the front = first frame
     def built(s, t):
         s.pair(t-END, t); lc = T['B10']+.42; lid = out(t, lc-.30, .30)**2; q = ramp(t, T['front0']-.10, END-T['front0']-.40); u = min(t-END, 0)
