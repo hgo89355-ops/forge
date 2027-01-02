@@ -191,3 +191,22 @@ Who did YOU look at first? 👇
 
 #crush #school #shorts
 ```
+
+## 16 - traffic jam short (rough v9 sent 2027-01-02; full-quality render still to do)
+- **Title:** Why Traffic Jams Happen (It's You) — vidIQ score 87 ("You Just Caused a Traffic Jam" 83). "why traffic jams happen" ≈ 48.5K searches a month, +134%.
+- **Type:** short · **Category:** 27 Education · Made for kids: No
+- **Tags:** why traffic jams happen, phantom traffic jam, traffic jam, traffic jam explained, what causes traffic jams, traffic waves, stop and go traffic, why is there traffic, traffic, driving, how things work, how it works, 3d animation
+- **Pinned comment:** Be honest: are you the orange car or the green car? 🚗
+- **Time:** 3:00 am Cairo (vidIQ benchmark for English Shorts, not our own data; best on Saturday and Sunday).
+- **Description:** (the car credit must stay, it is the licence)
+```
+Why do traffic jams happen when nothing is blocking the road? Sometimes all it takes is one driver hitting the brakes. 🚗
+
+In heavy traffic, the car behind you brakes too, then the next one, and the jam rolls backward down the road. It's called a phantom traffic jam, and the "annoying" driver leaving a big gap can help stop it.
+
+Are you the orange car or the green car? 👇
+
+#shorts #traffic #howitworks
+
+Orange car model: "Car Concept" by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (creativecommons.org/licenses/by/4.0), colour and number plate changed. Source: Khronos glTF Sample Assets.
+```

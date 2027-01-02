@@ -4,7 +4,7 @@ import sys, os, json, subprocess, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from sign import led, place
-outp = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, '..', 'audio'); W = json.load(open(A + '/alex_v10_words.json')); J = '/home/user/w/out/j'; SR = 44100; RED = (255, 74, 54); fps = 60
+outp = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, '..', 'audio'); W = json.load(open(A + '/alex_v11_words.json')); J = '/home/user/w/out/j'; SR = 44100; RED = (255, 74, 54); fps = 60
 w = lambda i: W[i-1][1]; END = W[-1][2] + .2
 # scenes: (first new second, [(new second, scene second)...]); scene seconds are the times in full.py; cuts come a touch BEFORE the sentence
 c = [0, w(11)-.10, w(30)-.10, w(64)-.05, w(87)-.12, w(97)-.12, w(125)-.10, w(137)-.10, w(147)-.05, END]
@@ -52,7 +52,7 @@ def tick(): t = np.arange(int(.05*SR))/SR; return lp(R.normal(size=len(t)), 5)*n
 for x in c[1:-1]: add(x-.16, whoosh(.36), .13)
 add(w(7)-.12, whoosh(.5), .14); add(new(6.25), thump(), .5); add(new(7.0), whoosh(.35), .08); add(new(34.4), whoosh(.7), .08); add(SIGNS[1][0], tick(), .16)
 for t in (11.5, 15.3, 19.75, 21.0, 22.45, 23.2): add(new(t), thump(.22), .28); add(new(t), tick(), .12)
-v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + '/alex_v10.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32); m = mix.copy(); n = min(len(v), len(m)); m[:n] += v[:n]
+v = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', A + '/alex_v11.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32); m = mix.copy(); n = min(len(v), len(m)); m[:n] += v[:n]
 e = int(.02*SR); m[-e:] *= np.linspace(1, 0, e); m = np.clip(m, -.97, .97).astype(np.float32); open(outp + '.f32', 'wb').write(m.tobytes())
 WD, HT = 720, 1280; S = [(a, b, led(l)) for a, b, l in SIGNS]; small = {}; ease = lambda x: 0 if x <= 0 else 1 if x >= 1 else x*x*(3-2*x); cache = {}
 def frame(k, t):
