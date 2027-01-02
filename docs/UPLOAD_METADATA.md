@@ -210,3 +210,21 @@ Are you the orange car or the green car? 👇
 
 Orange car model: "Car Concept" by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (creativecommons.org/licenses/by/4.0), colour and number plate changed. Source: Khronos glTF Sample Assets.
 ```
+
+## 17 - usb cable short (rough v4 sent 2027-01-02; full quality still to do)
+- **Title:** $3 vs $69 USB-C Cable: What's Inside? (not scored: owner said no vidIQ). Alt: Why Your Charging Cable Keeps Breaking
+- **Type:** short · **Category:** 27 Education · Made for kids: No
+- **Tags:** usb c cable, usb c, how usb c works, cheap vs expensive cable, charging cable, phone charger, why do chargers break, fast charging, e marker chip, whats inside a cable, how things work, how it works, 3d animation
+- **Pinned comment:** How many charging cables have you killed this year? 🔌
+- **Description:**
+```
+Why does one USB-C cable cost $3 and another almost $70, when the plugs look the same? 🔌
+
+The difference is hidden inside: extra wires for your photos and videos, foil that blocks radio noise, a tiny chip that tells the charger how much power the cable can take, and a tougher neck that survives being yanked out every night.
+
+Not every phone needs the expensive one, so check what yours supports before you buy.
+
+How many cables have you killed? 👇
+
+#shorts #usbc #howitworks
+```

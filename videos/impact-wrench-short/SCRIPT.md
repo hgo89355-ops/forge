@@ -1,6 +1,8 @@
-# "This Wrench Is Hiding a Hammer!": script v3 (2027-01-02), DRAFT, waiting for the owner's OK
+# "This Wrench Is Hiding a Hammer!": script v3 (2027-01-02), script OK, voice recorded, waiting for the owner to approve the voice
 Owner on v2: cornier than theirs, too many whams and booms; make it more like the 714K video (6raTe9V3G5M) and as enthusiastic. Follows their order; no sound words.
 No big words on the opening frame (owner 2027-01-02); the spoken captions stay. Loop: "And if the next one's stuck..." + line 1.
+
+Voice: Alex, lively settings (stability 30, style 60), one take: audio/alex_v4.mp3 (39.6 s), timings audio/words_v4.json.
 
 | # | Voice | Picture |
 |---|---|---|
