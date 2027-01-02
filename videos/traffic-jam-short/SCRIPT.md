@@ -1,5 +1,9 @@
 # 2027-01-02: rough v6
 
+## Rough v8 (2027-01-02): owner: gap after "twice" too big, he says "to" weirdly, use Alex for the rest of the videos
+New single Alex take with no "to" in it (`audio/alex2_raw.wav`). Changed words: "get two cars ahead" > "pull in up ahead"; "next to you" > "right beside you"; "had to stop" > "hit the brakes"; "has to either" > "gets stuck either". Still 153 words, same numbering. Gap after "twice" .55 > .24 s. 38.6 s.
+Rebuild: `python lib/audio/one_take.py RAW.wav RAW_words.json GAPS.json OUT` (audio/alex_v10*), then `scene/assemble_v4.py OUT.mp4`.
+
 ## Rough v7: Alex voice (2027-01-02, waiting for the owner's OK)
 Owner picked Alex. ElevenLabs' free queue was busy twice, so he chose ViewMax (`alex`, 1 credit, one take: `audio/alex_raw.wav`).
 `scene/alex_voice.py` -> `flow_v9.mp3` + `words_v9.json` (39.0 s, 1.146x), `scene/assemble_v4.py` -> video. Real gaps: jam! .40, Yep .28, you. .40, come on/move .26, twice .55, others .08-.22.

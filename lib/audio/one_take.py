@@ -1,9 +1,10 @@
-"""ONE ElevenLabs take (Alex) -> audio/flow_v9.mp3 + words_v9.json.  python alex_voice.py RAW WORDS.json
+"""ONE continuous take -> OUT.mp3 + OUT_words.json.  python one_take.py RAW.wav RAW_words.json GAPS.json OUT
+GAPS.json: {"gaps": {"word number": seconds of silence after it}, "cap": .14, "speed": 1.15}. RAW_words.json: [[word, start, end], ...] and is also the script.
 Gaps are set to an exact real length: silence the take already has is trimmed or topped up, so a pause is never too long or too short."""
 import json, re, subprocess, sys, os, difflib, numpy as np
-D = os.path.dirname(os.path.abspath(__file__)); A = D + '/../audio'; SR = 44100; TARGET = 39.0; BIAS = float(os.environ.get('BIAS', .1))      # speech recognition marks word starts ~0.1 s early (measured on flow_v8)
+C = json.load(open(sys.argv[3])); OUT = sys.argv[4]; SR = 44100; TARGET = C.get('target', 39.0); BIAS = float(os.environ.get('BIAS', 0))      # speech recognition marks word starts ~0.1 s early (measured on flow_v8)
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[1], '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).copy()
-T = [q[0] for q in json.load(open(A + '/words_v8.json'))]; R = json.load(open(sys.argv[2])); nz = lambda s: re.sub(r"[^a-z']", '', s.lower())
+R = json.load(open(sys.argv[2])); T = [q[0].replace('on...', 'on,') for q in R]; nz = lambda s: re.sub(r"[^a-z']", '', s.lower())
 W = [None]*len(T)
 for i, j, n in difflib.SequenceMatcher(None, [nz(s) for s in T], [nz(r[0]) for r in R], False).get_matching_blocks():
     for k in range(n): W[i+k] = [min(R[j+k][1]+BIAS, R[j+k][2]-.02), R[j+k][2]]
@@ -19,7 +20,7 @@ while i < len(T):      # spread unmatched words over the space between their nei
         i = j
     i += 1
 # wanted silence AFTER word n, real seconds (owner's notes)
-G = {6: .40, 7: .28, 10: .40, 28: .26, 29: .20, 50: .18, 62: .22, 69: .12, 96: .20, 99: .14, 103: .08, 124: .18, 136: .20, 140: .55}; CAP = .14      # CAP: longest silence anywhere else
+G = {int(k): v for k, v in C['gaps'].items()}; CAP = C.get('cap', .14)      # CAP: longest silence anywhere else
 H = int(.005*SR); e = np.sqrt(np.convolve(x**2, np.ones(2*H)/(2*H), 'same')); TH = np.percentile(e, 95)*.03
 def quiet(i):      # the silent stretch between word i and i+1 (1-based), in samples
     a, b = int((W[i-1][0]+W[i-1][1])/2*SR), int((W[i][0]+min(W[i][1], W[i][0]+.12))/2*SR); q = e[a:b] < TH; best = (0, 0); s = None
@@ -33,7 +34,7 @@ def quiet(i):      # the silent stretch between word i and i+1 (1-based), in sam
 Q = {i: quiet(i) for i in range(1, len(T))}; on = int(np.argmax(e > TH)); start = max(0, on-int(.02*SR)); last = len(x) - int(np.argmax(e[::-1] > TH)) + int(.04*SR)
 sil = lambda i: (Q[i][1]-Q[i][0])/SR
 speech = (last-start)/SR - sum(max(0, sil(i)-(0 if i in G else CAP)) for i in Q if i in G or sil(i) > CAP); real = sum(G.values())
-SPEED = float(os.environ.get('SPEED', 0)) or min(1.25, max(1.0, speech/(TARGET-real))); print('take %.2f s, speed %.3f' % (len(x)/SR, SPEED))
+SPEED = C.get('speed', 0) or min(1.25, max(1.0, speech/(TARGET-real))); print('take %.2f s, speed %.3f' % (len(x)/SR, SPEED))
 out = []; cut = []; s = start; t = 0; shift = [(start, start)]; F = int(.006*SR)
 for i in Q:
     want = G.get(i, None); g = sil(i)
@@ -45,5 +46,5 @@ def new(sec): p = sec*SR; o = [d for r, d in shift if r <= p+int(.06*SR)] or [st
 starts = [max(W[0][0], start/SR)] + [Q[i][1]/SR if sil(i) > .03 else W[i][0] for i in Q]; ends = [Q[i][0]/SR if sil(i) > .03 else W[i-1][1] for i in Q] + [last/SR]
 N = [[T[i], round(new(starts[i]), 3), 0] for i in range(len(T))]
 for i in range(len(T)): N[i][2] = round(max(N[i][1]+.03, N[i+1][1] - (G.get(i+1, min(sil(i+1)/SPEED, CAP))) if i < len(T)-1 else len(y)/SR/SPEED), 3)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af', f'atempo={SPEED},loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', str(SR), '-b:a', '192k', A + '/flow_v9.mp3'], input=y.astype(np.float32).tobytes(), check=True)
-json.dump(N, open(A + '/words_v9.json', 'w')); print('length %.2f' % (len(y)/SR/SPEED)); print('gaps', {T[i-1]: (round(sil(i), 2), G[i]) for i in G}); print('hook', N[6:11])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af', f'atempo={SPEED},loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', str(SR), '-b:a', '192k', OUT + '.mp3'], input=y.astype(np.float32).tobytes(), check=True)
+json.dump(N, open(OUT + '_words.json', 'w')); print('length %.2f' % (len(y)/SR/SPEED)); print('gaps', {T[i-1]: (round(sil(i), 2), G[i]) for i in G}); 

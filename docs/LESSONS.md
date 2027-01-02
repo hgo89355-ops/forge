@@ -460,3 +460,5 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - ElevenLabs free tier can answer "Free generations are busy": nothing starts, nothing is charged. Do not fire again in the same turn; try later.
 - Word timings without paying: faster-whisper base.en, audio passed as a numpy array (PyAV 19 breaks file input). Word starts come ~0.1 s early: add 0.1.
 - `videos/traffic-jam-short/scene/alex_voice.py` sets every pause to an exact length (trims or tops up) from one single take.
+- Alex (ViewMax `alex`) swallows the word "to" (0.05-0.07 s). Write his scripts without "to" where possible ("beside you", not "next to you").
+- `lib/audio/one_take.py`: one continuous take + a list of exact pauses -> final mp3 + word timings. Use it for every video.
