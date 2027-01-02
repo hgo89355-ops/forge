@@ -1,3 +1,7 @@
+# 2027-01-02: rough v6
+Gap in "He passed you twice... and he still fixed your mess" doubled to 0.55 s (39.2 s long). Voice still open: owner asks if Everygen is the best fit and likes the narrator of IMxztbEh8dk (SelfBuilt, 33.6M). Which voice that is: not stated in its description, nothing found on the web. Not to be cloned; use a ready-made voice with the same feel.
+
+---
 # v8 (2026-12-31), latest: owner's three changes to v7
 1. Longer pause: "come on, move!" (0.33 s, then halved to 0.15 s on 2027-01-01 at the owner's request). 2. Last line is now "He passed you twice... (0.28 s) and he still fixed your mess". 3. Your orange car hides in the jam from frame 0 (second row, left lane); on "Yep... that was you" the camera flies over the grey cars to it while the sign flips to CAUSED BY YOU! The ending comes back to the same picture (scene N in full.py, real seconds, 30 fps).
 Voice: flow_raw.wav + tail_raw.wav -> flow_v8.mp3.
