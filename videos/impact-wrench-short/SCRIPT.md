@@ -1,3 +1,19 @@
+# "This Wrench Is Hiding a Hammer!": script v3 (2027-01-02), DRAFT, waiting for the owner's OK
+Owner on v2: cornier than theirs, too many whams and booms; make it more like the 714K video (6raTe9V3G5M) and as enthusiastic. Follows their order; no sound words.
+Words on frame 0: HIDDEN HAMMER! Loop: "And if the next one's stuck..." + line 1.
+
+| # | Voice | Picture |
+|---|---|---|
+| 1 | This wrench is hiding a hammer! And it only swings when you're stuck. | FIRST FRAME as v2, new words |
+| 2 | The motor spins the hammer, and the hammer spins the nut. While the nut turns easily, they all go round together. | NEW: clean nut, everything turning together |
+| 3 | But this nut is rusted solid. It stops dead, and the motor keeps going! | nut and steel part stop |
+| 4 | So the hammer climbs up the shaft, squeezing this spring tighter and tighter. | as v2 |
+| 5 | Now watch this orange edge. It slips past the steel, the spring lets go, and the hammer slams into the side! | as v2, no WHAM text |
+| 6 | That's one hit. It does that again and again, often over thirty times a second! | hit counter |
+| 7 | And your wrist? It barely twists, because the hammer swings free between hits. | two arrows |
+| 8 | Sixty hits later, the rust lets go, and the nut spins right off. And if the next one's stuck... | nut off, next nut = FIRST FRAME |
+
+---
 # "You Can't Twist This Nut. So Punch It!": script v2, APPROVED by the owner 2026-12-30
 Follows the hidden-hammer Short that got 714K views on a 3.3K channel (6raTe9V3G5M, words read with vidIQ, 5 credits) beat by beat, and the look of the 12.1M one (BGVLiIWUVzk).
 Their order: hammer, not motor > only strikes when the screw fights back > spins together > slows > climbs, squeezes a spring > "watch this edge" > spring throws it > hit > over 60 a second. No question, no failure, no loop.

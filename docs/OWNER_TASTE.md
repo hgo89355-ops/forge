@@ -305,3 +305,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - 2027-01-02: narrator = **Alex** (ViewMax voice id `alex`) for all videos. One take, hook pause about 0.4 s, other dramatic pauses about 0.25 s (0.55 s was "too big of a gap").
 
 - 2027-01-02 USB Short: hook "Same plug! One costs three dollars..." is "not good"; the pizza-goes-cold gag is "corny". Show the real effect (a stuck progress bar) instead of a joke prop.
+
+- 2027-01-02 Wrench script v2 is "cornier than theirs", with too many whams and booms (wham, ow, pop, nope). Wants it closer to the 714K script and as enthusiastic as theirs: excited explaining, no sound words. Always show their opening frame next to ours.
