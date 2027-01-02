@@ -37,4 +37,4 @@ if __name__ == '__main__':
         for j, g in enumerate(G):
             a = g[0][1]; b = min(g[-1][2]+.35, G[j+1][0][1] if j+1 < len(G) else 1e9)
             if a <= t < b: text(im, [(w[0].rstrip('.,:'), norm(w[0]) in KEY) for w in g], HT*(.84 if t < T['that']-.04 or t >= T['but10']-.04 else .775), WD*.082, .88+.12*min(1, (t-a)/.1+.4))
-        im.save(f'{out}/{i:04d}.jpg', quality=94)
+        im.save(out + '/' + (os.path.basename(p)[:-4] if os.environ.get('NAMES') else f'{i:04d}') + '.jpg', quality=96)
