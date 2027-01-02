@@ -63,10 +63,9 @@ class Rig:
         s.cm, s.glow, s.heat = copper(name+'cu'); s.cu = [Strand(R, f'{name}cu{i}', path(k*.31, .16, k*.42), .125, s.cm) for i, k in enumerate((-1, 1))]
         for w in s.cu: w.st.data.materials[0] = M('cop', (.90, .36, .14), .25, 1)
         s.th = [Strand(R, f'{name}th{i}', path(k*.065, .2, k*.13), .058, mt) for i, (k, mt) in enumerate(((-1, M('wwht', (.85, .85, .85), .35, 0, .4)), (1, M('wgrn', (.02, .42, .08), .35, 0, .4))))]
-        y = np.linspace(Y_FAR, -1.75, NP); s.fo = Strand(R, name+'foil', np.c_[y*0, y, y*0+.2], .172, Mo.Plug.foilmat(None)); y = np.linspace(Y_FAR, -1.9, NP); bm, s.js, s.jl = braid(name+'braid'); s.ja = Strand(R, name+'jacket', np.c_[y*0, y, y*0+.19], .47, bm, False)
+        y = np.linspace(Y_FAR, -1.75, NP); s.fo = Strand(R, name+'foil', np.c_[y*0, y, y*0+.2], .172, Mo.Plug.foilmat(None)); y = np.linspace(Y_FAR, -1.9, NP); s.bm, s.js, s.jl = braid(name+'braid'); s.ja = Strand(R, name+'jacket', np.c_[y*0, y, y*0+.19], .47, s.bm, False)
         s.col = empty(name+'collar'); P.append(s.col)
-        for i in range(6): t = tube([(0, y0+.02-i*.23, .19), (0, y0-.08-i*.23, .19), (0, y0-.17-i*.23, .19)], .62-.022*i, rub, s.col)
-        tube([(0, y0+.1, .19), (0, y0-.7, .19), (0, y0-1.35, .19)], .53, rub, s.col)
+        s.cr = [tube([(0, .09, 0), (0, 0, 0), (0, -.09, 0)], .62-.022*i, rub, s.col) for i in range(6)]; y = np.linspace(y0-1.35, y0+.1, 24); s.core = Strand(s.col, name+'core', np.c_[y*0, y, y*0+.19], .53, rub, False)
         s.chip = empty(name+'chip'); P.append(s.chip); g = s.chm = bpy.data.materials.new('chip'); g.use_nodes = True; p = bsdf(g); p.inputs['Base Color'].default_value = (.95, .22, .01, 1); p.inputs['Roughness'].default_value = .25; p.inputs['Coat Weight'].default_value = .6; p.inputs['Emission Color'].default_value = (1, .28, .02, 1)
         for o in [b(-.30, .30, .02, .62, .08, .25, g, .03)] + [b(k*.34-.04, k*.34+.04, .09+i*.14, .15+i*.14, .08, .12, steel) for k in (-1, 1) for i in range(4)]: o.parent = s.chip
         l = s.cl = bpy.data.lights.new('c', 'POINT'); l.specular_factor = 0; l.color = (1, .4, .08); l.shadow_soft_size = .2; o = link(bpy.data.objects.new('c', l)); o.location = (0, .35, .8); P.append(o)
@@ -83,8 +82,9 @@ class Rig:
         for i in range(14): bpy.ops.mesh.primitive_ico_sphere_add(radius=.032, subdivisions=1); o = bpy.context.object; o.data.materials.append(s.sm); o.visible_shadow = False; P.append(o); s.sparks.append(o)
         for o in P:
             if o.parent is None: o.parent = R
-    def set(s, t=0, slide=0, lid=0, cu=1, thin=0, twist=0, foil=0, jacket=0, collar=0, chip=None, chip_on=1, power=1, rate=5.5, space=2.6, heat=0, melt=0, noise=0, th=0, snap=(0, 0, 0), spark=None, msg=None, shake=0, far=0):
+    def set(s, t=0, slide=0, lid=0, cu=1, thin=0, twist=0, foil=0, jacket=0, collar=0, chip=None, chip_on=1, power=1, rate=5.5, space=2.6, heat=0, melt=0, noise=0, th=0, snap=(0, 0, 0), spark=None, msg=None, shake=0, far=0, lb=1.5):
         """cu, thin 0..1 slid in; power = brightness of the running light; heat, melt 0..1; th = bend; snap = age of each break (left, right, pair); spark = seconds since the last snap"""
+        bend = lambda P, a: globals()['bend'](P, a, lb); s.ja.o.data.materials[0] = s.bm
         s.root.location.y = slide; shut = lid >= .999; s.lid.location = (0, 0, 3.4*(1-lid)); hide(s.lid, lid <= .001 or shut); s.open.hide_render = shut; s.whole.hide_render = not shut
         for k, w in enumerate(s.cu):
             P = w.rest.copy(); P[:, 2] += shake*.05*np.sin(P[:, 1]*3+t*36+k); w.shape(bend(P, th)); q = -9*(1-cu); w.o.location.y = w.st.location.y = q; w.o.hide_render = cu <= 0 or (shut and jacket > .9); g = snap[k]; w.cut(g, -2.75-.15*k)
@@ -101,6 +101,8 @@ class Rig:
         s.ja.shape(bend(s.ja.rest, th)); s.ja.o.hide_render = jacket <= 0; s.ja.o.data.bevel_factor_start = max(0, .58*(1-jacket)) if 0 < jacket < 1 else 0; s.ja.o.data.bevel_factor_end = 1
         if 0 < jacket < 1: s.ja.o.data.bevel_factor_start = 1-.62*jacket
         a = s.ja.o.data.bevel_factor_start; s.js.default_value, s.jl.default_value = a, 1-a; a = s.cu[0].o.data.bevel_factor_start; s.glow[3].default_value, s.glow[4].default_value = a, s.cu[0].o.data.bevel_factor_end-a
+        s.core.shape(bend(s.core.rest, th))
+        for i, o in enumerate(s.cr): q = bend(np.array([[0, -1.67-i*.23, .19], [0, -1.72-i*.23, .19]]), th); o.location = q[0]; o.rotation_euler.z = math.atan2(q[1][0]-q[0][0], q[0][1]-q[1][1])
         hide(s.col, collar <= 0); s.col.location.y = -9*(1-collar)
         s.glow[0].default_value = s.phase(t) if msg is None else msg; s.glow[1].default_value = 2.6 if msg is None else 60; s.glow[2].default_value = 1.9*power; h = heat; col = Vector((1, .03, .0)).lerp(Vector((1, .24, .02)), h/.72) if h < .72 else Vector((1, .24, .02)).lerp(Vector((1, .80, .48)), (h-.72)/.28); s.heat.inputs[0].default_value = (*col, 1); s.heat.inputs[1].default_value = 1.25*h**1.2; s.hl.energy = 38*h*h
         v = Vector((.82, .82, .82)).lerp(Vector((.30, .17, .08)), melt**1.4); bsdf(s.pl).inputs['Base Color'].default_value = (*v, 1)
@@ -118,7 +120,7 @@ class Rig:
         rr = random.Random(5)
         for o in s.sparks:
             vx, vy, vz, l = rr.uniform(-4, 4), rr.uniform(-4, 4), rr.uniform(2, 6), rr.uniform(.2, .45); o.hide_render = spark is None or not 0 <= spark < l
-            if not o.hide_render: o.location = (.2+vx*spark, -2.7+vy*spark, .3+vz*spark-9*spark**2)
+            if not o.hide_render: v = Vector((vx, vy, vz-18*spark)); o.location = (.1+vx*spark, -2.85+vy*spark, .3+vz*spark-9*spark**2); o.rotation_euler = v.to_track_quat('Z', 'Y').to_euler(); o.scale = (.7, .7, 1.2+.75*v.length)
 class Tag:
     """price tag that stands on a plug; readable from both sides"""
     def __init__(s, tx, col):

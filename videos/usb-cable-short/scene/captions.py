@@ -3,7 +3,7 @@ import sys, os, glob
 from PIL import Image, ImageDraw, ImageFont
 from timing import W, T, norm
 inp, out = sys.argv[1:3]; WD = int(sys.argv[3]) if len(sys.argv) > 3 else 720; HT = WD*16//9; os.makedirs(out, exist_ok=True); FT = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
-KEY = set("same plug three dollars seventy why two copper charges photos stuck inside thin move video pizza cold way faster headphones cut out screaming radio noise twist foil music's back giant power glow plastic melts smoke tiny chip limit yank wires snap rubber neck jacket knot this expensive front still".split())
+KEY = set("killed cable again three dollars almost seventy survives why two copper charges photos stuck inside thin move long video barely moves way faster headphones cut out screaming radio noise twist foil music's back giant power glow plastic melts smoke tiny chip limit hard yank wires snap rubber neck jacket knot still alive cheap".split())
 def groups():
     S = [[]]
     for w in W:
@@ -33,8 +33,8 @@ if __name__ == '__main__':
     print(' | '.join(' '.join(w[0] for w in g) for g in G))
     for i, p in enumerate(sorted(glob.glob(inp + '/[0-9]*.png'))):
         t = int(os.path.basename(p)[:-4])/24; im = Image.open(p).convert('RGB').resize((WD, HT), Image.LANCZOS)
-        if t < T['B2']-.05: text(im, [('$3', 0), ('OR', 0), ('$69?', 1)], HT*.10, WD*.150)
+        if t < T['that']-.05: text(im, [('YOU', 0), ('KILLED', 1), ('IT!', 0)], HT*.066, WD*.135)
         for j, g in enumerate(G):
             a = g[0][1]; b = min(g[-1][2]+.35, G[j+1][0][1] if j+1 < len(G) else 1e9)
-            if a <= t < b: text(im, [(w[0].rstrip('.,:'), norm(w[0]) in KEY) for w in g], HT*.775, WD*.082, .88+.12*min(1, (t-a)/.1+.4))
+            if a <= t < b: text(im, [(w[0].rstrip('.,:'), norm(w[0]) in KEY) for w in g], HT*(.84 if t < T['that']-.04 or t >= T['but10']-.04 else .775), WD*.082, .88+.12*min(1, (t-a)/.1+.4))
         im.save(f'{out}/{i:04d}.jpg', quality=94)
