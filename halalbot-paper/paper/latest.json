@@ -1,20 +1,17 @@
 {
- "run_time_utc": "2027-01-01 00:42",
+ "run_time_utc": "2027-01-02 00:42",
  "paper_start": "2026-10-26",
  "last_stock_candle": "2026-12-31",
- "last_crypto_candle": "2026-12-31",
- "markets_missing": [
-  "SOL-USD (stale)",
-  "LINK-USD (stale)"
- ],
+ "last_crypto_candle": "2027-01-01",
+ "markets_missing": [],
  "setups": {
   "main": {
-   "account_value": 9678.9,
-   "total_profit": -321.1,
-   "total_return_pct": -3.21,
-   "last_day": "2026-12-31",
-   "last_day_pnl": -84.09,
-   "main_bucket": 6550.79,
+   "account_value": 9677.97,
+   "total_profit": -322.03,
+   "total_return_pct": -3.22,
+   "last_day": "2027-01-01",
+   "last_day_pnl": -1.55,
+   "main_bucket": 6549.87,
    "high_reward_bucket": 3128.11,
    "worst_drop_pct": -5.08,
    "open_trades": 13,
@@ -23,7 +20,7 @@
      "status": "BUY AT NEXT OPEN",
      "symbol": "XOM",
      "strategy": "Triple MA",
-     "quantity": 3.996974,
+     "quantity": 3.997357,
      "stop_loss": 154.9346,
      "take_profit": ""
     },
@@ -31,7 +28,7 @@
      "status": "BUY AT NEXT OPEN",
      "symbol": "CVX",
      "strategy": "Triple MA",
-     "quantity": 3.031568,
+     "quantity": 3.031859,
      "stop_loss": 204.3448,
      "take_profit": ""
     },
@@ -39,8 +36,8 @@
      "status": "BUY AT NEXT OPEN",
      "symbol": "HON",
      "strategy": "Triple MA",
-     "quantity": 0.779099,
-     "stop_loss": 211.7194,
+     "quantity": 0.781308,
+     "stop_loss": 211.7205,
      "take_profit": ""
     },
     {
@@ -54,66 +51,25 @@
    ],
    "closed_trades_total": 50,
    "wins": 7,
-   "closed_last_day": [
-    {
-     "symbol": "HD",
-     "engine": "Dip after bull flag",
-     "reason": "stop",
-     "pnl_usd": -19.69
-    },
-    {
-     "symbol": "XLC",
-     "engine": "Squeeze breakout",
-     "reason": "stop",
-     "pnl_usd": -15.47
-    },
-    {
-     "symbol": "AMD",
-     "engine": "Triple MA",
-     "reason": "signal",
-     "pnl_usd": -7.32
-    }
-   ],
+   "closed_last_day": [],
    "left_on_table_total": 1590.61,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "bought": [],
-    "sold": [
-     {
-      "symbol": "HD",
-      "strategy": "Dip after bull flag",
-      "reason": "stop",
-      "pnl_usd": -19.69,
-      "left_on_table_usd": 90.0
-     },
-     {
-      "symbol": "XLC",
-      "strategy": "Squeeze breakout",
-      "reason": "stop",
-      "pnl_usd": -15.47,
-      "left_on_table_usd": 23.98
-     },
-     {
-      "symbol": "AMD",
-      "strategy": "Triple MA",
-      "reason": "signal",
-      "pnl_usd": -7.32,
-      "left_on_table_usd": 16.06
-     }
-    ],
+    "sold": [],
     "profit_from_winners": 0,
-    "loss_from_losers": -42.48,
-    "left_on_table": 130.04
+    "loss_from_losers": 0,
+    "left_on_table": 0
    }
   },
   "setup5": {
-   "account_value": 9579.43,
-   "total_profit": -420.57,
-   "total_return_pct": -4.21,
-   "last_day": "2026-12-31",
-   "last_day_pnl": -67.3,
-   "main_bucket": 6478.05,
+   "account_value": 9577.05,
+   "total_profit": -422.95,
+   "total_return_pct": -4.23,
+   "last_day": "2027-01-01",
+   "last_day_pnl": -2.22,
+   "main_bucket": 6475.67,
    "high_reward_bucket": 3101.38,
    "worst_drop_pct": -7.75,
    "open_trades": 16,
@@ -122,7 +78,7 @@
      "status": "BUY AT NEXT OPEN",
      "symbol": "XOM",
      "strategy": "Triple MA",
-     "quantity": 3.952591,
+     "quantity": 3.952499,
      "stop_loss": 154.9346,
      "take_profit": ""
     },
@@ -130,7 +86,7 @@
      "status": "BUY AT NEXT OPEN",
      "symbol": "CVX",
      "strategy": "Triple MA",
-     "quantity": 2.855073,
+     "quantity": 2.855229,
      "stop_loss": 204.3448,
      "take_profit": ""
     },
@@ -138,7 +94,7 @@
      "status": "SELL AT NEXT OPEN",
      "symbol": "META",
      "strategy": "Triple MA",
-     "quantity": 0.61793,
+     "quantity": 0.617942,
      "stop_loss": "",
      "take_profit": ""
     },
@@ -146,7 +102,7 @@
      "status": "SELL AT NEXT OPEN",
      "symbol": "AVGO",
      "strategy": "Triple MA",
-     "quantity": 0.206908,
+     "quantity": 0.206892,
      "stop_loss": "",
      "take_profit": ""
     },
@@ -154,107 +110,37 @@
      "status": "SELL AT NEXT OPEN",
      "symbol": "SPY",
      "strategy": "Triple MA",
-     "quantity": 0.175044,
+     "quantity": 0.174995,
      "stop_loss": "",
      "take_profit": ""
     }
    ],
    "closed_trades_total": 64,
    "wins": 7,
-   "closed_last_day": [
-    {
-     "symbol": "HD",
-     "engine": "Dip after bull flag",
-     "reason": "stop",
-     "pnl_usd": -19.02
-    },
-    {
-     "symbol": "XLC",
-     "engine": "Squeeze breakout",
-     "reason": "stop",
-     "pnl_usd": -15.24
-    },
-    {
-     "symbol": "AMD",
-     "engine": "Triple MA",
-     "reason": "signal",
-     "pnl_usd": -0.18
-    },
-    {
-     "symbol": "DIS",
-     "engine": "52-week high",
-     "reason": "stop",
-     "pnl_usd": -0.25
-    }
-   ],
-   "left_on_table_total": 1838.45,
+   "closed_last_day": [],
+   "left_on_table_total": 1838.83,
    "learn_from_mistakes": [],
    "day": {
-    "date": "2026-12-31",
-    "bought": [
-     {
-      "symbol": "MSFT",
-      "strategy": "Triple MA",
-      "price": 461.8514,
-      "value_usd": 87.03
-     }
-    ],
-    "sold": [
-     {
-      "symbol": "HD",
-      "strategy": "Dip after bull flag",
-      "reason": "stop",
-      "pnl_usd": -19.02,
-      "left_on_table_usd": 86.93
-     },
-     {
-      "symbol": "XLC",
-      "strategy": "Squeeze breakout",
-      "reason": "stop",
-      "pnl_usd": -15.24,
-      "left_on_table_usd": 23.62
-     },
-     {
-      "symbol": "AMD",
-      "strategy": "Triple MA",
-      "reason": "signal",
-      "pnl_usd": -0.18,
-      "left_on_table_usd": 0.39
-     },
-     {
-      "symbol": "DIS",
-      "strategy": "52-week high",
-      "reason": "stop",
-      "pnl_usd": -0.25,
-      "left_on_table_usd": 0.29
-     }
-    ],
+    "date": "2027-01-01",
+    "bought": [],
+    "sold": [],
     "profit_from_winners": 0,
-    "loss_from_losers": -34.69,
-    "left_on_table": 111.23
+    "loss_from_losers": 0,
+    "left_on_table": 0
    }
   }
  },
  "data_ok": true,
  "expected_stock_candle": "2026-12-31",
  "records": {
-  "date": "2026-12-31",
-  "markets_recorded": 395,
-  "signals_today": 14,
+  "date": "2027-01-01",
+  "markets_recorded": 394,
+  "signals_today": 13,
   "bot_signals": 13,
-  "shadow_signals": 1,
+  "shadow_signals": 0,
   "alerts": [
-   "Unusual move: xyz:COPPER +9.3% (6.2x its normal daily move)",
-   "Volume spike: MINA traded 33.2x its usual volume (+16.8%)",
-   "Volume spike: xyz:COPPER traded 16.9x its usual volume (+9.3%)",
-   "Volume spike: YGG traded 12.6x its usual volume (+4.5%)",
-   "Volume spike: NXPC traded 12.2x its usual volume (-0.3%)",
-   "Volume spike: para:30Y traded 9.4x its usual volume (+1.9%)",
-   "Volume spike: para:VST traded 7.6x its usual volume (-2.7%)",
-   "Volume spike: POLYX traded 7.4x its usual volume (+3.4%)",
-   "Volume spike: TRB traded 7.3x its usual volume (+2.4%)",
-   "Volume spike: XAI traded 6.1x its usual volume (+3.2%)",
-   "Volume spike: WCT traded 5.8x its usual volume (-0.6%)",
+   "Volume spike: HEMI traded 7.1x its usual volume (+5.9%)",
+   "Volume spike: xyz:CL traded 5.3x its usual volume (+4.7%)",
    "Signal skipped: UPS (Triple MA); its outcome will be tracked",
    "Signal skipped: COP (Triple MA); its outcome will be tracked",
    "Signal skipped: EOG (Triple MA); its outcome will be tracked",
