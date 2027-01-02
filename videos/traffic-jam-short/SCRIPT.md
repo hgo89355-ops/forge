@@ -1,4 +1,9 @@
 # 2027-01-02: rough v6
+
+## Rough v7: Alex voice (2027-01-02, waiting for the owner's OK)
+Owner picked Alex. ElevenLabs' free queue was busy twice, so he chose ViewMax (`alex`, 1 credit, one take: `audio/alex_raw.wav`).
+`scene/alex_voice.py` -> `flow_v9.mp3` + `words_v9.json` (39.0 s, 1.146x), `scene/assemble_v4.py` -> video. Real gaps: jam! .40, Yep .28, you. .40, come on/move .26, twice .55, others .08-.22.
+Rebuild: `BIAS=0 python alex_voice.py ../audio/alex_raw.wav ../audio/alex_raw_words.json`, then `python assemble_v4.py OUT.mp4`.
 Gap in "He passed you twice... and he still fixed your mess" doubled to 0.55 s (39.2 s long). Voice still open: owner asks if Everygen is the best fit and likes the narrator of IMxztbEh8dk (SelfBuilt, 33.6M). Which voice that is: not stated in its description, nothing found on the web. Not to be cloned; use a ready-made voice with the same feel.
 
 ---

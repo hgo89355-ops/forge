@@ -8,7 +8,7 @@ outp = sys.argv[1]; D = os.path.dirname(os.path.abspath(__file__)); A = os.path.
 w = lambda i: W[i-1][1]; END = W[-1][2] + .2
 # scenes: (first new second, [(new second, scene second)...]); scene seconds are the times in full.py; cuts come a touch BEFORE the sentence
 c = [0, w(11)-.10, w(30)-.10, w(64)-.05, w(87)-.12, w(97)-.12, w(125)-.10, w(137)-.10, w(147)-.05, END]
-SC = [[(0, 0), (c[1], c[1])],      # opening N: real seconds, 30 per second
+SC = [[(0, 0), (c[1], min(c[1], 3.46))],      # opening N: real seconds, 30 per second
       [(c[1], 4.09), (w(18), 5.24), (w(23)+.12, 6.25), (c[2], 8.83)],
       [(c[2], 8.87), (w(42), 11.5), (w(50), 13.3), (w(56), 15.25), (w(62), 16.95), (c[3], 17.93)],
       [(c[3], 17.97), (w(72)+.05, 19.75), (w(82)+.05, 22.45), (c[4], 23.27)],
