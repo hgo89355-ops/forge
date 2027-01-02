@@ -33,7 +33,7 @@ def groups():
 G = groups(); ALONE = {'nope', 'ow', 'higher', 'wham', 'pop', 'fifty-eight', 'fifty-nine', 'sixty'}     # these are already on screen as big words or on the counter
 def caption(im, t):
     for j, g in enumerate(G):
-        a = g[0][1]; b = min(g[-1][2]+.3, G[j+1][0][1] if j+1 < len(G) else 1e9)
+        a = g[0][1]; b = min(g[-1][2]+.3, G[j+1][0][1]-.02 if j+1 < len(G) else 1e9)       # never two captions at once
         if not a-.02 <= t < b or (len(g) == 1 and m.norm(g[0][0]) in ALONE) or [m.norm(x[0]) for x in g] == ['still', 'stuck']: continue
         cy = .845 if m.t_so <= t < m.t_58 else .805
         ws = [(x[0].rstrip('.,'), m.norm(x[0]) in KEY) for x in g]; s = WD*.083*(.86+.14*min(1, (t-a)/.1+.4))
@@ -65,7 +65,7 @@ def draw(im, f):
     if w('still', 2) <= t < m.t_hits: big(im, .13, 'STILL STUCK', .125, R_, pop(t, w('still', 2)))
     if m.t_hits <= t < m.t_next-.14:
         c = m.count(t); up = t >= m.t_pop; ts = next((q/m.FPS for q in range(f, int(m.t_hits*m.FPS)-1, -1) if m.count(q/m.FPS) != c), m.t_hits); slow = t >= m.t_58 or t < m.t_hits+2; k = 1+(.22 if slow else .08)*max(0, 1-(t-ts)/.14)
-        if up: big(im, .105, 'POP!', .22, Y_, pop(t, m.t_pop)); big(im, .195, f'HITS: {c}', .095)
+        if up: big(im, .073, 'POP!', .22, Y_, pop(t, m.t_pop)); big(im, .872, f'HITS: {c}', .085)
         else: big(im, .095 if not m.t_so <= t < m.t_58 else .055, f'HITS: {c}', .135 if not m.t_so <= t < m.t_58 else .095, Y_ if t >= m.t_60 else W_, k)
     if w('arm', 2) <= t < m.t_free: big(im, .19, 'YOUR ARM?', .10, R_, pop(t, w('arm', 2))); arrow(im, line(.80, .36, .80, .30+.004*wob), .030, R_, e((t-w('arm', 2))/.2))
     if w('free', 2) <= t < m.t_so: big(im, .185, 'SWINGS FREE', .10, Y_, pop(t, w('free', 2))); x, y = A['hammer']; arrow(im, arc(x, y-.01, .24, .045, 160, 25), .028, W_, e((t-w('free', 2))/.35))
