@@ -467,3 +467,8 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - Worked: splitting the full-quality render over 12 machines in 102-picture parts, pushed as 34-picture clips and joined automatically; no visible seams. Check joins by comparing each picture with its neighbours.
 - Failed: a hook made of price facts on a still picture ("Same plug! One costs three dollars"). Start in the middle of the disaster, with "you".
 - Always show the opening frame WITH the hook, plus the successful video's script, when proposing a new script.
+
+## 2027-01-02 (USB full quality on 20 machines)
+- Helper sessions get a checkout with only part of the repo: the USB scene also needs videos/traffic-jam-short/scene (car.py, world.py). Put `git sparse-checkout add <every folder the scene imports>` in the first message, or each one fails once (cost 3-4 minutes).
+- About 20 sessions can run at once; more are refused. Give each one 64 pictures, and hand small extra pieces to whoever finishes first; say clearly who has which piece so nothing is made twice. Helpers need 20-40 s a picture. Whole job: 52 minutes.
+- Test the joining script on two pieces while the rest renders (it found that captions and sounds need different Pythons).
