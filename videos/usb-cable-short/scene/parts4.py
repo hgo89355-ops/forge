@@ -16,17 +16,16 @@ def new_math(nt):
 def copper(name):
     """bare copper with light running inside it. .glow = (place cm, spacing cm, strength), .heat = (colour, strength)"""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; lk = nt.links.new; p = bsdf(m); p.inputs['Base Color'].default_value = (.93, .38, .15, 1); p.inputs['Metallic'].default_value = 1; p.inputs['Roughness'].default_value = .24; f = new_math(nt)
-    V = [nt.nodes.new('ShaderNodeValue').outputs[0] for _ in range(3)]; tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); lk(tc.outputs['UV'], sx.inputs[0]); L = Y_TIP-Y_FAR
-    d = f('ABSOLUTE', f('SUBTRACT', f('FLOORED_MODULO', f('SUBTRACT', f('MULTIPLY', sx.outputs['X'], L), V[0]), V[1]), f('MULTIPLY', V[1], .5))); k = f('POWER', f('MAXIMUM', f('SUBTRACT', 1, f('DIVIDE', d, 1.0)), 0), 1.6)
+    V = [nt.nodes.new('ShaderNodeValue').outputs[0] for _ in range(5)]; V[4].default_value = 1; tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); lk(tc.outputs['UV'], sx.inputs[0]); L = Y_TIP-Y_FAR
+    d = f('ABSOLUTE', f('SUBTRACT', f('FLOORED_MODULO', f('SUBTRACT', f('MULTIPLY', f('ADD', f('MULTIPLY', sx.outputs['X'], V[4]), V[3]), L), V[0]), V[1]), f('MULTIPLY', V[1], .5))); k = f('POWER', f('MAXIMUM', f('SUBTRACT', 1, f('DIVIDE', d, 1.0)), 0), 1.6)
     cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].color = (1, .22, .02, 1); e[1].color = (1, .72, .22, 1); e[1].position = .75; lk(k, cr.inputs[0])
     e1 = nt.nodes.new('ShaderNodeEmission'); lk(cr.outputs[0], e1.inputs[0]); lk(f('MULTIPLY', k, V[2]), e1.inputs[1]); e2 = nt.nodes.new('ShaderNodeEmission'); e2.inputs[1].default_value = 0
     a1, a2 = nt.nodes.new('ShaderNodeAddShader'), nt.nodes.new('ShaderNodeAddShader'); lk(p.outputs[0], a1.inputs[0]); lk(e1.outputs[0], a1.inputs[1]); lk(a1.outputs[0], a2.inputs[0]); lk(e2.outputs[0], a2.inputs[1]); lk(a2.outputs[0], nt.nodes['Material Output'].inputs[0]); return m, V, e2
-def braid():
-    m = bpy.data.materials.get('braid')
-    if m: return m
-    m = M('braid', (.80, .81, .83), .55); nt = m.node_tree; f = new_math(nt); lk = nt.links.new; tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); lk(tc.outputs['UV'], sx.inputs[0]); u, v = f('MULTIPLY', sx.outputs['X'], 450.), f('MULTIPLY', sx.outputs['Y'], math.tau*10)
+def braid(name):
+    """returns (material, start, length): the visible part of the cable, so the pattern stays put while it grows"""
+    m = M(name, (.80, .81, .83), .55); nt = m.node_tree; f = new_math(nt); lk = nt.links.new; tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); lk(tc.outputs['UV'], sx.inputs[0]); st, ln = (nt.nodes.new('ShaderNodeValue').outputs[0] for _ in range(2)); st.default_value, ln.default_value = 0, 1; u, v = f('MULTIPLY', f('ADD', f('MULTIPLY', sx.outputs['X'], ln), st), 450.), f('MULTIPLY', sx.outputs['Y'], math.tau*10)
     k = f('MULTIPLY', f('SINE', f('ADD', u, v)), f('SINE', f('SUBTRACT', u, v))); h = f('ADD', f('MULTIPLY', k, .5), .5); cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position = .25; e[0].color = (.36, .39, .45, 1); e[1].position = .6; e[1].color = (.86, .87, .89, 1); lk(h, cr.inputs[0]); lk(cr.outputs[0], bsdf(m).inputs['Base Color'])
-    bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .5; bu.inputs['Distance'].default_value = .03; lk(h, bu.inputs['Height']); lk(bu.outputs[0], bsdf(m).inputs['Normal']); return m
+    bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .5; bu.inputs['Distance'].default_value = .03; lk(h, bu.inputs['Height']); lk(bu.outputs[0], bsdf(m).inputs['Normal']); return m, st, ln
 def bend(P, th, lb=1.5):
     """P = points of a straight cable; behind the plug it turns sideways by th (radians)"""
     if abs(th) < 1e-4: return P
@@ -52,7 +51,7 @@ def path(cx, z, end, n=NP):
     y = np.linspace(Y_FAR, Y_TIP, n); q = np.clip((y+2.3)/1.2, 0, 1); q = q*q*(3-2*q); return np.c_[cx+(end-cx)*q, y, z+(.14-z)*q]
 class Rig:
     """the plug we build. set(...) says what is there right now"""
-    DROP = -.20
+    DROP = -.20; phase = staticmethod(lambda t: t*5.5)      # where the running light is (cm); must never jump or move more than a quarter of its spacing per frame
     def __init__(s, x, name):
         R = s.root = empty(name, (x, 0, s.DROP)); P = []; y0, y1 = -1.6, 1.6; s.pl = bpy.data.materials.new(name+'plastic'); s.pl.use_nodes = True; q = bsdf(s.pl); q.inputs['Roughness'].default_value = .36; q.inputs['Coat Weight'].default_value = .4; W = s.pl
         steel, dark, pcb, gold, rub = M('steelp', (.72, .73, .75), .18, 1), M('inside', (.03, .032, .036), .6), M('pcb', (.01, .24, .10), .4, 0, .5), M('gold', (.95, .60, .18), .22, 1), M('rubber', (.62, .64, .67), .6)
@@ -62,11 +61,11 @@ class Rig:
         P += [b(-.40+i*.145, -.33+i*.145, y1-.62, y1-.28, .08, .11, gold) for i in range(6)]
         L = s.lid = empty(name+'lid'); lid = smooth(b(-.615, .615, y0+.265, y1-.205, .60, .872, W, .10)); lid.parent = L; P.append(L)
         s.cm, s.glow, s.heat = copper(name+'cu'); s.cu = [Strand(R, f'{name}cu{i}', path(k*.31, .16, k*.42), .125, s.cm) for i, k in enumerate((-1, 1))]
+        for w in s.cu: w.st.data.materials[0] = M('cop', (.90, .36, .14), .25, 1)
         s.th = [Strand(R, f'{name}th{i}', path(k*.065, .2, k*.13), .058, mt) for i, (k, mt) in enumerate(((-1, M('wwht', (.85, .85, .85), .35, 0, .4)), (1, M('wgrn', (.02, .42, .08), .35, 0, .4))))]
-        y = np.linspace(Y_FAR, -1.75, NP); s.fo = Strand(R, name+'foil', np.c_[y*0, y, y*0+.2], .172, Mo.Plug.foilmat(None)); y = np.linspace(Y_FAR, -1.9, NP); s.ja = Strand(R, name+'jacket', np.c_[y*0, y, y*0+.19], .47, braid(), False)
+        y = np.linspace(Y_FAR, -1.75, NP); s.fo = Strand(R, name+'foil', np.c_[y*0, y, y*0+.2], .172, Mo.Plug.foilmat(None)); y = np.linspace(Y_FAR, -1.9, NP); s.bm, s.js, s.jl = braid(name+'braid'); s.ja = Strand(R, name+'jacket', np.c_[y*0, y, y*0+.19], .47, s.bm, False)
         s.col = empty(name+'collar'); P.append(s.col)
-        for i in range(6): t = tube([(0, y0+.02-i*.23, .19), (0, y0-.08-i*.23, .19), (0, y0-.17-i*.23, .19)], .62-.022*i, rub, s.col)
-        tube([(0, y0+.1, .19), (0, y0-.7, .19), (0, y0-1.35, .19)], .53, rub, s.col)
+        s.cr = [tube([(0, .09, 0), (0, 0, 0), (0, -.09, 0)], .62-.022*i, rub, s.col) for i in range(6)]; y = np.linspace(y0-1.35, y0+.1, 24); s.core = Strand(s.col, name+'core', np.c_[y*0, y, y*0+.19], .53, rub, False)
         s.chip = empty(name+'chip'); P.append(s.chip); g = s.chm = bpy.data.materials.new('chip'); g.use_nodes = True; p = bsdf(g); p.inputs['Base Color'].default_value = (.95, .22, .01, 1); p.inputs['Roughness'].default_value = .25; p.inputs['Coat Weight'].default_value = .6; p.inputs['Emission Color'].default_value = (1, .28, .02, 1)
         for o in [b(-.30, .30, .02, .62, .08, .25, g, .03)] + [b(k*.34-.04, k*.34+.04, .09+i*.14, .15+i*.14, .08, .12, steel) for k in (-1, 1) for i in range(4)]: o.parent = s.chip
         l = s.cl = bpy.data.lights.new('c', 'POINT'); l.specular_factor = 0; l.color = (1, .4, .08); l.shadow_soft_size = .2; o = link(bpy.data.objects.new('c', l)); o.location = (0, .35, .8); P.append(o)
@@ -83,15 +82,16 @@ class Rig:
         for i in range(14): bpy.ops.mesh.primitive_ico_sphere_add(radius=.032, subdivisions=1); o = bpy.context.object; o.data.materials.append(s.sm); o.visible_shadow = False; P.append(o); s.sparks.append(o)
         for o in P:
             if o.parent is None: o.parent = R
-    def set(s, t=0, slide=0, lid=0, cu=1, thin=0, twist=0, foil=0, jacket=0, collar=0, chip=None, chip_on=1, power=1, rate=5.5, space=2.6, heat=0, melt=0, noise=0, th=0, snap=(0, 0, 0), spark=None, msg=None, shake=0, far=0):
+    def set(s, t=0, slide=0, lid=0, cu=1, thin=0, twist=0, foil=0, jacket=0, collar=0, chip=None, chip_on=1, power=1, rate=5.5, space=2.6, heat=0, melt=0, noise=0, th=0, snap=(0, 0, 0), spark=None, msg=None, shake=0, far=0, lb=1.5):
         """cu, thin 0..1 slid in; power = brightness of the running light; heat, melt 0..1; th = bend; snap = age of each break (left, right, pair); spark = seconds since the last snap"""
+        bend = lambda P, a: globals()['bend'](P, a, lb); s.ja.o.data.materials[0] = s.bm
         s.root.location.y = slide; shut = lid >= .999; s.lid.location = (0, 0, 3.4*(1-lid)); hide(s.lid, lid <= .001 or shut); s.open.hide_render = shut; s.whole.hide_render = not shut
         for k, w in enumerate(s.cu):
-            P = w.rest.copy(); P[:, 2] += shake*.05*np.sin(P[:, 1]*5+t*60+k); w.shape(bend(P, th)); q = -9*(1-cu); w.o.location.y = w.st.location.y = q; w.o.hide_render = cu <= 0 or (shut and jacket > .9); g = snap[k]; w.cut(g, -2.75-.15*k)
+            P = w.rest.copy(); P[:, 2] += shake*.05*np.sin(P[:, 1]*3+t*36+k); w.shape(bend(P, th)); q = -9*(1-cu); w.o.location.y = w.st.location.y = q; w.o.hide_render = cu <= 0 or (shut and jacket > .9); g = snap[k]; w.cut(g, -2.75-.15*k)
             if w.o.hide_render: w.st.hide_render = True
         yy = s.th[0].rest[:, 1]; am = np.clip((-1.3-yy)/.6, 0, 1); a = twist*(yy+1.3)*3.4
         for k, w in enumerate(s.th):
-            P = w.rest.copy(); sg = (-1, 1)[k]; r = .072; P[:, 0] = P[:, 0]*(1-am)+am*(sg*r*np.cos(a)+shake*.05*np.sin(yy*4+t*75)); P[:, 2] += am*(sg*r*np.sin(a)+shake*.06*np.sin(yy*5+t*66)); w.shape(bend(P, th)); q = -9*(1-thin); w.o.location.y = w.st.location.y = q; w.o.hide_render = thin <= 0 or (shut and jacket > .9); w.cut(snap[2], -2.95+.2*k)
+            P = w.rest.copy(); sg = (-1, 1)[k]; r = .072; P[:, 0] = P[:, 0]*(1-am)+am*(sg*r*np.cos(a)+shake*.05*np.sin(yy*3+t*38)); P[:, 2] += am*(sg*r*np.sin(a)+shake*.06*np.sin(yy*3.4+t*33)); w.shape(bend(P, th)); q = -9*(1-thin); w.o.location.y = w.st.location.y = q; w.o.hide_render = thin <= 0 or (shut and jacket > .9); w.cut(snap[2], -2.95+.2*k)
             if w.o.hide_render: w.st.hide_render = True
         w = s.fo; w.shape(bend(w.rest, th)); w.o.hide_render = foil <= 0 or (shut and jacket > .9)
         if snap[2] > 0: w.cut(snap[2], -2.9)
@@ -100,8 +100,11 @@ class Rig:
         for w in (*s.cu, *s.th, s.fo): w.o.data.bevel_factor_start = far      # cable ends inside the charger
         s.ja.shape(bend(s.ja.rest, th)); s.ja.o.hide_render = jacket <= 0; s.ja.o.data.bevel_factor_start = max(0, .58*(1-jacket)) if 0 < jacket < 1 else 0; s.ja.o.data.bevel_factor_end = 1
         if 0 < jacket < 1: s.ja.o.data.bevel_factor_start = 1-.62*jacket
+        a = s.ja.o.data.bevel_factor_start; s.js.default_value, s.jl.default_value = a, 1-a; a = s.cu[0].o.data.bevel_factor_start; s.glow[3].default_value, s.glow[4].default_value = a, s.cu[0].o.data.bevel_factor_end-a
+        s.core.shape(bend(s.core.rest, th))
+        for i, o in enumerate(s.cr): q = bend(np.array([[0, -1.67-i*.23, .19], [0, -1.72-i*.23, .19]]), th); o.location = q[0]; o.rotation_euler.z = math.atan2(q[1][0]-q[0][0], q[0][1]-q[1][1])
         hide(s.col, collar <= 0); s.col.location.y = -9*(1-collar)
-        s.glow[0].default_value = t*rate if msg is None else msg; s.glow[1].default_value = space if msg is None else 60; s.glow[2].default_value = 1.9*power; h = heat; col = Vector((1, .03, .0)).lerp(Vector((1, .35, .05)), min(h*1.6, 1)) if h < .62 else Vector((1, .35, .05)).lerp(Vector((1, .80, .48)), (h-.62)/.38); s.heat.inputs[0].default_value = (*col, 1); s.heat.inputs[1].default_value = 1.25*h**1.2; s.hl.energy = 38*h*h
+        s.glow[0].default_value = s.phase(t) if msg is None else msg; s.glow[1].default_value = 2.6 if msg is None else 60; s.glow[2].default_value = 1.9*power; h = heat; col = Vector((1, .03, .0)).lerp(Vector((1, .24, .02)), h/.72) if h < .72 else Vector((1, .24, .02)).lerp(Vector((1, .80, .48)), (h-.72)/.28); s.heat.inputs[0].default_value = (*col, 1); s.heat.inputs[1].default_value = 1.25*h**1.2; s.hl.energy = 38*h*h
         v = Vector((.82, .82, .82)).lerp(Vector((.30, .17, .08)), melt**1.4); bsdf(s.pl).inputs['Base Color'].default_value = (*v, 1)
         for p, c in zip(s.lat.data.points, s.rest):
             y = c.y*2; e = .5+.5*math.sin(c.y*9+1.3); w = 1.75*melt*(.40+.60*max(-y*.5+.5, 0)); p.co_deform = c+Vector((c.x*.55*w*(1-c.z), .05*math.sin(c.x*7)*w, (-.42*e*w if c.z > 0 else -.16*e*w if c.z == 0 else 0)*(1.25 if c.x > 0 else .8)))
@@ -109,7 +112,7 @@ class Rig:
             u = min(max(melt*1.7-.09*i-.12, 0), 1); o.hide_render = u <= 0; sd = (-1, 1)[i % 2]; o.location = (sd*(.80+.17*u), -1.35+.33*i, .30-.40*u); o.scale = (.8+.9*u, .9+1.3*u, 1.9-1.1*u)
         c = -1 if chip is None else chip; hide(s.chip, c < 0 or shut); s.chip.location.z = 3.6*(1-max(c, 0)); bsdf(s.chm).inputs['Emission Strength'].default_value = 1.1*chip_on; s.cl.energy = 6*chip_on if c >= .9 and not shut else 0
         for i, q in enumerate(s.rings):
-            u = (t*1.5+i/len(s.rings)) % 1; q.hide_render = noise <= .02; r = .45+3.6*u; q.scale = (r, r, r); bsdf(q.data.materials[0]).inputs['Alpha'].default_value = min(noise*min(u*6, 1)*(1-u)**1.1, 1)
+            u = (t*.62+i/len(s.rings)) % 1; q.hide_render = noise <= .02; r = .45+3.6*u; q.scale = (r, r, r); bsdf(q.data.materials[0]).inputs['Alpha'].default_value = min(noise*min(u*6, 1)*(1-u)**1.1, 1)
         for i, e in enumerate(s.fray):
             k, end = i // 2, i % 2; hide(e, snap[k] <= 0 or cu <= 0)
             if snap[k] > 0:
@@ -117,7 +120,7 @@ class Rig:
         rr = random.Random(5)
         for o in s.sparks:
             vx, vy, vz, l = rr.uniform(-4, 4), rr.uniform(-4, 4), rr.uniform(2, 6), rr.uniform(.2, .45); o.hide_render = spark is None or not 0 <= spark < l
-            if not o.hide_render: o.location = (.2+vx*spark, -2.7+vy*spark, .3+vz*spark-9*spark**2)
+            if not o.hide_render: v = Vector((vx, vy, vz-18*spark)); o.location = (.1+vx*spark, -2.85+vy*spark, .3+vz*spark-9*spark**2); o.rotation_euler = v.to_track_quat('Z', 'Y').to_euler(); o.scale = (.7, .7, 1.2+.75*v.length)
 class Tag:
     """price tag that stands on a plug; readable from both sides"""
     def __init__(s, tx, col):
@@ -161,6 +164,7 @@ class Knot:
     def __init__(s):
         T = np.linspace(math.pi+.45, 3*math.pi-.45, 74); K = np.c_[np.sin(T)+2*np.sin(2*T), np.cos(T)-2*np.cos(2*T), -np.sin(3*T)*1.0]; n = 16; u = np.linspace(1, 0, n, endpoint=False)[:, None]
         def leg(p, sx): return np.array([[p[0]+sx*(.9*a+.8*a*a), p[1]-9*a, p[2]*(1-a)-.0*a] for a in u[:, 0]])
-        s.K = np.r_[leg(K[0], 1), K, leg(K[-1], -1)[::-1]]; s.mid = np.r_[np.zeros(n), np.sin(np.linspace(0, math.pi, 74))**.5, np.zeros(n)]; s.w = Strand(None, 'knot', s.K, .43, braid(), False)
+        s.K = np.r_[leg(K[0], 1), K, leg(K[-1], -1)[::-1]]; s.mid = np.r_[np.zeros(n), np.sin(np.linspace(0, math.pi, 74))**.5, np.zeros(n)]; s.w = Strand(None, 'knot', s.K, .43, *s.mat(), False)
+    def mat(s): m, s.st, s.ln = braid('kbraid'); return (m,)
     def set(s, k, tight):
-        z = 1.22-.45*tight; P = s.K.copy(); P[:, :2] *= z; P[:, 1] += .5*(1-z); P[:, 2] = P[:, 2]*(.78)+DESK+1.35; s.w.shape(P); s.w.o.hide_render = k <= 0; s.w.o.data.bevel_factor_end = max(k, .01)
+        z = 1.22-.45*tight; P = s.K.copy(); P[:, :2] *= z; P[:, 1] += .5*(1-z); P[:, 2] = P[:, 2]*(.78)+DESK+1.35; s.w.shape(P); s.w.o.hide_render = k <= 0; s.w.o.data.bevel_factor_end = s.ln.default_value = max(k, .01)
