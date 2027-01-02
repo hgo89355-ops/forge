@@ -1,7 +1,9 @@
-# "You Just Killed Your Cable. Again!": script v5 (2027-01-02), DRAFT, waiting for the owner's OK
+# "You Just Killed Your Cable. Again!": script v5 (2027-01-02), voice approved and recorded
 Owner on rough v3: "the hook for the usbc one isnt good and the pizza thing is corny". Old hook failed the checklist: no "you", no danger, a still picture, three short facts before the question.
 Hook formula: in the middle of the disaster + "you" (playbook 3.7, 3.8). Price mystery from the 8.7M video kept as line 2. Loop: "...do that with the cheap one, and" + "you just killed your cable. Again!"
 Other hooks: B "Your cable is hiding a tiny computer." C "Never trust a three dollar cable."
+
+Voice: Alex, one take, audio/alex_v6.mp3 (46.6 s, 1.09x), timings audio/words_v6.json. $3 tag flies off in the first frames so the loop is clean.
 
 | # | Voice | Picture |
 |---|---|---|
