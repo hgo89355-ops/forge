@@ -1,7 +1,7 @@
 """All times come from the words file, so a new voice re-times the picture, captions and sounds.  WORDS=path VOICE=path to use other files"""
 import json, os, re, subprocess
 D = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(D, '../audio')
-WORDS_FILE = os.environ.get('WORDS', os.path.join(A, 'words_v4.json')); VOICE = os.environ.get('VOICE', os.path.join(A, 'everygen_v4.mp3'))
+WORDS_FILE = os.environ.get('WORDS', os.path.join(A, 'words_v5.json')); VOICE = os.environ.get('VOICE', os.path.join(A, 'alex_v5.mp3'))
 W = [(w, float(a), float(b)) for w, a, b in json.load(open(WORDS_FILE))]; norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
 # name = word(s) to find, in spoken order; '|' = or, 'a+b' = b right after a (gives a's time)
 MARKS = '''B1=same plug1=plug three=three sev=seventy why=why
