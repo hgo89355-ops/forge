@@ -303,3 +303,5 @@ The owner is a perfectionist and doesn't want to audit every video line by line:
 - **(2026-12-30) "Basically copy the successful channel, just add a little of our own":** follow the proven video beat by beat in our own words and pictures; add one twist, our hook and a loop. Hook style he likes: "Someone just caused a traffic jam! Yep. That was you."
 - **(2026-12-30) Traffic rough_v1:** hook "Someone just caused a traffic jam / that was you" did not work once he saw it finished; Everygen does not fit that video; wants it 1.05x faster. The story itself he likes.
 - 2027-01-02: narrator = **Alex** (ViewMax voice id `alex`) for all videos. One take, hook pause about 0.4 s, other dramatic pauses about 0.25 s (0.55 s was "too big of a gap").
+
+- 2027-01-02 USB Short: hook "Same plug! One costs three dollars..." is "not good"; the pizza-goes-cold gag is "corny". Show the real effect (a stuck progress bar) instead of a joke prop.

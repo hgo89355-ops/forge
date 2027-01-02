@@ -1,3 +1,22 @@
+# "You Just Killed Your Cable. Again!": script v5 (2027-01-02), DRAFT, waiting for the owner's OK
+Owner on rough v3: "the hook for the usbc one isnt good and the pizza thing is corny". Old hook failed the checklist: no "you", no danger, a still picture, three short facts before the question.
+Hook formula: in the middle of the disaster + "you" (playbook 3.7, 3.8). Price mystery from the 8.7M video kept as line 2. Loop: "...do that with the cheap one, and" + "you just killed your cable. Again!"
+Other hooks: B "Your cable is hiding a tiny computer." C "Never trust a three dollar cable."
+
+| # | Voice | Picture |
+|---|---|---|
+| 1 | You just killed your cable. Again! | FIRST FRAME: cable yanked, wires snapping inside the neck, phone goes dark. Words: YOU KILLED IT! |
+| 2 | That one cost three dollars. This one costs almost seventy, and it survives that. Why? | $3 and $69 tags, same plug |
+| 3 | Start with two copper wires. Your phone charges! But your photos are stuck inside. | as v4 |
+| 4 | So you squeeze in two thin wires. Photos move! But send one long video, and the bar barely moves. | progress bar stuck at 2%; no pizza |
+| 5 | So you push the data way faster. And your headphones cut out! Those wires are screaming radio noise. | as v4 |
+| 6 | So you twist them, and wrap them in foil. And the music's back! | as v4 |
+| 7 | Now push giant power through it. The wires glow. The plastic melts. Smoke! | as v4 |
+| 8 | So you hide a tiny chip in the plug. It tells the charger: this is my limit. | as v4 |
+| 9 | But one hard yank, and the wires snap inside. So you add a rubber neck, and a jacket you could tie in a knot. | as v4, shorter |
+| 10 | Now yank it. Still alive! But do that with the cheap one, and... | expensive one survives, cheap one grabbed = just before FIRST FRAME |
+
+---
 # "Same Plug! $3 or $69?": script v4 (2026-12-30)
 v3 did not mirror the 8.7M video (1Ug_sjO1zrA): it had lost the price mystery and the disasters and spent 14 s on a charger explanation. v4 follows theirs beat by beat in our own words: every 4 to 5 s something breaks, then gets fixed. Cut from theirs: the long-cable part. 151 words, 48.8 s (theirs 72 s).
 Voice: audio/everygen_v4.mp3, timings audio/words_v4.json.
