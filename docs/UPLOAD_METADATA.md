@@ -192,7 +192,7 @@ Who did YOU look at first? 👇
 #crush #school #shorts
 ```
 
-## 16 - traffic jam short (rough v9 sent 2027-01-02; full-quality render still to do)
+## 16 - traffic jam short (FULL QUALITY sent 2027-01-02, traffic_FINAL.mp4; owner uploads by hand)
 - **Title:** Why Traffic Jams Happen (It's You) — vidIQ score 87 ("You Just Caused a Traffic Jam" 83). "why traffic jams happen" ≈ 48.5K searches a month, +134%.
 - **Type:** short · **Category:** 27 Education · Made for kids: No
 - **Tags:** why traffic jams happen, phantom traffic jam, traffic jam, traffic jam explained, what causes traffic jams, traffic waves, stop and go traffic, why is there traffic, traffic, driving, how things work, how it works, 3d animation

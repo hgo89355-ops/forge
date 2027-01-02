@@ -462,3 +462,8 @@ Add 1–3 lines at the end of every run. Newest at the bottom.
 - `videos/traffic-jam-short/scene/alex_voice.py` sets every pause to an exact length (trims or tops up) from one single take.
 - Alex (ViewMax `alex`) swallows the word "to" (0.05-0.07 s). Write his scripts without "to" where possible ("beside you", not "next to you").
 - `lib/audio/one_take.py`: one continuous take + a list of exact pauses -> final mp3 + word timings. Use it for every video.
+
+## 2027-01-02
+- Worked: splitting the full-quality render over 12 machines in 102-picture parts, pushed as 34-picture clips and joined automatically; no visible seams. Check joins by comparing each picture with its neighbours.
+- Failed: a hook made of price facts on a still picture ("Same plug! One costs three dollars"). Start in the middle of the disaster, with "you".
+- Always show the opening frame WITH the hook, plus the successful video's script, when proposing a new script.
