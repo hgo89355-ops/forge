@@ -1,10 +1,10 @@
 # "This Wrench Is Hiding a Hammer!": script v3 (2027-01-02), DRAFT, waiting for the owner's OK
 Owner on v2: cornier than theirs, too many whams and booms; make it more like the 714K video (6raTe9V3G5M) and as enthusiastic. Follows their order; no sound words.
-Words on frame 0: HIDDEN HAMMER! Loop: "And if the next one's stuck..." + line 1.
+No big words on the opening frame (owner 2027-01-02); the spoken captions stay. Loop: "And if the next one's stuck..." + line 1.
 
 | # | Voice | Picture |
 |---|---|---|
-| 1 | This wrench is hiding a hammer! And it only swings when you're stuck. | FIRST FRAME as v2, new words |
+| 1 | This wrench is hiding a hammer! And it only swings when you're stuck. | FIRST FRAME as v2, no big words |
 | 2 | The motor spins the hammer, and the hammer spins the nut. While the nut turns easily, they all go round together. | NEW: clean nut, everything turning together |
 | 3 | But this nut is rusted solid. It stops dead, and the motor keeps going! | nut and steel part stop |
 | 4 | So the hammer climbs up the shaft, squeezing this spring tighter and tighter. | as v2 |
