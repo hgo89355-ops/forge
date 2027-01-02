@@ -120,23 +120,22 @@ m = mo; SHOTS = [
     [(m.t_drill, DR), (m.t_ow-.2, off(DR, .6, 3)), (m.t_still, off(DR, .6, 1))],
     [(m.t_still, DN), (m.t_again, off(DN, .8, 2))],
     [(m.t_again, off(DR2, 0, 2)), (m.t_cheat, off(DR2, 1.5, 4))],
-    [(m.t_cheat, WIDE), (m.w('cheats')-.1, off(WIDE, .3, 1.5)), (m.w('hiding'), off(FIRST, .2, 1.5)), (m.t_stuck, off(FIRST, .8, 5))],
-    [(m.t_stuck, LOW), (m.w('stuck'), off(LOW, .2, 1)), (m.w('keeps'), MOTOR), (m.w('turning')+.1, off(MOTOR, .3, 1)), (m.t_climb+.35, CLIMB), (m.t_high, off(CLIMB, .8, 2.6))],
-    [(m.t_high, EDGE), (m.t_slip, off(EDGE, .8, 1.2)), (m.t_wham-.05, off(EDGE, 2.2, 1.4, .8)), (m.t_wham+.08, HIT), (m.w('sideways'), off(HIT, .5, 1)), (m.t_nut, off(HIT, 1.6, 3))],
-    [(m.t_nut, NUTC), (m.t_hits, off(NUTC, 1.6, 2.4))],
-    [(m.t_hits, MID), (m.w('often'), off(MID, .4, 2)), (m.t_arm, off(MID, 1.4, 6))],
-    [(m.t_arm, WIDE), (m.t_free, off(WIDE, .4, 2.5))],
-    [(m.t_free, FREE), (m.t_so, off(FREE, -1.8, 1.6))],
-    [(m.t_so, off(WIDE, .4, 2.5)), (m.t_58, off(WIDE, 2.2, 7))],
-    [(m.t_58, off(MID, 0, 2)), (m.w('fifty-nine'), off(MID, .4, 3.4, -1.2, -.8)), (m.t_60, off(MID, .3, 4.4, -2.4, -1.4)), (m.t_pop-.04, off(POP, .2, 3)), (m.t_pop+.1, off(POP, 0, -.5)), (m.t_pop+1.2, off(POP, .6, 0, 1, 1.0)), (m.t_next-.18, off(POP, .7, -1, 2.0, 2.2)), (m.t_next, off(POP, .7, -1, 2.0, 2.2))],
+    # one unbroken camera move from here to the pop: it travels just before each sentence starts and drifts in between
+    [(m.t_cheat, WIDE), (m.w('cheats')-.1, off(WIDE, .3, 1.5)), (m.w('hiding'), off(FIRST, .2, 1.5)), (m.t_stuck-.28, off(FIRST, .8, 5)),
+     (m.t_stuck+.25, LOW), (m.w('stuck')+.12, off(LOW, .2, .5)), (m.w('motor')+.28, MOTOR), (m.w('turning')+.12, off(MOTOR, .3, .6)), (m.t_climb+.35, CLIMB), (m.t_high-.3, off(CLIMB, .8, 2.2)),
+     (m.t_high+.2, EDGE), (m.t_slip, off(EDGE, .8, 1.2)), (m.t_wham-.05, off(EDGE, 2.2, 1.4, .8)), (m.t_wham+.08, HIT), (m.t_nut-.3, off(HIT, .8, 1.5)),
+     (m.t_nut+.25, NUTC), (m.t_hits-.25, off(NUTC, 1.2, 1.6)), (m.t_hits+.25, MID), (m.w('often'), off(MID, .4, 1)), (m.t_arm-.25, off(MID, 1.0, 4)),
+     (m.t_arm+.25, WIDE), (m.t_free-.22, off(WIDE, .3, 1.5)), (m.t_free+.28, FREE), (m.t_so-.25, off(FREE, -1.4, 1.3)), (m.t_so+.25, off(WIDE, .4, 2.5)), (m.t_58-.3, off(WIDE, 1.6, 6)),
+     (m.t_58+.2, off(MID, 0, 2)), (m.w('fifty-nine'), off(MID, .4, 3.4, -1.2, -.8)), (m.t_60, off(MID, .3, 4.4, -2.4, -1.4)), (m.t_pop-.04, off(POP, .2, 3)), (m.t_pop+.1, off(POP, 0, -.5)), (m.t_pop+.62*m.OFF, off(POP, .6, 0, 1, 1.0)), (m.t_next-.14, off(POP, .7, -1, 2.0, 2.2)), (m.t_next, off(POP, .7, -1, 2.0, 2.2))],
     [(m.t_next, FIRST), (m.END, FIRST)]]
-CUTS = [s[0][0] for s in SHOTS]; PATH = [[m.K(*[(t, (list(c[0])+list(c[1])+[c[2]])[i]) for t, c in s]) for i in range(7)] for s in SHOTS]
+WHIP = [(m.t_try, 7), (m.t_drill, 7), (m.t_cheat, 7), (m.t_next, 13)]; CUTS = [s[0][0] for s in SHOTS]; PATH = [[m.K(*[(t, (list(c[0])+list(c[1])+[c[2]])[i]) for t, c in s]) for i in range(7)] for s in SHOTS]
 cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); sc.collection.objects.link(cam); sc.camera = cam; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 36; cd.dof.use_dof = True; cd.dof.aperture_fstop = .2
 def shot(t): return max(i for i, a in enumerate(CUTS) if a <= t+1e-6)
 def camera(t):
     i = shot(t); v = [f(t) for f in PATH[i]]; L, T = Vector(v[:3]), Vector(v[3:6]); fd = (T-L).length-2
-    if i == 13: T.x += 13*max(0, (t-(m.t_next-.2))/.2)**2                                # whip to the next nut ...
-    if i == 14: T.x -= 13*(1-min(1, (t-m.t_next)/.22))**2                                # ... and land on it
+    for c, d in WHIP:                                                                    # a quick swing sideways joins two places, no dead stop
+        if c-.13 <= t < c: T.x += d*((t-c+.13)/.13)**2
+        elif c <= t < c+.2: T.x -= d*(1-(t-c)/.2)**2
     for h in reversed(m.hits + [m.t_ow-.18, m.t_again+.42, m.LAND]):                     # small shake after a hit
         if h <= t < h+.35: u = t-h; k = (.42 if h in BIG else .22 if h in (m.LAND, m.t_ow-.18, m.t_again+.42) else .10)*math.exp(-u*11); T += Vector((k*math.sin(u*75), 0, k*math.cos(u*62))); break
     cam.location = L; cam.rotation_euler = (T-L).to_track_quat('-Z', 'Y').to_euler(); cd.lens = v[6]; cd.dof.focus_distance = fd
@@ -157,7 +156,7 @@ os.makedirs(out, exist_ok=True)
 if os.environ.get('POS'):
     R = {}
     for f in range(m.N): t = f/m.FPS; camera(t); bpy.context.view_layer.update(); R[f] = {k: [round(q.x, 4), round(1-q.y, 4)] for k, p in ANCH.items() for q in [world_to_camera_view(sc, cam, Vector(p))]}
-    json.dump(dict(cuts=CUTS, pos=R), open(os.environ['POS'], 'w')); sys.exit()
+    json.dump(dict(cuts=[c for c, _ in WHIP], pos=R), open(os.environ['POS'], 'w')); sys.exit()
 for f in FR:
     p = f'{out}/{f:04d}.png'
     if os.path.exists(p): continue

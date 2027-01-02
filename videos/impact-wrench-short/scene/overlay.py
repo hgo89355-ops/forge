@@ -55,7 +55,7 @@ def draw(im, f):
     if w('nut', 2) <= t < m.t_again: x, y = A['nut']; big(im, .115, 'NUT: 0 TURNS', .095, W_, pop(t, w('nut', 2))); arrow(im, line(x-.36, y+.065, x-.215+.008*wob, y+.028), .030, Y_, e((t-w('nut', 2))/.2))
     if m.t_again+.42 <= t < m.t_cheat: big(im, .115, 'YOU: SPUN!', .105, Y_, pop(t, w('twists'))) if t > w('twists') else None; arrow(im, arc(.50, .40, .36, .10, -20, 60), .034, R_, e((t-m.t_again-.42)/.2))
     if w('hammer') <= t < m.t_stuck: x, y = A['hammer']; big(im, .115, 'HAMMER', .13, Y_, pop(t, w('hammer'))); arrow(im, line(.90, y-.10, x+.245+.008*wob, y-.012), .030, Y_, e((t-w('hammer'))/.2))
-    if w('stuck') <= t < w('motor')-.25: x, y = A['nut']; big(im, .12, 'STUCK', .15, R_, pop(t, w('stuck')))
+    if w('nut', 3) <= t < w('motor')-.15: x, y = A['nut']; big(im, .12, 'STUCK', .15, R_, pop(t, w('nut', 3)))
     if w('motor')+.35 <= t < w('turning', end=True)-.1: x, y = A['motor']; arrow(im, arc(x, y, .20, .035, 165, 20), .028, Y_, e((t-w('motor')-.35)/.35))
     if w('climbs') <= t < m.t_high: x, y = A['side']; o = .012*wob; arrow(im, line(min(x+.075, .93), y+.10+o, min(x+.075, .93), y-.07+o), .032, Y_, e((t-w('climbs'))/.3))
     if w('squashes') <= t < m.t_high: big(im, .115, 'SPRING: SQUASHED', .078, W_, pop(t, w('squashes')))
@@ -63,11 +63,11 @@ def draw(im, f):
     if m.t_wham <= t < w('it', 4)-.05: big(im, .115, 'WHAM!', .215, Y_, pop(t, m.t_wham))
     if w('hits') <= t < m.t_nut: x, y = A['hammer']; arrow(im, [(x-.19+.34*i/20, y+.008*math.sin(math.pi*i/20)) for i in range(21)], .036, W_, e((t-w('hits'))/.3))
     if w('still', 2) <= t < m.t_hits: big(im, .13, 'STILL STUCK', .125, R_, pop(t, w('still', 2)))
-    if m.t_hits <= t < m.t_next-.25:
+    if m.t_hits <= t < m.t_next-.14:
         c = m.count(t); up = t >= m.t_pop; ts = next((q/m.FPS for q in range(f, int(m.t_hits*m.FPS)-1, -1) if m.count(q/m.FPS) != c), m.t_hits); slow = t >= m.t_58 or t < m.t_hits+2; k = 1+(.22 if slow else .08)*max(0, 1-(t-ts)/.14)
         if up: big(im, .105, 'POP!', .22, Y_, pop(t, m.t_pop)); big(im, .195, f'HITS: {c}', .095)
         else: big(im, .095 if not m.t_so <= t < m.t_58 else .055, f'HITS: {c}', .135 if not m.t_so <= t < m.t_58 else .095, Y_ if t >= m.t_60 else W_, k)
-    if w('arm', 2) <= t < m.t_free: big(im, .19, 'YOUR ARM?', .10, R_, pop(t, w('arm', 2))); arrow(im, line(.80, .245, .80, .285+.004*wob), .030, R_, e((t-w('arm', 2))/.2))
+    if w('arm', 2) <= t < m.t_free: big(im, .19, 'YOUR ARM?', .10, R_, pop(t, w('arm', 2))); arrow(im, line(.80, .36, .80, .30+.004*wob), .030, R_, e((t-w('arm', 2))/.2))
     if w('free', 2) <= t < m.t_so: big(im, .185, 'SWINGS FREE', .10, Y_, pop(t, w('free', 2))); x, y = A['hammer']; arrow(im, arc(x, y-.01, .24, .045, 160, 25), .028, W_, e((t-w('free', 2))/.35))
     if w('nut', 5) <= t < m.t_58:
         x, y = A['nut']; q = pop(t, w('gets')) if t >= w('gets') else 0; arrow(im, arc(x, y+.005, .235, .042, 170, 15), .044, Y_, e((t-w('nut', 5))/.3)); q and big(im, .675, 'BIG PUNCH', .080, Y_, q, .70)
@@ -76,6 +76,6 @@ def draw(im, f):
 if __name__ == '__main__':
     for p in sorted(glob.glob(inp + '/[0-9]*.png')):
         f = int(os.path.basename(p)[:-4]); im = Image.open(p).convert('RGB').resize((WD, HT), Image.LANCZOS); t = f/m.FPS
-        blur = max(1-abs(t-m.t_next)/.17, 0)*.10                                       # sideways smear hides the jump to the next nut
+        blur = max(max(1-abs(t-c)/.15, 0) for c in CUTS)*(.10 if t > m.t_pop else .06)                                       # sideways smear hides the jump to the next nut
         if blur > .01: k = max(3, int(WD*blur)); im = im.resize((max(4, WD//k), HT), Image.BOX).resize((WD, HT), Image.BICUBIC)
         draw(im, f); im.save(f'{out}/{f:04d}.jpg', quality=94)

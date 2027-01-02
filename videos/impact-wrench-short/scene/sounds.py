@@ -36,15 +36,15 @@ t = m.t_stuck                                         # motor clicks round while
 while t < m.t_slip: put(t, tick(), .13); t += .115 if t < m.t_climb else .15
 W_(m.t_but-.1, .6, .3, 220, 1500); W_(m.t_try-.12, .3, .3); put(m.t_try+.2, metal(.7, .05, 1.25), .75)
 put(w('hand')-.05, creak(w('nope')-w('hand')+.15), .34); put(w('nope'), thud(), .55); W_(m.t_drill-.05, .4, .28); put(m.t_drill+.38, metal(.8, .04, 1.1), .6)
-put(m.t_ow-.95, whirr(.80), .30); put(m.t_ow-.2, whoosh(.32, 300, 2600), .75); put(m.t_ow-.02, thud(), 1.1); W_(m.t_still-.1, .3, .25)
+put(m.t_ow-.78, whirr(.64), .30); put(m.t_ow-.2, whoosh(.32, 300, 2600), .75); put(m.t_ow-.02, thud(), 1.1); W_(m.t_still-.1, .3, .25)
 put(m.t_again-.02, whirr(.46), .26); put(m.t_again+.40, whoosh(.32, 300, 2600), .7); put(m.t_again+.60, thud(), 1.0)
 W_(m.t_cheat-.1, .35, .25); put(w('cheats')-.12, metal(.5, .03, 1.3), .4); W_(w('cheats')-.1, .8, .42, 260, 1900); put(w('hammer'), thud(), .6)
 W_(w('motor')-.2, .5, .22); put(w('climbs'), creak(m.t_high-w('climbs')-.1), .26); put(w('higher'), creak(.55), .22); put(w('higher', 2), creak(.7), .30); put(m.t_slip+.02, tick(), .7); put(m.t_slip+.1, whoosh(.65, 200, 1000), .30)
 put(m.t_wham-.30, whoosh(.30, 300, 2600), .60); W_(w('hits')-.05, .5, .25); W_(m.t_nut-.12, .35, .28); put(m.t_nut+.5, debris(.8), .28); put(w('still', 2), thud(), .6); W_(m.t_arm-.1, .4, .26); W_(m.t_free-.1, .35, .24); put(w('swings')-.1, whoosh(1.0, 220, 1300), .30); W_(m.t_so-.1, .35, .24); put(w('punch', 2), thud(), .7); W_(m.t_58-.1, .35, .24)
 put(m.t_60+.2, creak(.55), .18); put(m.t_pop, pop(), 1.1); put(m.t_pop+.05, debris(.9), .45)
-for i in range(22): put(m.t_pop+.12+1.35*(i/22)**.9, tick(), .34)                                                 # ratchet as the nut runs off its thread
-W_(m.t_pop+1.4, .4, .35); W_(m.t_next-.2, .42, .6, 300, 2600); put(m.LAND, metal(.8, .045, 1.05), .8); put(m.LAND, thud(), .5)
+for i in range(22): put(m.t_pop+.1+.68*m.OFF*(i/22)**.9, tick(), .34)                                                 # ratchet as the nut runs off its thread
+W_(m.t_pop+.74*m.OFF, .4, .35); W_(m.t_next-.2, .42, .6, 300, 2600); put(m.LAND, metal(.8, .045, 1.05), .8); put(m.LAND, thud(), .5)
 v = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', m.VOICE, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-']), np.float32)[:L].astype(float); v = np.pad(v, (0, L-len(v))); v *= 10**(-1.5/20)/np.abs(v).max()
-fx *= .27; x = v+fx; pk = np.abs(x).max(); x *= min(1, 10**(-1.5/20)/pk); n = int(.004*SR); x[-n:] *= np.linspace(1, 0, n)
+fx *= .32; x = v+fx; pk = np.abs(x).max(); x *= min(1, 10**(-1.5/20)/pk); n = int(.004*SR); x[-n:] *= np.linspace(1, 0, n)
 sp = np.abs(v) > .03; rms = lambda q: 20*np.log10(np.sqrt((q**2).mean())+1e-9); print('voice', round(rms(v[sp]), 1), 'dB | effects under the voice', round(rms(fx[sp]), 1), 'dB | peak', round(20*np.log10(np.abs(x).max()), 2), 'dB | turned down by', round(20*np.log10(max(1, pk/10**(-1.5/20))), 1), 'dB')
 s = (np.repeat(x[:, None], 2, 1)*32767).astype('<i2'); o = wave.open(sys.argv[1], 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes(s.tobytes())
