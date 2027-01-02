@@ -161,3 +161,9 @@ Weak spots: crowded topic; hook is 9 words (rule: 5 to 8, max 12).
 - Dark gap under the windscreen of the cars closest to the camera.
 - Far left lane 27.95-35.75 s: orange car touched the car behind it (already fixed in full.py, rough frames are older).
 - Two cars next to each other have the same number plate (EXC 417).
+
+## Final version (owner OK 2027-01-02: "remove the three dots at the end of remember and now make it full quality")
+- Voice: audio/alex_v11.mp3 (Alex, 0.95x of the previous speed, 40.4 s). On-screen caption at the end is now "just remember" with no dots.
+- 1080x1920, 8 samples + denoise (looked clean in the test frames), 1,218 pictures, one exact picture per 1/30 s (scene/final_times.json), so no uneven motion.
+- Fixed: the dashboard no longer pokes out of the SUVs' windscreens; the green car has its own number plate (KFT 208).
+- Split: scene/final_part.sh WORKDIR FIRST LAST on each computer -> branch claude/traffic-final-parts -> scene/assemble_final.py.

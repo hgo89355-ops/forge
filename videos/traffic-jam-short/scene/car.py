@@ -173,7 +173,7 @@ def extras(kind):
     tf, bw = {'sedan': (.22, 1.12), 'suv': (.42, 1.18), 'hatch': (.35, 1.22)}[kind]; zs = zt - (.62 if kind == 'sedan' else .48)
     for y in ((.30, -.42) if kind == 'sedan' else (-.10, -1.05)):
         for sx in (-1, 1): b(sx*.36, y - .06, zs, .46, .13, .46, 3, .18); b(sx*.36, y - .13, zs + .27, .24, .09, .15, 3, .18)
-    b(0, bw - .45, zt - .50, 1.35, .35, .12, 0); b(0, tf + .10, zt - .16, .20, .03, .06, 0)
+    b(0, bw - (.62 if kind == 'suv' else .45), zt - (.58 if kind == 'suv' else .50), 1.25 if kind == 'suv' else 1.35, .35, .12, 0); b(0, tf + .10, zt - .16, .20, .03, .06, 0)
     me = bpy.data.meshes.new(n); me.from_pydata(V, [], F); mat('seat', (.05, .047, .044), .75)
     for m in ('dark', 'tail', 'chrome', 'seat'): me.materials.append(bpy.data.materials[m])
     me.polygons.foreach_set('material_index', MI); me.update(); return me
@@ -194,7 +194,7 @@ def car(kind='sedan', color=(.8, .8, .8), at=(0, 0), heading=0, brake=0.0, spill
 _pn = [0]
 def _plate(parent, y, z, text=None, rotz=0):
     if text is None:
-        import random; q = random.Random(_pn[0]); _pn[0] = (_pn[0] + 1) % 9; text = ''.join(q.choice('ABCDEFGHJKLMNPRSTVXYZ') for _ in range(3)) + ' ' + ''.join(q.choice('0123456789') for _ in range(3))
+        import random; q = random.Random(_pn[0]); _pn[0] = (_pn[0] + 1) % 40; text = ''.join(q.choice('ABCDEFGHJKLMNPRSTVXYZ') for _ in range(3)) + ' ' + ''.join(q.choice('0123456789') for _ in range(3))
     key = 'pl_' + text
     if key not in bpy.data.meshes:
         w, h, t = .24, .075, .012; me = bpy.data.meshes.new('pl_base'); me.from_pydata([(x, yy, zz) for x in (-w, w) for yy in (-t, t) for zz in (-h, h)], [], [(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)])

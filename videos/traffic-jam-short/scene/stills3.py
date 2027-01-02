@@ -63,7 +63,7 @@ def bus():
     for o in P: o.parent = r
     return r
 if which == 'gap':     # moving shot: you behind the guy with the gap; everything rolls slowly forward
-    h = C.hero(at=(0, 0), brake=5); G_ = C.car('suv', GREEN, (0, 7.6), 0, 0); ROLL = [(h, 0.0), (G_, 7.6)]; y = 26.5
+    h = C.hero(at=(0, 0), brake=5); G_ = C.car('suv', GREEN, (0, 7.6), 0, 0, text='KFT 208'); ROLL = [(h, 0.0), (G_, 7.6)]; y = 26.5
     while y < 190: ROLL.append((rnd((R.uniform(-.1, .1), y), 0, R.uniform(7, 12)), y)); y += R.uniform(5.9, 6.7)
     for l in (-1, 1):
         y = -7 + l

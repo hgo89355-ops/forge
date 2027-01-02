@@ -6,6 +6,7 @@ from scipy.interpolate import PchipInterpolator as PC
 out, res, spp, FPS = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]); want = sys.argv[5] if len(sys.argv) > 5 else 'all'; only = [float(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 os.makedirs(out, exist_ok=True); END = 44.85; src = open(os.path.join(D, 'stills3.py')).read().rsplit('sc.render.filepath = outp', 1)[0]
 import bpy; from mathutils import Vector, Quaternion
+TM = {}      # final render: output frame -> exact scene second
 def setup(which):
     g = {'__file__': os.path.join(D, 'stills3.py'), '__name__': 's'}; sys.argv = ['x', which, 'o', res, spp]; exec(src, g); s = g['sc']; c = s.cycles; s.camera or g['cam']((0, -10, 5), (0, 0, 0), 32); s.render.use_persistent_data = True
     c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 0; c.transparent_max_bounces = 4; c.caustics_reflective = c.caustics_refractive = False; c.use_adaptive_sampling = True; c.adaptive_threshold = .06; c.adaptive_min_samples = 4; c.denoising_prefilter = 'FAST'; c.seed = 7; return g
@@ -36,10 +37,10 @@ def crash(t, lim=4.5):      # CHECK=1: no pictures, only lists cars that sit ins
 def run(g, frames, f):
     s = g['sc']
     if os.environ.get('CHECK'):
-        for n in frames[::6]: f(n/FPS); k = crash(n/FPS)
+        for n in frames[::6]: t = TM.get(n, n/FPS); f(t); k = crash(t)
         return print('CHECKED', len(frames), 'frames', k, 'cars', flush=True)
     for n in frames:
-        t = n/FPS; f(t); s.render.filepath = f'{out}/{n:04d}.png'; a = time.time(); bpy.ops.render.render(write_still=True); print('T', n, round(time.time()-a, 1), flush=True)
+        t = TM.get(n, n/FPS); f(t); s.render.filepath = f'{out}/{n:04d}.png'; a = time.time(); bpy.ops.render.render(write_still=True); print('T', n, round(time.time()-a, 1), flush=True)
 def marker(g, col=(.05, .9, .25), w=1.25, name='gapm', a=.5):
     m = g['C'].mat(name, col, .6, emit=col); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value = .3; b.inputs['Alpha'].default_value = a; return g['Wd'].box(-w, w, 0, 1, .012, .016, m)
 def span(m, y0, y1): m.location.y = y0; m.scale.y = max(y1-y0, .001); m.hide_render = y1-y0 < .3
@@ -95,7 +96,7 @@ def Nn(fr):
 def lanes(g, l, ys, br=(8, 12), jit=.1): return [g['rnd']((l*g['LW'] + g['R'].uniform(-jit, jit), y), 0, g['R'].uniform(*br)) for y in ys]
 # ---- C: you pass him, brakes, he rolls up; twice
 def Cc(fr):
-    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 8.85; G = C.car('suv', g['GREEN'], (0, 0), 0, 0); h = C.hero(at=(0, -8), brake=6); lw = -LW
+    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 8.85; G = C.car('suv', g['GREEN'], (0, 0), 0, 0, text='KFT 208'); h = C.hero(at=(0, -8), brake=6); lw = -LW
     H = K((T0, -8), (9.3, -5.6), (11.3, 19.2), (11.65, 20.2), (13.55, 20.4), (13.95, 22), (15.1, 35.2), (15.45, 36.3), (18.1, 36.5)); X = K((T0, 0), (9.05, 0), (9.85, lw), (18.1, lw)); Y = lambda t: 4.0*(t-T0)
     a = K((T0, 24), (10.2, 14), (11.3, 6.6), (18.1, 6.6)); ahead = lanes(g, -1, [100+6.4*i for i in range(16)]); behind = lanes(g, -1, [-100-6.4*i for i in range(4)]); front = lanes(g, 0, [200+6.5*i for i in range(16)], (4, 8)); back = lanes(g, 0, [-200-6.5*i for i in range(5)], (0, 1)); right = lanes(g, 1, [300+6.5*i for i in range(24)])
     sl = V((T0, (1.8, -21, 8.2)), (11.0, (3.6, -13, 6.8)), (13.4, (4.6, -11.5, 5.6)), (15.2, (3.4, -13, 7.2)), (18.1, (4.4, -10, 5.0))); cy = K((T0, 0), (11.6, 14.5), (13.5, 18.8), (15.4, 30), (18.1, 36))
@@ -127,7 +128,7 @@ def E(fr):
         for i in range(-10, 15):
             if l == 0 and i > 8: continue
             cars.append((lanes(g, l, [900+i*7+l*300])[0], i, l))
-    G = C.car('suv', g['GREEN'], (0, -900), 0, 0); red = marker(g, (1, .04, .02), 5.1, 'redm', .42); tail_ = lanes(g, 0, [-1200-7*i for i in range(4)], (0, 1))
+    G = C.car('suv', g['GREEN'], (0, -900), 0, 0, text='KFT 208'); red = marker(g, (1, .04, .02), 5.1, 'redm', .42); tail_ = lanes(g, 0, [-1200-7*i for i in range(4)], (0, 1))
     def when(i, l): return max((i + 3 + .35*l)*(G0-S)/v, -9)     # seconds after T0 when car i has to stop
     def f(t):
         u = t-T0; edge = None
@@ -139,7 +140,7 @@ def E(fr):
     run(g, fr, f)
 # ---- F: he never stops
 def F(fr):
-    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 27.95; G = C.car('suv', g['GREEN'], (0, 0), 0, 0); h = C.hero(at=(-LW, 30), brake=14); M = marker(g)
+    g = setup('x'); C, R, LW = g['C'], g['R'], g['LW']; T0 = 27.95; G = C.car('suv', g['GREEN'], (0, 0), 0, 0, text='KFT 208'); h = C.hero(at=(-LW, 30), brake=14); M = marker(g)
     Y = K((27.9, -2), (33.8, 11.2), (34.9, 13.6), (36.5, 19), (39.3, 32), (42.6, 52)); Fr = K((27.9, 26), (34.3, 26), (35.4, 28.5), (37, 37), (39.3, 53), (42.6, 85)); front = lanes(g, 0, [100+6.4*i for i in range(16)], (12, 12.1)); back = lanes(g, 0, [-100-6.8*i for i in range(8)], (0, .1)); sl = [y for y in np.arange(-34, 170, 6.4)]; left = lanes(g, -1, [y+400 for y in sl]); right = lanes(g, 1, [y+800 for y in sl]); hi = min(range(len(sl)), key=lambda i: abs(sl[i]-40)); left[hi].location.z = -50
     cam1 = V((27.9, (2.4, -13, 5.0)), (30.4, (2.9, -9, 5.2)), (33.6, (5.2, -11, 11.5)), (35.75, (4.6, -12, 12))); tg1 = V((27.9, (-.2, 5, .6)), (30.4, (-.1, 8, .6)), (33.6, (0, 5.5, .4)), (35.75, (0, 7, .4)))
     def f(t):
@@ -159,7 +160,7 @@ def Hh(fr):
     g = setup('first'); T0 = 35.75; LW = g['LW']
     for o in list(bpy.data.objects):
         if o.name.startswith('car') and o.type == 'MESH' and o.parent is None and abs(o.location.x) < 1.2: o.location.z = -60
-    bpy.data.objects['hero'].location.z = -60; R = g['R']; G = g['C'].car('suv', g['GREEN'], (0, 0), 180, 0); back = [g['rnd']((R.uniform(-.1, .1), 7.6 + 7.2*i), 180, 0) for i in range(24)]
+    bpy.data.objects['hero'].location.z = -60; R = g['R']; G = g['C'].car('suv', g['GREEN'], (0, 0), 180, 0, text='KFT 208'); back = [g['rnd']((R.uniform(-.1, .1), 7.6 + 7.2*i), 180, 0) for i in range(24)]
     cl = V((T0, (1.9, -8.5, 3.3)), (39.35, (2.4, -9.5, 7.2))); ct = V((T0, (0, 4, .9)), (39.35, (-.1, 7, .4)))
     def f(t):
         d = 4.6*(t-T0); G.location.y = 12 - d; spin(G, d)
@@ -170,6 +171,12 @@ RA, RB = map(float, os.environ.get('RANGE', '0,999').split(','))      # RANGE=8.
 CUTS = [('A', A, 0, 4.07), ('B', B, 4.07, 8.85), ('C', Cc, 8.85, 17.95), ('D', Dd, 17.95, 23.3), ('E', E, 23.3, 27.95), ('F', F, 27.95, 35.75), ('H', Hh, 35.75, 39.35), ('F', F, 39.35, 42.45), ('A', A, 42.45, END)]
 if want == 'G': CUTS = [('G', Gg, 0, 118/24), ('G', Gg, 1019/24, 1077/24)]
 if want == 'N': CUTS = [('N', Nn, 0, 3.5), ('N', Nn, 10, 12.41)]
+if want.endswith('.json'):      # final render: python full.py OUT 1080x1920 SAMPLES 30 final_times.json ; PART=first,last output frames (one part per machine)
+    import json
+    PA, PB = map(int, os.environ.get('PART', '0,99999').split(',')); STEP = int(os.environ.get('STEP', '1')); L = [q for q in json.load(open(want)) if PA <= q[0] <= PB and (q[0]-PA) % STEP == 0 and not os.path.exists(f'{out}/{q[0]:04d}.png')]; FN = dict(N=Nn, B=B, C=Cc, D=Dd, E=E, F=F, H=Hh)
+    for k in sorted({q[1] for q in L}):
+        q = [x for x in L if x[1] == k]; TM.clear(); TM.update({x[0]: x[3] for x in q}); print('SCENE', k, q[0][2], len(q), flush=True); FN[q[0][2]]([x[0] for x in q])
+    sys.exit()
 for n, fn, a, b in CUTS:
     if want != 'all' and n not in want: continue
     fr = [k for k in ([round(x*FPS) for x in only] if only else range(math.ceil(a*FPS), math.ceil(b*FPS))) if a <= k/FPS + 1e-6 < b and RA <= k/FPS + 1e-6 < RB and not os.path.exists(f'{out}/{k:04d}.png')]
